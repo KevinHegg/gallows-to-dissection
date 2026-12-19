@@ -49,6 +49,7 @@ by hand.
 | Appeals | Appellate decisions matched to people, with the basis for each match | yes |
 | Appeal leads | Opinions not confirmed, or checked and rejected | no |
 | Photograph holdings | Where dissection photographs are held and how far each lead was checked | no |
+| Remains evidence | What is known about remains after dissection, how each item was checked, and where records may be | no |
 | Summary, Follow-up | Counts and open questions from the merge | no |
 
 ## Updating the data
@@ -135,6 +136,7 @@ When there is no clipping the transcription is shown alone with a note.
 * In the timeline, each entry's record button automatically gets a "Newspaper evidence" block above it with
   up to two of that person's articles. Nothing needs to be written in the HTML.
 * Anywhere else, `<div data-proof="<execution ID>" data-max="6"></div>` draws the same block.
+* `<div data-articles="A0270,A0271"></div>` draws the named articles, whoever they are about. The remains section uses it.
 
 ### Death certificates
 
@@ -183,6 +185,36 @@ Not done:
 * Federal decisions were matched by case name and date only; the orders were not read.
 * Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia case.
 * The free CourtListener account allows 125 requests a day and 50 an hour; about 90 were used.
+
+## Remains after dissection
+
+The fold "What became of the remains" in the dignity section rests on the **Remains evidence** tab of the
+comprehensive master and on articles A0270 to A0274. No source found so far says where the remains of any
+executed person went.
+
+What was searched, on December 19, 2026:
+
+* The cached text of every Virginia page in Chronicling America that contains "anatomical", "dissecting",
+  "dissected" or "dissection", 1880 to 1963 (about 2,700 pages), for burial, cremation, lime, bones,
+  skeletons, vats and wells near those words.
+* The University of Virginia Board of Visitors minutes site (eight searches by meaning).
+* Published work on the Medical College of Virginia and University of Virginia sites (Koste 2012, Schmitz,
+  the East Marshall Street Well Project, UVA Magazine 2017).
+
+What was read and what was not:
+
+* Read from the page image: Richmond Dispatch, Oct. 29, 1893 (A0270); The Times and the Dispatch,
+  June 27, 1895 (A0271, A0272). Clippings are in `clips/`.
+* Machine text only, not checked against the image: The Times Dispatch, July 18 and 20, 1911
+  (A0273, A0274).
+* Second-hand: the 1939 well under the Egyptian Building (Koste, citing the Richmond Times-Dispatch of
+  March 8, 1939, which is not in a free archive) and Chris Baker's quicklime and five-dollar skeletons
+  (Schmitz, citing the college Bulletin of 1940 and The Scarab of 1954).
+* Not done: Virginia Chronicle (blocked to the assistant by a CAPTCHA), the 1939 Times-Dispatch, Oakwood
+  Cemetery registers, Richmond Health Department records, Bliley ledgers, the schools' own archives.
+
+The 1884 act says "decently interred." An earlier version of the site quoted it as "decently buried";
+that was wrong and is corrected.
 
 ## Open questions in the data
 

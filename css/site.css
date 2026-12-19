@@ -570,3 +570,5 @@ h3.part span{display:block;font-family:var(--mono);font-size:.74rem;letter-spaci
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 @media print{.topbar,.map-controls,.filters,.pager,.tl-filter{display:none}.masthead,.mapband,.names{background:#fff;color:#000}}
+.fold-body h4.sub{font-family:var(--serif);font-weight:600;font-size:1.02rem;line-height:1.3;margin:1.9rem 0 .2rem;color:var(--ink)}
+.fold-body h4.sub+p{margin-top:.5rem}

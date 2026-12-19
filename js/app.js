@@ -971,6 +971,22 @@
     b.parentNode.insertBefore(box, b);
     lazyProof(box, b.getAttribute('data-record'), 2);
   });
+  /* <div data-articles="A0270,A0271"> draws those articles, whoever they are about */
+  each('[data-articles]', function (box) {
+    box.classList.add('proof');
+    var ids = (box.getAttribute('data-articles') || '').split(',').map(function (x) { return x.trim(); });
+    var fill = function () {
+      if (box.firstChild) { return; }
+      var arts = A.filter(function (a) { return ids.indexOf(a.id) >= 0; });
+      if (!arts.length) { return; }
+      box.appendChild(el('p', { class: 'proof-h', text: 'Newspaper evidence' }));
+      arts.forEach(function (a) { box.appendChild(articleCard(a)); });
+    };
+    var d = box.closest ? box.closest('details') : null;
+    if (!d) { fill(); return; }
+    d.addEventListener('toggle', function () { if (d.open) { fill(); } });
+    if (d.open) { fill(); }
+  });
   each('[data-proof]', function (box) {
     box.classList.add('proof');
     lazyProof(box, box.getAttribute('data-proof'), parseInt(box.getAttribute('data-max'), 10) || 3);
