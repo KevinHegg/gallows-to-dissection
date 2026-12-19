@@ -1,5 +1,6 @@
 /* From the Gallows to the Dissection Table: figures, charts, names, records and press.
-   Plain script, no dependencies. Data comes from data/site-data.js (window.GTD_DATA). */
+   Plain script, no dependencies. Data comes from data/site-data.js (window.GTD_DATA)
+   and data/certificates.js (window.GTD_CERTS). */
 (function () {
   'use strict';
 
@@ -16,6 +17,9 @@
   var byId = {}, artsBy = {};
   ALL.forEach(function (e) { byId[e.id] = e; });
   A.forEach(function (a) { if (a.eid) { (artsBy[a.eid] = artsBy[a.eid] || []).push(a); } });
+  var CERTS = window.GTD_CERTS || [];
+  var certBy = {}, certsByEid = {};
+  CERTS.forEach(function (c) { certBy[c.file] = c; (certsByEid[c.eid] = certsByEid[c.eid] || []).push(c); });
 
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var RELEASED = 'Board took custody, later released to family';
@@ -123,6 +127,34 @@
     var bk = count(V, function (e) { return era(e) === k && isB(e) && known(e); });
     S['era' + k + '_black_pct'] = pct(bt, bk);
   });
+  /* What the sheet held before the AI-assisted pass ("was"), against what it holds now. */
+  var inOrig = function (e) { return !!e.was && e.was !== '(not in original sheet)'; };
+  var wasDoc = function (e) { return e.was === 'Yes' || e.was === 'No'; };
+  S.ai_rows0 = count(ALL, inOrig);
+  S.ai_added = S.n_all - S.ai_rows0;
+  S.ai_added_espy = S.ai_added - notEspy;
+  S.ai_doc0 = count(ALL, wasDoc);
+  S.ai_doc1 = count(ALL, known);
+  S.ai_doc_net = S.ai_doc1 - S.ai_doc0;
+  S.ai_yes0 = count(ALL, function (e) { return e.was === 'Yes'; });
+  S.ai_yes1 = count(ALL, isY);
+  S.ai_yes_add = S.ai_yes1 - S.ai_yes0;
+  S.ai_no0 = count(ALL, function (e) { return e.was === 'No'; });
+  S.ai_no1 = count(ALL, isN);
+  S.ai_no_add = S.ai_no1 - S.ai_no0;
+  S.ai_newdisp = count(ALL, function (e) { return known(e) && !wasDoc(e); });
+  S.ai_newdisp_added = count(ALL, function (e) { return known(e) && !inOrig(e); });
+  S.ai_resolved = S.ai_newdisp - S.ai_newdisp_added;
+  S.ai_lost = count(ALL, function (e) { return wasDoc(e) && !known(e); });
+  S.ai_confirmed = count(ALL, function (e) { return /^Confirmed/.test(e.change) && known(e); });
+  S.ai_conflict = count(ALL, function (e) { return /^Conflict/.test(e.change); });
+  S.ai_art0 = count(A, function (a) { return /Kevin/.test(a.by); });
+  S.ai_art_add = A.length - S.ai_art0;
+  S.ai_art_claude = count(A, function (a) { return /Claude/.test(a.by); });
+  S.ai_art_muse = count(A, function (a) { return /Muse/.test(a.by); });
+  S.ai_art_muse_vc = count(A, function (a) { return /Muse/.test(a.by) && /Virginia Chronicle/.test(a.archive); });
+  S.n_dc = count(ALL, function (e) { return /death certificate/i.test(e.basis); });
+  S.n_certs = CERTS.length;
   if (DATA.built) {
     var bp = DATA.built.split('-');
     S.built = MONTHS[parseInt(bp[1], 10) - 1] + ' ' + parseInt(bp[2], 10) + ', ' + bp[0];
@@ -569,32 +601,121 @@
     return (/^(Medical College|University|State)/.test(school) ? 'the ' : '') + school;
   }
   function cleanNote(s) { return String(s || '').replace(/\s*#\d+\.?/g, '').replace(/\s+/g, ' ').trim(); }
-  function articleCard(a) {
+  /* Tabs: [{label, build(panel)}]. The first tab is shown; a panel is built the first time it is shown. */
+  var tabSeq = 0;
+  function tabset(tabs, label) {
+    var id = 'tab' + (++tabSeq);
+    var box = el('div', { class: 'tabs' });
+    var list = el('div', { class: 'tablist', role: 'tablist', 'aria-label': label });
+    var btns = [], panels = [];
+    function show(i, focus) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        btns[k].setAttribute('aria-selected', on ? 'true' : 'false');
+        btns[k].tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+        if (on && !panels[k].firstChild) { t.build(panels[k]); }
+      });
+      if (focus) { btns[i].focus(); }
+    }
+    tabs.forEach(function (t, k) {
+      var b = el('button', { type: 'button', role: 'tab', id: id + '-b' + k, 'aria-controls': id + '-p' + k, text: t.label });
+      var p = el('div', { class: 'tabpanel', role: 'tabpanel', id: id + '-p' + k, 'aria-labelledby': id + '-b' + k });
+      b.addEventListener('click', function () { show(k); });
+      b.addEventListener('keydown', function (ev) {
+        var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { ev.preventDefault(); ev.stopPropagation(); show((k + d + tabs.length) % tabs.length, true); }
+      });
+      btns.push(b); panels.push(p); list.appendChild(b);
+    });
+    box.appendChild(list);
+    panels.forEach(function (p) { box.appendChild(p); });
+    show(0);
+    return box;
+  }
+  function unchecked(a) { return /^Muse/.test(a.by) && a.text && !a.withheld && !/^\[/.test(a.text); }
+  function transcriptionInto(p, a) {
+    if (a.withheld) {
+      p.appendChild(el('p', { class: 'art-note', text: 'Published in 1929 or later, so the text is not reproduced here.' + (a.notes ? ' Summary: ' + cleanNote(a.notes) : '') }));
+    } else if (/^\[Note in original sheet/.test(a.text)) {
+      p.appendChild(el('p', { class: 'art-note', text: 'Researcher\u2019s note: ' + a.text.replace(/^\[[^\]]*\]\s*/, '') }));
+    } else if (a.text && !/^\[illegible\]/.test(a.text)) {
+      p.appendChild(el('p', { class: 'art-text', text: a.text }));
+      if (a.notes && /^Claude/.test(a.by)) { p.appendChild(el('p', { class: 'art-note', text: cleanNote(a.notes) })); }
+    } else if (a.notes) {
+      p.appendChild(el('p', { class: 'art-note', text: cleanNote(a.notes) }));
+    } else {
+      p.appendChild(el('p', { class: 'art-note', text: 'No transcription yet.' }));
+    }
+  }
+  function clipInto(p, a) {
+    p.appendChild(el('a', { class: 'clip', href: a.clip, target: '_blank', rel: 'noopener', title: 'Open the clipping full size' }, [
+      el('img', { src: a.clip, loading: 'lazy', alt: 'Clipping from ' + a.paper + ', ' + fmtDate(a.date) + '. The transcription is in the next tab.' })
+    ]));
+  }
+  /* One newspaper article: the clipping in one tab and the transcription in the other. */
+  function articleCard(a, opts) {
+    opts = opts || {};
     var card = el('div', { class: 'art' });
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
     var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + ' \u00b7 ' + a.type });
-    if (a.by === 'Muse' && a.text && !/^\[Note/.test(a.text)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
+    if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
-    if (a.withheld) {
-      card.appendChild(el('p', { class: 'art-note', text: 'Published in 1929 or later, so the text is not reproduced here.' + (a.notes ? ' Summary: ' + cleanNote(a.notes) : '') }));
-    } else if (/^\[Note in original sheet/.test(a.text)) {
-      card.appendChild(el('p', { class: 'art-note', text: 'Researcher\u2019s note: ' + a.text.replace(/^\[[^\]]*\]\s*/, '') }));
-    } else if (a.text && !/^\[illegible\]/.test(a.text)) {
-      card.appendChild(el('p', { class: 'art-text', text: a.text }));
-      if (a.notes && a.by === 'Claude') { card.appendChild(el('p', { class: 'art-note', text: cleanNote(a.notes) })); }
-    } else if (a.notes) {
-      card.appendChild(el('p', { class: 'art-note', text: cleanNote(a.notes) }));
-    }
     if (a.clip) {
-      var d = el('details', null, [el('summary', { text: 'Show the clipping' })]);
-      d.addEventListener('toggle', function () {
-        if (d.open && !d.querySelector('img')) { d.appendChild(el('img', { src: a.clip, alt: 'Clipping from ' + a.paper + ', ' + fmtDate(a.date) + '. The transcription is above.' })); }
-      });
-      card.appendChild(d);
+      card.appendChild(tabset([
+        { label: 'Clipping', build: function (p) { clipInto(p, a); } },
+        { label: 'Transcription', build: function (p) { transcriptionInto(p, a); } }
+      ], 'Clipping and transcription'));
+    } else {
+      var solo = el('div', { class: 'tabpanel solo' });
+      transcriptionInto(solo, a);
+      card.appendChild(solo);
+      if (a.text && !a.withheld && !/^\[/.test(a.text)) {
+        card.appendChild(el('p', { class: 'art-note noclip', text: 'No clipping has been saved for this article yet. Check the transcription against the page at the archive.' }));
+      }
     }
-    if (a.url) { card.appendChild(el('div', { class: 'art-links' }, [el('a', { class: 'link-btn', href: a.url, rel: 'noopener', target: '_blank', text: archiveLabel(a) })])); }
+    var links = el('div', { class: 'art-links' });
+    if (a.url) { links.appendChild(el('a', { class: 'link-btn', href: a.url, rel: 'noopener', target: '_blank', text: archiveLabel(a) })); }
+    if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
+    if (links.childNodes.length) { card.appendChild(links); }
+    return card;
+  }
+  /* One death certificate: the burial line in one tab, the whole form in the other, the reading below. */
+  var CERT_KIND = { sent: 'To the Board', buried: 'Claimed and buried', stored: '\u201cStored\u201d' };
+  function certCard(c, opts) {
+    opts = opts || {};
+    var card = el('article', { class: 'cert k-' + c.kind });
+    card.appendChild(el('p', { class: 'cert-head' }, [el('time', { text: fmtDate(c.date) }), el('span', { class: 'cert-kind', text: CERT_KIND[c.kind] || '' })]));
+    if (!opts.noName) { card.appendChild(el(opts.h || 'h3', { class: 'cert-name', text: c.name })); }
+    var full = 'img/certs/' + c.file + '.jpg';
+    card.appendChild(tabset([
+      { label: 'Burial line', build: function (p) {
+        var wide = c.w[0] / c.w[1] > 5;   /* the later forms put burial on one long row: let it scroll, not shrink */
+        var img = el('img', { class: 'cert-line' + (wide ? ' is-wide' : ''), src: 'img/certs/' + c.file + '-line.jpg', width: c.w[0], height: c.w[1], loading: 'lazy',
+          alt: 'The burial lines on the death certificate of ' + c.name + '. The reading is given below the image.' });
+        if (wide) {
+          p.appendChild(el('div', { class: 'scrollx', tabindex: '0', role: 'group', 'aria-label': 'Burial line. Scrolls sideways.' }, [img]));
+          p.appendChild(el('p', { class: 'art-note scroll-hint', text: 'Scroll sideways to read the whole line.' }));
+        } else { p.appendChild(img); }
+      } },
+      { label: 'Whole certificate', build: function (p) {
+        p.appendChild(el('a', { class: 'clip', href: full, target: '_blank', rel: 'noopener', title: 'Open the certificate full size' }, [
+          el('img', { src: full, loading: 'lazy', alt: 'Death certificate of ' + c.name + ', ' + fmtDate(c.date) + '. ' + c.form + '.' })
+        ]));
+        p.appendChild(el('p', { class: 'art-note', text: c.form + '. Select the image to open it full size.' }));
+      } }
+    ], 'Views of the certificate'));
+    var dl = el('dl', { class: 'cert-dl' });
+    c.lines.forEach(function (l) {
+      dl.appendChild(el('div', null, [el('dt', { text: l[0] }), el('dd', null, [l[1], l[2] ? el('span', { class: 'how', text: l[2] }) : null])]));
+    });
+    card.appendChild(dl);
+    if (c.note && !opts.noNote) { card.appendChild(el('p', { class: 'cert-note', text: c.note })); }
+    if (!opts.noRecord && byId[c.eid]) {
+      card.appendChild(el('div', { class: 'art-links' }, [el('button', { type: 'button', class: 'link-btn', 'data-record': c.eid, text: 'Open the record for ' + byId[c.eid].name })]));
+    }
     return card;
   }
   function dlRow(dl, label, value) {
@@ -641,6 +762,11 @@
     dlRow(dl, 'Research notes', e.notes);
     dlRow(dl, 'Notes from the original research sheet', e.orig);
     if (dl.childNodes.length) { recBody.appendChild(dl); }
+
+    (certsByEid[e.id] || []).forEach(function (c) {
+      recBody.appendChild(el('h3', { text: 'Death certificate' }));
+      recBody.appendChild(certCard(c, { noName: true, noRecord: true }));
+    });
 
     var arts = (artsBy[e.id] || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     recBody.appendChild(el('h3', { text: arts.length ? 'Newspaper articles (' + arts.length + ')' : 'No newspaper articles attached yet' }));
@@ -747,23 +873,7 @@
       list.textContent = '';
       var items = A.filter(groups[kind]).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
       items.slice(0, showAll ? items.length : FIRST).forEach(function (a) {
-        var li = el('li');
-        var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
-        var meta = el('p', { class: 'pr-meta', text: fmtDate(a.date) + ' \u00b7 ' + a.paper + (a.page ? ', p. ' + a.page : '') });
-        if (a.by === 'Muse' && a.text && !a.withheld && !/^\[/.test(a.text)) { meta.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
-        li.appendChild(meta);
-        if (topic && !/^\[/.test(topic)) { li.appendChild(el('p', { class: 'pr-head', text: topic })); }
-        if (a.withheld) { li.appendChild(el('p', { class: 'pr-note', text: (a.notes ? cleanNote(a.notes) + ' ' : '') + '(Published in 1929 or later; text not reproduced.)' })); }
-        else if (/^\[Note in original sheet/.test(a.text)) { li.appendChild(el('p', { class: 'pr-note', text: a.text.replace(/^\[[^\]]*\]\s*/, '') })); }
-        else {
-          if (a.text) { li.appendChild(el('p', { class: 'pr-text', text: a.text })); }
-          if (a.notes && a.by === 'Claude') { li.appendChild(el('p', { class: 'pr-note', text: cleanNote(a.notes) })); }
-        }
-        var links = el('div', { class: 'pr-links' });
-        if (a.url) { links.appendChild(el('a', { class: 'link-btn', href: a.url, rel: 'noopener', target: '_blank', text: archiveLabel(a) })); }
-        if (a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
-        if (links.childNodes.length) { li.appendChild(links); }
-        list.appendChild(li);
+        list.appendChild(el('li', null, [articleCard(a, { record: true })]));
       });
       if (more) {
         more.hidden = items.length <= FIRST;
@@ -779,6 +889,57 @@
     if (more) { more.addEventListener('click', function () { showAll = !showAll; draw(); if (!showAll) { $('press').scrollIntoView(); } }); }
     draw();
   })();
+
+  /* ---------- death certificates ---------- */
+  (function () {
+    var box = $('certs'); if (!box) { return; }
+    function draw(mode) {
+      box.textContent = '';
+      CERTS.filter(function (c) { return mode === 'all' || (mode === 'key' ? c.key : c.kind === mode); })
+        .forEach(function (c) { box.appendChild(certCard(c)); });
+    }
+    each('[data-certs]', function (b) {
+      b.addEventListener('click', function () {
+        each('[data-certs]', function (x) { x.classList.toggle('is-on', x === b); });
+        draw(b.getAttribute('data-certs'));
+      });
+    });
+    draw('key');
+  })();
+  each('[data-cert]', function (n) {
+    var c = certBy[n.getAttribute('data-cert')];
+    if (c) { n.appendChild(certCard(c, { noRecord: true, noNote: true, h: 'h4' })); }
+  });
+
+  /* ---------- newspaper evidence beside the story ---------- */
+  function proofInto(box, id, max) {
+    if (box.firstChild) { return; }
+    var arts = (artsBy[id] || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (!arts.length) { return; }
+    var shown = arts;
+    if (arts.length > max) {   /* prefer articles that have a clipping, then keep date order */
+      shown = arts.filter(function (a) { return a.clip; }).concat(arts.filter(function (a) { return !a.clip; })).slice(0, max)
+        .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    }
+    box.appendChild(el('p', { class: 'proof-h', text: 'Newspaper evidence' }));
+    shown.forEach(function (a) { box.appendChild(articleCard(a)); });
+    if (arts.length > shown.length) { box.appendChild(el('p', { class: 'art-note', text: (arts.length - shown.length) + ' more in the record.' })); }
+  }
+  function lazyProof(box, id, max) {
+    var d = box.closest ? box.closest('details') : null;
+    if (!d) { proofInto(box, id, max); return; }
+    d.addEventListener('toggle', function () { if (d.open) { proofInto(box, id, max); } });
+    if (d.open) { proofInto(box, id, max); }
+  }
+  each('.tl-body > [data-record]', function (b) {
+    var box = el('div', { class: 'proof' });
+    b.parentNode.insertBefore(box, b);
+    lazyProof(box, b.getAttribute('data-record'), 2);
+  });
+  each('[data-proof]', function (box) {
+    box.classList.add('proof');
+    lazyProof(box, box.getAttribute('data-proof'), parseInt(box.getAttribute('data-max'), 10) || 3);
+  });
 
   /* ---------- expandable text ---------- */
   each('[data-fold-all]', function (b) {

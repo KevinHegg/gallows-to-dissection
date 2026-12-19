@@ -153,6 +153,8 @@ def main(path):
             'notes': str(r.get('Research notes') or ''),
             'orig': str(r.get('Notes (original sheet)') or ''),
             'change': str(r.get('Change vs. original') or ''),
+            # what Kevin's sheet said before the AI-assisted pass: Yes, No, No data, Maybe, or (not in original sheet)
+            'was': str(r.get('Original sheet status') or ''),
         }
         rec.update(OVERRIDES.get(eid, {}))
         rec['dest'] = school_key(rec['school']) if rec['status'] == 'Yes' else ''
