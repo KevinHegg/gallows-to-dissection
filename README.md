@@ -182,7 +182,7 @@ Not done:
 * Cases whose name does not include the person's surname, and unreported orders refusing a writ of error.
 * Federal decisions were matched by case name and date only; the orders were not read.
 * Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia case.
-* The free CourtListener account allows 125 requests a day and 50 an hour; 93 were used.
+* The free CourtListener account allows 125 requests a day and 50 an hour; about 90 were used.
 
 ## Open questions in the data
 
