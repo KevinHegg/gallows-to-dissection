@@ -161,9 +161,9 @@ They were found in CourtListener in December 2026 by searching case names for ev
 in windows of a few years before each execution. A record shows its decisions automatically, with the basis
 for the match, and the records explorer can filter on them.
 
-A surname and a date are not enough: more than twenty opinions that fit both were read and turned out to be
+A surname and a date are not enough: nearly thirty opinions that fit both were read and turned out to be
 other people. A match was kept only when the text gave a first name, a county or the charge. The "Appeal
-leads" tab lists what was rejected and the eight opinions still unconfirmed.
+leads" tab lists what was rejected and the two opinions still unconfirmed.
 
 What the opinions added to the records:
 
@@ -171,8 +171,10 @@ What the opinions added to the records:
   Wright (Pittsylvania), Wes Honesty and Tably Banks (Winchester).
 * Peter Wright's first death sentence was reversed in 1879; he was retried, and the second was affirmed.
 * *Hawley v. Commonwealth* is the appeal of Peter Hawley, an accessory, not of Marcus Hawley, who was executed.
-* Two death sentences for men who are not in the records: Nelson Mitchell (Amherst, 1880) and Walter Paul
-  Harrison (1943). Whether either was executed has not been checked.
+* A possible missing execution: Nelson Mitchell of Amherst County was sentenced to be hung in February 1880
+  and the court affirmed (74 Va. 872). He is not in the records. Whether he was hanged or his sentence was
+  commuted has not been checked.
+* Walter Paul Harrison's death sentence (1943) was reversed, which may be why he is not in the records.
 
 Not done:
 
@@ -180,7 +182,7 @@ Not done:
 * Cases whose name does not include the person's surname, and unreported orders refusing a writ of error.
 * Federal decisions were matched by case name and date only; the orders were not read.
 * Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia case.
-* The free CourtListener account allows 125 requests a day and 50 an hour; about 90 were used.
+* The free CourtListener account allows 125 requests a day and 50 an hour; 93 were used.
 
 ## Open questions in the data
 
