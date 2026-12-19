@@ -230,8 +230,10 @@ One list of links in the top bar (`<nav class="nav">` in `index.html`) drives bo
 
 * On wide screens (75rem and up) it is a single row.
 * On narrower screens it is replaced by a button that names the section being read. The button opens two
-  rows: the parts of the site, then the sections of the part chosen. Choosing a section goes there and closes
-  the rows. A thin red line under the bar shows how far down the page the reader is.
+  rows: the parts of the site as tabs, then a lighter tray of bordered buttons for the sections of the part
+  chosen. The page dims while the rows are open, so they cannot be mistaken for part of it. Choosing a
+  section goes there and closes the rows. A thin red line under the bar shows how far down the page the
+  reader is. Keep the names short: three buttons have to fit across a phone.
 
 Each link carries `data-group` (the part it belongs to; parts appear in the order they first occur),
 optionally `data-label` (a longer name for the two-row menu), and optionally `data-menu-only` (a section

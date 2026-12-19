@@ -1284,7 +1284,7 @@
     each('.nav a', function (a) { var s = $(a.getAttribute('href').slice(1)); if (s) { links.push([a, s]); } });
     var bar = $('topbar'), btn = $('here'), menu = $('menu');
     var label = btn && btn.querySelector('.here-label');
-    var groups = [], gBtn = {}, picked = null, mark = null, secs = null, openedAt = 0;
+    var groups = [], gBtn = {}, picked = null, mark = null, secs = null, openedAt = 0, scrim = null;
     function groupOf(a) { return a.getAttribute('data-group') || 'More'; }
     function labelOf(a) { return a.getAttribute('data-label') || a.textContent; }
     links.forEach(function (l) { if (groups.indexOf(groupOf(l[0])) < 0) { groups.push(groupOf(l[0])); } });
@@ -1292,7 +1292,8 @@
     function placeMark() {
       var b = gBtn[picked]; if (!b || !mark || menu.hidden) { return; }
       mark.style.setProperty('--x', b.offsetLeft + 'px');
-      mark.style.setProperty('--y', (b.offsetTop + b.offsetHeight - 1) + 'px');
+      mark.style.setProperty('--y', b.offsetTop + 'px');
+      mark.style.setProperty('--h', b.offsetHeight + 'px');
       mark.style.setProperty('--w', b.offsetWidth);
     }
     /* show one part's sections in the second row; it slides in from the side the reader is moving toward */
@@ -1313,12 +1314,12 @@
       placeMark();
     }
     function open() {
-      menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); openedAt = window.pageYOffset;
+      menu.hidden = false; scrim.hidden = false; btn.setAttribute('aria-expanded', 'true'); openedAt = window.pageYOffset;
       picked = null; pick(current ? groupOf(current) : groups[0], false);
     }
     function close(focus) {
       if (!menu || menu.hidden) { return; }
-      menu.hidden = true; btn.setAttribute('aria-expanded', 'false');
+      menu.hidden = true; scrim.hidden = true; btn.setAttribute('aria-expanded', 'false');
       if (focus) { btn.focus(); }
     }
     if (btn && menu && groups.length) {
@@ -1331,6 +1332,7 @@
       mark = el('span', { class: 'menu-mark', 'aria-hidden': 'true' }); rowG.appendChild(mark);
       secs = el('div', { class: 'menu-row menu-secs' });
       menu.appendChild(rowG); menu.appendChild(secs);
+      scrim = el('div', { class: 'scrim', hidden: true }); document.body.appendChild(scrim);
       btn.addEventListener('click', function (ev) { ev.stopPropagation(); if (menu.hidden) { open(); } else { close(); } });
       document.addEventListener('click', function (ev) { if (!menu.hidden && !bar.contains(ev.target)) { close(); } });
       document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !menu.hidden) { close(true); } });
