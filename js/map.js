@@ -1,4 +1,5 @@
-/* The animated map. Needs window.GTD (from app.js) and window.GTD_MAP (from data/va-map.js). */
+/* The animated map. Needs window.GTD (from app.js) and window.GTD_MAP (from data/va-map.js).
+   G.E holds the executions up to the cut-off year set in app.js. */
 (function () {
   'use strict';
 
@@ -8,20 +9,25 @@
   var $ = function (id) { return document.getElementById(id); };
   var sv = G.svgEl, el = G.el;
 
-  var START = 1880, END = Math.max(1963, (G.S.yr_max || 1962) + 1);
-  var YEARS_PER_SECOND = 2.2;
+  var START = 1880, END = (G.S.cutoff || 1948) + 1;
+  var YEARS_PER_SECOND = 0.7;          /* at 1x the whole run takes a little under two minutes */
+  var SPEEDS = [1, 2, 4, 0.5], SPEED_LABEL = { 0.5: '\u00bd\u00d7', 1: '1\u00d7', 2: '2\u00d7', 4: '4\u00d7' };
+  var HOLD_MS = 2600;                  /* pause when the law changes */
+  /* [year as a decimal, caption, pause here?] */
   var MILESTONES = [
-    [1880.0, 'Before the act, the colleges buy from grave robbers and bargain with condemned men for their bodies.'],
-    [1884.07, 'January 1884. The anatomy act gives the Board the bodies of the executed. A family has no claim.'],
-    [1894.04, 'January 1894. Attempted rape becomes a capital crime.'],
-    [1895.31, 'April 1895. Morris Hopkins\u2019s father drives to Richmond with a wagon and is turned away.'],
-    [1896.5, 'July 1896. John Mitchell Jr. takes Solomon Marable\u2019s body back from the dissecting room.'],
-    [1898.2, 'The hangings go on in jail yards across the state. The Board collects at more than half of those of Black men.'],
-    [1908.78, 'October 1908. Executions move to the electric chair in Richmond. Families may claim a body at their own cost. Newspapers may no longer describe what happens.'],
-    [1912.45, 'June 1912. Death certificates begin, and with them a line that reads: Anatomical Board.'],
-    [1930.0, 'Year after year the certificates name the Board as undertaker.'],
-    [1948.5, 'July 1948. The Board is abolished. Its powers pass to the State Health Commissioner.'],
-    [1962.17, 'March 1962. The last execution in the record.']
+    [1880.0, 'Before the act, the colleges buy from grave robbers and bargain with condemned men for their bodies.', false],
+    [1884.07, 'January 1884. The anatomy act gives the Board the bodies of the executed. A family has no claim.', true],
+    [1894.04, 'January 1894. Attempted rape becomes a capital crime. Every person executed for it will be Black.', true],
+    [1895.31, 'April 1895. Morris Hopkins\u2019s father drives to Richmond with a wagon and is turned away.', false],
+    [1896.5, 'July 1896. John Mitchell Jr. takes Solomon Marable\u2019s body back from the dissecting room.', false],
+    [1900.05, 'January 1900. The Board claims the body of a man lynched at Newport News.', false],
+    [1902.0, 'The hangings go on in jail yards across the state. The Board collects at more than half of those of Black men.', false],
+    [1908.78, 'October 1908. Executions move to the electric chair in Richmond. Families may claim a body at their own cost. Newspapers may no longer describe what happens.', true],
+    [1912.45, 'June 1912. Death certificates begin, and with them a line that reads: Anatomical Board.', true],
+    [1925.0, 'Year after year the certificates name the Board as undertaker.', false],
+    [1943.21, 'March 1943. On James Mooring\u2019s certificate the Board\u2019s name is a rubber stamp.', false],
+    [1948.5, 'July 1948. The Board is abolished. Its powers pass to the State Health Commissioner.', true],
+    [1948.83, 'October 1948. Johnnie James is the last person whose certificate names the Board and a medical school.', false]
   ];
 
   /* ---------- layers ---------- */
@@ -40,8 +46,8 @@
   var UVA = M.places.uva.xy, RICHMOND = M.places.richmond.xy;
   var SCHOOL_AT = { uva: UVA, mcv: RICHMOND, ucm: RICHMOND };
   var schoolMarks = [
-    { xy: UVA, label: 'Charlottesville', sub: 'University of Virginia', anchor: 'end', dx: -7, dy: -7 },
-    { xy: RICHMOND, label: 'Richmond', sub: 'two medical colleges; the penitentiary', anchor: 'start', dx: 8, dy: -8 }
+    { xy: UVA, label: 'Charlottesville', anchor: 'end', dx: -7, dy: -7 },
+    { xy: RICHMOND, label: 'Richmond', anchor: 'start', dx: 8, dy: -8 }
   ];
   schoolMarks.forEach(function (s) {
     s.rect = sv('rect', { class: 'm-school' });
@@ -65,7 +71,7 @@
     it.cx = c[0]; it.cy = c[1];
     it.dot = sv('circle', { class: 'm-dot c-' + it.cat });
     gDots.appendChild(it.dot);
-    var to = it.cat === 'taken' ? SCHOOL_AT[it.e.dest] : null;
+    var to = it.cat === 'sent' ? SCHOOL_AT[it.e.dest] : null;
     if (to) { it.to = to; it.line = sv('path', { class: 'm-line' }); gLines.appendChild(it.line); }
   });
   var mapped = items.filter(function (it) { return !!it.dot; });
@@ -104,24 +110,33 @@
   }
 
   /* ---------- state ---------- */
-  var cur = END, playing = false, speed = 1, raf = 0, lastTs = 0;
+  var cur = END, playing = false, speed = 1, raf = 0, lastTs = 0, holdUntil = 0, nextM = MILESTONES.length;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var yearEl = $('map-year'), capEl = $('map-caption'), range = $('map-range'), playBtn = $('map-play');
+  var yearEl = $('map-year'), capEl = $('map-caption'), range = $('map-range'), playBtn = $('map-play'), speedBtn = $('map-speed');
   var restCaption = capEl ? capEl.innerHTML : '';
-  var tally = { taken: $('tally-taken'), returned: $('tally-returned'), unknown: $('tally-unknown') };
+  var tally = { sent: $('tally-sent'), buried: $('tally-buried'), unknown: $('tally-unknown') };
   var ledger = $('map-ledger');
   var lit = null;
 
   function ledgerLine(it) {
     var e = it.e;
-    var what = it.cat === 'taken'
-      ? (e.dest === 'uva' ? 'taken to the University of Virginia' : e.dest === 'mcv' ? 'taken to the Medical College of Virginia' : e.dest === 'ucm' ? 'taken to the University College of Medicine' : e.dest === 'college' ? 'taken to a medical college' : 'taken by the Board')
-      : it.cat === 'returned' ? 'buried by family or county' : 'not traced';
+    var what = it.cat === 'sent'
+      ? (e.dest === 'uva' ? 'sent to the University of Virginia' : e.dest === 'mcv' ? 'sent to the Medical College of Virginia' : e.dest === 'ucm' ? 'sent to the University College of Medicine' : e.dest === 'college' ? 'sent to a medical college' : 'sent to the Board')
+      : it.cat === 'buried' ? 'buried by family or county' : 'fate of the body unknown';
     return el('li', null, [
       el('i', { class: 'dot dot-' + it.cat }),
       el('time', { text: G.fmtDate(e.date, true).replace(/ \d+,/, '') }),
       el('span', null, [el('b', { text: e.name }), (e.county ? ', ' + e.county : '') + ': ' + what])
     ]);
+  }
+  function captionAt(t) {
+    var text = '';
+    MILESTONES.forEach(function (m) { if (m[0] <= t) { text = m[1]; } });
+    return text;
+  }
+  function seekMilestones() {
+    nextM = 0;
+    while (nextM < MILESTONES.length && MILESTONES[nextM][0] <= cur) { nextM++; }
   }
   function pulse(it) {
     if (reduce || !it.dot) { return; }
@@ -135,18 +150,18 @@
       it.line.style.strokeDasharray = len + ' ' + len;
       it.line.style.strokeDashoffset = len;
       it.line.getBoundingClientRect();
-      it.line.style.transition = 'stroke-dashoffset ' + (900 / Math.sqrt(speed)) + 'ms ease-out';
+      it.line.style.transition = 'stroke-dashoffset 1100ms ease-out';
       it.line.style.strokeDashoffset = '0';
       setTimeout(function () {
         it.line.classList.remove('is-live');
         it.line.style.transition = ''; it.line.style.strokeDasharray = ''; it.line.style.strokeDashoffset = '';
-      }, 1500 / Math.sqrt(speed));
+      }, 1900);
     }
     var p = countyPath[it.e.fips];
     if (p) { if (lit && lit !== p) { lit.classList.remove('is-lit'); } p.classList.add('is-lit'); lit = p; }
   }
   function render(animate) {
-    var c = { taken: 0, returned: 0, unknown: 0 }, recent = [];
+    var c = { sent: 0, buried: 0, unknown: 0 }, recent = [];
     items.forEach(function (it) {
       var vis = it.t <= cur;
       if (vis) { c[it.cat]++; recent.push(it); }
@@ -157,14 +172,13 @@
         if (vis && animate) { pulse(it); }
       }
     });
-    tally.taken.textContent = c.taken; tally.returned.textContent = c.returned; tally.unknown.textContent = c.unknown;
-    yearEl.textContent = Math.min(Math.floor(cur), END - 1);
+    tally.sent.textContent = c.sent; tally.buried.textContent = c.buried; tally.unknown.textContent = c.unknown;
+    yearEl.textContent = Math.max(START, Math.min(Math.floor(cur), END - 1));
     if (document.activeElement !== range) { range.value = Math.min(Math.floor(cur), +range.max); }
     ledger.textContent = '';
     recent.slice(-5).reverse().forEach(function (it) { ledger.appendChild(ledgerLine(it)); });
     if (playing) {
-      var text = '';
-      MILESTONES.forEach(function (m) { if (m[0] <= cur) { text = m[1]; } });
+      var text = captionAt(cur);
       if (capEl.textContent !== text) { capEl.textContent = text; }
     }
   }
@@ -173,13 +187,21 @@
     playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     playBtn.querySelector('.lbl').textContent = on ? 'Pause' : (cur >= END ? 'Play the timeline' : 'Resume');
     cancelAnimationFrame(raf);
-    if (on) { lastTs = 0; raf = requestAnimationFrame(tick); }
+    capEl.classList.remove('is-hold');
+    if (on) { lastTs = 0; holdUntil = 0; seekMilestones(); raf = requestAnimationFrame(tick); }
   }
   function tick(ts) {
     if (!playing) { return; }
     if (!lastTs) { lastTs = ts; }
     var dt = Math.min(0.1, (ts - lastTs) / 1000); lastTs = ts;
-    cur += dt * YEARS_PER_SECOND * speed;
+    if (ts < holdUntil) { raf = requestAnimationFrame(tick); return; }
+    capEl.classList.remove('is-hold');
+    var next = cur + dt * YEARS_PER_SECOND * speed;
+    while (nextM < MILESTONES.length && MILESTONES[nextM][0] <= next) {
+      var m = MILESTONES[nextM++];
+      if (m[2] && !reduce) { next = m[0]; holdUntil = ts + HOLD_MS / Math.sqrt(Math.max(1, speed)); capEl.classList.add('is-hold'); break; }
+    }
+    cur = next;
     if (cur >= END) {
       cur = END; render(true); setPlaying(false);
       if (lit) { lit.classList.remove('is-lit'); lit = null; }
@@ -191,22 +213,19 @@
 
   playBtn.addEventListener('click', function () {
     if (playing) { setPlaying(false); return; }
-    if (cur >= END) { cur = START - 0.4; render(false); }
+    if (cur >= END) { cur = START - 0.3; render(false); }
     setPlaying(true);
   });
   range.addEventListener('input', function () {
     setPlaying(false);
-    cur = +range.value + 0.999;
-    var text = '';
-    MILESTONES.forEach(function (m) { if (m[0] <= cur) { text = m[1]; } });
-    capEl.textContent = +range.value >= +range.max ? '' : text;
     if (+range.value >= +range.max) { cur = END; capEl.innerHTML = restCaption; }
+    else { cur = +range.value + 0.999; capEl.textContent = captionAt(cur); }
     render(false);
     playBtn.querySelector('.lbl').textContent = cur >= END ? 'Play the timeline' : 'Resume';
   });
-  $('map-speed').addEventListener('click', function () {
-    speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
-    this.textContent = 'Speed ' + speed + '\u00d7';
+  speedBtn.addEventListener('click', function () {
+    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
+    speedBtn.textContent = 'Speed ' + SPEED_LABEL[speed];
   });
   $('map-all').addEventListener('click', function () {
     setPlaying(false); cur = END; capEl.innerHTML = restCaption; render(false);
@@ -251,11 +270,11 @@
     var e = it.e;
     tipEl.textContent = '';
     tipEl.appendChild(el('b', { text: e.name }));
-    tipEl.appendChild(el('small', { text: G.fmtDate(e.date) + (e.county ? ' \u00b7 ' + e.county : '') }));
+    tipEl.appendChild(el('small', { text: G.fmtDate(e.date) + (e.county ? ' \u00b7 ' + e.county : '') + (e.race && e.race !== 'unknown' ? ' \u00b7 ' + e.race : '') }));
     tipEl.appendChild(document.createTextNode(
-      it.cat === 'taken' ? 'Body taken' + (e.dest && e.dest !== 'board' && e.dest !== 'college' ? ': ' + e.school.replace(/\s*\(.*$/, '') : ' by the Board') + '.'
-        : it.cat === 'returned' ? 'Buried by family, friends or the county.'
-          : e.status === 'Conflicting' ? 'Sources conflict.' : e.status === 'Maybe' ? 'Uncertain.' : 'Not yet traced.'));
+      it.cat === 'sent' ? 'Body sent to ' + (e.dest && e.dest !== 'board' && e.dest !== 'college' ? 'the ' + e.school.replace(/\s*[,(].*$/, '') : e.dest === 'college' ? 'a medical college' : 'the Anatomical Board') + '.'
+        : it.cat === 'buried' ? 'Buried by family, friends or the county.'
+          : e.status === 'Conflicting' ? 'Sources conflict about the body.' : e.status === 'Maybe' ? 'Fate of the body uncertain.' : 'Fate of the body unknown.'));
     if (pin) {
       var b = el('button', { type: 'button', text: 'Open the record' });
       b.addEventListener('click', function () { G.openRecord(e.id); });

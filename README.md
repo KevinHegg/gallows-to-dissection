@@ -12,7 +12,7 @@ are still being checked.
 |---|---|
 | `index.html` | The whole page: story, timeline and the Marable case study are written here as plain HTML. |
 | `css/site.css` | All styling. |
-| `js/app.js` | Figures in the text, charts, the names, the records explorer, the press list. |
+| `js/app.js` | Figures in the text, the ten charts, the names, the records explorer, the press list. |
 | `js/map.js` | The animated map. |
 | `data/site-data.js` | Every execution and article, generated from the master workbook. Do not edit by hand. |
 | `data/executions.csv`, `data/articles.csv` | The same data for download. |
@@ -67,16 +67,43 @@ every run of spaces or punctuation turned into a hyphen: `1895-05-04 Hopkins sn8
 
 Fixing these in the master sheet would be better; the tables can then be emptied.
 
+## Where the map and charts stop
+
+`CUTOFF_YEAR` at the top of `js/app.js` is set to 1948. The map, every chart and the headline figures use
+executions through that year: the Board was abolished on July 1, 1948, and the last death certificate that
+names a medical school (Johnnie James) is dated October 1948. The records list still holds every execution
+through 1962, and the two later certificates that say "stored" by the Anatomical Board (1951 and 1955) are
+listed at the end of the names. Change the one number to move the cut-off.
+
+## The three outcomes
+
+Every mark on the site uses the same three categories, taken from the master sheet's
+"Sent to Anatomical Board" column:
+
+* **Sent to the Board** (red): `Yes`. A source says the body was delivered to the State Anatomical Board,
+  its agent or a medical school, even if it was later released.
+* **Buried by family or county** (blue): `No`.
+* **Unknown** (open gray): `Unknown`, `Maybe` or `Conflicting`.
+
 ## Editing the story
 
+Long passages are folded into `<details>` elements so the page opens short. A section's "Open all" button
+has `data-fold-all` pointing at the container whose folds it opens.
+
 The timeline is the `<ol class="tl">` in `index.html`. Each entry is one `<li class="tl-item" data-kind="...">`
-with `data-kind` set to `law`, `case`, `press`, `record` or `context`. A button with
+holding a `<details>`, with `data-kind` set to `law`, `case`, `press`, `record` or `context`. A button with
 `data-record="<execution ID>"` opens that person's record; if the ID no longer exists the button hides itself.
 
 ## Open questions in the data
 
-* 74 people have no documented outcome. Most date from 1908 to 1912, when the law forbade newspapers to
-  describe executions and death certificates had not begun.
+* 71 people executed through 1948 have no documented outcome. Many date from 1908 to 1912, when the law
+  forbade newspapers to describe executions and death certificates had not begun.
+* Five people have no race recorded (George Gibson, Wayne Powers, William Finchum, John Kennedy, Arizona
+  Wilson). The Roanoke Times calls Wilson "the negro hanged at Charlottesville".
+* The site says that in each Cadaver Society photograph a Black man, "probably the dissecting-room attendant",
+  is posed below the students. That reading of the photographs needs Kevin's confirmation.
+* Virginia's Black population share (41.8% in 1880, 22.1% in 1950) was taken from a Wikipedia table of census
+  figures and should be checked against the Census Bureau's own tables.
 * Four executions found in newspapers are not in the Espy file and need their dates and details checked:
   William Downing and Charles Williams (Norfolk, 1896 or 1897), John Kennedy (1904) and Arizona Wilson (1910).
 * Sources conflict for Burrell Johnson (1902) and Willie Leake (1937).

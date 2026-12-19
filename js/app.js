@@ -3,19 +3,29 @@
 (function () {
   'use strict';
 
+  /* The map, the charts and the headline figures stop at the end of this year:
+     the Board was abolished on July 1, 1948, and the last death certificate that
+     names a medical school is dated October 1948. The records list keeps every year. */
+  var CUTOFF_YEAR = 1948;
+
   var DATA = window.GTD_DATA || { executions: [], articles: [], built: '' };
-  var E = DATA.executions.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  var ALL = DATA.executions.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  var V = ALL.filter(function (e) { return e.year <= CUTOFF_YEAR; });
+  var AFTER = ALL.filter(function (e) { return e.year > CUTOFF_YEAR; });
   var A = DATA.articles;
-  var byId = {};
-  var artsBy = {};
-  E.forEach(function (e) { byId[e.id] = e; });
+  var byId = {}, artsBy = {};
+  ALL.forEach(function (e) { byId[e.id] = e; });
   A.forEach(function (a) { if (a.eid) { (artsBy[a.eid] = artsBy[a.eid] || []).push(a); } });
 
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var RELEASED = 'Board took custody, later released to family';
+  var CATS = ['sent', 'buried', 'unknown'];
+  var LABEL = { sent: 'Sent to the Board', buried: 'Buried by family or county', unknown: 'Unknown' };
+  var BIN0 = 1879, BIN = 5;   /* five-year periods that start in 1884 and 1894, the years the law changed */
 
   /* ---------- helpers ---------- */
   function $(id) { return document.getElementById(id); }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
     if (attrs) {
@@ -42,12 +52,27 @@
     var mon = short ? MONTHS[m - 1].slice(0, 3) : MONTHS[m - 1];
     return day ? mon + ' ' + day + ', ' + y : mon + ' ' + y;
   }
-  function cat(e) { return e.status === 'Yes' ? 'taken' : e.status === 'No' ? 'returned' : 'unknown'; }
+  /* sent = delivered to the State Anatomical Board or a medical school; buried = by family, friends or the county */
+  function cat(e) { return e.status === 'Yes' ? 'sent' : e.status === 'No' ? 'buried' : 'unknown'; }
   function pct(a, b) { return b ? Math.round(100 * a / b) : 0; }
   function count(list, f) { var n = 0; list.forEach(function (x) { if (f(x)) { n++; } }); return n; }
   function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+  function people(n) { return n + (n === 1 ? ' person' : ' people'); }
+  function tallyOf(list) { var c = { sent: 0, buried: 0, unknown: 0 }; list.forEach(function (e) { c[cat(e)]++; }); return c; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function statusWord(e) {
+    if (e.status === 'Yes') { return e.outcome === RELEASED ? 'To the Board, released' : 'To the Board'; }
+    if (e.status === 'No') { return 'Buried'; }
+    if (e.status === 'Conflicting') { return 'Sources conflict'; }
+    if (e.status === 'Maybe') { return 'Uncertain'; }
+    return 'Unknown';
+  }
+  function personTip(e) {
+    return '<b>' + esc(e.name) + '</b>' + fmtDate(e.date) + (e.county ? ' \u00b7 ' + esc(e.county) : '') + '<br>' +
+      (e.race && e.race !== 'unknown' ? esc(e.race) + ' \u00b7 ' : '') + esc(e.crime) + '<br>' + statusWord(e);
+  }
 
-  var api = window.GTD = { E: E, A: A, byId: byId, artsBy: artsBy, cat: cat, fmtDate: fmtDate, el: el, svgEl: svgEl };
+  var api = window.GTD = { E: V, ALL: ALL, A: A, byId: byId, artsBy: artsBy, cat: cat, fmtDate: fmtDate, el: el, svgEl: svgEl };
 
   /* ---------- figures used in the text ---------- */
   var isB = function (e) { return e.race === 'Black'; };
@@ -58,57 +83,57 @@
   function era(e) {
     if (e.date < '1884-01-28') { return 0; }
     if (e.date < '1908-10-01') { return 1; }
-    if (e.date < '1948-07-01') { return 2; }
-    return 3;
+    return 2;
   }
-  var S = {};
-  S.n_exec = E.length;
-  S.yr_min = E.length ? E[0].year : '';
-  S.yr_max = E.length ? E[E.length - 1].year : '';
-  S.n_taken = count(E, isY);
-  S.n_returned = count(E, isN);
-  S.n_unknown = count(E, function (e) { return e.status === 'Unknown'; });
-  S.n_known = S.n_taken + S.n_returned;
-  S.n_untraced = S.n_exec - S.n_known;
-  S.black_taken = count(E, function (e) { return isB(e) && isY(e); });
-  S.black_known = count(E, function (e) { return isB(e) && known(e); });
-  S.black_total = count(E, isB);
-  S.white_taken = count(E, function (e) { return isW(e) && isY(e); });
-  S.white_known = count(E, function (e) { return isW(e) && known(e); });
-  S.white_total = count(E, isW);
-  S.black_pct = pct(S.black_taken, S.black_known);
-  S.white_pct = pct(S.white_taken, S.white_known);
-  S.rape_total = count(E, function (e) { return e.rape; });
-  S.rape_black = count(E, function (e) { return e.rape && isB(e); });
-  S.att_total = count(E, function (e) { return /attempt/i.test(e.crime); });
-  S.att_black = count(E, function (e) { return /attempt/i.test(e.crime) && isB(e); });
-  S.gap_total = count(E, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01'; });
-  S.gap_unknown = count(E, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01' && !known(e); });
+  var S = { cutoff: CUTOFF_YEAR };
+  S.n_all = ALL.length;
+  S.n_after = AFTER.length;
+  S.n_exec = V.length;
+  S.n_sent = count(V, isY);
+  S.n_buried = count(V, isN);
+  S.n_known = S.n_sent + S.n_buried;
+  S.n_unknown = S.n_exec - S.n_known;
+  S.black_total = count(V, isB);
+  S.white_total = count(V, isW);
+  S.black_share = pct(S.black_total, S.n_exec);
+  S.black_sent = count(V, function (e) { return isB(e) && isY(e); });
+  S.black_known = count(V, function (e) { return isB(e) && known(e); });
+  S.white_sent = count(V, function (e) { return isW(e) && isY(e); });
+  S.white_known = count(V, function (e) { return isW(e) && known(e); });
+  S.black_pct = pct(S.black_sent, S.black_known);
+  S.white_pct = pct(S.white_sent, S.white_known);
+  S.rape_total = count(V, function (e) { return e.rape; });
+  S.rape_black = count(V, function (e) { return e.rape && isB(e); });
+  S.att_total = count(V, function (e) { return /attempt/i.test(e.crime); });
+  S.att_black = count(V, function (e) { return /attempt/i.test(e.crime) && isB(e); });
+  S.gap_total = count(V, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01'; });
+  S.gap_unknown = count(V, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01' && !known(e); });
+  S.n_age = count(V, function (e) { return e.age !== ''; });
   S.n_articles = A.length;
   var papers = {};
   A.forEach(function (a) { papers[a.paper.replace(/\s*\(.*\)\s*/, '').replace(/^The /, '').trim().toLowerCase()] = 1; });
   S.n_papers = Object.keys(papers).length;
-  S.n_mapped = count(E, function (e) { return !!e.fips; });
+  S.n_mapped = count(V, function (e) { return !!e.fips; });
   S.n_unmapped = S.n_exec - S.n_mapped;
-  var notEspy = count(E, function (e) { return /not in Espy/i.test(e.change); });
+  var notEspy = count(ALL, function (e) { return /not in Espy/i.test(e.change); });
   var WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   S.n_not_espy = notEspy <= 10 ? WORDS[notEspy] : String(notEspy);
   [1, 2].forEach(function (k) {
-    var bt = count(E, function (e) { return era(e) === k && isB(e) && isY(e); });
-    var bk = count(E, function (e) { return era(e) === k && isB(e) && known(e); });
+    var bt = count(V, function (e) { return era(e) === k && isB(e) && isY(e); });
+    var bk = count(V, function (e) { return era(e) === k && isB(e) && known(e); });
     S['era' + k + '_black_pct'] = pct(bt, bk);
   });
   if (DATA.built) {
     var bp = DATA.built.split('-');
     S.built = MONTHS[parseInt(bp[1], 10) - 1] + ' ' + parseInt(bp[2], 10) + ', ' + bp[0];
   }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-stat]'), function (n) {
+  each('[data-stat]', function (n) {
     var k = n.getAttribute('data-stat');
     if (S[k] !== undefined && S[k] !== '') { n.textContent = S[k]; }
   });
   api.S = S;
 
-  /* ---------- shared chart tooltip ---------- */
+  /* ---------- shared chart pieces ---------- */
   var tip = el('div', { class: 'viz-tip', hidden: true });
   document.body.appendChild(tip);
   function showTip(html, x, y) {
@@ -120,11 +145,12 @@
     tip.style.left = left + 'px'; tip.style.top = top + 'px';
   }
   function hideTip() { tip.hidden = true; }
-  function bindTip(node, html) {
-    node.addEventListener('pointerenter', function (ev) { showTip(html, ev.clientX, ev.clientY); });
-    node.addEventListener('pointermove', function (ev) { showTip(html, ev.clientX, ev.clientY); });
+  /* hoverOnly: the mark opens a record when clicked, so the tooltip must not swallow the click */
+  function bindTip(node, html, hoverOnly) {
+    node.addEventListener('pointerenter', function (ev) { if (!hoverOnly || ev.pointerType === 'mouse') { showTip(html, ev.clientX, ev.clientY); } });
+    node.addEventListener('pointermove', function (ev) { if (!hoverOnly || ev.pointerType === 'mouse') { showTip(html, ev.clientX, ev.clientY); } });
     node.addEventListener('pointerleave', hideTip);
-    node.addEventListener('click', function (ev) { showTip(html, ev.clientX, ev.clientY); ev.stopPropagation(); });
+    if (!hoverOnly) { node.addEventListener('click', function (ev) { showTip(html, ev.clientX, ev.clientY); ev.stopPropagation(); }); }
   }
   document.addEventListener('click', hideTip);
   window.addEventListener('scroll', hideTip, { passive: true });
@@ -137,186 +163,391 @@
     })));
     return t;
   }
+  each('[data-legend="outcome"]', function (n) {
+    n.appendChild(el('span', null, [el('i', { class: 'key key-sent' }), 'Sent to the Board']));
+    n.appendChild(el('span', null, [el('i', { class: 'key key-buried' }), 'Buried by family or county']));
+    n.appendChild(el('span', null, [el('i', { class: 'key key-unknown' }), 'Unknown']));
+  });
 
-  /* A 100% bar: red share taken, blue share returned. */
-  function shareRow(label, taken, kn, long) {
-    var p = pct(taken, kn);
+  /* A 100% bar: the share sent to the Board against the share buried. */
+  function shareRow(label, sent, kn, long) {
+    var p = pct(sent, kn);
     var row = el('div', { class: 'hb-row' + (long ? ' long' : '') });
     row.appendChild(el('div', { class: 'hb-label', text: label }));
-    var track = el('div', { class: 'hb-track', role: 'img', 'aria-label': label + ': ' + p + ' percent taken, ' + taken + ' of ' + kn + ' documented' });
+    var track = el('div', { class: 'hb-track', role: 'img', 'aria-label': label + ': ' + p + ' percent sent to the Board, ' + sent + ' of ' + kn + ' known' });
     if (kn) {
-      var a = el('div', { class: 'hb-seg s-taken', style: 'flex:' + Math.max(taken, 0.0001) + ' 1 0' });
-      var b = el('div', { class: 'hb-seg s-returned', style: 'flex:' + Math.max(kn - taken, 0.0001) + ' 1 0' });
-      bindTip(a, '<b>' + label + '</b>Taken by the Board: ' + taken + ' of ' + kn + ' (' + p + '%)');
-      bindTip(b, '<b>' + label + '</b>Buried by family or county: ' + (kn - taken) + ' of ' + kn + ' (' + (100 - p) + '%)');
-      if (taken) { track.appendChild(a); }
-      if (kn - taken) { track.appendChild(b); }
+      var a = el('div', { class: 'hb-seg s-sent', style: 'flex:' + Math.max(sent, 0.0001) + ' 1 0' });
+      var b = el('div', { class: 'hb-seg s-buried', style: 'flex:' + Math.max(kn - sent, 0.0001) + ' 1 0' });
+      bindTip(a, '<b>' + label + '</b>Sent to the Board: ' + sent + ' of ' + kn + ' (' + p + '%)');
+      bindTip(b, '<b>' + label + '</b>Buried by family or county: ' + (kn - sent) + ' of ' + kn + ' (' + (100 - p) + '%)');
+      if (sent) { track.appendChild(a); }
+      if (kn - sent) { track.appendChild(b); }
     } else {
       track.appendChild(el('div', { class: 'hb-seg s-rest', style: 'flex:1' }));
     }
     row.appendChild(track);
     var v = el('p', { class: 'hb-val' });
-    v.appendChild(el('b', { text: kn ? p + '% taken' : 'No documented cases' }));
-    if (kn) { v.appendChild(document.createTextNode(' \u00b7 ' + taken + ' of ' + kn)); }
+    v.appendChild(el('b', { text: kn ? p + '%' : 'No known cases' }));
+    if (kn) { v.appendChild(document.createTextNode(' to the Board \u00b7 ' + sent + ' of ' + kn)); }
     row.appendChild(v);
     return row;
   }
   function shareLegend() {
     return el('div', { class: 'legend' }, [
-      el('span', null, [el('i', { class: 'key key-taken' }), 'Taken by the Board']),
-      el('span', null, [el('i', { class: 'key key-returned' }), 'Buried by family or county'])
+      el('span', null, [el('i', { class: 'key key-sent' }), 'Sent to the Board']),
+      el('span', null, [el('i', { class: 'key key-buried' }), 'Buried by family or county'])
     ]);
   }
+  /* Count bars stacked by what happened to the body; every row shares one scale. */
+  function stackRows(box, rows, max) {
+    rows.forEach(function (r) {
+      var c = tallyOf(r.list), n = r.list.length;
+      var row = el('div', { class: 'sr-row' + (n ? '' : ' is-zero') });
+      row.appendChild(el('div', { class: 'sr-label', text: r.label }));
+      var track = el('div', { class: 'sr-track', role: 'img', 'aria-label': r.label + ': ' + n + '. Sent to the Board ' + c.sent + ', buried ' + c.buried + ', unknown ' + c.unknown });
+      CATS.forEach(function (k) {
+        if (!c[k]) { return; }
+        var seg = el('div', { class: 'sr-seg s-' + k, style: 'width:calc(' + (84 * c[k] / max).toFixed(2) + '% - 2px)' });
+        bindTip(seg, '<b>' + esc(r.tip || r.label) + '</b>' + LABEL[k] + ': ' + c[k] + ' of ' + n);
+        track.appendChild(seg);
+      });
+      track.appendChild(el('span', { class: 'sr-n', text: String(n) }));
+      row.appendChild(track);
+      box.appendChild(row);
+    });
+  }
+  function panels(box, defs, max) {
+    var wrap = el('div', { class: 'panels' });
+    defs.forEach(function (d) {
+      var p = el('div', { class: 'panel' });
+      p.appendChild(el('p', { class: 'panel-h' }, [d.title + ' ', el('small', { text: d.sub || '' })]));
+      stackRows(p, d.rows, max);
+      wrap.appendChild(p);
+    });
+    box.appendChild(wrap);
+  }
+  function binStart(y) { return BIN0 + BIN * Math.floor((y - BIN0) / BIN); }
+  function binList() { var out = []; for (var y = BIN0; y <= CUTOFF_YEAR; y += BIN) { out.push(y); } return out; }
+  function binLabel(y) { return y + '\u2013' + Math.min(y + BIN - 1, CUTOFF_YEAR); }
+  function onResize(box, draw) {
+    var last = box.clientWidth;
+    window.addEventListener('resize', function () { if (Math.abs(box.clientWidth - last) > 20) { last = box.clientWidth; draw(); } });
+  }
 
-  /* ---------- chart: race ---------- */
+  /* ---------- chart: every person, by race ---------- */
+  (function () {
+    var box = $('chart-units'); if (!box) { return; }
+    var groups = [
+      ['Black', V.filter(isB)],
+      ['White', V.filter(isW)],
+      ['Race not recorded', V.filter(function (e) { return !isB(e) && !isW(e); })]
+    ];
+    var rows = [];
+    groups.forEach(function (g) {
+      if (!g[1].length) { return; }
+      var c = tallyOf(g[1]);
+      box.appendChild(el('p', { class: 'u-head' }, [el('b', { text: g[0] }),
+        people(g[1].length) + ': ' + c.sent + ' sent to the Board, ' + c.buried + ' buried, ' + c.unknown + ' unknown']));
+      var grid = el('div', { class: 'u-grid' });
+      g[1].slice().sort(function (a, b) { return CATS.indexOf(cat(a)) - CATS.indexOf(cat(b)) || (a.date < b.date ? -1 : 1); }).forEach(function (e) {
+        var sq = el('i', { class: 'u c-' + cat(e), 'data-record': e.id });
+        bindTip(sq, personTip(e), true);
+        grid.appendChild(sq);
+      });
+      box.appendChild(grid);
+      rows.push([g[0], g[1].length, pct(g[1].length, V.length) + '%', c.sent, c.buried, c.unknown]);
+    });
+    $('table-units').appendChild(table(['Race', 'Executed', 'Share of all executed', 'Sent to the Board', 'Buried by family or county', 'Unknown'], rows));
+  })();
+
+  /* ---------- chart: charge by race ---------- */
+  function chargeOf(e) {
+    var x = e.crime.toLowerCase();
+    if (/attempt/.test(x)) { return 'Attempted rape'; }
+    if (/rape/.test(x) && /murder/.test(x)) { return 'Rape and murder'; }
+    if (/rape/.test(x)) { return 'Rape'; }
+    if (/robbery/.test(x) && /murder/.test(x)) { return 'Robbery and murder'; }
+    if (/murder/.test(x)) { return 'Murder'; }
+    if (/robbery/.test(x)) { return 'Robbery'; }
+    if (/arson/.test(x)) { return 'Arson'; }
+    return 'Other';
+  }
+  (function () {
+    var box = $('chart-charges'); if (!box) { return; }
+    var order = ['Murder', 'Robbery and murder', 'Rape', 'Attempted rape', 'Rape and murder', 'Robbery', 'Arson'];
+    var max = 1;
+    function rowsFor(f, who) {
+      return order.map(function (k) {
+        var list = V.filter(function (e) { return f(e) && chargeOf(e) === k; });
+        max = Math.max(max, list.length);
+        return { label: k, list: list, tip: who + ', ' + k.toLowerCase() };
+      });
+    }
+    var rb = rowsFor(isB, 'Black'), rw = rowsFor(isW, 'White');
+    panels(box, [{ title: 'Black', sub: people(S.black_total), rows: rb }, { title: 'White', sub: people(S.white_total), rows: rw }], max);
+    var rest = V.filter(function (e) { return (!isB(e) && !isW(e)) || chargeOf(e) === 'Other'; });
+    if (rest.length) {
+      $('note-charges').textContent = 'Not shown: ' + people(rest.length) + ' whose race is not recorded (' +
+        rest.map(function (e) { return e.name + ', ' + e.year + ', ' + e.crime.toLowerCase(); }).join('; ') + ').';
+    }
+    $('table-charges').appendChild(table(['Charge', 'Black', 'White'], order.map(function (k, i) { return [k, rb[i].list.length, rw[i].list.length]; })));
+  })();
+
+  /* ---------- chart: rape charges by five-year period ---------- */
+  (function () {
+    var box = $('chart-rape'); if (!box) { return; }
+    var bins = binList(), cols = {}, labs = [];
+    var list = V.filter(function (e) { return e.rape; });
+    box.appendChild(el('p', { class: 'col-flag', text: 'The line marks January 1894, when attempted rape became a capital crime.' }));
+    var wrap = el('div', { class: 'cols' });
+    bins.forEach(function (b) {
+      cols[b] = el('div', { class: 'col' + (b === 1894 ? ' is-law' : '') });
+      wrap.appendChild(cols[b]);
+      labs.push(el('span', { text: '\u2019' + String(b).slice(2) }));
+    });
+    list.forEach(function (e) {
+      var m = el('i', { class: 'um c-' + cat(e) + (/attempt/i.test(e.crime) ? ' is-sq' : ''), 'data-record': e.id });
+      bindTip(m, personTip(e), true);
+      cols[binStart(e.year)].appendChild(m);
+    });
+    box.appendChild(wrap);
+    box.appendChild(el('div', { class: 'col-lab' }, labs));
+    var others = list.filter(function (e) { return !isB(e); });
+    $('note-rape').textContent = S.rape_black + ' of the ' + S.rape_total + ' were Black' +
+      (others.length ? '. The exception: ' + others.map(function (e) { return e.name + ' (' + (e.race && e.race !== 'unknown' ? e.race.toLowerCase() : 'race not recorded') + ', ' + e.year + ', ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ') + ')'; }).join('; ') : '') +
+      '. Each column is a five-year period, labeled by its first year.';
+    $('table-rape').appendChild(table(['Years', 'Rape', 'Attempted rape', 'Of these, sent to the Board'], bins.map(function (b) {
+      var inb = list.filter(function (e) { return binStart(e.year) === b; });
+      var a = count(inb, function (e) { return /attempt/i.test(e.crime); });
+      return [binLabel(b), inb.length - a, a, count(inb, isY)];
+    })));
+  })();
+
+  /* ---------- chart: share by race ---------- */
   (function () {
     var box = $('chart-race'); if (!box) { return; }
     box.appendChild(shareLegend());
     var wrap = el('div', { class: 'hb' });
-    wrap.appendChild(shareRow('Black', S.black_taken, S.black_known));
-    wrap.appendChild(shareRow('White', S.white_taken, S.white_known));
+    wrap.appendChild(shareRow('Black', S.black_sent, S.black_known));
+    wrap.appendChild(shareRow('White', S.white_sent, S.white_known));
     box.appendChild(wrap);
-    $('table-race').appendChild(table(['Race', 'Executed', 'Taken', 'Buried by family or county', 'Not traced', '% taken of documented'], [
-      ['Black', S.black_total, S.black_taken, S.black_known - S.black_taken, S.black_total - S.black_known, S.black_pct + '%'],
-      ['White', S.white_total, S.white_taken, S.white_known - S.white_taken, S.white_total - S.white_known, S.white_pct + '%']
+    $('table-race').appendChild(table(['Race', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown', '% sent, of known'], [
+      ['Black', S.black_total, S.black_sent, S.black_known - S.black_sent, S.black_total - S.black_known, S.black_pct + '%'],
+      ['White', S.white_total, S.white_sent, S.white_known - S.white_sent, S.white_total - S.white_known, S.white_pct + '%']
     ]));
   })();
 
-  /* ---------- chart: legal era ---------- */
+  /* ---------- chart: legal regime ---------- */
   (function () {
     var box = $('chart-era'); if (!box) { return; }
     var eras = [
+      [0, '1880 to January 1884', 'Before the act. Colleges bargain with the condemned.'],
       [1, '1884 to October 1908', 'The Board may take any executed body. Families have no claim.'],
-      [2, 'October 1908 to June 1948', 'Families may claim a body at their own cost. Otherwise it goes to the Board.'],
-      [3, 'July 1948 to 1962', 'The Board is abolished. The Health Commissioner holds its powers.']
+      [2, 'October 1908 to ' + CUTOFF_YEAR, 'Families may claim a body at their own cost. Otherwise it goes to the Board.']
     ];
     box.appendChild(shareLegend());
     var rows = [];
     eras.forEach(function (d) {
-      var g = el('div', { class: 'hb-group' }, [d[1], el('small', { text: d[2] })]);
-      box.appendChild(g);
+      box.appendChild(el('div', { class: 'hb-group' }, [d[1], el('small', { text: d[2] })]));
       var wrap = el('div', { class: 'hb' });
       [['Black', isB], ['White', isW]].forEach(function (r) {
-        var t = count(E, function (e) { return era(e) === d[0] && r[1](e) && isY(e); });
-        var k = count(E, function (e) { return era(e) === d[0] && r[1](e) && known(e); });
-        var all = count(E, function (e) { return era(e) === d[0] && r[1](e); });
+        var t = count(V, function (e) { return era(e) === d[0] && r[1](e) && isY(e); });
+        var k = count(V, function (e) { return era(e) === d[0] && r[1](e) && known(e); });
+        var all = count(V, function (e) { return era(e) === d[0] && r[1](e); });
         wrap.appendChild(shareRow(r[0], t, k));
         rows.push([d[1] + ', ' + r[0], all, t, k - t, all - k, k ? pct(t, k) + '%' : '\u2013']);
       });
       box.appendChild(wrap);
     });
-    $('table-era').appendChild(table(['Period and race', 'Executed', 'Taken', 'Buried by family or county', 'Not traced', '% taken of documented'], rows));
+    $('table-era').appendChild(table(['Period and race', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown', '% sent, of known'], rows));
   })();
 
-  /* ---------- chart: charge ---------- */
+  /* ---------- chart: charge, Black people only ---------- */
   (function () {
     var box = $('chart-charge'); if (!box) { return; }
     box.appendChild(shareLegend());
     var wrap = el('div', { class: 'hb' });
     var rows = [];
     [['Rape or attempted rape', function (e) { return e.rape; }], ['All other charges', function (e) { return !e.rape; }]].forEach(function (r) {
-      var t = count(E, function (e) { return isB(e) && r[1](e) && isY(e); });
-      var k = count(E, function (e) { return isB(e) && r[1](e) && known(e); });
-      var all = count(E, function (e) { return isB(e) && r[1](e); });
+      var t = count(V, function (e) { return isB(e) && r[1](e) && isY(e); });
+      var k = count(V, function (e) { return isB(e) && r[1](e) && known(e); });
+      var all = count(V, function (e) { return isB(e) && r[1](e); });
       wrap.appendChild(shareRow(r[0], t, k, true));
       rows.push([r[0], all, t, k - t, all - k, pct(t, k) + '%']);
     });
     box.appendChild(wrap);
-    $('table-charge').appendChild(table(['Charge (Black people executed)', 'Executed', 'Taken', 'Buried by family or county', 'Not traced', '% taken of documented'], rows));
+    $('table-charge').appendChild(table(['Charge (Black people executed)', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown', '% sent, of known'], rows));
   })();
 
-  /* ---------- chart: destinations ---------- */
+  /* ---------- chart: five-year periods, one panel per race ---------- */
   (function () {
-    var box = $('chart-dest'); if (!box) { return; }
-    var names = { board: 'The Board; no school named', uva: 'University of Virginia', ucm: 'University College of Medicine', mcv: 'Medical College of Virginia', college: 'A medical college, not named' };
-    var c = {};
-    E.forEach(function (e) { if (isY(e)) { var k = e.dest || 'board'; c[k] = (c[k] || 0) + 1; } });
-    var keys = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; });
-    var max = keys.length ? c[keys[0]] : 1;
-    var wrap = el('div', { class: 'hb' });
-    keys.forEach(function (k) {
-      var row = el('div', { class: 'hb-row long' });
-      row.appendChild(el('div', { class: 'hb-label', text: names[k] || k }));
-      var track = el('div', { class: 'hb-track', role: 'img', 'aria-label': (names[k] || k) + ': ' + c[k] });
-      var seg = el('div', { class: 'hb-seg s-taken', style: 'flex:0 0 ' + (100 * c[k] / max) + '%' });
-      bindTip(seg, '<b>' + (names[k] || k) + '</b>' + plural(c[k], 'body').replace('bodys', 'bodies'));
-      track.appendChild(seg);
-      row.appendChild(track);
-      row.appendChild(el('p', { class: 'hb-val' }, [el('b', { text: String(c[k]) })]));
-      wrap.appendChild(row);
-    });
-    box.appendChild(wrap);
-    $('table-dest').appendChild(table(['Destination', 'Bodies'], keys.map(function (k) { return [names[k] || k, c[k]]; })));
-  })();
-
-  /* ---------- chart: five-year periods ---------- */
-  (function () {
-    var box = $('chart-time'); if (!box || !E.length) { return; }
-    var y0 = Math.floor(S.yr_min / 5) * 5, y1 = S.yr_max;
-    var bins = [];
-    for (var y = y0; y <= y1; y += 5) { bins.push({ y: y, taken: 0, returned: 0, unknown: 0 }); }
-    E.forEach(function (e) { var b = bins[Math.floor((e.year - y0) / 5)]; if (b) { b[cat(e)]++; } });
-    var max = 0; bins.forEach(function (b) { max = Math.max(max, b.taken + b.returned + b.unknown); });
+    var box = $('chart-time'); if (!box || !V.length) { return; }
+    var years = binList();
+    function binsFor(list) {
+      var bins = years.map(function (y) { return { y: y, sent: 0, buried: 0, unknown: 0 }; });
+      list.forEach(function (e) { var b = bins[(binStart(e.year) - BIN0) / BIN]; if (b) { b[cat(e)]++; } });
+      return bins;
+    }
+    var sets = [['Black', binsFor(V.filter(isB)), S.black_total], ['White', binsFor(V.filter(isW)), S.white_total]];
+    var max = 0;
+    sets.forEach(function (s) { s[1].forEach(function (b) { max = Math.max(max, b.sent + b.buried + b.unknown); }); });
     var top = Math.ceil(max / 10) * 10;
 
-    $('legend-time').appendChild(el('span', null, [el('i', { class: 'key key-taken' }), 'Taken by the Board']));
-    $('legend-time').appendChild(el('span', null, [el('i', { class: 'key key-returned' }), 'Buried by family or county']));
-    $('legend-time').appendChild(el('span', null, [el('i', { class: 'key key-unknown' }), 'Not traced or uncertain']));
-
-    function draw() {
-      box.textContent = '';
-      var W = Math.max(300, box.clientWidth), narrow = W < 520;
-      var H = narrow ? 250 : 300, L = 30, R = 6, T = 26, B = 28;
-      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Stacked bars of executions in each five-year period by what happened to the body. The table below gives the numbers.' });
-      var pw = (W - L - R) / bins.length, bw = Math.min(pw - 4, 38);
+    function drawPanel(holder, name, bins, W) {
+      var narrow = W < 420;
+      var H = 230, L = 28, R = 4, T = 22, B = 24;
+      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': name + ' people executed in each five-year period, stacked by what happened to the body. The table below gives the numbers.' });
+      var pw = (W - L - R) / bins.length, bw = Math.min(pw - 3, 30);
       var ys = function (v) { return T + (H - T - B) * (1 - v / top); };
       for (var g = 0; g <= top; g += 10) {
         svg.appendChild(svgEl('line', { class: 'ax', x1: L, x2: W - R, y1: ys(g), y2: ys(g) }));
-        var t = svgEl('text', { x: L - 6, y: ys(g) + 3.5, 'text-anchor': 'end' }); t.textContent = g; svg.appendChild(t);
+        var t = svgEl('text', { x: L - 5, y: ys(g) + 3.5, 'text-anchor': 'end' }); t.textContent = g; svg.appendChild(t);
       }
-      [[1884.07, '1884 act'], [1908.79, '1908'], [1948.5, '1948']].forEach(function (m) {
-        var x = L + (m[0] - y0) / 5 * pw;
-        if (x < L || x > W - R) { return; }
-        svg.appendChild(svgEl('line', { class: 'mark', x1: x, x2: x, y1: T - 6, y2: H - B }));
-        var mt = svgEl('text', { class: 'mark-t', x: x + 3, y: T - 10 }); mt.textContent = m[1]; svg.appendChild(mt);
+      [[1884.07, '1884 act'], [1908.79, '1908']].forEach(function (m) {
+        var x = L + (m[0] - BIN0) / BIN * pw;
+        svg.appendChild(svgEl('line', { class: 'mark', x1: x, x2: x, y1: T - 5, y2: H - B }));
+        var mt = svgEl('text', { class: 'mark-t', x: x + 3, y: T - 9 }); mt.textContent = m[1]; svg.appendChild(mt);
       });
       bins.forEach(function (b, i) {
         var x = L + i * pw + (pw - bw) / 2, yy = H - B;
-        [['taken', 'b-taken'], ['returned', 'b-returned'], ['unknown', 'b-unknown']].forEach(function (s) {
-          var v = b[s[0]]; if (!v) { return; }
+        CATS.forEach(function (k) {
+          var v = b[k]; if (!v) { return; }
           var h = (H - T - B) * v / top;
-          var inset = s[0] === 'unknown' ? 0.6 : 0;
-          svg.appendChild(svgEl('rect', { class: s[1], x: x + inset, y: yy - h + 1 + inset, width: bw - 2 * inset, height: Math.max(1, h - 2 - 2 * inset), rx: 1.5 }));
+          var inset = k === 'unknown' ? 0.6 : 0;
+          svg.appendChild(svgEl('rect', { class: 'b-' + k, x: x + inset, y: yy - h + 1 + inset, width: bw - 2 * inset, height: Math.max(1, h - 2 - 2 * inset), rx: 1.5 }));
           yy -= h;
         });
-        if (!narrow || i % 2 === 0) {
-          var lt = svgEl('text', { x: x + bw / 2, y: H - B + 15, 'text-anchor': 'middle' });
-          lt.textContent = narrow ? "'" + String(b.y).slice(2) : b.y; svg.appendChild(lt);
+        if (!narrow || i % 2 === 1) {
+          var lt = svgEl('text', { x: x + bw / 2, y: H - B + 14, 'text-anchor': 'middle' });
+          lt.textContent = '\u2019' + String(b.y).slice(2); svg.appendChild(lt);
         }
         var hit = svgEl('rect', { class: 'hit', x: L + i * pw, y: T, width: pw, height: H - T - B });
-        var end = Math.min(b.y + 4, y1);
-        bindTip(hit, '<b>' + b.y + '\u2013' + end + '</b>Taken: ' + b.taken + '<br>Buried by family or county: ' + b.returned + '<br>Not traced or uncertain: ' + b.unknown);
+        bindTip(hit, '<b>' + name + ', ' + binLabel(b.y) + '</b>Sent to the Board: ' + b.sent + '<br>Buried by family or county: ' + b.buried + '<br>Unknown: ' + b.unknown);
         svg.appendChild(hit);
       });
+      holder.appendChild(svg);
+    }
+    function draw() {
+      box.textContent = '';
+      var wrap = el('div', { class: 'panels' });
+      box.appendChild(wrap);
+      sets.forEach(function (s) {
+        var p = el('div', { class: 'panel' });
+        p.appendChild(el('p', { class: 'sm-title' }, [s[0] + ' ', el('small', { text: people(s[2]) })]));
+        wrap.appendChild(p);
+        drawPanel(p, s[0], s[1], Math.max(260, p.clientWidth));
+      });
+    }
+    draw(); onResize(box, draw);
+    $('table-time').appendChild(table(['Years', 'Black: sent', 'Black: buried', 'Black: unknown', 'White: sent', 'White: buried', 'White: unknown'], years.map(function (y, i) {
+      var b = sets[0][1][i], w = sets[1][1][i];
+      return [binLabel(y), b.sent, b.buried, b.unknown, w.sent, w.buried, w.unknown];
+    })));
+  })();
+
+  /* ---------- chart: where the bodies were sent, year by year ---------- */
+  (function () {
+    var box = $('chart-dest'); if (!box) { return; }
+    var rows = [
+      ['uva', 'University of Virginia, Charlottesville', 30],
+      ['ucm', 'University College of Medicine, Richmond', 30],
+      ['mcv', 'Medical College of Virginia, Richmond', 30],
+      ['college', 'A medical college, not named', 30],
+      ['board', 'The Board; no school named', 64]
+    ];
+    var sent = V.filter(isY);
+    function draw() {
+      box.textContent = '';
+      var W = Math.max(280, box.clientWidth), narrow = W < 520;
+      var L = 6, R = 8, labH = 18, gap = 10, y = 22;
+      var x0 = BIN0, x1 = CUTOFF_YEAR + 1;
+      var xs = function (yr) { return L + (W - L - R) * (yr - x0) / (x1 - x0); };
+      var total = 22; rows.forEach(function (r) { total += labH + r[2] + gap; });
+      var H = total + 22;
+      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Bodies sent, by year and destination. The table below gives the numbers.' });
+      var marks = svgEl('g', {});
+      rows.forEach(function (r) {
+        var list = sent.filter(function (e) { return (e.dest || 'board') === r[0]; });
+        var lab = svgEl('text', { class: 'row-lab', x: L, y: y + 12 }); lab.textContent = r[1];
+        var n = svgEl('tspan', { class: 'row-n', dx: 8 }); n.textContent = list.length; lab.appendChild(n);
+        svg.appendChild(lab);
+        var top = y + labH, mid = top + r[2] / 2;
+        svg.appendChild(svgEl('rect', { class: 'band', x: L, y: top, width: W - L - R, height: r[2] }));
+        var byYear = {};
+        list.forEach(function (e) { (byYear[e.year] = byYear[e.year] || []).push(e); });
+        Object.keys(byYear).forEach(function (yr) {
+          var g = byYear[yr], d = Math.min(6.4, (r[2] - 6) / g.length);
+          g.forEach(function (e, k) {
+            var c = svgEl('circle', { class: 'd-sent', cx: xs(+yr + 0.5).toFixed(1), cy: (mid + (k - (g.length - 1) / 2) * d).toFixed(1), r: narrow ? 2.5 : 3.2, 'data-record': e.id });
+            bindTip(c, personTip(e), true);
+            marks.appendChild(c);
+          });
+        });
+        y = top + r[2] + gap;
+      });
+      [[1908.79, 'Oct. 1908: the chair'], [1912.45, 'June 1912: death certificates']].forEach(function (m, i) {
+        var x = xs(m[0]);
+        svg.appendChild(svgEl('line', { class: 'mark', x1: x, x2: x, y1: 0, y2: y - gap }));
+        if (i === 1) {
+          var t = svgEl('text', { class: 'mark-t', x: x + 4, y: 10 }); t.textContent = narrow ? '1912: certificates begin' : 'June 1912: death certificates begin'; svg.appendChild(t);
+        } else if (!narrow) {
+          var t0 = svgEl('text', { class: 'mark-t', x: x - 4, y: 10, 'text-anchor': 'end' }); t0.textContent = m[1]; svg.appendChild(t0);
+        }
+      });
+      for (var yr = 1880; yr <= CUTOFF_YEAR; yr += narrow ? 20 : 10) {
+        var tx = svgEl('text', { x: xs(yr), y: H - 6, 'text-anchor': 'middle' }); tx.textContent = yr; svg.appendChild(tx);
+        svg.appendChild(svgEl('line', { class: 'ax', x1: xs(yr), x2: xs(yr), y1: y - gap + 2, y2: y - gap + 7 }));
+      }
+      svg.appendChild(marks);
       box.appendChild(svg);
     }
-    draw();
-    var last = box.clientWidth;
-    window.addEventListener('resize', function () { if (Math.abs(box.clientWidth - last) > 20) { last = box.clientWidth; draw(); } });
-    $('table-time').appendChild(table(['Years', 'Taken', 'Buried by family or county', 'Not traced or uncertain', 'Total'], bins.map(function (b) {
-      return [b.y + '\u2013' + Math.min(b.y + 4, y1), b.taken, b.returned, b.unknown, b.taken + b.returned + b.unknown];
+    draw(); onResize(box, draw);
+    $('table-dest').appendChild(table(['Destination', 'Bodies', 'First year', 'Last year'], rows.map(function (r) {
+      var ys = sent.filter(function (e) { return (e.dest || 'board') === r[0]; }).map(function (e) { return e.year; });
+      return [r[1], ys.length, ys.length ? Math.min.apply(null, ys) : '', ys.length ? Math.max.apply(null, ys) : ''];
+    })));
+  })();
+
+  /* ---------- chart: age ---------- */
+  (function () {
+    var box = $('chart-age'); if (!box) { return; }
+    var bands = [['Under 18', 0, 17], ['18 to 20', 18, 20], ['21 to 25', 21, 25], ['26 to 30', 26, 30], ['31 to 40', 31, 40], ['41 to 50', 41, 50], ['Over 50', 51, 200]];
+    var max = 1;
+    function rowsFor(f, who) {
+      return bands.map(function (b) {
+        var list = V.filter(function (e) { return f(e) && e.age !== '' && +e.age >= b[1] && +e.age <= b[2]; });
+        max = Math.max(max, list.length);
+        return { label: b[0], list: list, tip: who + ', ' + b[0].toLowerCase() };
+      });
+    }
+    var rb = rowsFor(isB, 'Black'), rw = rowsFor(isW, 'White');
+    var nb = count(V, function (e) { return isB(e) && e.age !== ''; }), nw = count(V, function (e) { return isW(e) && e.age !== ''; });
+    panels(box, [{ title: 'Black', sub: nb + ' with an age', rows: rb }, { title: 'White', sub: nw + ' with an age', rows: rw }], max);
+    $('table-age').appendChild(table(['Age', 'Black', 'White'], bands.map(function (b, i) { return [b[0], rb[i].list.length, rw[i].list.length]; })));
+  })();
+
+  /* ---------- chart: places ---------- */
+  (function () {
+    var box = $('chart-place'); if (!box) { return; }
+    var by = {};
+    V.forEach(function (e) { if (e.county) { (by[e.county] = by[e.county] || []).push(e); } });
+    var top = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length || (a < b ? -1 : 1); }).slice(0, 10);
+    var rows = top.map(function (k) { return { label: k, list: by[k] }; });
+    stackRows(box, rows, rows.length ? rows[0].list.length : 1);
+    $('table-place').appendChild(table(['City or county', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown'], rows.map(function (r) {
+      var c = tallyOf(r.list); return [r.label, r.list.length, c.sent, c.buried, c.unknown];
     })));
   })();
 
   /* ---------- the names ---------- */
-  var takenList = E.filter(isY);
+  var sentList = ALL.filter(isY);
   (function () {
     var wall = $('namewall'); if (!wall) { return; }
-    var dec = null;
-    takenList.forEach(function (e) {
-      var d = Math.floor(e.year / 10) * 10;
-      if (d !== dec) { dec = d; wall.appendChild(el('li', { class: 'decade', text: d + 's' })); }
-      var b = el('button', { type: 'button', 'data-record': e.id, 'data-list': 'taken' }, [
+    var group = null;
+    sentList.forEach(function (e) {
+      var g = e.year > CUTOFF_YEAR ? 'After ' + CUTOFF_YEAR : Math.floor(e.year / 10) * 10 + 's';
+      if (g !== group) { group = g; wall.appendChild(el('li', { class: 'decade', text: g })); }
+      var b = el('button', { type: 'button', 'data-record': e.id, 'data-list': 'sent' }, [
         el('span', { class: 'yr', text: String(e.year) }),
         el('span', { class: e.outcome === RELEASED ? 'rel' : null, text: e.name })
       ]);
@@ -326,14 +557,7 @@
 
   /* ---------- record dialog ---------- */
   var dlg = $('record'), recBody = $('rec-body');
-  var curList = E, curIdx = -1;
-  function statusWord(e) {
-    if (e.status === 'Yes') { return e.outcome === RELEASED ? 'Taken, released' : 'Taken'; }
-    if (e.status === 'No') { return 'Buried'; }
-    if (e.status === 'Conflicting') { return 'Sources conflict'; }
-    if (e.status === 'Maybe') { return 'Uncertain'; }
-    return 'Not traced';
-  }
+  var curList = ALL, curIdx = -1;
   function archiveLabel(a) {
     if (/loc\.gov/.test(a.url)) { return 'Page image at the Library of Congress'; }
     if (/virginiachronicle/.test(a.url)) { return 'Page at Virginia Chronicle'; }
@@ -345,12 +569,11 @@
     return (/^(Medical College|University|State)/.test(school) ? 'the ' : '') + school;
   }
   function cleanNote(s) { return String(s || '').replace(/\s*#\d+\.?/g, '').replace(/\s+/g, ' ').trim(); }
-  function articleCard(a, showRecord) {
+  function articleCard(a) {
     var card = el('div', { class: 'art' });
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
-    var meta = fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + ' \u00b7 ' + a.type;
-    var m = el('p', { class: 'art-meta', text: meta });
+    var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + ' \u00b7 ' + a.type });
     if (a.by === 'Muse' && a.text && !/^\[Note/.test(a.text)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
@@ -371,10 +594,7 @@
       });
       card.appendChild(d);
     }
-    var links = el('div', { class: 'art-links' });
-    if (a.url) { links.appendChild(el('a', { class: 'link-btn', href: a.url, rel: 'noopener', target: '_blank', text: archiveLabel(a) })); }
-    if (showRecord && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
-    if (links.childNodes.length) { card.appendChild(links); }
+    if (a.url) { card.appendChild(el('div', { class: 'art-links' }, [el('a', { class: 'link-btn', href: a.url, rel: 'noopener', target: '_blank', text: archiveLabel(a) })])); }
     return card;
   }
   function dlRow(dl, label, value) {
@@ -399,13 +619,12 @@
     recBody.appendChild(el('p', { class: 'rec-facts', text: facts.join(' \u00b7 ') }));
 
     var st = el('div', { class: 'rec-status' });
-    if (c === 'taken') {
+    if (c === 'sent') {
       st.appendChild(el('span', { class: 'stamp', text: 'State Anatomical Board' }));
-      var line = e.outcome === RELEASED ? 'The Board took custody of the body and later released it to the family.'
-        : 'The body was delivered to ' + (e.dest && e.dest !== 'board' ? withThe(e.school) : 'the State Anatomical Board') + '.';
-      st.appendChild(el('p', { text: line }));
-    } else if (c === 'returned') {
-      st.appendChild(el('span', { class: 'rec-label returned', text: 'Not taken' }));
+      st.appendChild(el('p', { text: e.outcome === RELEASED ? 'The Board took custody of the body and later released it to the family.'
+        : 'The body was sent to ' + (e.dest && e.dest !== 'board' ? withThe(e.school) : 'the State Anatomical Board') + '.' }));
+    } else if (c === 'buried') {
+      st.appendChild(el('span', { class: 'rec-label buried', text: 'Not sent to the Board' }));
       st.appendChild(el('p', { text: e.outcome === 'Board waived its claim' ? 'The Board waived its claim and the family buried the body.' : e.outcome === 'Authorities refused to give the body to the Board' ? 'Local authorities refused to give the body to the Board.' : e.outcome === 'Buried by the county' ? 'The body was buried by the county.' : 'The body was buried by family or friends, or the record names a cemetery or undertaker.' }));
     } else {
       st.appendChild(el('span', { class: 'rec-label unknown', text: statusWord(e) }));
@@ -425,17 +644,17 @@
 
     var arts = (artsBy[e.id] || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     recBody.appendChild(el('h3', { text: arts.length ? 'Newspaper articles (' + arts.length + ')' : 'No newspaper articles attached yet' }));
-    arts.forEach(function (a) { recBody.appendChild(articleCard(a, false)); });
+    arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
   }
   function setHash(id) {
     try { history.replaceState(null, '', id ? '#r-' + id : location.pathname + location.search); } catch (err) { /* sandboxed frames may refuse */ }
   }
   function openRecord(id, list) {
     var e = byId[id]; if (!e || !dlg) { return; }
-    curList = list && list.indexOf(e) >= 0 ? list : E;
+    curList = list && list.indexOf(e) >= 0 ? list : ALL;
     curIdx = curList.indexOf(e);
     renderRecord(e);
-    $('rec-pos').textContent = (curIdx + 1) + ' of ' + curList.length + (curList === E ? '' : ' in this list');
+    $('rec-pos').textContent = (curIdx + 1) + ' of ' + curList.length + (curList === ALL ? '' : ' in this list');
     $('rec-prev').disabled = curIdx <= 0;
     $('rec-next').disabled = curIdx >= curList.length - 1;
     if (!dlg.open) { if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute('open', ''); } }
@@ -445,7 +664,7 @@
   }
   api.openRecord = openRecord;
   if (dlg) {
-    $('rec-close').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+    $('rec-close').addEventListener('click', function () { if (dlg.close) { dlg.close(); } else { dlg.removeAttribute('open'); } });
     $('rec-prev').addEventListener('click', function () { if (curIdx > 0) { openRecord(curList[curIdx - 1].id, curList); } });
     $('rec-next').addEventListener('click', function () { if (curIdx < curList.length - 1) { openRecord(curList[curIdx + 1].id, curList); } });
     dlg.addEventListener('close', function () { setHash(''); });
@@ -457,13 +676,13 @@
   }
 
   /* ---------- records explorer ---------- */
-  var PAGE = 25, page = 0, filtered = E;
+  var PAGE = 25, page = 0, filtered = ALL;
   var q = $('q'), fStatus = $('f-status'), fRace = $('f-race'), fEra = $('f-era'), fCharge = $('f-charge'), fArt = $('f-articles');
   function hay(e) { return (e.name + ' ' + e.sort + ' ' + e.county + ' ' + e.crime + ' ' + e.year + ' ' + e.school).toLowerCase(); }
   function applyFilters() {
     var terms = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
     var st = fStatus.value, race = fRace.value, er = fEra.value.split('-'), ch = fCharge.value, art = fArt.checked;
-    filtered = E.filter(function (e) {
+    filtered = ALL.filter(function (e) {
       if (st === 'Other' ? !(e.status === 'Maybe' || e.status === 'Conflicting') : (st && e.status !== st)) { return false; }
       if (race === 'other' ? (e.race === 'Black' || e.race === 'White') : (race && e.race !== race)) { return false; }
       if (er.length === 2 && (e.year < +er[0] || e.year > +er[1])) { return false; }
@@ -480,19 +699,17 @@
     var list = $('results'), pager = $('pager');
     if (!list) { return; }
     list.textContent = '';
-    var t = count(filtered, isY);
-    $('result-count').textContent = filtered.length === E.length
-      ? 'All ' + E.length + ' records, oldest first.'
-      : plural(filtered.length, 'record') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + t + ' taken by the Board.';
+    $('result-count').textContent = filtered.length === ALL.length
+      ? 'All ' + ALL.length + ' records, oldest first.'
+      : plural(filtered.length, 'record') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + ' sent to the Board.';
     if (!filtered.length) { list.appendChild(el('li', { class: 'empty', text: 'No records match. Clear a filter or try a shorter search.' })); }
     filtered.slice(page * PAGE, page * PAGE + PAGE).forEach(function (e) {
-      var c = cat(e);
       var b = el('button', { type: 'button', class: 'res', 'data-record': e.id, 'data-list': 'filtered' }, [
         el('span', { class: 'res-date', text: fmtDate(e.date, true) }),
         el('span', { class: 'res-name', text: e.name }),
         el('span', { class: 'res-meta', text: [e.county, e.race && e.race !== 'unknown' ? e.race : '', e.crime].filter(Boolean).join(' \u00b7 ') }),
         el('span', { class: 'res-side' }, [
-          el('span', { class: 'st st-' + c, text: statusWord(e) }),
+          el('span', { class: 'st st-' + cat(e), text: statusWord(e) }),
           e.n ? el('span', { class: 'res-n', text: plural(e.n, 'article') }) : null
         ])
       ]);
@@ -519,15 +736,17 @@
 
   /* ---------- press ---------- */
   (function () {
-    var list = $('presslist'); if (!list) { return; }
+    var list = $('presslist'), more = $('press-more'); if (!list) { return; }
+    var FIRST = 5, kind = 'law', showAll = false;
     var groups = {
       law: function (a) { return a.type === 'Editorial / law and policy' || a.type === 'Editorial or comment on this case'; },
       other: function (a) { return a.type === 'Other body (not an execution)'; },
       lynching: function (a) { return a.type === 'Lynching victim (not a legal execution)'; }
     };
-    function draw(kind) {
+    function draw() {
       list.textContent = '';
-      A.filter(groups[kind]).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).forEach(function (a) {
+      var items = A.filter(groups[kind]).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      items.slice(0, showAll ? items.length : FIRST).forEach(function (a) {
         var li = el('li');
         var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
         var meta = el('p', { class: 'pr-meta', text: fmtDate(a.date) + ' \u00b7 ' + a.paper + (a.page ? ', p. ' + a.page : '') });
@@ -546,22 +765,48 @@
         if (links.childNodes.length) { li.appendChild(links); }
         list.appendChild(li);
       });
+      if (more) {
+        more.hidden = items.length <= FIRST;
+        more.textContent = showAll ? 'Show fewer' : 'Show all ' + items.length;
+      }
     }
-    Array.prototype.forEach.call(document.querySelectorAll('[data-press]'), function (b) {
+    each('[data-press]', function (b) {
       b.addEventListener('click', function () {
-        Array.prototype.forEach.call(document.querySelectorAll('[data-press]'), function (x) { x.classList.toggle('is-on', x === b); });
-        draw(b.getAttribute('data-press'));
+        each('[data-press]', function (x) { x.classList.toggle('is-on', x === b); });
+        kind = b.getAttribute('data-press'); showAll = false; draw();
       });
     });
-    draw('law');
+    if (more) { more.addEventListener('click', function () { showAll = !showAll; draw(); if (!showAll) { $('press').scrollIntoView(); } }); }
+    draw();
   })();
 
+  /* ---------- expandable text ---------- */
+  each('[data-fold-all]', function (b) {
+    var first = b.textContent;
+    b.addEventListener('click', function () {
+      var box = document.querySelector(b.getAttribute('data-fold-all'));
+      if (!box) { return; }
+      var open = b.getAttribute('aria-pressed') !== 'true';
+      Array.prototype.forEach.call(box.querySelectorAll('details'), function (d) { if (!d.classList.contains('tableview')) { d.open = open; } });
+      b.setAttribute('aria-pressed', open ? 'true' : 'false');
+      b.textContent = open ? 'Close all' : first;
+    });
+  });
+  function reveal(id) {
+    var n = id && $(id);
+    while (n) { if (n.tagName === 'DETAILS') { n.open = true; } n = n.parentElement; }
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (a) { reveal(a.getAttribute('href').slice(1)); }
+  });
+
   /* ---------- timeline filter ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-tl]'), function (b) {
+  each('[data-tl]', function (b) {
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-tl');
-      Array.prototype.forEach.call(document.querySelectorAll('[data-tl]'), function (x) { x.classList.toggle('is-on', x === b); });
-      Array.prototype.forEach.call(document.querySelectorAll('.tl-item'), function (li) { li.hidden = !(k === 'all' || li.getAttribute('data-kind') === k); });
+      each('[data-tl]', function (x) { x.classList.toggle('is-on', x === b); });
+      each('.tl-item', function (li) { li.hidden = !(k === 'all' || li.getAttribute('data-kind') === k); });
     });
   });
 
@@ -570,38 +815,41 @@
     var b = ev.target.closest ? ev.target.closest('[data-record]') : null;
     if (!b) { return; }
     var which = b.getAttribute('data-list');
-    openRecord(b.getAttribute('data-record'), which === 'taken' ? takenList : which === 'filtered' ? filtered : E);
+    openRecord(b.getAttribute('data-record'), which === 'sent' ? sentList : which === 'filtered' ? filtered : ALL);
   });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-record]'), function (b) {
-    if (!byId[b.getAttribute('data-record')]) { b.hidden = true; }
-  });
+  each('[data-record]', function (b) { if (!byId[b.getAttribute('data-record')]) { b.hidden = true; } });
   function fromHash() {
-    var m = /^#r-(.+)$/.exec(location.hash || '');
-    if (m && byId[m[1]]) { openRecord(m[1], E); }
+    var h = location.hash || '';
+    var m = /^#r-(.+)$/.exec(h);
+    if (m && byId[m[1]]) { openRecord(m[1], ALL); } else if (h.length > 1) { reveal(h.slice(1)); }
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
 
   /* ---------- section marker in the top bar ---------- */
   (function () {
-    if (!('IntersectionObserver' in window)) { return; }
-    var links = {};
-    Array.prototype.forEach.call(document.querySelectorAll('.nav a'), function (a) { links[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) { return; }
-        Object.keys(links).forEach(function (k) { links[k].classList.toggle('is-here', k === en.target.id); });
-        var a = links[en.target.id];
-        if (a && a.parentNode.scrollWidth > a.parentNode.clientWidth) { a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 24; }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(links).forEach(function (k) { var s = $(k); if (s) { io.observe(s); } });
+    var links = [], ticking = false, current = null;
+    each('.nav a', function (a) { var s = $(a.getAttribute('href').slice(1)); if (s) { links.push([a, s]); } });
+    function update() {
+      ticking = false;
+      var mid = window.innerHeight * 0.4, here = null;
+      links.forEach(function (l) { if (l[1].getBoundingClientRect().top <= mid) { here = l[0]; } });
+      if (here === current) { return; }
+      current = here;
+      links.forEach(function (l) { l[0].classList.toggle('is-here', l[0] === here); });
+      if (here) {
+        var nav = here.parentNode;
+        if (nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = here.offsetLeft - nav.offsetLeft - 24; }
+      }
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
   })();
 
   /* ---------- Markdown export of the page gets every record, not just this page of results ---------- */
   window.addEventListener('claude:export', function (ev) {
     try {
-      ev.detail.setRows('#results', E.map(function (e) {
+      ev.detail.setRows('#results', ALL.map(function (e) {
         return { Date: e.date, Name: e.name, 'County or city': e.county, Race: e.race, Charge: e.crime, Body: statusWord(e), Destination: e.school, 'What the sources say': e.body };
       }));
     } catch (err) { /* not in that viewer */ }
