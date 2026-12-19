@@ -46,13 +46,15 @@
   var UVA = M.places.uva.xy, RICHMOND = M.places.richmond.xy;
   var SCHOOL_AT = { uva: UVA, mcv: RICHMOND, ucm: RICHMOND };
   var schoolMarks = [
-    { xy: UVA, label: 'Charlottesville', anchor: 'end', dx: -7, dy: -7 },
-    { xy: RICHMOND, label: 'Richmond', anchor: 'start', dx: 8, dy: -8 }
+    { hub: 'uva', xy: UVA, label: 'Charlottesville', anchor: 'end', dx: -7, dy: -7 },
+    { hub: 'richmond', xy: RICHMOND, label: 'Richmond', anchor: 'start', dx: 8, dy: -8 }
   ];
   schoolMarks.forEach(function (s) {
     s.rect = sv('rect', { class: 'm-school' });
     s.text = sv('text', { class: 'm-label', 'text-anchor': s.anchor });
     s.text.textContent = s.label;
+    s.count = sv('tspan', { class: 'm-count' });   /* running number of bodies whose line ends here */
+    s.text.appendChild(s.count);
     gSchools.appendChild(s.rect); gSchools.appendChild(s.text);
   });
 
@@ -71,8 +73,13 @@
     it.cx = c[0]; it.cy = c[1];
     it.dot = sv('circle', { class: 'm-dot c-' + it.cat });
     gDots.appendChild(it.dot);
-    var to = it.cat === 'sent' ? SCHOOL_AT[it.e.dest] : null;
-    if (to) { it.to = to; it.line = sv('path', { class: 'm-line' }); gLines.appendChild(it.line); }
+    /* A line runs to a named school. When the record names only the Board, and the person died in the
+       electric chair in Richmond, the line runs to Richmond, where the Board took the body. */
+    var to = null;
+    if (it.cat === 'sent') {
+      to = SCHOOL_AT[it.e.dest] || (it.e.dest === 'board' && it.e.method === 'Electrocution' ? RICHMOND : null);
+    }
+    if (to) { it.to = to; it.hub = to === UVA ? 'uva' : 'richmond'; it.line = sv('path', { class: 'm-line' }); gLines.appendChild(it.line); }
   });
   var mapped = items.filter(function (it) { return !!it.dot; });
 
@@ -161,10 +168,10 @@
     if (p) { if (lit && lit !== p) { lit.classList.remove('is-lit'); } p.classList.add('is-lit'); lit = p; }
   }
   function render(animate) {
-    var c = { sent: 0, buried: 0, unknown: 0 }, recent = [];
+    var c = { sent: 0, buried: 0, unknown: 0 }, recent = [], hub = { uva: 0, richmond: 0 };
     items.forEach(function (it) {
       var vis = it.t <= cur;
-      if (vis) { c[it.cat]++; recent.push(it); }
+      if (vis) { c[it.cat]++; recent.push(it); if (it.hub) { hub[it.hub]++; } }
       if (vis !== it.shown) {
         it.shown = vis;
         if (it.dot) { it.dot.classList.toggle('is-hidden', !vis); }
@@ -173,6 +180,7 @@
       }
     });
     tally.sent.textContent = c.sent; tally.buried.textContent = c.buried; tally.unknown.textContent = c.unknown;
+    schoolMarks.forEach(function (s) { s.count.textContent = hub[s.hub] ? ' ' + hub[s.hub] : ''; });
     yearEl.textContent = Math.max(START, Math.min(Math.floor(cur), END - 1));
     if (document.activeElement !== range) { range.value = Math.min(Math.floor(cur), +range.max); }
     ledger.textContent = '';

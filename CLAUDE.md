@@ -1,0 +1,46 @@
+# Notes for an AI assistant working in this repository
+
+This is the website "From the Gallows to the Dissection Table" (static HTML, CSS and vanilla JavaScript, no
+build step in the browser). It is public. Its subject is the bodies of people executed by Virginia that were
+sent to medical schools for dissection. Write about them plainly and with respect.
+
+## The one rule
+
+The site's data files in `data/` are generated. Never edit them by hand. The source is a private Google
+Sheet, the **comprehensive master**:
+
+    COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board, 1880-1962 (drives the website)
+    https://docs.google.com/spreadsheets/d/17tydLsccEtl04-FhA-buhH-A4HuVio0JqCP-VO4HF5M
+
+## "Update the site from the master"
+
+1. Export the comprehensive master as .xlsx (Google Drive connector: download the file with the export type
+   `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`, saved to a file). Keep the workbook
+   outside the repository. Never commit it: it holds the full text of articles published after 1928.
+2. `python3 tools/build_data.py /path/to/workbook.xlsx`
+3. Read the report it prints (also saved as `data/build-report.txt`). Tell the user what changed in the
+   numbers and list everything under "To look at". Fix what can be fixed in the sheet, not in `data/`.
+   If the build made up an ID, write it into the sheet's ID column.
+4. If the report lists clippings that are in Drive but not in `clips/`, and the user wants them on the site,
+   copy the PNGs into `clips/` under the name the report gives, and build again.
+5. Check the page: `node --check js/app.js js/map.js`, then open `index.html` in a headless browser at a
+   phone width (390px) and a desktop width. There should be no console errors, no sideways scrolling, and
+   no "NaN" or "undefined" in the text.
+6. Reread the sentences around numbers that moved (they are `<span data-stat="...">` in `index.html`). The
+   numbers update themselves; the sentences do not.
+7. Commit `data/`, `clips/` and any page changes, and push to `main`. GitHub Pages serves the `main` branch at
+   https://kevinhegg.github.io/gallows-to-dissection/
+
+## Do not
+
+* Do not change Kevin Hegg's earlier sheets (his research sheet and the first MASTER). New information goes
+  in the comprehensive master only.
+* Do not delete or trash files in his Drive.
+* Do not put a person's fate on the site without a source in the sheet. "Unknown" is an honest value.
+* Do not publish the text of an article from 1929 or later. The build withholds it; keep it that way.
+* Do not remove the `noindex` and `no-referrer` tags from `index.html` unless Kevin asks.
+
+## Where things are
+
+`README.md` describes the tabs of the master, what the build accepts in new rows, the page's placeholders
+(`data-stat`, `data-cert`, `data-proof`, `data-articles`) and the open questions in the data.

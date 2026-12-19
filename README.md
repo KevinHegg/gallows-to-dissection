@@ -54,6 +54,10 @@ by hand.
 
 ## Updating the data
 
+The short version: add rows to the comprehensive master, run one command, read its report, push.
+`CLAUDE.md` in this repository has the same steps written for an AI assistant, so "update the site from the
+master" is enough of an instruction for one.
+
 1. Open the comprehensive master and download it as an Excel file (File > Download > Microsoft Excel).
 2. Run:
 
@@ -62,17 +66,49 @@ by hand.
    python3 tools/build_data.py "path/to/COMPREHENSIVE MASTER - ... .xlsx"
    ```
 
-   It prints how many executions, articles, clips, certificates and appeals it found, how many people cannot
-   be placed on the map, and a warning for any certificate or appeal that points to an execution ID that does
-   not exist or an image that is missing.
-3. Open `index.html` and check that the page still reads correctly. Every number marked `data-stat` in the
-   text is recalculated from the data, so counts and percentages update by themselves. The sentences around
-   them do not, so reread the chart titles and the "How AI was used" section if the pattern changes.
-4. Commit `data/` (and `clips/` or `img/certs/` if you added images).
+3. Read the report it prints. The same text is saved as `data/build-report.txt`. It has three parts:
+   * **The numbers on the site**, with the old value beside any that moved.
+   * **What changed since the last build**: each new person, each change in what happened to a body, each
+     change of destination, and how many articles are new and who found them.
+   * **To look at**: rows it skipped, values it did not understand, links that point nowhere, clippings named
+     in the sheet but missing from `clips/`, and new people it could not place on the map.
+4. Open `index.html` and check that the page still reads correctly. Every number marked `data-stat` in the
+   text is recalculated from the data, and so are the map, the charts, the names and the records. The
+   sentences around the numbers are not, so reread the chart titles and the "How AI was used" section if the
+   pattern changes. The timeline entries and the Marable section are written by hand.
+5. Commit `data/` (and `clips/` or `img/certs/` if you added images) and push.
+
+Do not commit the downloaded workbook: it contains the full text of articles published after 1928, which the
+build leaves out of the public files.
+
+### What the build accepts in new rows
 
 The script finds columns by their headings. Add columns at the right of a tab freely; do not rename the
-headings it reads. Do not commit the downloaded workbook: it contains the full text of articles published
-after 1928, which the build leaves out of the public files.
+headings it reads. It stops with a plain message if one of the few headings it cannot do without is gone.
+
+For a new row in **Executions**, only a name, an execution date and "Sent to Anatomical Board" are needed.
+
+| Column | What the build accepts |
+|---|---|
+| ID | Leave blank and the build makes one up and reports it. Paste it into the sheet so it stays the same. |
+| Name of Offender | `Last, First` or `First Last` |
+| Execution date | `1895-04-24`, `4/24/1895`, `April 24, 1895`, or a real date cell |
+| Year, Method | Worked out from the date when blank (hanging before October 13, 1908, the electric chair after) |
+| County / city, FIPS | The county name alone is enough when it is spelled as in other rows or on the map, such as `Henrico` or `Roanoke City` |
+| Race | `Black`, `White`, or blank. `black`, `B`, `Negro` and `colored` are read as Black. Anything else is kept and reported |
+| Sent to Anatomical Board | `Yes`, `No`, `Unknown`, `Maybe`, `Conflicting`. `Sent`, `Buried` and `No data` are understood. Anything else counts as Unknown and is reported |
+| Medical school / destination | `University of Virginia`, `Medical College of Virginia`, `University College of Medicine`, or blank for the Board with no school named. `UVA`, `MCV` and `UCM` are understood |
+| Original sheet status | Leave blank for a person who was not in Kevin's first sheet |
+
+For a new row in **Articles**, a newspaper and an issue date are needed.
+
+| Column | What the build accepts |
+|---|---|
+| Article ID | Leave blank and the build makes one up and reports it |
+| Execution ID | The person's ID. When blank or wrong, the build matches the row's "Name of Offender" and "Execution date" to the Executions tab. Leave all three blank for an article about the law or the Board in general |
+| Article type | One of the types already in the tab. A new type is kept, appears under "All", and is reported |
+| Found by | `Muse`, `Claude` or `Kevin Hegg (original sheet)`. The AI section counts from this |
+| Clip file | The file name of the clipping. It appears on the site once the PNG is in `clips/` |
 
 ### Adding clippings
 

@@ -122,6 +122,13 @@
   S.n_papers = Object.keys(papers).length;
   S.n_mapped = count(V, function (e) { return !!e.fips; });
   S.n_unmapped = S.n_exec - S.n_mapped;
+  /* the map's lines: to a named school, or to the Board in Richmond for people who died in the electric chair (same rule as map.js) */
+  var mapSent = V.filter(function (e) { return isY(e) && !!e.fips; });
+  S.map_uva = count(mapSent, function (e) { return e.dest === 'uva'; });
+  S.map_named_richmond = count(mapSent, function (e) { return e.dest === 'mcv' || e.dest === 'ucm'; });
+  S.map_board_richmond = count(mapSent, function (e) { return e.dest === 'board' && e.method === 'Electrocution'; });
+  S.map_richmond = S.map_named_richmond + S.map_board_richmond;
+  S.map_noline = mapSent.length - S.map_uva - S.map_richmond;
   var notEspy = count(ALL, function (e) { return /not in Espy/i.test(e.change); });
   var WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   S.n_not_espy = notEspy <= 10 ? WORDS[notEspy] : String(notEspy);

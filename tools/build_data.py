@@ -178,19 +178,174 @@ def write_csv(path, recs):
         w.writerows(recs)
 
 
+CUTOFF_YEAR = 1948          # same as CUTOFF_YEAR in js/app.js; used only for the build report
+CHAIR_FROM = '1908-10-13'   # first electrocution; before it every execution was a hanging
+
+# Headings the build cannot work without. Everything else is optional.
+REQUIRED = {
+    'Executions': ['ID', 'Name of Offender', 'Execution date', 'Sent to Anatomical Board'],
+    'Articles': ['Article ID', 'Newspaper', 'Issue date'],
+}
+ARTICLE_TYPES = [
+    'Report of the execution', 'Report before the execution', 'Editorial or comment on this case',
+    'Editorial / law and policy', 'Other body (not an execution)', 'Lynching victim (not a legal execution)',
+    'Unresolved (passage not captured by Muse)',
+]
+MONTHS = {m: i + 1 for i, m in enumerate(
+    ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
+
+SCHOOL_NAME = {'uva': 'University of Virginia', 'mcv': 'Medical College of Virginia',
+               'ucm': 'University College of Medicine (Richmond)'}
+
+NOTES = []   # things a person should look at, printed at the end and saved in data/build-report.txt
+
+
+def note(kind, msg):
+    NOTES.append((kind, msg))
+
+
+def norm_date(v):
+    """A date cell as YYYY-MM-DD text. Accepts a real date, ISO text, 4/24/1895 or April 24, 1895.
+    A year, or a year and month, is kept as far as it goes. Anything else comes back unchanged."""
+    if isinstance(v, (datetime.date, datetime.datetime)):
+        return v.strftime('%Y-%m-%d')
+    t = str(v if v is not None else '').strip().lstrip("'")
+    if not t:
+        return ''
+    m = re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T].*)?', t)
+    if m:
+        return '%s-%02d-%02d' % (m.group(1), int(m.group(2)), int(m.group(3)))
+    m = re.fullmatch(r'(\d{1,2})/(\d{1,2})/(\d{4})', t)
+    if m:
+        return '%s-%02d-%02d' % (m.group(3), int(m.group(1)), int(m.group(2)))
+    m = re.fullmatch(r'([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})', t)
+    if m and m.group(1).lower() in MONTHS:
+        return '%s-%02d-%02d' % (m.group(3), MONTHS[m.group(1).lower()], int(m.group(2)))
+    if re.fullmatch(r'\d{4}(-\d{2})?', t):
+        return t
+    if re.fullmatch(r'\d{4}\.0', t):
+        return t[:4]
+    return t
+
+
+def norm_status(v, who):
+    t = str(v if v is not None else '').strip().lower()
+    if t in ('yes', 'y', 'sent', 'true', '1'):
+        return 'Yes'
+    if t in ('no', 'n', 'not sent', 'buried', 'false', '0'):
+        return 'No'
+    if t in ('', 'unknown', 'no data', '?', 'none', 'not found'):
+        return 'Unknown'
+    if t in ('maybe', 'uncertain', 'possibly', 'probably'):
+        return 'Maybe'
+    if t.startswith('conflict'):
+        return 'Conflicting'
+    note('value not understood', '%s: "Sent to Anatomical Board" is "%s"; counted as Unknown. Use Yes, No, Unknown, Maybe or Conflicting.' % (who, v))
+    return 'Unknown'
+
+
+def norm_race(v, who):
+    raw = str(v if v is not None else '').strip()
+    t = raw.lower()
+    if t in ('black', 'b', 'negro', 'colored', 'coloured', 'african american', 'african-american'):
+        return 'Black'
+    if t in ('white', 'w', 'caucasian'):
+        return 'White'
+    if t in ('', '?', 'unknown', 'not recorded', 'no data'):
+        return 'unknown' if t else ''
+    note('value to check', '%s: race is "%s"; kept as written. The charts compare Black and White and set other values apart.' % (who, raw))
+    return raw
+
+
+def norm_sex(v):
+    t = str(v if v is not None else '').strip().lower()
+    return 'Female' if t in ('f', 'female', 'woman') else 'Male' if t in ('m', 'male', 'man') else str(v or '').strip()
+
+
 def school_key(school):
     s = school.lower()
-    if s.startswith('university of virginia'):
+    if s.startswith('university of virginia') or re.match(r'(uva|u\.? ?va\.?|univ\.? of v)', s):
         return 'uva'
-    if s.startswith('medical college of virginia'):
+    if s.startswith('medical college of virginia') or re.match(r'mcv\b', s):
         return 'mcv'
-    if s.startswith('university college of medicine'):
+    if s.startswith('university college of medicine') or re.match(r'ucm\b', s):
         return 'ucm'
     if 'medical college' in s:
         return 'college'
     if 'anatomical board' in s:
         return 'board'
     return ''
+
+
+def read_previous(path):
+    """The data the site had before this build, for the report. None on a first build."""
+    try:
+        with open(path) as f:
+            t = f.read()
+        return json.loads(t[t.index('{'):t.rindex('}') + 1])
+    except (OSError, ValueError):
+        return None
+
+
+def headline(execs):
+    v = [e for e in execs if e['year'] <= CUTOFF_YEAR]
+    return [('executed through %d' % CUTOFF_YEAR, len(v)),
+            ('sent to the Board', sum(e['status'] == 'Yes' for e in v)),
+            ('buried by family or county', sum(e['status'] == 'No' for e in v)),
+            ('unknown', sum(e['status'] not in ('Yes', 'No') for e in v)),
+            ('all records, every year', len(execs))]
+
+
+def build_report(old, executions, articles):
+    """What this build changed on the site, and what a person should look at."""
+    out = ['Build of %s' % datetime.date.today().isoformat(), '']
+    was = {e['id']: e for e in (old or {}).get('executions', [])}
+    was_art = {a['id']: a for a in (old or {}).get('articles', [])}
+    now = {e['id']: e for e in executions}
+    out.append('THE NUMBERS ON THE SITE')
+    before = dict(headline(list(was.values()))) if old else {}
+    for label, n in headline(executions):
+        b = before.get(label)
+        out.append('  %-32s %4d%s' % (label, n, '' if b is None or b == n else '   (was %d)' % b))
+    na, nb = len(articles), len(was_art)
+    out.append('  %-32s %4d%s' % ('newspaper articles', na, '' if not old or na == nb else '   (was %d)' % nb))
+    if old:
+        added = [e for e in executions if e['id'] not in was]
+        gone = [e for e in was.values() if e['id'] not in now]
+        moved = [(was[e['id']], e) for e in executions if e['id'] in was and was[e['id']]['status'] != e['status']]
+        school = [(was[e['id']], e) for e in executions if e['id'] in was and was[e['id']]['status'] == e['status']
+                  and was[e['id']].get('school') != e['school']]
+        new_art = [a for a in articles if a['id'] not in was_art]
+        out += ['', 'WHAT CHANGED SINCE THE LAST BUILD']
+        if not (added or gone or moved or school or new_art or len(was_art) != len(articles)):
+            out.append('  Nothing that changes a number.')
+        for e in added:
+            out.append('  new person: %s, %s, %s: %s' % (e['name'], e['date'], e['county'] or 'county not given', e['status']))
+        for e in gone:
+            out.append('  removed: %s, %s (%s)' % (e['name'], e['date'], e['id']))
+        for a, b in moved:
+            out.append('  body status changed: %s, %s: %s -> %s' % (b['name'], b['date'], a['status'], b['status']))
+        for a, b in school:
+            out.append('  destination changed: %s, %s: "%s" -> "%s"' % (b['name'], b['date'], a.get('school', ''), b['school']))
+        if new_art:
+            by = {}
+            for a in new_art:
+                by[a['by'] or 'no finder given'] = by.get(a['by'] or 'no finder given', 0) + 1
+            out.append('  new articles: %d (%s)' % (len(new_art), '; '.join('%s: %d' % kv for kv in sorted(by.items()))))
+        lost_art = [i for i in was_art if i not in {a['id'] for a in articles}]
+        if lost_art:
+            out.append('  articles removed: %s' % ', '.join(lost_art[:20]))
+    out += ['', 'TO LOOK AT']
+    if not NOTES:
+        out.append('  Nothing.')
+    kinds = []
+    for k, _ in NOTES:
+        if k not in kinds:
+            kinds.append(k)
+    for k in kinds:
+        out.append('  %s:' % k)
+        out += ['    - ' + m for kk, m in NOTES if kk == k]
+    return '\n'.join(out) + '\n'
 
 
 def main(path):
@@ -200,31 +355,86 @@ def main(path):
     clips_dir = os.path.join(ROOT, 'clips')
     have_clips = set(os.listdir(clips_dir)) if os.path.isdir(clips_dir) else set()
 
-    executions = []
+    for tab, heads in REQUIRED.items():
+        have = set((ex_rows if tab == 'Executions' else ar_rows)[0].keys())
+        missing = [h for h in heads if h not in have]
+        if missing:
+            sys.exit('The "%s" tab has no column headed %s. The build finds columns by their headings, '
+                     'so put the heading back and run again.' % (tab, ' or '.join('"%s"' % h for h in missing)))
+
+    # county text -> FIPS, learned from rows that have both, then from the map's own names
+    learned = {}
     for r in ex_rows:
-        eid = r['ID']
+        f, c = str(r.get('FIPS') or ''), str(r.get('County / city') or '').strip()
+        if c and re.fullmatch(r'51\d{3}', f):
+            learned.setdefault(c.lower(), f)
+    try:
+        with open(os.path.join(ROOT, 'data', 'va-map.js')) as f:
+            for fp, nm in re.findall(r'"fips":"(51\d{3})","name":"([^"]+)"', f.read()):
+                city = int(fp[2:]) >= 500
+                learned.setdefault((nm + ' city').lower() if city else nm.lower(), fp)
+                learned.setdefault((nm + ' county').lower() if not city else (nm + ' city').lower(), fp)
+    except OSError:
+        pass
+
+    executions = []
+    seen_ids = set()
+    for n, r in enumerate(ex_rows, start=2):
+        raw_name = str(r.get('Name of Offender') or '').strip()
+        date = norm_date(r.get('Execution date'))
+        if not raw_name and not date:
+            note('row skipped', 'Executions row %d has no name and no date.' % n)
+            continue
+        who = 'Executions row %d (%s)' % (n, display_name(raw_name) or 'no name')
+        if not re.fullmatch(r'\d{4}(-\d{2}){0,2}', date):
+            note('row skipped', '%s: the execution date "%s" is not a date. Use 1895-04-24.' % (who, date))
+            continue
         fips = str(r.get('FIPS') or '')
-        county = str(r.get('County / city') or '')
+        fips = fips[:-2] if fips.endswith('.0') else fips
+        county = str(r.get('County / city') or '').strip()
         map_fips = PLACE_FIPS.get(county, fips if re.fullmatch(r'51\d{3}', fips) else '')
+        if not map_fips and county and county != '#N/A':
+            map_fips = learned.get(county.lower(), '')
+        eid = str(r.get('ID') or '').strip()
+        if not eid:
+            k = 1
+            while True:
+                eid = 'anat-%s-%s-%02d' % (date.replace('-', ''), map_fips or 'unknown', k)
+                if eid not in seen_ids:
+                    break
+                k += 1
+            note('ID made up', '%s has no ID. The build used %s. Paste it into the ID column so links to this person hold.' % (who, eid))
+        if eid in seen_ids:
+            note('row skipped', '%s repeats the ID %s, which an earlier row already has.' % (who, eid))
+            continue
+        seen_ids.add(eid)
+        status = norm_status(r.get('Sent to Anatomical Board'), who)
+        school = str(r.get('Medical school / destination') or '').strip()
+        if status == 'Yes' and not school:
+            school = 'State Anatomical Board (school not named)'
+        method = str(r.get('Method') or '').strip()
+        if not method:
+            method = 'Electrocution' if date >= CHAIR_FROM else 'Hanging'
+        year = r.get('Year')
         rec = {
             'id': eid,
-            'name': display_name(r['Name of Offender']),
-            'sort': str(r['Name of Offender']),
-            'date': str(r['Execution date']),
-            'year': int(r['Year']),
+            'name': display_name(raw_name),
+            'sort': raw_name,
+            'date': date,
+            'year': int(date[:4]) if not str(year or '').replace('.0', '').isdigit() else int(float(year)),
             'county': '' if county == '#N/A' else county,
             'fips': map_fips,
-            'race': str(r.get('Race') or ''),
-            'sex': str(r.get('Sex') or ''),
+            'race': norm_race(r.get('Race'), who),
+            'sex': norm_sex(r.get('Sex')),
             'age': r.get('Age') or '',
             'crime': str(r.get('Crime') or ''),
             # The sheet's "Rape related" flag is incomplete, so the charge text decides as well.
             'rape': 1 if (str(r.get('Rape related') or '') in ('1', '1.0')
                           or re.search(r'rape', str(r.get('Crime') or ''), re.I)) else 0,
-            'method': str(r.get('Method') or ''),
-            'status': str(r.get('Sent to Anatomical Board') or 'Unknown'),
+            'method': method,
+            'status': status,
             'outcome': str(r.get('Outcome') or ''),
-            'school': str(r.get('Medical school / destination') or ''),
+            'school': school,
             'body': str(r.get('What happened to the body') or ''),
             'family': str(r.get('Family claim / opposition') or ''),
             'board': str(r.get('Anatomical Board involvement') or ''),
@@ -234,30 +444,76 @@ def main(path):
             'orig': str(r.get('Notes (original sheet)') or ''),
             'change': str(r.get('Change vs. original') or ''),
             # what Kevin's sheet said before the AI-assisted pass: Yes, No, No data, Maybe, or (not in original sheet)
-            'was': str(r.get('Original sheet status') or ''),
+            'was': str(r.get('Original sheet status') or '') or '(not in original sheet)',
         }
         rec.update(OVERRIDES.get(eid, {}))
         rec['dest'] = school_key(rec['school']) if rec['status'] == 'Yes' else ''
+        if rec['dest'] in SCHOOL_NAME and len(rec['school']) <= 8:   # an abbreviation such as MCV or UVA
+            rec['school'] = SCHOOL_NAME[rec['dest']]
+        if rec['status'] == 'Yes' and not rec['dest']:
+            note('value to check', '%s: the destination "%s" is not one the map knows (University of Virginia, Medical College '
+                 'of Virginia, University College of Medicine, a medical college, the Anatomical Board).' % (who, rec['school']))
         executions.append(rec)
     ids = {e['id'] for e in executions}
 
+    by_name_date = {}
+    for e in executions:
+        by_name_date.setdefault((e['sort'].lower(), e['date']), []).append(e['id'])
+    type_key = {t.lower(): t for t in ARTICLE_TYPES}
     articles = []
-    for r in ar_rows:
-        date = str(r.get('Issue date') or '')
+    seen_aids = set()
+    next_aid = 1 + max([int(m.group(1)) for m in (re.fullmatch(r'A(\d+)', str(r.get('Article ID') or '')) for r in ar_rows) if m] or [0])
+    missing_clips, no_finder = [], 0
+    for n, r in enumerate(ar_rows, start=2):
+        paper = str(r.get('Newspaper') or '').strip()
+        date = norm_date(r.get('Issue date'))
+        if not paper and not date:
+            note('row skipped', 'Articles row %d has no newspaper and no date.' % n)
+            continue
+        aid = str(r.get('Article ID') or '').strip()
+        if not aid:
+            aid = 'A%04d' % next_aid
+            next_aid += 1
+            note('ID made up', 'Articles row %d (%s, %s) has no Article ID. The build used %s. Paste it into the sheet.' % (n, paper, date, aid))
+        if aid in seen_aids:
+            note('row skipped', 'Articles row %d repeats the Article ID %s.' % (n, aid))
+            continue
+        seen_aids.add(aid)
+        who = 'Article %s (%s, %s)' % (aid, paper, date)
         public = date[:4] < PUBLIC_DOMAIN_BEFORE if date[:4].isdigit() else False
         clipname = str(r.get('Clip file') or '')
         clip = slug(clipname) if clipname else ''
+        if clip and public and clip not in have_clips:
+            missing_clips.append('%s: %s' % (aid, clip))
         clip = ('clips/' + clip) if (clip in have_clips and public) else ''
         text = str(r.get('Transcription') or '')
         other = str(r.get('Other copies') or '')
         other = re.sub(r'\s*\(clip: https://drive\.google\.com[^)]*\)', '', other)
         url = str(r.get('Page URL') or '')
-        eid = str(r.get('Execution ID') or '')
+        eid = str(r.get('Execution ID') or '').strip()
+        if eid not in ids:
+            # no ID, or one the Executions tab does not have: try the name and execution date the row carries
+            match = by_name_date.get((str(r.get('Name of Offender') or '').strip().lower(), norm_date(r.get('Execution date'))), [])
+            if len(match) == 1:
+                eid = match[0]
+            elif eid:
+                note('link broken', '%s points to the execution ID "%s", which is not in the Executions tab. Shown as a general article.' % (who, eid))
+                eid = ''
+            elif str(r.get('Name of Offender') or '').strip():
+                note('link broken', '%s names "%s" but no row in the Executions tab matches that name and execution date. '
+                     'Shown as a general article.' % (who, r.get('Name of Offender')))
+        atype = str(r.get('Article type') or '').strip()
+        if atype.lower() in type_key:
+            atype = type_key[atype.lower()]
+        elif atype:
+            note('value to check', '%s: the article type "%s" is new. It appears under "All" in the press section but under none of the filters.' % (who, atype))
+        if not str(r.get('Found by') or '').strip():
+            no_finder += 1
         articles.append({
-            'id': r['Article ID'],
-            'type': str(r.get('Article type') or ''),
-            'eid': eid if eid in ids else '',
-            'paper': str(r.get('Newspaper') or ''),
+            'id': aid,
+            'type': atype,
+            'eid': eid,
+            'paper': paper,
             'date': date,
             'page': r.get('Page') or '',
             'archive': str(r.get('Archive') or ''),
@@ -271,6 +527,11 @@ def main(path):
             'notes': str(r.get('Notes') or ''),
             'by': str(r.get('Found by') or ''),
         })
+    if missing_clips:
+        note('clipping not in the repository', '%d articles name a clip file that is not in clips/, so they show the transcription only: %s%s'
+             % (len(missing_clips), '; '.join(missing_clips[:8]), ' ...' if len(missing_clips) > 8 else ''))
+    if no_finder:
+        note('value to check', '%d articles have nothing under "Found by", so the AI section cannot credit them.' % no_finder)
 
     counts = {}
     for a in articles:
@@ -280,6 +541,7 @@ def main(path):
         e['n'] = counts.get(e['id'], 0)
 
     data = os.path.join(ROOT, 'data')
+    old = read_previous(os.path.join(data, 'site-data.js'))
     with open(os.path.join(data, 'site-data.js'), 'w') as f:
         f.write('/* Generated by tools/build_data.py. Do not edit by hand. */\n')
         f.write('window.GTD_DATA = {\n"built": ' + json.dumps(datetime.date.today().isoformat()) + ',\n"executions": [\n')
@@ -312,8 +574,18 @@ def main(path):
     used = {a['clip'][6:] for a in articles if a['clip']}
     print('executions', len(executions), '| articles', len(articles), '| clips attached', len(used),
           '| unused clip files', len(have_clips - used))
-    nofips = [e['name'] for e in executions if not e['fips']]
+    nofips = [e for e in executions if not e['fips']]
     print('not on the map (no county):', len(nofips))
+    new_ids = {e['id'] for e in executions} - {e['id'] for e in (old or {}).get('executions', [])}
+    for e in nofips:
+        if old is not None and e['id'] in new_ids:
+            note('not on the map', '%s (%s): the county "%s" could not be placed. Add the FIPS code, or spell the county as other rows do.'
+                 % (e['name'], e['date'], e['county']))
+    report = build_report(old, executions, articles)
+    with open(os.path.join(data, 'build-report.txt'), 'w') as f:
+        f.write(report)
+    print()
+    print(report)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,16 @@
+Build of 2026-12-19
+
+THE NUMBERS ON THE SITE
+  executed through 1948             365
+  sent to the Board                 155
+  buried by family or county        139
+  unknown                            71
+  all records, every year           394
+  newspaper articles                274
+
+WHAT CHANGED SINCE THE LAST BUILD
+  Nothing that changes a number.
+
+TO LOOK AT
+  clipping not in the repository:
+    - 97 articles name a clip file that is not in clips/, so they show the transcription only: A0038: 1895-05-08-hopkins-vc-state-p2.png; A0039: 1895-05-14-hopkins-vc-state-p2.png; A0041: 1895-05-04-editorial-vc-tpl-p2.png; A0047: 1895-12-14-legislature-vc-t-p5.png; A0048: 1895-12-21-parkerbill-vc-state-p2.png; A0055: 1896-10-28-unresolved-vc-tnl-p1.png; A0058: 1896-10-27-williams-vc-tpl-p1.png; A0060: 1896-10-28-williams-vc-nv-p2.png ...

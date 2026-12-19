@@ -123,7 +123,7 @@ figure.narrow img{max-width:min(100%,20rem)}
 .m-county{fill:var(--slate-2);stroke:#3b484e;stroke-width:.6;vector-effect:non-scaling-stroke}
 .m-county.is-lit{fill:var(--slate-3)}
 .m-outline{fill:none;stroke:#62717a;stroke-width:1;vector-effect:non-scaling-stroke}
-.m-line{fill:none;stroke:var(--red-dark);stroke-width:1.1;vector-effect:non-scaling-stroke;opacity:.2}
+.m-line{fill:none;stroke:var(--red-dark);stroke-width:1.1;vector-effect:non-scaling-stroke;opacity:.42;transition:opacity .9s ease}
 .m-line.is-live{opacity:.95;stroke-width:1.6}
 .m-dot{stroke:var(--slate);stroke-width:1;vector-effect:non-scaling-stroke}
 .m-dot.c-sent{fill:var(--red-dark)}
@@ -137,6 +137,7 @@ figure.narrow img{max-width:min(100%,20rem)}
 .m-ring.c-unknown{stroke:var(--gray-dark)}
 @keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(5)}}
 .m-school{fill:var(--on-slate);stroke:var(--slate);stroke-width:1;vector-effect:non-scaling-stroke}
+.m-count{fill:var(--red-dark);font-weight:600}
 .m-label{fill:var(--on-slate);font-family:var(--mono);letter-spacing:.04em;paint-order:stroke;stroke:var(--slate);stroke-width:3px;stroke-linejoin:round}
 .map-tip{position:absolute;z-index:5;max-width:16rem;background:#0e1315;color:var(--on-slate);border:1px solid var(--slate-rule);padding:.6rem .7rem;font-size:.82rem;line-height:1.35;box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none}
 .map-tip.is-pinned{pointer-events:auto}
