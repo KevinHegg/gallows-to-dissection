@@ -1,0 +1,105 @@
+# From the Gallows to the Dissection Table
+
+A documentary site about Virginia's State Anatomical Board, which from 1884 to 1948 claimed the bodies
+of people the state executed and sent them to medical schools for dissection.
+
+Research by Kevin Hegg. The site and much of the newspaper research were produced with AI assistance and
+are still being checked.
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole page: story, timeline and the Marable case study are written here as plain HTML. |
+| `css/site.css` | All styling. |
+| `js/app.js` | Figures in the text, charts, the names, the records explorer, the press list. |
+| `js/map.js` | The animated map. |
+| `data/site-data.js` | Every execution and article, generated from the master workbook. Do not edit by hand. |
+| `data/executions.csv`, `data/articles.csv` | The same data for download. |
+| `data/va-map.js` | Virginia counties and cities, already projected to SVG paths. |
+| `clips/` | Newspaper clippings (PNG), shown inside a record when the article was published before 1929. |
+| `img/` | Photographs and newspaper engravings used in the story. |
+| `fonts/` | Libre Caslon Display, Source Serif 4, IBM Plex Mono (SIL Open Font License). |
+| `tools/build_data.py` | Rebuilds the data files from the master workbook. |
+
+There is no build step and nothing is loaded from other sites. To look at it locally, open `index.html`
+in a browser, or run `python3 -m http.server` in this folder and go to http://localhost:8000.
+
+## Updating the data
+
+1. Open the master Google Sheet ("MASTER - Virginia executions and the State Anatomical Board 1880-1962")
+   and download it as an Excel file (File > Download > Microsoft Excel).
+2. Run:
+
+   ```
+   pip install openpyxl
+   python3 tools/build_data.py "path/to/MASTER - ... .xlsx"
+   ```
+
+   It prints how many executions, articles and clips it found and how many people cannot be placed on the map.
+3. Open `index.html` and check that the page still reads correctly. Every number marked `data-stat` in the
+   text is recalculated from the data, so counts and percentages update by themselves. The sentences around
+   them do not, so reread the "By the numbers" section and the chart titles if the pattern changes.
+4. Commit `data/` (and `clips/` if you added clippings).
+
+The script expects the tabs `Executions` and `Articles` with the column names the master sheet has now.
+
+### Adding clippings
+
+Put the PNG in `clips/`. The file name is the `Clip file` value from the Articles tab, lower-cased, with
+every run of spaces or punctuation turned into a hyphen: `1895-05-04 Hopkins sn84025841 p1.png` becomes
+`1895-05-04-hopkins-sn84025841-p1.png`. Then run the build script again.
+
+### What the build leaves out on purpose
+
+* The text of articles published in 1929 or later, which may still be in copyright. The citation, the link and
+  the research note stay.
+* Links to private Google Drive files.
+
+### Small fixes made in the build, not in the sheet
+
+`tools/build_data.py` has two short tables at the top:
+
+* `PLACE_FIPS` places rows whose FIPS code is missing or obsolete (for example "Bedford City", or the four
+  "Montgomery" rows carrying 51123 instead of 51121).
+* `OVERRIDES` corrects the medical school for three cases where the workbook's derived column disagrees with
+  the newspapers (Morris Hopkins, Joe Higginbotham, Solomon Marable).
+
+Fixing these in the master sheet would be better; the tables can then be emptied.
+
+## Editing the story
+
+The timeline is the `<ol class="tl">` in `index.html`. Each entry is one `<li class="tl-item" data-kind="...">`
+with `data-kind` set to `law`, `case`, `press`, `record` or `context`. A button with
+`data-record="<execution ID>"` opens that person's record; if the ID no longer exists the button hides itself.
+
+## Open questions in the data
+
+* 74 people have no documented outcome. Most date from 1908 to 1912, when the law forbade newspapers to
+  describe executions and death certificates had not begun.
+* Four executions found in newspapers are not in the Espy file and need their dates and details checked:
+  William Downing and Charles Williams (Norfolk, 1896 or 1897), John Kennedy (1904) and Arizona Wilson (1910).
+* Sources conflict for Burrell Johnson (1902) and Willie Leake (1937).
+* All seven Martinsville defendants are dated February 2, 1951; three of them were executed on February 5.
+* The "Rape related" column flags 62 rows, but 101 rows carry a rape or attempted-rape charge. The site uses
+  the charge text.
+* Aurelius Christian's "Change vs. original" value says "Confirmed by new source" although his outcome is
+  still Unknown.
+* Morris Hopkins's original note says "the Morris family"; it should read "the Hopkins family".
+* 15 rows have no county and so do not appear on the map.
+* Twelve passages found in Virginia Chronicle were not captured legibly and are not shown.
+
+## Publishing with GitHub Pages
+
+In the repository on GitHub: Settings > Pages > Build and deployment > Deploy from a branch > `main`, folder
+`/ (root)`. The page carries `noindex` so search engines are asked not to list it; remove that line from the
+`<head>` of `index.html` when the research is ready to be found.
+
+## Credits
+
+Photographs: University of Virginia Visual History Collection, Historical Collections & Services, Claude
+Moore Health Sciences Library, Charlottesville, Va. The dead were removed from the photographs by Kevin Hegg,
+following Ken Gonzales-Day's *Erased Lynchings*.
+
+Newspapers: Chronicling America (Library of Congress), Virginia Chronicle (Library of Virginia),
+Newspapers.com. Executions: the Espy file. Map boundaries: U.S. Census Bureau via us-atlas.
