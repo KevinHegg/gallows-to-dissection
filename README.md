@@ -108,6 +108,8 @@ For a new row in **Articles**, a newspaper and an issue date are needed.
 | Execution ID | The person's ID. When blank or wrong, the build matches the row's "Name of Offender" and "Execution date" to the Executions tab. Leave all three blank for an article about the law or the Board in general |
 | Article type | One of the types already in the tab. A new type is kept, appears under "All", and is reported |
 | Found by | `Muse`, `Claude` or `Kevin Hegg (original sheet)`. The AI section counts from this |
+| Genre | `Reporting` (an account of something that happened) or `Editorial` (the paper's opinion, or a reader's letter). Blank is read as Reporting for execution reports and reported for anything else |
+| Timeline headline | Optional. The title of an editorial's entry on the timeline. Blank uses the headline in "Topic / headline". `no` keeps the editorial off the timeline |
 | Clip file | The file name of the clipping. It appears on the site once the PNG is in `clips/` |
 
 ### Adding clippings
@@ -221,6 +223,32 @@ Not done:
 * Federal decisions were matched by case name and date only; the orders were not read.
 * Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia case.
 * The free CourtListener account allows 125 requests a day and 50 an hour; about 90 were used.
+
+## Reporting and editorials
+
+Every article has a **Genre**: `Reporting` or `Editorial`. It is separate from "Article type", which says what
+the article is about (an execution, the law, another body, a lynching victim).
+
+* On the timeline, every editorial and letter gets an entry of its own, made from the data and placed by
+  date. The "Editorials" filter shows them. An entry written by hand in `index.html` can stand in for one:
+  give its `<li>` the attribute `data-article="A0124"` and the automatic entry is skipped.
+* In the press section the first filter is editorials and letters; the other three are reports.
+* Reports of executions are not listed in either place. They appear with each person's record and under the
+  cases on the timeline.
+
+The first 274 articles were sorted by Claude on December 19, 2026: 13 editorials or letters, 249 reports, and
+12 whose passage was never captured and so have no genre. One editorial (A0099) is about West Virginia's
+board and is kept off the timeline.
+
+## Two charts that read the page as well as the data
+
+* **The flow diagram** (`#chart-flow`) follows everyone executed through race, charge, what happened to the
+  body and where it went. It needs nothing but the data.
+* **School years and photographs** (`#chart-session`) lists the men whose record names the University of
+  Virginia, by school year, beside the years with a surviving dissecting-club photograph. The photographs are
+  listed in the chart's own `data-photos` attribute in `index.html`: `y` is the year the school year began,
+  `label` and `club` are shown, `img` and `href` are optional, and `"loose": true` marks a picture dated only
+  by a calendar year. To add a photograph, add a line there.
 
 ## Remains after dissection
 

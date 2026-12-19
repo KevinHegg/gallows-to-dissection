@@ -463,7 +463,7 @@ def main(path):
     articles = []
     seen_aids = set()
     next_aid = 1 + max([int(m.group(1)) for m in (re.fullmatch(r'A(\d+)', str(r.get('Article ID') or '')) for r in ar_rows) if m] or [0])
-    missing_clips, no_finder = [], 0
+    missing_clips, no_finder, no_genre = [], 0, []
     for n, r in enumerate(ar_rows, start=2):
         paper = str(r.get('Newspaper') or '').strip()
         date = norm_date(r.get('Issue date'))
@@ -509,6 +509,20 @@ def main(path):
             note('value to check', '%s: the article type "%s" is new. It appears under "All" in the press section but under none of the filters.' % (who, atype))
         if not str(r.get('Found by') or '').strip():
             no_finder += 1
+        # Genre: Reporting (an account of something that happened) or Editorial (the paper's opinion, or a letter)
+        g = str(r.get('Genre') or '').strip().lower()
+        if g.startswith(('edit', 'opinion', 'letter', 'comment')):
+            genre = 'Editorial'
+        elif g.startswith(('report', 'news', 'feature')):
+            genre = 'Reporting'
+        elif not g and atype.startswith('Report'):
+            genre = 'Reporting'
+        else:
+            genre = ''
+            if g:
+                note('value not understood', '%s: Genre is "%s". Use Reporting or Editorial.' % (who, r.get('Genre')))
+            elif not atype.startswith('Unresolved'):
+                no_genre.append(aid)
         articles.append({
             'id': aid,
             'type': atype,
@@ -526,7 +540,13 @@ def main(path):
             'topic': str(r.get('Topic / headline') or ''),
             'notes': str(r.get('Notes') or ''),
             'by': str(r.get('Found by') or ''),
+            'genre': genre,
+            # title for an editorial's entry on the timeline; "no" keeps it off the timeline
+            'head': str(r.get('Timeline headline') or '').strip(),
         })
+    if no_genre:
+        note('value to check', '%d articles have no Genre (Reporting or Editorial), so they appear under neither: %s%s'
+             % (len(no_genre), ', '.join(no_genre[:12]), ' ...' if len(no_genre) > 12 else ''))
     if missing_clips:
         note('clipping not in the repository', '%d articles name a clip file that is not in clips/, so they show the transcription only: %s%s'
              % (len(missing_clips), '; '.join(missing_clips[:8]), ' ...' if len(missing_clips) > 8 else ''))

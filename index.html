@@ -47,7 +47,7 @@
       </details>
       <p class="byline">Research by Kevin Hegg. A work in progress, last built <span data-stat="built">December 2026</span>.</p>
     </div>
-    <figure class="hero-photo">
+    <figure class="hero-photo" id="photo-1899">
       <img src="img/cadaver-society-1899-1900.jpg" width="1600" height="1259" alt="White medical students in aprons pose outdoors around a dissecting table beside a coffin lid chalked with their names. A Black man sits on the ground in front of them holding a saw. The body on the table, a skeleton and body parts have been blanked out of the photograph, leaving white silhouettes.">
       <figcaption>Students of the &ldquo;Sixth Club&rdquo; pose at their dissecting table, University of Virginia, 1899&ndash;1900. The dead have been removed from this photograph; <a href="#erasure">here is why</a>. <cite>Cadaver Society, 1899&ndash;1900, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption>
     </figure>
@@ -263,12 +263,13 @@
   <p class="eyebrow">Timeline</p>
   <h2>The laws, the cases, the silence</h2>
   <p>Laws are marked in red. Open an entry to read it. Each case carries its newspaper evidence: the clipping in one tab, the transcription in the other.</p>
+  <p>The newspapers did two different things. They reported what happened: a hanging, a body claimed, a bill introduced. And they argued, in editorials and readers&rsquo; letters, about whether the law was right. The reports are filed with the cases they describe. The <span data-stat="n_editorial_tl">12</span> editorials and letters found so far have entries of their own.</p>
 
   <div class="tl-filter" role="group" aria-label="Show">
     <button type="button" class="chip is-on" data-tl="all">Everything</button>
     <button type="button" class="chip" data-tl="law">Laws</button>
     <button type="button" class="chip" data-tl="case">Cases</button>
-    <button type="button" class="chip" data-tl="press">Press</button>
+    <button type="button" class="chip" data-tl="editorial">Editorials</button>
     <button type="button" class="chip" data-tl="record">The record</button>
     <button type="button" class="chip chip-tool" data-fold-all="#tl">Open all</button>
   </div>
@@ -400,9 +401,9 @@
       </details>
     </li>
 
-    <li class="tl-item" data-kind="press">
+    <li class="tl-item" data-kind="editorial" data-article="A0124">
       <details>
-        <summary><time>October 10, 1903</time><span class="tag">Press</span><h3>&ldquo;No rest even beyond the grave&rdquo;</h3></summary>
+        <summary><time>October 10, 1903</time><span class="tag">Editorial</span><h3>&ldquo;No rest even beyond the grave&rdquo;</h3></summary>
         <div class="tl-body">
           <p>Doc Bacon is hanged in Mecklenburg County for attempted rape and his body is expressed to Charlottesville. The Planet follows the coffin: it &ldquo;journeys not to the grave-yard. It starts for the express office.&rdquo;</p>
           <blockquote>&ldquo;This is cruel; it is barbarous.&rdquo;<cite>Richmond Planet, October 10, 1903</cite></blockquote>
@@ -471,9 +472,9 @@
       </details>
     </li>
 
-    <li class="tl-item" data-kind="press">
+    <li class="tl-item" data-kind="case">
       <details>
-        <summary><time>July 1911</time><span class="tag">Press</span><h3>Ola Thaxton&rsquo;s brother finds her in a tank</h3></summary>
+        <summary><time>July 1911</time><span class="tag">Case</span><h3>Ola Thaxton&rsquo;s brother finds her in a tank</h3></summary>
         <div class="tl-body">
           <p>The Board&rsquo;s reach went far beyond the gallows. Ola Thaxton, 23, dies on March 30, 1911, and a Richmond undertaker turns her body over to the Board. Months later her brother finds her in a preserving tank at the Medical College, where she was &ldquo;being kept for anatomical work next year.&rdquo; The News Leader&rsquo;s headline: &ldquo;Sad Life Ends in Pickle Vat.&rdquo; The Board issues a permit for the body&rsquo;s removal.</p>
         </div>
@@ -647,6 +648,15 @@
   <p>Of <span data-stat="n_exec">365</span> people executed through <span data-stat="cutoff">1948</span>, the fate of the body is known for <span data-stat="n_known">294</span>. <span data-stat="n_sent">155</span> were sent to the Board or straight to a medical school. <span data-stat="n_buried">139</span> were buried by family, friends or the county. For <span data-stat="n_unknown">71</span> no record has been found or the sources conflict. They are drawn as open gray marks and left out of the percentages.</p>
 
   <div class="charts">
+    <figure class="chart-card chart-wide" id="card-flow">
+      <h3><span data-stat="n_sent">155</span> of <span data-stat="n_exec">365</span> people went to the Board. <span data-stat="sent_black">146</span> of them were Black</h3>
+      <p class="chart-sub">Everyone executed, 1880&ndash;<span data-stat="cutoff">1948</span>, followed from top to bottom: race, the charge, what happened to the body, and where it went. The width of a band is the number of people. Select a band to read its count.</p>
+      <div class="legend" data-legend="outcome"></div>
+      <div class="chart" id="chart-flow"></div>
+      <div class="chart-note" id="note-flow"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-flow"></div></details>
+    </figure>
+
     <figure class="chart-card" id="card-race">
       <h3>The Board got most Black bodies and few white ones</h3>
       <p class="chart-sub">Share of people executed whose body was sent to the Board, where the fate of the body is known</p>
@@ -749,10 +759,29 @@
   <p>No photograph names its dead. They were whoever the Board had sent that winter: prisoners, patients from the asylums and almshouses, the unclaimed poor, the executed. In the pictures on this site the dead have been removed.</p>
 
   <div class="gallery">
-    <figure><img loading="lazy" src="img/cadaver-society-1893.jpg" width="1500" height="1195" alt="White students in gowns and bowler hats pose behind a dissecting table marked 6th Club 93. A Black man sits low at the left. The body and other remains have been blanked out."><figcaption>1893. <cite>Cadaver Society, 1893, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
-    <figure><img loading="lazy" src="img/cadaver-society-1898-99.jpg" width="1080" height="810" alt="White students pose around a dissecting table beside a coffin lid chalked 8th Club with a list of names. A Black man sits on the ground in front. The body and a skeleton have been blanked out."><figcaption>1898&ndash;99. <cite>Cadaver Society, 1898&ndash;99, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
-    <figure><img loading="lazy" src="img/cadaver-society-1909.jpg" width="1600" height="1259" alt="White students in white coats stand behind a dissecting table beside a coffin lid chalked 3rd Club 1909. A Black man in an apron crouches in front holding a knife. The body and other remains have been blanked out."><figcaption>1909. <cite>Cadaver Society, 1909, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
+    <figure id="photo-1892"><img loading="lazy" src="img/cadaver-society-1893.jpg" width="1500" height="1195" alt="White students in gowns and bowler hats pose behind a dissecting table marked 6th Club 93. A Black man sits low at the left. The body and other remains have been blanked out."><figcaption>1893. <cite>Cadaver Society, 1893, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
+    <figure id="photo-1898"><img loading="lazy" src="img/cadaver-society-1898-99.jpg" width="1080" height="810" alt="White students pose around a dissecting table beside a coffin lid chalked 8th Club with a list of names. A Black man sits on the ground in front. The body and a skeleton have been blanked out."><figcaption>1898&ndash;99. <cite>Cadaver Society, 1898&ndash;99, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
+    <figure id="photo-1908"><img loading="lazy" src="img/cadaver-society-1909.jpg" width="1600" height="1259" alt="White students in white coats stand behind a dissecting table beside a coffin lid chalked 3rd Club 1909. A Black man in an apron crouches in front holding a knife. The body and other remains have been blanked out."><figcaption>1909. <cite>Cadaver Society, 1909, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
   </div>
+
+  <figure class="chart-card chart-wide" id="card-session">
+    <h3>In <span data-stat="session_hit">4</span> of the <span data-stat="session_photos">5</span> years a dissecting club is known to have posed, the records name an executed man sent to the University</h3>
+    <p class="chart-sub">University of Virginia school years. A red mark is a man whose record names the University as the place his body was sent; select a name to open his record. A picture marks a year with a surviving photograph.</p>
+    <div class="chart" id="chart-session" data-photos='[
+      {"y":1892,"label":"1893","club":"Sixth Club","img":"img/cadaver-society-1893.jpg","href":"#photo-1892","loose":true},
+      {"y":1898,"label":"1898\u201399","club":"Eighth Club","img":"img/cadaver-society-1898-99.jpg","href":"#photo-1898"},
+      {"y":1899,"label":"1899\u20131900","club":"Sixth Club","img":"img/cadaver-society-1899-1900.jpg","href":"#photo-1899"},
+      {"y":1906,"label":"1906\u201307","club":"A dissecting club, photographed by Holsinger\u2019s studio. Held at the University; not shown here."},
+      {"y":1908,"label":"1909","club":"Third Club","img":"img/cadaver-society-1909.jpg","href":"#photo-1908","loose":true}
+    ]'></div>
+    <p class="chart-note" id="note-session"></p>
+    <details class="tableview"><summary>View as a table</summary><div id="table-session"></div></details>
+    <details class="more">
+      <summary>What this does and does not show</summary>
+      <p>It shows that these men&rsquo;s bodies were sent to the University in the years its students had themselves photographed with the dead. It does not show that any of them is in a photograph. No picture names its dead, and the University used some fifty bodies a year, by one 1893 account. A man named here was one among them.</p>
+      <p>A school year ran from September to June. A body sent after the session closed in mid-June is placed with the session that opened that September. The photographs of 1893 and 1909 are dated only by year. They are placed with the school year that ended that spring, and may belong to the one that began that fall. After 1908 the records name only the Board, so later photographs cannot be matched to anyone.</p>
+    </details>
+  </figure>
 
   <details class="fold">
     <summary><span class="fold-title">What was in the pictures</span><span class="fold-hint">A body across the students&rsquo; laps, and another with a cigarette in its mouth</span></summary>
@@ -901,10 +930,12 @@
   <p class="eyebrow">The press</p>
   <h2>What the newspapers said, and who else the Board took</h2>
   <p>Not every article is about an execution. Some argue about the law. Others report the bodies of convicts, hospital patients, the poor and victims of lynching going the same way.</p>
+  <p>Each article here is marked as one of two things. An <b>editorial</b> is opinion: the newspaper&rsquo;s own, or a reader&rsquo;s letter. A <b>report</b> is an account of something that happened. Of <span data-stat="n_articles">274</span> articles in the records, <span data-stat="n_reporting">249</span> are reports and <span data-stat="n_editorial">13</span> are editorials or letters. Reports of executions are filed with each person&rsquo;s <a href="#records">record</a>.</p>
   <div class="tl-filter" role="group" aria-label="Kind of article">
-    <button type="button" class="chip is-on" data-press="law">Law and editorials</button>
-    <button type="button" class="chip" data-press="other">Other bodies</button>
-    <button type="button" class="chip" data-press="lynching">Lynching victims</button>
+    <button type="button" class="chip is-on" data-press="editorial">Editorials and letters</button>
+    <button type="button" class="chip" data-press="law">Reports on the law and the Board</button>
+    <button type="button" class="chip" data-press="other">Reports of other bodies</button>
+    <button type="button" class="chip" data-press="lynching">Reports of lynching victims</button>
   </div>
   <ol class="presslist" id="presslist"></ol>
   <p class="fold-tools"><button type="button" class="chip" id="press-more" hidden>Show all</button></p>
