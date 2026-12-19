@@ -17,35 +17,61 @@ are still being checked.
 | `data/site-data.js` | Every execution and article, generated from the master workbook. Do not edit by hand. |
 | `data/executions.csv`, `data/articles.csv` | The same data for download. |
 | `data/va-map.js` | Virginia counties and cities, already projected to SVG paths. |
-| `data/certificates.js` | The 21 death certificates shown on the site, with the reading of each burial line. Written by hand. |
+| `data/certificates.js`, `data/certificates.csv` | The death certificates shown on the site, with the reading of each burial line. Generated from the master. |
 | `clips/` | Newspaper clippings (PNG), shown inside a record when the article was published before 1929. |
-| `data/appeals.js`, `data/appeals.csv` | Appellate decisions matched to people in the records, from CourtListener. Written by hand. |
+| `data/appeals.js`, `data/appeals.csv` | Appellate decisions matched to people in the records, from CourtListener. Generated from the master. |
 | `img/` | Photographs and newspaper engravings used in the story. |
 | `img/certs/` | Death certificates: the whole form (`<date>-<name>.jpg`) and a crop of the burial lines (`<date>-<name>-line.jpg`). |
 | `fonts/` | Libre Caslon Display, Source Serif 4, IBM Plex Mono (SIL Open Font License). |
-| `tools/build_data.py` | Rebuilds the data files from the master workbook. |
+| `tools/build_data.py` | Rebuilds every data file from the comprehensive master workbook. |
 
 There is no build step and nothing is loaded from other sites. To look at it locally, open `index.html`
 in a browser, or run `python3 -m http.server` in this folder and go to http://localhost:8000.
 
+## The comprehensive master
+
+All the data lives in one Google Sheet in Kevin's Drive:
+
+**COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board, 1880-1962 (drives the website)**
+https://docs.google.com/spreadsheets/d/17tydLsccEtl04-FhA-buhH-A4HuVio0JqCP-VO4HF5M
+
+It holds everything Kevin compiled, everything the AI assistants compiled, and whatever is compiled later.
+It was copied on December 19, 2026 from the earlier "MASTER" sheet, which is kept unchanged, as is Kevin's
+original research sheet. The data is edited only in the comprehensive master; nothing in `data/` is edited
+by hand.
+
+| Tab | What it holds | Read by the build |
+|---|---|---|
+| About | What the file is, how it was merged, who compiled what | no |
+| Executions | One row per execution, 1880-1962, with Kevin's original finding beside the current one | yes |
+| Articles | One row per newspaper article, with transcription and who found it | yes |
+| Certificates | One row per death certificate image, with the reading of the burial lines | yes |
+| Appeals | Appellate decisions matched to people, with the basis for each match | yes |
+| Appeal leads | Opinions not confirmed, or checked and rejected | no |
+| Photograph holdings | Where dissection photographs are held and how far each lead was checked | no |
+| Summary, Follow-up | Counts and open questions from the merge | no |
+
 ## Updating the data
 
-1. Open the master Google Sheet ("MASTER - Virginia executions and the State Anatomical Board 1880-1962")
-   and download it as an Excel file (File > Download > Microsoft Excel).
+1. Open the comprehensive master and download it as an Excel file (File > Download > Microsoft Excel).
 2. Run:
 
    ```
    pip install openpyxl
-   python3 tools/build_data.py "path/to/MASTER - ... .xlsx"
+   python3 tools/build_data.py "path/to/COMPREHENSIVE MASTER - ... .xlsx"
    ```
 
-   It prints how many executions, articles and clips it found and how many people cannot be placed on the map.
+   It prints how many executions, articles, clips, certificates and appeals it found, how many people cannot
+   be placed on the map, and a warning for any certificate or appeal that points to an execution ID that does
+   not exist or an image that is missing.
 3. Open `index.html` and check that the page still reads correctly. Every number marked `data-stat` in the
    text is recalculated from the data, so counts and percentages update by themselves. The sentences around
-   them do not, so reread the "By the numbers" section and the chart titles if the pattern changes.
-4. Commit `data/` (and `clips/` if you added clippings).
+   them do not, so reread the chart titles and the "How AI was used" section if the pattern changes.
+4. Commit `data/` (and `clips/` or `img/certs/` if you added images).
 
-The script expects the tabs `Executions` and `Articles` with the column names the master sheet has now.
+The script finds columns by their headings. Add columns at the right of a tab freely; do not rename the
+headings it reads. Do not commit the downloaded workbook: it contains the full text of articles published
+after 1928, which the build leaves out of the public files.
 
 ### Adding clippings
 
@@ -112,9 +138,11 @@ When there is no clipping the transcription is shown alone with a note.
 
 ### Death certificates
 
-`data/certificates.js` lists the certificates in date order. Each entry names its two images in
-`img/certs/`, the execution ID, the kind (`sent`, `buried` or `stored`), and the reading of the burial and
-undertaker lines. `key: true` marks the six shown first in the Certificates section.
+The Certificates tab of the master has one row per certificate: its ID (the image file name in
+`img/certs/`, without `.jpg`), the execution ID, the kind (`sent`, `buried` or `stored`), and the reading of
+the burial and undertaker lines, one per line of text as `label | what is written | how`. "Show first" marks
+the six the Certificates section opens with. To add one, put `<id>.jpg` and `<id>-line.jpg` in `img/certs/`,
+add a row, and rebuild.
 
 * `<div data-cert="1943-03-19-mooring"></div>` draws one certificate card anywhere in the story.
 * A record shows its certificate automatically when the execution ID matches.
@@ -125,28 +153,34 @@ undertaker lines. `key: true` marks the six shown first in the Certificates sect
 The before-and-after table in `#ai` is computed from the `Original sheet status` and `Change vs. original`
 columns of the master workbook (exported as `was` and `change`). Keep those columns when the sheet is updated.
 
-## Appellate decisions
+## Court decisions
 
-`data/appeals.js` links 52 reported opinions of the Supreme Court of Appeals of Virginia to 56 people. They
-were found in CourtListener in December 2026 by searching case names for every surname in the records, then
-confirming each match by a first name, county or charge in the opinion's text. A record shows its opinions
-automatically, and the records explorer can filter on them.
+The Appeals tab of the master links 66 decisions to 62 people: 57 opinions of the Supreme Court of Appeals of
+Virginia and 9 federal decisions (petitions to the U.S. Supreme Court and Odell Waller's habeas corpus case).
+They were found in CourtListener in December 2026 by searching case names for every surname in the records,
+in windows of a few years before each execution. A record shows its decisions automatically, with the basis
+for the match, and the records explorer can filter on them.
 
-Not yet done:
+A surname and a date are not enough: more than twenty opinions that fit both were read and turned out to be
+other people. A match was kept only when the text gave a first name, a county or the charge. The "Appeal
+leads" tab lists what was rejected and the eight opinions still unconfirmed.
 
-* 1908-1930 was searched only for opinions that mention a death sentence, hanging or electrocution, so
-  appeals worded differently may be missing.
-* These opinions fit a surname and a date but were not confirmed, and are not on the site: Robinson (73 Va.
-  866, 1879), Wright (73 Va. 941, 1879), Mitchell (74 Va. 872 and 75 Va. 856, 1880), Robinson (88 Va. 900,
-  1892), Brown (89 Va. 379, 1892), Williams (2 Va. Dec. 201, 1895), Brown (97 Va. 791 and 98 Va. 366, 1900),
-  Davis (99 Va. 838 and 868, 1901), Jones (103 Va. 1012, 1905), Johnson (104 Va. 881, 1906), Harrison (183
-  Va. 394, 1944), Johnson (184 Va. 466, 1945).
-* Checked and rejected: Hairston (97 Va. 754, an eight-year sentence), Carter (96 Va. 791, contempt), Lewis
-  (90 Va. 843, liquor), Taylor (109 Va. 825, cocaine), Jones (100 Va. 842, ten years).
-* No federal courts were searched (habeas petitions, the U.S. Supreme Court).
-* Whether each appeal was affirmed or reversed has not been recorded.
-* Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia appellate case.
-* The free CourtListener account allows 125 requests a day, which is what limited the search.
+What the opinions added to the records:
+
+* A county for five people Espy lists without one: Peter Wright (Bedford), Albert Mitchell (Louisa), Dock
+  Wright (Pittsylvania), Wes Honesty and Tably Banks (Winchester).
+* Peter Wright's first death sentence was reversed in 1879; he was retried, and the second was affirmed.
+* *Hawley v. Commonwealth* is the appeal of Peter Hawley, an accessory, not of Marcus Hawley, who was executed.
+* Two death sentences for men who are not in the records: Nelson Mitchell (Amherst, 1880) and Walter Paul
+  Harrison (1943). Whether either was executed has not been checked.
+
+Not done:
+
+* Whether each appeal was affirmed or reversed, except where the note says so.
+* Cases whose name does not include the person's surname, and unreported orders refusing a writ of error.
+* Federal decisions were matched by case name and date only; the orders were not read.
+* Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia case.
+* The free CourtListener account allows 125 requests a day and 50 an hour; about 90 were used.
 
 ## Open questions in the data
 
@@ -179,7 +213,7 @@ Not yet done:
 * Aurelius Christian's "Change vs. original" value says "Confirmed by new source" although his outcome is
   still Unknown.
 * Morris Hopkins's original note says "the Morris family"; it should read "the Hopkins family".
-* 15 rows have no county and so do not appear on the map.
+* 10 rows have no county and so do not appear on the map.
 * Twelve passages found in Virginia Chronicle were not captured legibly and are not shown.
 
 ## Publishing with GitHub Pages

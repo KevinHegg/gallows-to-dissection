@@ -162,7 +162,16 @@
   APPEALS.forEach(function (a) { clusters[a.cluster] = 1; });
   S.n_appeals = Object.keys(clusters).length;
   S.n_appeal_people = Object.keys(appealsBy).length;
-  var apB = count(ALL, function (e) { return isB(e) && appealsBy[e.id]; }), apW = count(ALL, function (e) { return isW(e) && appealsBy[e.id]; });
+  var vaClusters = {}, fedClusters = {}, ownVa = {};
+  APPEALS.forEach(function (a) {
+    var va = /Virginia$/.test(a.court || 'Supreme Court of Appeals of Virginia') && !/^U\.S\./.test(a.court || '');
+    (va ? vaClusters : fedClusters)[a.cluster] = 1;
+    if (va && !/co-defendant/i.test(a.kind || '')) { ownVa[a.eid] = 1; }
+  });
+  S.n_appeals_va = Object.keys(vaClusters).length;
+  S.n_appeals_fed = Object.keys(fedClusters).length;
+  /* the race comparison counts a person's own case in the state court, not a co-defendant's or a federal petition */
+  var apB = count(ALL, function (e) { return isB(e) && ownVa[e.id]; }), apW = count(ALL, function (e) { return isW(e) && ownVa[e.id]; });
   S.appeal_black = apB; S.appeal_white = apW;
   S.appeal_black_pct = pct(apB, count(ALL, isB)); S.appeal_white_pct = pct(apW, count(ALL, isW));
   if (DATA.built) {
@@ -779,14 +788,16 @@
     });
     var aps = appealsBy[e.id] || [];
     if (aps.length) {
-      recBody.appendChild(el('h3', { text: aps.length > 1 ? 'Appellate decisions (' + aps.length + ')' : 'Appellate decision' }));
+      recBody.appendChild(el('h3', { text: aps.length > 1 ? 'Court decisions (' + aps.length + ')' : 'Court decision' }));
       aps.forEach(function (a) {
         var decided = a.date < '1883' ? a.date.slice(0, 4) : fmtDate(a.date);   /* early dates in the database are approximate */
         recBody.appendChild(el('div', { class: 'art' }, [
           el('p', { class: 'art-head', text: a['case'] + ', ' + a.cite }),
-          el('p', { class: 'art-meta', text: 'Supreme Court of Appeals of Virginia \u00b7 decided ' + decided }),
+          el('p', { class: 'art-meta', text: (a.court || 'Supreme Court of Appeals of Virginia') + ' \u00b7 decided ' + decided +
+            (a.kind && a.kind !== 'Own appeal' ? ' \u00b7 ' + a.kind : '') }),
+          a.basis ? el('p', { class: 'art-note', text: 'Basis for the match: ' + a.basis.charAt(0).toLowerCase() + a.basis.slice(1) + '.' }) : null,
           a.note ? el('p', { class: 'art-note', text: a.note }) : null,
-          el('div', { class: 'art-links' }, [el('a', { class: 'link-btn', href: 'https://www.courtlistener.com/opinion/' + a.cluster + '/opinion/', rel: 'noopener', target: '_blank', text: 'Read the opinion at CourtListener' })])
+          el('div', { class: 'art-links' }, [el('a', { class: 'link-btn', href: 'https://www.courtlistener.com/opinion/' + a.cluster + '/opinion/', rel: 'noopener', target: '_blank', text: 'Read it at CourtListener' })])
         ]));
       });
     }

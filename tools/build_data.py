@@ -2,14 +2,25 @@
 """Rebuild the site's data files from the master workbook.
 
 Usage:
-    python3 tools/build_data.py "path/to/MASTER - Virginia executions and the State Anatomical Board 1880-1962.xlsx"
+    python3 tools/build_data.py "path/to/COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board.xlsx"
 
-Download the master Google Sheet as .xlsx, run this, then commit the changed files in data/.
-It reads the "Executions" and "Articles" tabs and writes:
+Download the comprehensive master Google Sheet as .xlsx, run this, then commit the changed files in data/.
+The master is the only place the data is edited. This script reads four of its tabs and writes:
 
+    from "Executions" and "Articles"
     data/site-data.js      everything the page loads (executions and articles)
     data/executions.csv    one record per execution, for download
     data/articles.csv      one record per newspaper article, for download
+
+    from "Certificates"
+    data/certificates.js   the death certificates shown on the site
+    data/certificates.csv  the same, for download
+
+    from "Appeals"
+    data/appeals.js        appellate decisions matched to people
+    data/appeals.csv       the same, for download
+
+Other tabs (About, Summary, Follow-up, Appeal leads, Photograph holdings) are for people and are not read.
 
 What is deliberately left out of the public files:
   * transcriptions of articles published in 1929 or later (possibly still in copyright);
@@ -96,6 +107,75 @@ def read_tab(ws):
             continue
         out.append({h: clean(v) for h, v in zip(head, row) if h})
     return out
+
+
+def iso(v):
+    """A date cell as YYYY-MM-DD text, whether the sheet stored text or a date."""
+    if isinstance(v, (datetime.date, datetime.datetime)):
+        return v.strftime('%Y-%m-%d')
+    return str(v or '').strip()[:10]
+
+
+def build_certificates(rows, ids):
+    out = []
+    for r in rows:
+        cid = str(r.get('Certificate ID') or '').strip()
+        if not cid:
+            continue
+        eid = str(r.get('Execution ID') or '').strip()
+        if eid not in ids:
+            print('  certificate', cid, 'points to an execution ID that is not in the Executions tab:', eid)
+        for suffix in ('.jpg', '-line.jpg'):
+            if not os.path.exists(os.path.join(ROOT, 'img', 'certs', cid + suffix)):
+                print('  certificate image missing: img/certs/' + cid + suffix)
+        lines = []
+        for line in str(r.get('Burial and undertaker lines (label | what is written | how)') or '').split('\n'):
+            parts = [p.strip() for p in line.split('|')]
+            if parts and parts[0]:
+                lines.append((parts + ['', ''])[:3])
+        size = re.match(r'(\d+)\s*x\s*(\d+)', str(r.get('Line image size') or ''))
+        c = {'file': cid, 'eid': eid, 'name': str(r.get('Name on certificate') or '').strip(),
+             'date': iso(r.get('Date of death on certificate')), 'kind': str(r.get('Kind') or '').strip().lower(),
+             'w': [int(size.group(1)), int(size.group(2))] if size else [1300, 320],
+             'form': str(r.get('Form') or '').strip(), 'lines': lines, 'note': str(r.get('Note') or '').strip()}
+        if str(r.get('Show first') or '').strip().lower() in ('yes', 'y', 'true', '1'):
+            c['key'] = True
+        out.append(c)
+    out.sort(key=lambda c: c['date'])
+    return out
+
+
+def build_appeals(rows, ids):
+    out = []
+    for r in rows:
+        eid = str(r.get('Execution ID') or '').strip()
+        cluster = r.get('CourtListener cluster ID')
+        if not eid or cluster in (None, ''):
+            continue
+        if eid not in ids:
+            print('  appeal points to an execution ID that is not in the Executions tab:', eid)
+        out.append({'eid': eid, 'who': str(r.get('Name of Offender') or '').strip(), 'case': str(r.get('Case') or '').strip(),
+                    'cite': str(r.get('Citation') or '').strip(), 'date': iso(r.get('Decided')),
+                    'court': str(r.get('Court') or '').strip(), 'kind': str(r.get('Kind of case') or '').strip(),
+                    'cluster': int(float(cluster)),
+                    'basis': str(r.get('Basis for the match') or '').strip(), 'note': str(r.get('Note') or '').strip()})
+    out.sort(key=lambda a: (a['date'], a['who']))
+    return out
+
+
+def write_js(path, var, recs, comment):
+    with open(path, 'w') as f:
+        f.write('/* ' + comment + ' */\n')
+        f.write('window.' + var + ' = [\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in recs) + '\n];\n')
+
+
+def write_csv(path, recs):
+    if not recs:
+        return
+    with open(path, 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=list(recs[0].keys()), extrasaction='ignore')
+        w.writeheader()
+        w.writerows(recs)
 
 
 def school_key(school):
@@ -212,6 +292,23 @@ def main(path):
             w = csv.DictWriter(f, fieldnames=list(recs[0].keys()))
             w.writeheader()
             w.writerows(recs)
+    ids = {e['id'] for e in executions}
+    if 'Certificates' in wb.sheetnames:
+        certs = build_certificates(read_tab(wb['Certificates']), ids)
+        write_js(os.path.join(data, 'certificates.js'), 'GTD_CERTS', certs,
+                 'Death certificates shown on the site. Generated by tools/build_data.py from the "Certificates" tab '
+                 'of the comprehensive master. Do not edit by hand.')
+        write_csv(os.path.join(data, 'certificates.csv'),
+                  [dict(c, lines='\n'.join(' | '.join(l) for l in c['lines']), w='x'.join(map(str, c['w']))) for c in certs])
+        print('certificates', len(certs))
+    if 'Appeals' in wb.sheetnames:
+        appeals = build_appeals(read_tab(wb['Appeals']), ids)
+        write_js(os.path.join(data, 'appeals.js'), 'GTD_APPEALS', appeals,
+                 'Appellate decisions matched to people in the records. Generated by tools/build_data.py from the '
+                 '"Appeals" tab of the comprehensive master. Do not edit by hand.')
+        write_csv(os.path.join(data, 'appeals.csv'),
+                  [dict(a, url='https://www.courtlistener.com/opinion/%d/opinion/' % a['cluster']) for a in appeals])
+        print('appeals', len(appeals), '| people', len({a['eid'] for a in appeals}))
     used = {a['clip'][6:] for a in articles if a['clip']}
     print('executions', len(executions), '| articles', len(articles), '| clips attached', len(used),
           '| unused clip files', len(have_clips - used))
