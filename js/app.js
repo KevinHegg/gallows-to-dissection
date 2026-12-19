@@ -600,7 +600,10 @@
       if (g !== group) { group = g; wall.appendChild(el('li', { class: 'decade', text: g })); }
       var b = el('button', { type: 'button', 'data-record': e.id, 'data-list': 'sent' }, [
         el('span', { class: 'yr', text: String(e.year) }),
-        el('span', { class: e.outcome === RELEASED ? 'rel' : null, text: e.name })
+        el('span', { class: e.outcome === RELEASED ? 'rel' : null }, [
+          document.createTextNode(e.name + ' '),
+          el('span', { class: 'who', text: '(' + [e.race && e.race !== 'unknown' ? e.race : 'race not recorded', e.sex === 'Female' ? 'female' : ''].filter(Boolean).join(', ') + ')' })
+        ])
       ]);
       wall.appendChild(el('li', null, [b]));
     });
