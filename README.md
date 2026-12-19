@@ -19,6 +19,7 @@ are still being checked.
 | `data/va-map.js` | Virginia counties and cities, already projected to SVG paths. |
 | `data/certificates.js` | The 21 death certificates shown on the site, with the reading of each burial line. Written by hand. |
 | `clips/` | Newspaper clippings (PNG), shown inside a record when the article was published before 1929. |
+| `data/appeals.js`, `data/appeals.csv` | Appellate decisions matched to people in the records, from CourtListener. Written by hand. |
 | `img/` | Photographs and newspaper engravings used in the story. |
 | `img/certs/` | Death certificates: the whole form (`<date>-<name>.jpg`) and a crop of the burial lines (`<date>-<name>-line.jpg`). |
 | `fonts/` | Libre Caslon Display, Source Serif 4, IBM Plex Mono (SIL Open Font License). |
@@ -123,6 +124,29 @@ undertaker lines. `key: true` marks the six shown first in the Certificates sect
 
 The before-and-after table in `#ai` is computed from the `Original sheet status` and `Change vs. original`
 columns of the master workbook (exported as `was` and `change`). Keep those columns when the sheet is updated.
+
+## Appellate decisions
+
+`data/appeals.js` links 52 reported opinions of the Supreme Court of Appeals of Virginia to 56 people. They
+were found in CourtListener in December 2026 by searching case names for every surname in the records, then
+confirming each match by a first name, county or charge in the opinion's text. A record shows its opinions
+automatically, and the records explorer can filter on them.
+
+Not yet done:
+
+* 1908-1930 was searched only for opinions that mention a death sentence, hanging or electrocution, so
+  appeals worded differently may be missing.
+* These opinions fit a surname and a date but were not confirmed, and are not on the site: Robinson (73 Va.
+  866, 1879), Wright (73 Va. 941, 1879), Mitchell (74 Va. 872 and 75 Va. 856, 1880), Robinson (88 Va. 900,
+  1892), Brown (89 Va. 379, 1892), Williams (2 Va. Dec. 201, 1895), Brown (97 Va. 791 and 98 Va. 366, 1900),
+  Davis (99 Va. 838 and 868, 1901), Jones (103 Va. 1012, 1905), Johnson (104 Va. 881, 1906), Harrison (183
+  Va. 394, 1944), Johnson (184 Va. 466, 1945).
+* Checked and rejected: Hairston (97 Va. 754, an eight-year sentence), Carter (96 Va. 791, contempt), Lewis
+  (90 Va. 843, liquor), Taylor (109 Va. 825, cocaine), Jones (100 Va. 842, ten years).
+* No federal courts were searched (habeas petitions, the U.S. Supreme Court).
+* Whether each appeal was affirmed or reversed has not been recorded.
+* Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia appellate case.
+* The free CourtListener account allows 125 requests a day, which is what limited the search.
 
 ## Open questions in the data
 

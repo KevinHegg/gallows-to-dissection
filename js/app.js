@@ -20,6 +20,9 @@
   var CERTS = window.GTD_CERTS || [];
   var certBy = {}, certsByEid = {};
   CERTS.forEach(function (c) { certBy[c.file] = c; (certsByEid[c.eid] = certsByEid[c.eid] || []).push(c); });
+  var APPEALS = window.GTD_APPEALS || [];
+  var appealsBy = {};
+  APPEALS.forEach(function (a) { (appealsBy[a.eid] = appealsBy[a.eid] || []).push(a); });
 
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var RELEASED = 'Board took custody, later released to family';
@@ -155,6 +158,13 @@
   S.ai_art_muse_vc = count(A, function (a) { return /Muse/.test(a.by) && /Virginia Chronicle/.test(a.archive); });
   S.n_dc = count(ALL, function (e) { return /death certificate/i.test(e.basis); });
   S.n_certs = CERTS.length;
+  var clusters = {};
+  APPEALS.forEach(function (a) { clusters[a.cluster] = 1; });
+  S.n_appeals = Object.keys(clusters).length;
+  S.n_appeal_people = Object.keys(appealsBy).length;
+  var apB = count(ALL, function (e) { return isB(e) && appealsBy[e.id]; }), apW = count(ALL, function (e) { return isW(e) && appealsBy[e.id]; });
+  S.appeal_black = apB; S.appeal_white = apW;
+  S.appeal_black_pct = pct(apB, count(ALL, isB)); S.appeal_white_pct = pct(apW, count(ALL, isW));
   if (DATA.built) {
     var bp = DATA.built.split('-');
     S.built = MONTHS[parseInt(bp[1], 10) - 1] + ' ' + parseInt(bp[2], 10) + ', ' + bp[0];
@@ -767,6 +777,19 @@
       recBody.appendChild(el('h3', { text: 'Death certificate' }));
       recBody.appendChild(certCard(c, { noName: true, noRecord: true }));
     });
+    var aps = appealsBy[e.id] || [];
+    if (aps.length) {
+      recBody.appendChild(el('h3', { text: aps.length > 1 ? 'Appellate decisions (' + aps.length + ')' : 'Appellate decision' }));
+      aps.forEach(function (a) {
+        var decided = a.date < '1883' ? a.date.slice(0, 4) : fmtDate(a.date);   /* early dates in the database are approximate */
+        recBody.appendChild(el('div', { class: 'art' }, [
+          el('p', { class: 'art-head', text: a['case'] + ', ' + a.cite }),
+          el('p', { class: 'art-meta', text: 'Supreme Court of Appeals of Virginia \u00b7 decided ' + decided }),
+          a.note ? el('p', { class: 'art-note', text: a.note }) : null,
+          el('div', { class: 'art-links' }, [el('a', { class: 'link-btn', href: 'https://www.courtlistener.com/opinion/' + a.cluster + '/opinion/', rel: 'noopener', target: '_blank', text: 'Read the opinion at CourtListener' })])
+        ]));
+      });
+    }
 
     var arts = (artsBy[e.id] || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     recBody.appendChild(el('h3', { text: arts.length ? 'Newspaper articles (' + arts.length + ')' : 'No newspaper articles attached yet' }));
@@ -803,7 +826,7 @@
 
   /* ---------- records explorer ---------- */
   var PAGE = 25, page = 0, filtered = ALL;
-  var q = $('q'), fStatus = $('f-status'), fRace = $('f-race'), fEra = $('f-era'), fCharge = $('f-charge'), fArt = $('f-articles');
+  var q = $('q'), fStatus = $('f-status'), fRace = $('f-race'), fEra = $('f-era'), fCharge = $('f-charge'), fArt = $('f-articles'), fApp = $('f-appeal');
   function hay(e) { return (e.name + ' ' + e.sort + ' ' + e.county + ' ' + e.crime + ' ' + e.year + ' ' + e.school).toLowerCase(); }
   function applyFilters() {
     var terms = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
@@ -815,6 +838,7 @@
       if (ch === 'rape' && !e.rape) { return false; }
       if (ch === 'other' && e.rape) { return false; }
       if (art && !e.n) { return false; }
+      if (fApp && fApp.checked && !appealsBy[e.id]) { return false; }
       if (terms.length) { var h = hay(e); for (var i = 0; i < terms.length; i++) { if (h.indexOf(terms[i]) < 0) { return false; } } }
       return true;
     });
@@ -854,7 +878,7 @@
     }
   }
   if (q) {
-    [q, fStatus, fRace, fEra, fCharge, fArt].forEach(function (n) { n.addEventListener('input', applyFilters); n.addEventListener('change', applyFilters); });
+    [q, fStatus, fRace, fEra, fCharge, fArt, fApp].forEach(function (n) { if (!n) { return; } n.addEventListener('input', applyFilters); n.addEventListener('change', applyFilters); });
     $('filters').addEventListener('submit', function (ev) { ev.preventDefault(); });
     $('filters').addEventListener('reset', function () { setTimeout(applyFilters, 0); });
     renderResults();

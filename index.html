@@ -846,6 +846,7 @@
         <option value="other">All other charges</option>
       </select></label>
     <label class="f-check"><input type="checkbox" id="f-articles"> <span>Has newspaper articles</span></label>
+    <label class="f-check"><input type="checkbox" id="f-appeal"> <span>Has an appellate decision</span></label>
     <button type="reset" class="btn btn-quiet" id="f-reset">Clear</button>
   </form>
 
@@ -853,7 +854,7 @@
   <ol class="results" id="results"></ol>
   <div class="pager" id="pager"></div>
 
-  <p class="downloads">The data: <a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a></p>
+  <p class="downloads">The data: <a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">appellate decisions (CSV)</a></p>
 </section>
 
 <section class="prose wide" id="press">
@@ -953,6 +954,16 @@
     </div>
   </details>
 
+  <details class="fold" id="appeals">
+    <summary><span class="fold-title">Appellate decisions</span><span class="fold-hint"><span data-stat="n_appeals">52</span> opinions for <span data-stat="n_appeal_people">56</span> people, and none about a body</span></summary>
+    <div class="fold-body">
+      <p>The reported opinions of the Supreme Court of Appeals of Virginia were searched in CourtListener, the Free Law Project&rsquo;s database, for every name in the records. <span data-stat="n_appeals">52</span> opinions were matched to <span data-stat="n_appeal_people">56</span> people, each confirmed by a first name, a county or the charge in the text of the opinion. They are linked from those people&rsquo;s records.</p>
+      <p>There was no appeal as of right. The court had to grant a writ of error, and most of the condemned never got one. A reported opinion exists for <span data-stat="appeal_white_pct">25</span> percent of the white people executed (<span data-stat="appeal_white">16</span>) and <span data-stat="appeal_black_pct">12</span> percent of the Black people (<span data-stat="appeal_black">40</span>).</p>
+      <p>No opinion was found in which a family, the Board or a medical school went to court over a body. Searches for the Anatomical Board, dissection and rights in a dead body returned nothing from Virginia&rsquo;s appellate courts for these years.</p>
+      <p>The search is not complete. The years 1908 to 1930 were searched more narrowly than the rest, and about fifteen opinions that fit a surname and a date have not been read. Opinions were matched by an AI assistant and should be checked before they are cited.</p>
+    </div>
+  </details>
+
   <details class="fold">
     <summary><span class="fold-title">What to be careful about</span><span class="fold-hint">Predictions in the press, unreliable convictions, unchecked transcriptions</span></summary>
     <div class="fold-body">
@@ -982,6 +993,7 @@
         <li>What the photographs showed: captions to the Cadaver Society images in <a href="https://encyclopediavirginia.org/12439-d6a63040186f43a/" rel="noopener">Encyclopedia Virginia</a>, and the Claude Moore library&rsquo;s exhibit on the Anatomical Theatre, <a href="https://exhibits.hsl.virginia.edu/anatomical-theatre/subjects-for-anatomy-class" rel="noopener">&ldquo;Subjects&rdquo; for Anatomy Class</a>.</li>
         <li>Other holdings: <a href="https://archives.lib.virginia.edu/ark:/59853/196226" rel="noopener">Frederick Pilcher Jr. scrapbook</a>, Small Special Collections Library, University of Virginia; <a href="https://digital.lib.ecu.edu/special/ead/findingaids/cd01-124" rel="noopener">Cadaver Laboratory Photograph Collection</a>, East Carolina University; Michael Plunkett, <i>Afro-American Sources in Virginia: A Guide to Manuscripts</i> (University Press of Virginia); &ldquo;Black Market,&rdquo; Style Weekly, on Chris Baker and the class portrait of 1900.</li>
         <li>John Harley Warner and James M. Edmonson, <i>Dissection: Photographs of a Rite of Passage in American Medicine, 1880&ndash;1930</i> (Blast Books, 2009), and the <a href="https://artsci.case.edu/dittrick/?p=264" rel="noopener">Dittrick Medical History Center&rsquo;s</a> online exhibit.</li>
+        <li>Appellate decisions: Virginia Reports, as published by <a href="https://www.courtlistener.com/" rel="noopener">CourtListener</a> (Free Law Project).</li>
         <li>Death certificates: Virginia Department of Health, certificates of death from 1912, viewed as images at Ancestry (library subscription). Located, read and saved by Kevin Hegg.</li>
         <li>Newspaper engravings and clippings: Richmond Planet and other titles, from <a href="https://www.loc.gov/collections/chronicling-america/" rel="noopener">Chronicling America</a> (Library of Congress) and <a href="https://virginiachronicle.com/" rel="noopener">Virginia Chronicle</a> (Library of Virginia).</li>
         <li>Statutes: Acts of the General Assembly, 1883&ndash;84, ch. 48; 1893&ndash;94, ch. 32; 1908, ch. 398; 1948, ch. 76; and the 1948 reorganization, Code &sect; 32-354. Texts are online at <a href="https://modelingjimcrow.virginia.edu/" rel="noopener">Modeling Jim Crow</a> (University of Virginia).</li>
@@ -1017,6 +1029,7 @@
 <script src="data/va-map.js"></script>
 <script src="data/site-data.js"></script>
 <script src="data/certificates.js"></script>
+<script src="data/appeals.js"></script>
 <script src="js/app.js"></script>
 <script src="js/map.js"></script>
 </body>
