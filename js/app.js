@@ -1278,21 +1278,91 @@
   window.addEventListener('hashchange', fromHash);
   fromHash();
 
-  /* ---------- section marker in the top bar ---------- */
+  /* ---------- top bar: the section being read, and the two-row menu on narrow screens ---------- */
   (function () {
     var links = [], ticking = false, current = null;
     each('.nav a', function (a) { var s = $(a.getAttribute('href').slice(1)); if (s) { links.push([a, s]); } });
+    var bar = $('topbar'), btn = $('here'), menu = $('menu');
+    var label = btn && btn.querySelector('.here-label');
+    var groups = [], gBtn = {}, picked = null, mark = null, secs = null, openedAt = 0;
+    function groupOf(a) { return a.getAttribute('data-group') || 'More'; }
+    function labelOf(a) { return a.getAttribute('data-label') || a.textContent; }
+    links.forEach(function (l) { if (groups.indexOf(groupOf(l[0])) < 0) { groups.push(groupOf(l[0])); } });
+
+    function placeMark() {
+      var b = gBtn[picked]; if (!b || !mark || menu.hidden) { return; }
+      mark.style.setProperty('--x', b.offsetLeft + 'px');
+      mark.style.setProperty('--y', (b.offsetTop + b.offsetHeight - 1) + 'px');
+      mark.style.setProperty('--w', b.offsetWidth);
+    }
+    /* show one part's sections in the second row; it slides in from the side the reader is moving toward */
+    function pick(g, animate) {
+      var dir = picked && groups.indexOf(g) < groups.indexOf(picked) ? -1 : 1, changed = g !== picked;
+      picked = g;
+      groups.forEach(function (x) { gBtn[x].setAttribute('aria-pressed', x === g ? 'true' : 'false'); });
+      secs.textContent = '';
+      links.forEach(function (l) {
+        if (groupOf(l[0]) !== g) { return; }
+        var a = el('a', { class: 'ms' + (l[0] === current ? ' is-here' : ''), href: l[0].getAttribute('href'), text: labelOf(l[0]) });
+        if (l[0] === current) { a.setAttribute('aria-current', 'true'); }
+        a.addEventListener('click', function () { close(); });
+        secs.appendChild(a);
+      });
+      secs.classList.remove('swap');
+      if (animate && changed) { secs.style.setProperty('--dir', dir); void secs.offsetWidth; secs.classList.add('swap'); }
+      placeMark();
+    }
+    function open() {
+      menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); openedAt = window.pageYOffset;
+      picked = null; pick(current ? groupOf(current) : groups[0], false);
+    }
+    function close(focus) {
+      if (!menu || menu.hidden) { return; }
+      menu.hidden = true; btn.setAttribute('aria-expanded', 'false');
+      if (focus) { btn.focus(); }
+    }
+    if (btn && menu && groups.length) {
+      var rowG = el('div', { class: 'menu-row menu-groups', role: 'group', 'aria-label': 'Parts of the site' });
+      groups.forEach(function (g) {
+        var b = el('button', { type: 'button', class: 'mg', 'aria-pressed': 'false', text: g });
+        b.addEventListener('click', function () { pick(g, true); });
+        gBtn[g] = b; rowG.appendChild(b);
+      });
+      mark = el('span', { class: 'menu-mark', 'aria-hidden': 'true' }); rowG.appendChild(mark);
+      secs = el('div', { class: 'menu-row menu-secs' });
+      menu.appendChild(rowG); menu.appendChild(secs);
+      btn.addEventListener('click', function (ev) { ev.stopPropagation(); if (menu.hidden) { open(); } else { close(); } });
+      document.addEventListener('click', function (ev) { if (!menu.hidden && !bar.contains(ev.target)) { close(); } });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !menu.hidden) { close(true); } });
+      window.addEventListener('resize', placeMark);
+    }
+
     function update() {
       ticking = false;
+      var top = window.pageYOffset, room = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) { bar.style.setProperty('--p', room > 0 ? Math.min(1, top / room).toFixed(4) : 0); }
+      if (menu && !menu.hidden && Math.abs(top - openedAt) > 60) { close(); }
       var mid = window.innerHeight * 0.4, here = null;
       links.forEach(function (l) { if (l[1].getBoundingClientRect().top <= mid) { here = l[0]; } });
       if (here === current) { return; }
       current = here;
-      links.forEach(function (l) { l[0].classList.toggle('is-here', l[0] === here); });
-      if (here) {
-        var nav = here.parentNode;
-        if (nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = here.offsetLeft - nav.offsetLeft - 24; }
+      /* the wide row has no link for a menu-only section, so it marks the one before it */
+      var shown = here, i = links.length;
+      while (shown && shown.hasAttribute('data-menu-only')) {
+        while (i-- && links[i][0] !== shown) { /* find it */ }
+        shown = i > 0 ? links[i - 1][0] : null; i = links.length;
       }
+      links.forEach(function (l) { l[0].classList.toggle('is-here', l[0] === shown); });
+      if (shown) {
+        var nav = shown.parentNode;
+        if (nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = shown.offsetLeft - nav.offsetLeft - 24; }
+      }
+      if (label) {
+        var text = here ? labelOf(here) : 'Contents';
+        if (label.textContent !== text) { label.textContent = text; label.classList.remove('flip'); void label.offsetWidth; label.classList.add('flip'); }
+      }
+      groups.forEach(function (g) { if (gBtn[g]) { gBtn[g].classList.toggle('is-here', !!here && groupOf(here) === g); } });
+      if (menu && !menu.hidden) { pick(picked, false); }
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();

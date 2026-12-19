@@ -224,6 +224,22 @@ Not done:
 * Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia case.
 * The free CourtListener account allows 125 requests a day and 50 an hour; about 90 were used.
 
+## The menu
+
+One list of links in the top bar (`<nav class="nav">` in `index.html`) drives both menus.
+
+* On wide screens (75rem and up) it is a single row.
+* On narrower screens it is replaced by a button that names the section being read. The button opens two
+  rows: the parts of the site, then the sections of the part chosen. Choosing a section goes there and closes
+  the rows. A thin red line under the bar shows how far down the page the reader is.
+
+Each link carries `data-group` (the part it belongs to; parts appear in the order they first occur),
+optionally `data-label` (a longer name for the two-row menu), and optionally `data-menu-only` (a section
+too small for the wide row, such as "The remains"). To add a section to the menu, add a link.
+
+The rows do not loop or scroll against each other. The site has an order (the life, the law, the body, the
+dignity), and the menu keeps it. Motion is switched off for readers who ask their device to reduce it.
+
 ## Reporting and editorials
 
 Every article has a **Genre**: `Reporting` or `Editorial`. It is separate from "Article type", which says what

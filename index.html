@@ -10,27 +10,36 @@
 <meta name="description" content="Racial terror and the dissecting room: Virginia's State Anatomical Board and the bodies of the executed, 1880 to 1948.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
+<noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
 
-<div class="topbar">
+<div class="topbar" id="topbar">
   <a class="wordmark" href="#top">Gallows <span>to</span> Dissection Table</a>
+  <!-- One list drives both menus. Wide screens show it as a row. Narrow screens show a button with the name of the
+       section being read, which opens two rows: the parts (data-group), then the sections of the part chosen.
+       data-label is the longer name used in the two-row menu. data-menu-only links appear only there. -->
   <nav class="nav" aria-label="Sections">
-    <a href="#pattern">The life</a>
-    <a href="#map">Map</a>
-    <a href="#law">The law</a>
-    <a href="#timeline">Timeline</a>
-    <a href="#marable">Marable</a>
-    <a href="#numbers">The body</a>
-    <a href="#paper">Certificates</a>
-    <a href="#dignity">The dignity</a>
-    <a href="#names">Names</a>
-    <a href="#records">Records</a>
-    <a href="#press">Press</a>
-    <a href="#ai">AI</a>
-    <a href="#sources">Sources</a>
+    <a href="#pattern" data-group="Life" data-label="Who was executed">The life</a>
+    <a href="#map" data-group="Life" data-label="The map">Map</a>
+    <a href="#law" data-group="Law">The law</a>
+    <a href="#timeline" data-group="Law">Timeline</a>
+    <a href="#marable" data-group="Law" data-label="Solomon Marable">Marable</a>
+    <a href="#numbers" data-group="Body" data-label="Who was sent">The body</a>
+    <a href="#paper" data-group="Body">Certificates</a>
+    <a href="#dignity" data-group="Dignity" data-label="Photographs">The dignity</a>
+    <a href="#card-session" data-group="Dignity" data-menu-only>The same years</a>
+    <a href="#remains" data-group="Dignity" data-menu-only>The remains</a>
+    <a href="#names" data-group="Record">Names</a>
+    <a href="#records" data-group="Record">Records</a>
+    <a href="#press" data-group="Record" data-label="The press">Press</a>
+    <a href="#ai" data-group="About" data-label="How AI was used">AI</a>
+    <a href="#sources" data-group="About">Sources</a>
   </nav>
+  <button type="button" class="here" id="here" aria-expanded="false" aria-controls="menu"><span class="here-clip"><span class="here-label">Contents</span></span><span class="here-icon" aria-hidden="true"></span></button>
+  <nav class="menu" id="menu" aria-label="Contents" hidden></nav>
+  <span class="progress" aria-hidden="true"></span>
 </div>
 
 <header class="masthead" id="top">
