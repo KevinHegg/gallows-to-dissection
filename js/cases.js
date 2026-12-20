@@ -277,9 +277,51 @@
           p: ['The Planet\u2019s last word is that his remains were in Charlottesville. No source found so far says what became of them there, or where they lie.'],
           credit: 'This file follows the Richmond Planet\u2019s account and ' + HEGG + '.' }
       ]
+    },
+    {
+      id: 'watts', title: 'Walter W. Watts', when: '1900',
+      pages: [
+        { t: 'cover', title: 'Walter W. Watts', lines: ['Lynched at Newport News, January 1900', 'Not executed by the state'],
+          lead: 'A mob killed him. The county would have had to bury him, so the Board claimed him. A medical class had begun dissecting him when his father sent for the body.' },
+        { t: 'text', h: 'A lynching, not a hanging', p: [
+          'Walter W. Watts was a white man. The Richmond Dispatch called him \u201cthe Roanoke man.\u201d A mob lynched him at Newport News in the first week of January 1900.',
+          'He was not executed by the state. This file is here because of how the Board came to have his body.' ],
+          src: 'Richmond Dispatch, January 9, 1900, page 6. His race is as listed in Brundage\u2019s inventory of Virginia lynchings, in Kevin Hegg\u2019s list.' },
+        { t: 'doc', h: 'Shipped to the college',
+          before: 'When his father learned how he had died, he would not take the body.',
+          img: 'clips/1900-01-09-watts-sn85038614-p6.png', iw: 760, ih: 765,
+          alt: 'Newspaper report headed Body of Watts Here. The transcription follows.',
+          lines: [
+            { hd: 'Body of Watts Here.' },
+            { hd: 'It Was Shipped to the Medical College of Virginia.' },
+            'The body of Walter W. Watts, the Roanoke man who was lynched at Newport News last week, is now at the Medical College of Virginia, whither it was shipped Saturday. It arrived too late for admission to the college Saturday, and remained in the express office Sunday.',
+            'Under the law providing for furnishing the State Anatomical Board with subjects for vivisection in the various medical colleges, the bodies of all prisoners who die while in the custody of the State, are subjects. It sometimes happens, however, that the bodies are turned over to friends of the deceased, but inasmuch as Watts\u2019s father declined to receive the remains of his son, after learning the cause and manner of his death, the body was shipped here. It has not yet been determined what disposition will be made of the body.' ],
+          src: 'Richmond Dispatch, January 9, 1900, page 6.', url: 'https://www.loc.gov/resource/sn85038614/1900-01-09/ed-1/?sp=6' },
+        { t: 'text', h: 'How the law reached him', p: [
+          'The anatomy law gave the Board the bodies the public would otherwise have to bury. With his father refusing, the burial fell to the county, and so the Board had a claim.',
+          'It made no difference that he had been killed by a mob.' ],
+          src: 'Richmond Dispatch, January 20, 1900, page 6.', url: 'https://www.loc.gov/resource/sn85038614/1900-01-20/ed-1/?sp=6' },
+        { t: 'doc', h: 'Claimed from the dissecting table',
+          before: 'Two weeks after the lynching his father sent for him.',
+          img: 'clips/1900-01-20-watts-sn85038614-p6.png', iw: 760, ih: 1398,
+          alt: 'Newspaper report headed To Be Buried by His Father. The transcription follows.',
+          lines: [
+            { hd: 'To Be Buried by His Father.' },
+            { hd: 'Body of Young Watts Claimed from the Dissecting Table.' },
+            'The body of young W. W. Watts, who was lynched at Newport News a few days ago, has at last been claimed by his father, and will be interred by him.',
+            'The father refused to take charge of the remains when informed that his son had been lynched. Their interment, therefore, devolved upon the county authorities. The body was claimed by the State Anatomical Board, under the law which provides that the bodies of paupers and prisoners shall be surrendered to the board to be turned over to medical colleges for dissection. The law applied to Watts\u2019s body because of the county\u2019s having to bury him.',
+            'The body was brought to the Medical College of Virginia, in this city, a day or two after the lynching. The third-year\u2019s class had begun dissecting it. Yesterday a representative of the father, who lives in Lynchburg, called on Dr. Clifton M. Miller, the secretary of the Anatomical Board, and asked the surrender of the body. It is presumed this was readily granted, though Dr. Miller declined to discuss the matter.',
+            'At any rate, the students at the Medical College of Virginia say an undertaker came to the institution yesterday and took the body off to prepare it for burial. Mr. Richardson, of the undertaking firm of Richardson & Chappell, declined to discuss the subject when approached last night, though admitting that the body was then in his morgue.',
+            'It was learned, however, that the body will, perhaps, be taken to Lynchburg this morning. The body was secured for the father by a friend in this city.' ],
+          src: 'Richmond Dispatch, January 20, 1900, page 6.', url: 'https://www.loc.gov/resource/sn85038614/1900-01-20/ed-1/?sp=6' },
+        { t: 'end', h: 'What is not known',
+          p: ['The Dispatch expected the body to go to Lynchburg the next morning. Later papers say it was sent there for burial; those reports have not been read against the page for this file.',
+              'Nothing read so far says how far the dissection had gone.'],
+          credit: 'This file is built from two reports in the Richmond Dispatch, January 9 and 20, 1900.' }
+      ]
     }
   ];
-  var PLANNED = ['W. W. Watts, 1900', 'James Mooring, 1943'];
+  var PLANNED = ['James Mooring, 1943'];
 
   /* ---------- small helpers ---------- */
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -387,7 +429,7 @@
       ] };
     },
     end: function (pg, file, fi) {
-      var leads = D.articles.filter(function (a) { return a.eid === pg.eid && a.chk && a.chk !== 'excerpt'; }).length;
+      var leads = pg.eid ? D.articles.filter(function (a) { return a.eid === pg.eid && a.chk && a.chk !== 'excerpt'; }).length : 0;
       var kids = [el('h2', { text: pg.h })].concat(paras(pg.p));
       if (leads) { kids.push(el('p', { text: leads + (leads === 1 ? ' more report is' : ' more reports are') + ' listed for this case and not yet read.' })); }
       var links = el('div', { class: 'links' });
