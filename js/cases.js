@@ -171,6 +171,34 @@
       ]
     },
     {
+      id: 'williams', title: 'Charles Williams', when: '1897', eid: 'anat-18970106-51710-02',
+      pages: [
+        { t: 'cover', eid: 'anat-18970106-51710-02',
+          fate: 'The Board gave up its claim. His mother took him home to Princess Anne County.',
+          lead: 'His mother asked for his body months before the hanging, and the Board agreed. Grave robbers came looking for him anyway.' },
+        { t: 'text', h: 'The sentence', p: [
+          'Charles Williams was convicted in Norfolk of the murder of George Bess. The Supreme Court of Appeals of Virginia decided his appeal on September 24, 1896.',
+          'By October the hanging was set for December 4.' ],
+          src: 'Williams v. Commonwealth, 93 Va. 769 (1896); Richmond Dispatch, October 16, 1896, page 8.' },
+        { t: 'clip', h: 'A mother writes to the sergeant', art: 'A0057', read: true,
+          before: 'His mother wrote from Princess Anne County to the officer who would hang him.' },
+        { t: 'clip', h: 'The Board gives way', art: 'A0059', read: true,
+          before: 'Before the month was out an answer came from Richmond.' },
+        { t: 'text', h: 'The hanging', p: [
+          'The date was put off. On the morning of January 5, 1897, Williams and William Downing were hanged together in the yard of the Norfolk city jail.',
+          'A doctor from a Richmond college had come for Downing\u2019s body.' ],
+          src: 'The Norfolk Virginian, January 6, 1897, page 6.', url: 'https://www.loc.gov/resource/sn85025715/1897-01-06/ed-1/?sp=6' },
+        { t: 'clip', h: 'Two bodies', art: 'A0061', read: true,
+          before: 'The Norfolk paper reported what became of each man.' },
+        { t: 'clip', h: 'The grave robbers', art: 'A0062', read: true,
+          before: 'Within a week men were opening graves to find him.' },
+        { t: 'end', h: 'What is not known', eid: 'anat-18970106-51710-02',
+          p: ['The Alexandria Gazette does not say whether the men found his grave.',
+              'One search result, not yet read, has Williams\u2019s body going to the Board. The Norfolk Virginian, which printed the funeral, says his mother took it.'],
+          credit: 'This file is built from the Richmond Dispatch, the Norfolk Virginian and the Alexandria Gazette, October 1896 to January 1897.' }
+      ]
+    },
+    {
       id: 'fife', title: 'Joseph Fife', when: '1897', eid: 'anat-18970826-51760-01',
       pages: [
         { t: 'cover', eid: 'anat-18970826-51760-01',
@@ -251,7 +279,7 @@
       ]
     }
   ];
-  var PLANNED = ['Charles Williams, 1897', 'W. W. Watts, 1900', 'James Mooring, 1943'];
+  var PLANNED = ['W. W. Watts, 1900', 'James Mooring, 1943'];
 
   /* ---------- small helpers ---------- */
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -298,9 +326,9 @@
       if (e) {
         kids.push(el('p', { class: 'meta', text: 'Executed ' + fmtDate(e.date) + ' \u00b7 ' + e.method }));
         kids.push(el('p', { class: 'meta', text: [[e.race, (e.sex || '').toLowerCase()].join(' ').trim(), e.county, 'Convicted of ' + (e.crime || '').toLowerCase()].filter(Boolean).join(' \u00b7 ') }));
-        if (e.status === 'Yes') {
-          kids.push(el('span', { class: 'stamp', text: 'State Anatomical Board' }));
-          kids.push(el('p', { class: 'fate', text: pg.fate || 'The body was sent to ' + (/^University|^Medical/.test(e.school) ? 'the ' : '') + e.school + '.' }));
+        if (e.status === 'Yes') { kids.push(el('span', { class: 'stamp', text: 'State Anatomical Board' })); }
+        if (e.status === 'Yes' || pg.fate) {
+          kids.push(el('p', { class: 'fate', style: e.status === 'Yes' ? null : 'margin-top:1rem', text: pg.fate || 'The body was sent to ' + (/^University|^Medical/.test(e.school) ? 'the ' : '') + e.school + '.' }));
         }
       } else { (pg.lines || []).forEach(function (l) { kids.push(el('p', { class: 'meta', text: l })); }); }
       if (pg.lead) { kids.push(el('p', { class: 'lead', style: 'margin-top:1rem', text: pg.lead })); }

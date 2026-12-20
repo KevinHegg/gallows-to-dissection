@@ -1,17 +1,15 @@
-Build of 2026-12-19
+Build of 2026-12-20
 
 THE NUMBERS ON THE SITE
-  executed through 1948             366   (was 365)
-  sent to the Board                 157   (was 155)
+  executed through 1948             366
+  sent to the Board                 157
   buried by family or county        139
-  unknown                            70   (was 71)
-  all records, every year           395   (was 394)
-  newspaper articles                608   (was 274)
+  unknown                            70
+  all records, every year           395
+  newspaper articles                608
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new person: Samuel Watters, 1903-04-24, Norfolk City: Yes
-  body status changed: Morris Cremeans, 1906-04-06: Unknown -> Yes
-  new articles: 334 (Claude: 1; Claude (passage quoted in the "Uneven Justice" chapter): 1; Kevin Hegg ("Uneven Justice"): 1; Kevin Hegg (Newspapers.com clipping); listed by Muse: 36; Muse: 295)
+  Nothing that changes a number.
 
 TO LOOK AT
   link broken:
