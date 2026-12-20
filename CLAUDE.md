@@ -46,5 +46,8 @@ Sheet, the **comprehensive master**:
 
 ## Where things are
 
+`casefiles.html` (with `css/cases.css` and `js/cases.js`) is the case-file reader; its text is written by hand
+in `js/cases.js` and every quotation in it must be copied from the page image (README, "Case files").
+
 `README.md` describes the tabs of the master, what the build accepts in new rows, the page's placeholders
 (`data-stat`, `data-cert`, `data-proof`, `data-articles`) and the open questions in the data.

@@ -320,6 +320,31 @@ What was read and what was not:
 The 1884 act says "decently interred." An earlier version of the site quoted it as "decently buried";
 that was wrong and is corrected.
 
+## Case files
+
+`casefiles.html` is a second page: a full-screen reader that tells one case at a time, one sheet per
+screen, built for a phone first. Its address can be shared (`casefiles.html#fife`, or `#fife/5` for a
+page). It has its own stylesheet (`css/cases.css`) and script (`js/cases.js`) and loads `data/site-data.js`.
+
+The words of each file are written by hand in `FILES`, at the top of `js/cases.js`. A file is a list of
+pages, and each page has a kind:
+
+| Kind | What it shows |
+|---|---|
+| `cover` | The person's name and facts, read from the Executions data by `eid` |
+| `text` | A heading and short paragraphs |
+| `quote` | A quotation with its source; `art` adds a link to the page |
+| `pic` | A picture with a caption (`img`, and `iw`, `ih` for its size) |
+| `doc` | A clipping cut from the page, with the same words typed out under "It reads" |
+| `clip` | An article's clipping from `clips/`, by article ID |
+| `stats` | Counts worked out from the data |
+| `end` | What is not known, and links to the record and the next file |
+
+Rules for a file: every quotation is copied from the page image, not from machine text; a `doc` page types
+out everything its picture shows; a quotation taken from someone else's book says so in its source line;
+and nothing is said about a person that the sources do not say. Pictures cut for the files live in
+`img/cases/`. The text is a draft until Kevin has read it.
+
 ## Open questions in the data
 
 * 71 people executed through 1948 have no documented outcome. Many date from 1908 to 1912, when the law
