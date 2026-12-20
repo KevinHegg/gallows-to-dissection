@@ -34,6 +34,36 @@
       ]
     },
     {
+      id: 'hopkins', title: 'Morris Hopkins', when: '1895', eid: 'anat-18950424-unknown-01',
+      pages: [
+        { t: 'cover', eid: 'anat-18950424-unknown-01',
+          lead: 'His father drove in from the country with a wagon to bring him home. The Board\u2019s secretary refused him.' },
+        { t: 'text', h: 'The request', p: [
+          'Morris Hopkins was hanged in Henrico County on Wednesday, April 24, 1895, for murder.',
+          'He had asked that his body go to his father, to be buried beside his sister Julia.' ],
+          src: 'Richmond Dispatch, April 26, 1895, page 2; Richmond Planet, May 4, 1895, page 1.' },
+        { t: 'clip', h: 'The wagon', art: 'A0037', read: true,
+          before: 'The Richmond Planet, the city\u2019s Black weekly, described what happened at the jail.' },
+        { t: 'clip', h: 'The secretary\u2019s explanation', art: 'A0033', read: true,
+          before: 'His father drove home without him. That night a reporter for the Richmond Dispatch found the secretary of the Board.' },
+        { t: 'clip', h: 'His mother', art: 'A0036', read: true,
+          before: 'The Planet spoke with his mother.' },
+        { t: 'clip', h: 'A white daily objects', art: 'A0034', read: true,
+          before: 'Two days after the hanging the Richmond Dispatch took the family\u2019s side.' },
+        { t: 'clip', h: 'A law that should be modified', art: 'A0035', read: true,
+          before: 'The Staunton Vindicator followed a week later.',
+          note: 'The Vindicator has the body going to the University of Virginia. The Richmond papers have it taken for the Medical College.' },
+        { t: 'clip', h: 'The press keeps at it', art: 'A0042', read: true,
+          before: 'By May 10 the Dispatch could say that the Virginia press was denouncing the law, and that this case was the reason.' },
+        { t: 'clip', h: 'A bill', art: 'A0046', read: true,
+          before: 'In December a delegate brought it to the General Assembly.',
+          note: 'No sign that the bill became law has been found. The Board went on taking bodies from families for twelve more years.' },
+        { t: 'end', h: 'What is not known', eid: 'anat-18950424-unknown-01',
+          p: ['No source found so far says what was done with Morris Hopkins\u2019s body at the college, or where his remains lie.'],
+          credit: 'This file is built from the Richmond Dispatch, the Richmond Planet and the Staunton Vindicator, April to December 1895.' }
+      ]
+    },
+    {
       id: 'marable', title: 'Solomon Marable', when: '1896', eid: 'anat-18960703-51147-01',
       pages: [
         { t: 'cover', eid: 'anat-18960703-51147-01',
@@ -116,7 +146,7 @@
         { t: 'clip', h: 'What the daily paper printed', art: 'A0052', read: true,
           before: 'The Richmond Dispatch told the same four days this way.' },
         { t: 'doc', h: 'Stovall, North Carolina',
-          before: 'Selden left Richmond with the coffin on Sunday afternoon. On Monday the police court dismissed the charges against him and Mitchell. At Stovall the grave was half dug at the usual burying ground when the digging was stopped, and a second offer of ground was withdrawn.',
+          before: 'Selden left Richmond with the coffin on Sunday afternoon. On Monday the police court dismissed the charges against him and Mitchell. At Stovall the grave was half dug at the usual burying ground when a Mr. Stovall stopped it. A second burying ground was refused. An old white man offered a place on one of his farms, then came back to say his wife would not allow it.',
           img: 'img/cases/marable-1896-07-11-place.jpg', iw: 720, ih: 238,
           alt: 'Newspaper paragraph headed A Place Secured. The transcription follows.',
           lines: [
@@ -221,7 +251,7 @@
       ]
     }
   ];
-  var PLANNED = ['Morris Hopkins, 1895', 'Charles Williams, 1897', 'W. W. Watts, 1900', 'James Mooring, 1943'];
+  var PLANNED = ['Charles Williams, 1897', 'W. W. Watts, 1900', 'James Mooring, 1943'];
 
   /* ---------- small helpers ---------- */
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -309,7 +339,8 @@
         kids.push(el('figure', { style: 'margin-top:.8rem' }, [el('img', { src: a.clip, loading: 'lazy', decoding: 'async',
           alt: 'Clipping from ' + (a.paper || '') + ', ' + fmtDate(a.date) + (pg.read ? '. The transcription follows.' : '. The words quoted above are in its headline.') })]));
       }
-      if (pg.read && a.text && !a.chk) { kids.push(el('div', { class: 'read' }, [el('p', { class: 'label', text: 'It reads' }), el('p', { text: a.text })])); }
+      if (pg.read && a.text && !a.chk) { kids.push(el('div', { class: 'read' }, [el('p', { class: 'label', text: 'The passage reads' }), el('p', { text: a.text })])); }
+      if (pg.note) { kids.push(el('p', { class: 'note', text: pg.note })); }
       kids.push(srcLine((a.paper || '').replace(/\s*\(.*\)\s*/, '') + ', ' + fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + '.', pg.art));
       return { cls: 'doc', kids: kids };
     },

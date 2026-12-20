@@ -336,7 +336,7 @@ pages, and each page has a kind:
 | `quote` | A quotation with its source; `art` adds a link to the page |
 | `pic` | A picture with a caption (`img`, and `iw`, `ih` for its size) |
 | `doc` | A clipping cut from the page, with the same words typed out under "It reads" |
-| `clip` | An article's clipping from `clips/`, by article ID |
+| `clip` | An article's clipping from `clips/`, by article ID; `read: true` adds its transcription from the master under "The passage reads" (use only for articles whose transcription was checked against the clip) |
 | `stats` | Counts worked out from the data |
 | `end` | What is not known, and links to the record and the next file |
 
