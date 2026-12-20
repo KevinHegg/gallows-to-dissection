@@ -17,7 +17,7 @@
     {
       id: 'law', title: 'The law', when: '1884',
       pages: [
-        { t: 'cover', kicker: 'File 1', title: 'The law', lines: ['Virginia, 1884'],
+        { t: 'cover', title: 'The law', lines: ['Virginia, 1884'],
           lead: 'How the state came to own the bodies of the people it executed.' },
         { t: 'text', h: 'A supply of bodies', p: [
           'In the nineteenth century a medical school needed corpses to teach anatomy, and almost no one gave a body willingly. Virginia\u2019s schools bought from grave robbers. The graves they opened were mostly those of Black Richmonders and the poor.',
@@ -34,9 +34,116 @@
       ]
     },
     {
+      id: 'marable', title: 'Solomon Marable', when: '1896', eid: 'anat-18960703-51147-01',
+      pages: [
+        { t: 'cover', eid: 'anat-18960703-51147-01',
+          fate: 'Two medical colleges held his body. On the fourth day he was buried in North Carolina, with his wife at the grave.',
+          lead: 'An editor promised him that his body would go to his wife. Keeping the promise took four days.' },
+        { t: 'pic', img: 'img/planet-1896-07-11-marable.jpg', iw: 526, ih: 704,
+          alt: 'Newspaper halftone portrait of a man.',
+          cap: 'Solomon Marable. The Planet printed the photograph on its front page.',
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'text', h: 'The charge', p: [
+          'Solomon Marable was hanged at Farmville on July 3, 1896, for the murder of Lucy Pollard.',
+          'He said to the end that another man had killed her, and that the women accused with him were innocent.' ] },
+        { t: 'quote', h: 'His dying declaration',
+          q: ['There is but one thing that worries me, that I should have to die while the man that killed Mrs Pollard should go free. David James Thompson killed Mrs. Pollard and got me in this scrape. Thompson got the money. The women are innocent.'],
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'doc', h: 'His last request',
+          before: 'Before the hanging he spoke with John Mitchell, Jr., the editor of the Richmond Planet.',
+          img: 'img/cases/marable-1896-07-11-last-request.jpg', iw: 720, ih: 369,
+          alt: 'Newspaper column headed His Last Request. The transcription follows.',
+          lines: [
+            { hd: 'His Last Request.' },
+            'I received a letter from my wife. She wants my body sent to her. I would like to have it sent to her.\u201d Editor Mitchell promised that as far as he was able he would have it done. This seemed to relieve Marable. He had once before made a similar request;\u2014that his body be sent to his wife in North Carolina.' ],
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'text', h: 'The Board\u2019s claim', p: [
+          'Dr. William P. Matthews, the secretary of the Anatomical Board, had already demanded the body. Behind the courthouse the judge and the sheriff went over the law. They decided the Board must have an agent on the ground and guarantee the expenses before it could take possession. Otherwise the sheriff would give the body to Marable\u2019s friends.',
+          'An agent was found. A Farmville undertaker boxed the body and shipped it to Richmond, to the University College of Medicine. Mitchell and the Richmond funeral director W. S. Selden rode the same train.' ],
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'clip', h: 'The four o\u2019clock train', art: 'A0049', read: true,
+          before: 'The Times of Richmond reported the shipment the next morning.' },
+        { t: 'pic', img: 'img/planet-1896-08-08-depot.jpg', iw: 579, ih: 698,
+          alt: 'Newspaper line drawing of a railroad depot platform with a long box on it and men standing near.',
+          cap: '\u201cMarable\u2019s Body at the Depot \u2026 The long box contains the remains. Drawn by Editor Mitchell from a photograph taken by himself on the spot.\u201d',
+          src: 'Richmond Planet, August 8, 1896.' },
+        { t: 'doc', h: 'The order to deliver',
+          before: 'On Saturday, July 4, Mitchell and a delegation of Black ministers called on Dr. Hunter McGuire, the president of the University College of Medicine, and asked for the body.',
+          img: 'img/cases/marable-1896-07-11-order.jpg', iw: 720, ih: 459,
+          alt: 'Newspaper column headed The Order to Deliver, printing a short note. The transcription follows.',
+          lines: [
+            { hd: 'The Order to Deliver.' },
+            '\u201cWell, I can control it then,\u201d he replied. He wrote a note, the substance of which was as follows:',
+            'Richmond, Va., July 4, 1896. Demonstrator in Anatomy, U. C. of M.',
+            'Please deliver to Mr. John Mitchell and others the body of Marable.',
+            { sig: 'Hunter McGuire, President U. C. M.' } ],
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'doc', h: 'Arrested again',
+          before: 'Selden took the body to his undertaking rooms. Later that day Dr. Matthews met Mitchell in the street.',
+          img: 'img/cases/marable-1896-07-11-arrest.jpg', iw: 720, ih: 540,
+          alt: 'Two newspaper passages, headed Would Arrest Them and Marable Again Arrested. The transcription follows.',
+          lines: [
+            { hd: 'Would Arrest Them.' },
+            '\u201cI am going to have you and Selden arrested for abducting the body.\u201d said Dr. Matthews. \u201cAll right, sir, Go ahead!\u201d was the editor\u2019s quiet response as he drove to the establishment of Selden, where a crowd had gathered',
+            { hd: 'Marable Again Arrested.' },
+            'They had again arrested Solomon Marable. This time, they had to take his body by force, Selden refusing to deliver it.' ],
+          note: 'Matthews swore out a warrant, and Mitchell was bailed at the police station. The body was carried to the Medical College of Virginia.',
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'pic', img: 'img/planet-1896-08-01-holmes-baker.jpg', iw: 781, ih: 508,
+          alt: 'Newspaper line drawing of a group of men at night outside a building, one holding a lantern.',
+          cap: '\u201cRev. J. H. Holmes calling upon Chris Baker to give up the body of Marable.\u201d That night Matthews gave way and wrote an order for the body. The party drove to the college near midnight.',
+          src: 'Richmond Planet, August 1, 1896.' },
+        { t: 'pic', img: 'img/planet-1896-08-01-dissecting-room.jpg', iw: 819, ih: 1228,
+          alt: 'Newspaper front page with a line drawing of a room in which two men stand beside a barrel. A third figure is partly inside the barrel.',
+          cap: '\u201cScene in the Dissecting Room.\u201d The Planet\u2019s caption names Chris Baker, the funeral director W. S. Selden, and \u201cthe man partly in the barrel\u201d as Solomon Marable.',
+          src: 'Richmond Planet, August 1, 1896.' },
+        { t: 'doc', h: 'What Mitchell saw',
+          before: 'Mitchell went into the dissecting room.',
+          img: 'img/cases/marable-1896-07-11-barrel.jpg', iw: 720, ih: 486,
+          alt: 'Newspaper paragraph. The transcription follows.',
+          lines: [
+            'Directly in front of him was the box and the coffin in which that afternoon Solomon Marable\u2019s remains had rested. Looking a few feet further was the naked body of a man extending from a barrel into which it had been forced. Every rag of clothes had been cast aside. The barrel had been placed on its side and vain efforts had been made to pull him out of it, but his doubled-up limbs rendered the task hopeless. He had been salted down and on the floor was a large quantity of it, mixed with blood.' ],
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'doc', h: 'Sunday morning',
+          img: 'img/cases/marable-1896-07-11-wounds.jpg', iw: 720, ih: 668,
+          alt: 'Two newspaper passages, the second under the heading Punturing the Dead Man. The transcription follows.',
+          lines: [
+            'In the morning Funeral Director Selden secure the body and carried it back to his undertaking rooms at 1308 E. Leigh St. The barrel had to be knocked to pieces in order to get the body out. Chris. Baker said he would not be able to get it in the coffin again. It had swollen considerably.',
+            { hd: 'Punturing the Dead Man' },
+            'An incision had been made in the throat, the artery severed and the body punctured in more than a dozen places. A surgeon\u2019s knife blade was found in Marable\u2019s neck. It seemed to have been done with a view to making embalming difficult, and to make it so that the railroad company would not receive it for shipment.' ],
+          note: 'Spelling as printed. The last sentence is the Planet\u2019s belief about why it was done.',
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'clip', h: 'What the daily paper printed', art: 'A0052', read: true,
+          before: 'The Richmond Dispatch told the same four days this way.' },
+        { t: 'doc', h: 'Stovall, North Carolina',
+          before: 'Selden left Richmond with the coffin on Sunday afternoon. On Monday the police court dismissed the charges against him and Mitchell. At Stovall the grave was half dug at the usual burying ground when the digging was stopped, and a second offer of ground was withdrawn.',
+          img: 'img/cases/marable-1896-07-11-place.jpg', iw: 720, ih: 238,
+          alt: 'Newspaper paragraph headed A Place Secured. The transcription follows.',
+          lines: [
+            { hd: 'A Place Secured,' },
+            'In a few minutes, afterwards, the news reached them that they had succeeded in getting a place to bury the body, at a Mr. J. S. Cox (white) about three miles from the station.' ],
+          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+        { t: 'doc', h: 'The burial',
+          img: 'img/cases/marable-1896-07-11-widow.jpg', iw: 720, ih: 474,
+          alt: 'Newspaper column headed Sent for the Widow. The transcription follows.',
+          lines: [
+            { hd: 'Sent for the Widow.' },
+            'The widow was not at the place for she did not know where her poor husband would be buried. She was sent for and was found about two miles from the place.',
+            'She was brought in a cart with two sisters, and her child accompanied her with several other friends. The body was then taken from the house of Mr. Cox and carried about 400 yards to the grave. There was a large attendance, considering the rain continued to fall.' ],
+          src: 'Richmond Planet, July 11, 1896, page 4.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=4' },
+        { t: 'quote', h: 'At the grave',
+          q: ['The widow shed tears and thanked the people of Virginia for their kindness toward her and may God bless John Mitchell, Jr.'],
+          after: 'Selden had brought her five dollars from Mitchell. She received her husband because an editor with money, lawyers, ministers and a printing press made it his business.',
+          src: 'Richmond Planet, July 11, 1896, page 4.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=4' },
+        { t: 'end', h: 'What is not known', eid: 'anat-18960703-51147-01',
+          p: ['The Planet puts the grave on the land of J. S. Cox, about three miles from Stovall station. Nothing has been done yet to find it.'],
+          credit: 'This file follows the account John Mitchell, Jr. printed in the Richmond Planet on July 11, 1896.' }
+      ]
+    },
+    {
       id: 'fife', title: 'Joseph Fife', when: '1897', eid: 'anat-18970826-51760-01',
       pages: [
-        { t: 'cover', kicker: 'File 2', eid: 'anat-18970826-51760-01',
+        { t: 'cover', eid: 'anat-18970826-51760-01',
           lead: 'A college gave up its claim to his body in writing. The Board sent the body somewhere else.' },
         { t: 'pic', img: 'img/planet-1897-09-04-fife-father.jpg', iw: 481, ih: 543,
           alt: 'Newspaper halftone of a young man seated and an older man standing beside him.',
@@ -55,6 +162,7 @@
           img: 'img/cases/fife-1897-08-28-usual-action.jpg', iw: 720, ih: 708,
           alt: 'Newspaper column headed Dr. Matthews\u2019 Usual Action. The transcription follows.',
           lines: [
+            { hd: 'Dr. Matthews\u2019 Usual Action.' },
             'Dr. William P. Matthews, secretary of the Anatomical Board resorted to the same tactics, which he so unsuccessfully employed in the Solomon Marable case.',
             'He told Rev. S. C. Burrell and Mrs. Fife, who together had called to see him that he could not tell to what college the body would be assigned until near the time for the execution.',
             'When that was ascertained he could call on the college aforesaid and if it would waive its right to the body, the family could have it.',
@@ -65,6 +173,7 @@
           img: 'img/cases/fife-1897-08-28-waiver.jpg', iw: 720, ih: 778,
           alt: 'Newspaper column headed Yielded Up Their Right, printing a letter. The transcription follows.',
           lines: [
+            { hd: 'Yielded Up Their Right.' },
             'Claiborne Epps, Esq., Sergeant of City of Richmond,',
             'Dear Sir:\u2014The family of Fife, condemned to be hanged to-morrow, having asked for the privilege of interring the remains, the faculty of the Medical College of Virginia, entitled to the possession of the body after execution (as I am informed) hereby waives its right and authorizes you to deliver it (Fife\u2019s body) to his near relatives.',
             { sig: 'H. H. Levy, M. D., Chairman, Faculty of Medical College of Virginia.' } ],
@@ -77,6 +186,7 @@
           img: 'img/cases/fife-1897-08-28-sad-news.jpg', iw: 720, ih: 670,
           alt: 'Newspaper column headed The Sad News for a Mother. The transcription follows.',
           lines: [
+            { hd: 'The Sad News for a Mother.' },
             'Dr. Matthews was present at the execution, and after having encouraged the family to believe that they would secure the remains deliberately assigned them to the Medical Department of the University of Virginia, where the order in question would become inoperative.',
             'The heart-broken father had to return home, where a distressed mother was already incapacitated by the dreadful calamity which had overtaken her boy, and he dare not tell her the dreadful news which had come so suddenly to him.',
             '[\u2026] He also asked to see his mother. This could not be complied with.' ],
@@ -111,7 +221,7 @@
       ]
     }
   ];
-  var PLANNED = ['Morris Hopkins, 1895', 'Solomon Marable, 1896', 'Charles Williams, 1897', 'W. W. Watts, 1900', 'James Mooring, 1943'];
+  var PLANNED = ['Morris Hopkins, 1895', 'Charles Williams, 1897', 'W. W. Watts, 1900', 'James Mooring, 1943'];
 
   /* ---------- small helpers ---------- */
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -131,11 +241,12 @@
   }
   function paras(list, cls) {
     return (list || []).map(function (s) {
-      return typeof s === 'string' ? el('p', { class: cls || null, text: s }) : el('p', { class: 'sig', text: s.sig });
+      if (typeof s === 'string') { return el('p', { class: cls || null, text: s }); }
+      return s.hd ? el('p', { class: 'hd', text: s.hd }) : el('p', { class: 'sig', text: s.sig });
     });
   }
-  function srcLine(text, art) {
-    var a = art && artById[art], p = el('p', { class: 'src' }, [text || '']);
+  function srcLine(text, art, url) {
+    var a = url ? { url: url } : art && artById[art], p = el('p', { class: 'src' }, [text || '']);
     if (a && a.url) {
       p.appendChild(document.createTextNode(' '));
       p.appendChild(el('a', { href: a.url, target: '_blank', rel: 'noopener', text: 'Open the page \u2192' }));
@@ -151,15 +262,15 @@
 
   /* ---------- one sheet for each kind of page ---------- */
   var KIND = {
-    cover: function (pg, file) {
-      var e = pg.eid && exById[pg.eid], kids = [el('p', { class: 'kicker', text: pg.kicker || 'Case file' })];
+    cover: function (pg, file, fi) {
+      var e = pg.eid && exById[pg.eid], kids = [el('p', { class: 'kicker', text: 'File ' + (fi + 1) })];
       kids.push(el('h1', { text: e ? e.name : pg.title }));
       if (e) {
         kids.push(el('p', { class: 'meta', text: 'Executed ' + fmtDate(e.date) + ' \u00b7 ' + e.method }));
         kids.push(el('p', { class: 'meta', text: [[e.race, (e.sex || '').toLowerCase()].join(' ').trim(), e.county, 'Convicted of ' + (e.crime || '').toLowerCase()].filter(Boolean).join(' \u00b7 ') }));
         if (e.status === 'Yes') {
           kids.push(el('span', { class: 'stamp', text: 'State Anatomical Board' }));
-          kids.push(el('p', { class: 'fate', text: 'The body was sent to ' + (/^University|^Medical/.test(e.school) ? 'the ' : '') + e.school + '.' }));
+          kids.push(el('p', { class: 'fate', text: pg.fate || 'The body was sent to ' + (/^University|^Medical/.test(e.school) ? 'the ' : '') + e.school + '.' }));
         }
       } else { (pg.lines || []).forEach(function (l) { kids.push(el('p', { class: 'meta', text: l })); }); }
       if (pg.lead) { kids.push(el('p', { class: 'lead', style: 'margin-top:1rem', text: pg.lead })); }
@@ -174,12 +285,12 @@
         pg.h ? el('h2', { text: pg.h }) : null,
         pg.before ? el('p', { text: pg.before }) : null,
         el('blockquote', null, paras(pg.q)),
-        srcLine(pg.src, pg.art),
+        srcLine(pg.src, pg.art, pg.url),
         pg.after ? el('p', { style: 'margin-top:1rem', text: pg.after }) : null
       ] };
     },
     pic: function (pg) {
-      return { cls: 'pic', kids: [picture(pg), pg.src ? srcLine(pg.src, pg.art) : null] };
+      return { cls: 'pic', kids: [picture(pg), pg.src ? srcLine(pg.src, pg.art, pg.url) : null] };
     },
     doc: function (pg) {
       return { cls: 'doc', kids: [
@@ -188,7 +299,7 @@
         picture(pg),
         el('div', { class: 'read' }, [el('p', { class: 'label', text: 'It reads' })].concat(paras(pg.lines))),
         pg.note ? el('p', { class: 'note', text: pg.note }) : null,
-        srcLine(pg.src, pg.art)
+        srcLine(pg.src, pg.art, pg.url)
       ] };
     },
     clip: function (pg) {
@@ -196,8 +307,9 @@
       if (pg.q) { kids.push(el('blockquote', null, [el('p', { text: pg.q })])); }
       if (a.clip) {
         kids.push(el('figure', { style: 'margin-top:.8rem' }, [el('img', { src: a.clip, loading: 'lazy', decoding: 'async',
-          alt: 'Clipping from ' + (a.paper || '') + ', ' + fmtDate(a.date) + '. The words quoted above are in its headline.' })]));
+          alt: 'Clipping from ' + (a.paper || '') + ', ' + fmtDate(a.date) + (pg.read ? '. The transcription follows.' : '. The words quoted above are in its headline.') })]));
       }
+      if (pg.read && a.text && !a.chk) { kids.push(el('div', { class: 'read' }, [el('p', { class: 'label', text: 'It reads' }), el('p', { text: a.text })])); }
       kids.push(srcLine((a.paper || '').replace(/\s*\(.*\)\s*/, '') + ', ' + fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + '.', pg.art));
       return { cls: 'doc', kids: kids };
     },
