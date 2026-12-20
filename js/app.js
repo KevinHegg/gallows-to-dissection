@@ -129,7 +129,7 @@
   S.n_leads = A.length - AR.length;
   S.n_editorial = count(AR, function (a) { return a.genre === 'Editorial'; });
   S.n_reporting = count(AR, function (a) { return a.genre === 'Reporting'; });
-  S.n_editorial_tl = count(AR, function (a) { return a.genre === 'Editorial' && !a.chk && !/^no$/i.test(a.head || ''); });
+  S.n_editorial_tl = (function () { var seen = {}, n = 0; AR.forEach(function (a) { var k = a.paper + '|' + a.date + '|' + a.page; if (a.genre === 'Editorial' && !a.chk && !/^no$/i.test(a.head || '') && !seen[k]) { seen[k] = true; n++; } }); return n; }());
   S.sent_black = count(V, function (e) { return isY(e) && isB(e); });
   var papers = {};
   AR.forEach(function (a) { papers[a.paper.replace(/\s*\(.*\)\s*/, '').replace(/^The /, '').trim().toLowerCase()] = 1; });
@@ -143,7 +143,7 @@
   S.map_board_richmond = count(mapSent, function (e) { return e.dest === 'board' && e.method === 'Electrocution'; });
   S.map_richmond = S.map_named_richmond + S.map_board_richmond;
   S.map_noline = mapSent.length - S.map_uva - S.map_richmond;
-  var notEspy = count(ALL, function (e) { return /not in Espy/i.test(e.change); });
+  var notEspy = count(ALL, function (e) { return /not in (the )?Espy/i.test(e.change); });
   var WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   S.n_not_espy = notEspy <= 10 ? WORDS[notEspy] : String(notEspy);
   [1, 2].forEach(function (k) {
@@ -156,7 +156,10 @@
   var wasDoc = function (e) { return e.was === 'Yes' || e.was === 'No'; };
   S.ai_rows0 = count(ALL, inOrig);
   S.ai_added = S.n_all - S.ai_rows0;
-  S.ai_added_espy = S.ai_added - notEspy;
+  S.ai_added_espy = count(ALL, function (e) { return /^Added \(Espy/.test(e.change); });
+  /* found by checking a longer published list of executions against the newspapers */
+  S.ai_press_list = count(ALL, function (e) { return /^New execution confirmed in the press/.test(e.change); });
+  S.ai_art_chatgpt = count(AR, function (a) { return /ChatGPT/.test(a.by); });
   S.ai_doc0 = count(ALL, wasDoc);
   S.ai_doc1 = count(ALL, known);
   S.ai_doc_net = S.ai_doc1 - S.ai_doc0;
@@ -172,7 +175,7 @@
   S.ai_lost = count(ALL, function (e) { return wasDoc(e) && !known(e); });
   S.ai_confirmed = count(ALL, function (e) { return /^Confirmed/.test(e.change) && known(e); });
   S.ai_conflict = count(ALL, function (e) { return /^Conflict/.test(e.change); });
-  S.ai_art0 = count(AR, function (a) { return /Kevin/.test(a.by); });
+  S.ai_art0 = count(AR, function (a) { return /original sheet/.test(a.by); });
   S.ai_art_add = AR.length - S.ai_art0;
   S.ai_art_claude = count(AR, function (a) { return /Claude/.test(a.by); });
   S.ai_art_muse = count(AR, function (a) { return /Muse/.test(a.by); });
@@ -855,7 +858,7 @@
     show(0);
     return box;
   }
-  function unchecked(a) { return /^Muse/.test(a.by) && a.text && !a.withheld && !/^\[/.test(a.text); }
+  function unchecked(a) { return /^(Muse|ChatGPT)/.test(a.by) && a.text && !a.withheld && !/^\[/.test(a.text); }
   function transcriptionInto(p, a) {
     if (isLead(a)) {
       p.appendChild(el('p', { class: 'art-note', text: LEAD_NOTE[a.chk] || LEAD_NOTE.summary }));
@@ -1260,8 +1263,10 @@
     items.forEach(function (li) { var t = li.querySelector('time'); li._key = t ? key(t.textContent) : '0000'; });
     var shown = {};
     each('#tl [data-article]', function (li) { shown[li.getAttribute('data-article')] = 1; });
+    var onTimeline = {};   /* one entry for an editorial even when the sheet lists it once for each person it names */
     A.filter(function (a) { return a.genre === 'Editorial' && !a.chk && !shown[a.id] && !/^no$/i.test(a.head || ''); })
       .sort(function (a, b) { return a.date < b.date ? -1 : 1; })
+      .filter(function (a) { var k = a.paper + '|' + a.date + '|' + a.page; if (onTimeline[k]) { return false; } onTimeline[k] = true; return true; })
       .forEach(function (a) {
         var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : a.topic;
         var title = a.head || (topic && !/^[\[(]/.test(topic) ? topic : a.paper.replace(/ \(.*/, '') + ' on the law');

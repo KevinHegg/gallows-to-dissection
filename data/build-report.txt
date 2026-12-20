@@ -1,15 +1,28 @@
 Build of 2026-12-20
 
 THE NUMBERS ON THE SITE
-  executed through 1948             366
-  sent to the Board                 157
-  buried by family or county        139
-  unknown                            70
-  all records, every year           395
-  newspaper articles                608
+  executed through 1948             379   (was 366)
+  sent to the Board                 159   (was 157)
+  buried by family or county        141   (was 139)
+  unknown                            79   (was 70)
+  all records, every year           408   (was 395)
+  newspaper articles                661   (was 608)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  Nothing that changes a number.
+  new person: Harry Chapman, 1896-08-07, Culpeper: Unknown
+  new person: Stephen Baptist, 1900-07-10, Mecklenburg: Unknown
+  new person: Robert Foy, 1902-08-29, Wise: No
+  new person: Sim Bagby, 1906-09-28, Middlesex: Yes
+  new person: Kit Leftwich, 1895-10-11, Bristol City: Unknown
+  new person: Robert Ridley, 1895-10-18, Sussex: Unknown
+  new person: Peter Coleman, 1897-12-24, Hanover: Unknown
+  new person: Archie Lockley, 1898-01-14, King and Queen: Unknown
+  new person: Isaac Paylor, 1898-05-20, Mecklenburg: No
+  new person: Parker Robinson Jr., 1904-03-04, Brunswick: Unknown
+  new person: William Turner, 1921-06-24, Henrico: Unknown
+  new person: Jacob Butler, 1885-11-20, York: Unknown
+  new person: William Henry Custis, 1891-11-10, Portsmouth City: Yes
+  new articles: 53 (ChatGPT: 52; Claude: 1)
 
 TO LOOK AT
   link broken:
@@ -18,11 +31,13 @@ TO LOOK AT
     - Article A0527 (Free Lance (Fredericksburg, Va.), 1922-10-24) names "Beaumont, Faust" but no row in the Executions tab matches that name and execution date. Shown as a general article.
     - Article A0528 (Culpeper Exponent (Culpeper, Va.), 1922-10-26) names "Beaumont, Faust" but no row in the Executions tab matches that name and execution date. Shown as a general article.
     - Article A0567 (Norfolk Virginian-Pilot (Norfolk, Va.), 1946-04-27) names "King, Alligood" but no row in the Executions tab matches that name and execution date. Shown as a general article.
-    - Article A0604 (Daily Press (Newport News, Va.), 1959-02-22) names "Smith" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0604 (Daily Press (Newport News, Va.), 1959-02-22) names "Smith, Calvin" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+  value to check:
+    - Article A0581 (The Richmond News Leader, 1948-06-28): Reading is "Duplicate lead for A0264 (full transcription there)". Treated as not yet read. Use blank, Excerpt, Summary only, Search result only, Kevin Hegg's clipping note, or Quoted in.
   clipping not in the repository:
-    - 106 articles name a clip file that is not in clips/, so they show the transcription only: A0038: 1895-05-08-hopkins-vc-state-p2.png; A0039: 1895-05-14-hopkins-vc-state-p2.png; A0041: 1895-05-04-editorial-vc-tpl-p2.png; A0047: 1895-12-14-legislature-vc-t-p5.png; A0048: 1895-12-21-parkerbill-vc-state-p2.png; A0055: 1896-10-28-unresolved-vc-tnl-p1.png; A0058: 1896-10-27-williams-vc-tpl-p1.png; A0060: 1896-10-28-williams-vc-nv-p2.png ...
+    - 150 articles name a clip file that is not in clips/, so they show the transcription only: A0038: 1895-05-08-hopkins-vc-state-p2.png; A0039: 1895-05-14-hopkins-vc-state-p2.png; A0041: 1895-05-04-editorial-vc-tpl-p2.png; A0047: 1895-12-14-legislature-vc-t-p5.png; A0048: 1895-12-21-parkerbill-vc-state-p2.png; A0055: 1896-10-28-unresolved-vc-tnl-p1.png; A0058: 1896-10-27-williams-vc-tpl-p1.png; A0060: 1896-10-28-williams-vc-nv-p2.png ...
     - 150 articles that have not been read yet name a page capture in Drive. These are not copied to the site until the article is read.
   row held back:
     - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
   not yet read:
-    - 316 of 608 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 16 more are excerpts an assistant recorded and nobody has checked.
+    - 304 of 661 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 16 more are excerpts an assistant recorded and nobody has checked.
