@@ -1,16 +1,30 @@
 Build of 2026-12-19
 
 THE NUMBERS ON THE SITE
-  executed through 1948             365
-  sent to the Board                 155
+  executed through 1948             366   (was 365)
+  sent to the Board                 157   (was 155)
   buried by family or county        139
-  unknown                            71
-  all records, every year           394
-  newspaper articles                274
+  unknown                            70   (was 71)
+  all records, every year           395   (was 394)
+  newspaper articles                608   (was 274)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  Nothing that changes a number.
+  new person: Samuel Watters, 1903-04-24, Norfolk City: Yes
+  body status changed: Morris Cremeans, 1906-04-06: Unknown -> Yes
+  new articles: 334 (Claude: 1; Claude (passage quoted in the "Uneven Justice" chapter): 1; Kevin Hegg ("Uneven Justice"): 1; Kevin Hegg (Newspapers.com clipping); listed by Muse: 36; Muse: 295)
 
 TO LOOK AT
+  link broken:
+    - Article A0481 (Virginian-Pilot (Norfolk, Va.), 1911-09-15) names "Wilkes" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0526 (Daily Star (Fredericksburg, Va.), 1922-10-23) names "Beaumont, Faust" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0527 (Free Lance (Fredericksburg, Va.), 1922-10-24) names "Beaumont, Faust" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0528 (Culpeper Exponent (Culpeper, Va.), 1922-10-26) names "Beaumont, Faust" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0567 (Norfolk Virginian-Pilot (Norfolk, Va.), 1946-04-27) names "King, Alligood" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0604 (Daily Press (Newport News, Va.), 1959-02-22) names "Smith" but no row in the Executions tab matches that name and execution date. Shown as a general article.
   clipping not in the repository:
-    - 97 articles name a clip file that is not in clips/, so they show the transcription only: A0038: 1895-05-08-hopkins-vc-state-p2.png; A0039: 1895-05-14-hopkins-vc-state-p2.png; A0041: 1895-05-04-editorial-vc-tpl-p2.png; A0047: 1895-12-14-legislature-vc-t-p5.png; A0048: 1895-12-21-parkerbill-vc-state-p2.png; A0055: 1896-10-28-unresolved-vc-tnl-p1.png; A0058: 1896-10-27-williams-vc-tpl-p1.png; A0060: 1896-10-28-williams-vc-nv-p2.png ...
+    - 106 articles name a clip file that is not in clips/, so they show the transcription only: A0038: 1895-05-08-hopkins-vc-state-p2.png; A0039: 1895-05-14-hopkins-vc-state-p2.png; A0041: 1895-05-04-editorial-vc-tpl-p2.png; A0047: 1895-12-14-legislature-vc-t-p5.png; A0048: 1895-12-21-parkerbill-vc-state-p2.png; A0055: 1896-10-28-unresolved-vc-tnl-p1.png; A0058: 1896-10-27-williams-vc-tpl-p1.png; A0060: 1896-10-28-williams-vc-nv-p2.png ...
+    - 150 articles that have not been read yet name a page capture in Drive. These are not copied to the site until the article is read.
+  row held back:
+    - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
+  not yet read:
+    - 316 of 608 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 16 more are excerpts an assistant recorded and nobody has checked.

@@ -92,6 +92,23 @@ def clean(v):
     return v.strip() if isinstance(v, str) else v
 
 
+READING_CODES = (('excerpt', 'excerpt'), ('summary', 'summary'), ('search', 'search'), ('kevin', 'kevin'), ('quoted', 'quoted'))
+
+
+def reading_code(value, who):
+    """How far an article has been read. Blank = read from the page or the clip.
+    Anything else is a lead: the site lists it and never shows it as a transcription."""
+    s = str(value or '').strip().lower()
+    if not s or s.startswith(('read', 'yes', 'checked')):
+        return ''
+    for start, code in READING_CODES:
+        if s.startswith(start):
+            return code
+    note('value to check', '%s: Reading is "%s". Treated as not yet read. Use blank, Excerpt, Summary only, Search result only, '
+         'Kevin Hegg\'s clipping note, or Quoted in.' % (who, value))
+    return 'summary'
+
+
 def slug(name):
     s = re.sub(r'\.png$', '', name.strip(), flags=re.I)
     s = re.sub(r'[^A-Za-z0-9]+', '-', s).strip('-').lower()
@@ -463,12 +480,16 @@ def main(path):
     articles = []
     seen_aids = set()
     next_aid = 1 + max([int(m.group(1)) for m in (re.fullmatch(r'A(\d+)', str(r.get('Article ID') or '')) for r in ar_rows) if m] or [0])
-    missing_clips, no_finder, no_genre = [], 0, []
+    missing_clips, missing_leads, no_finder, no_genre, undated = [], [], 0, [], []
     for n, r in enumerate(ar_rows, start=2):
         paper = str(r.get('Newspaper') or '').strip()
         date = norm_date(r.get('Issue date'))
         if not paper and not date:
             note('row skipped', 'Articles row %d has no newspaper and no date.' % n)
+            continue
+        if not date:
+            # a citation with no issue date cannot be checked, so it stays in the sheet and off the site
+            undated.append('%s (%s)' % (str(r.get('Article ID') or 'row %d' % n), paper))
             continue
         aid = str(r.get('Article ID') or '').strip()
         if not aid:
@@ -484,7 +505,7 @@ def main(path):
         clipname = str(r.get('Clip file') or '')
         clip = slug(clipname) if clipname else ''
         if clip and public and clip not in have_clips:
-            missing_clips.append('%s: %s' % (aid, clip))
+            (missing_leads if reading_code(r.get('Reading'), who) not in ('', 'excerpt') else missing_clips).append('%s: %s' % (aid, clip))
         clip = ('clips/' + clip) if (clip in have_clips and public) else ''
         text = str(r.get('Transcription') or '')
         other = str(r.get('Other copies') or '')
@@ -543,6 +564,10 @@ def main(path):
             'genre': genre,
             # title for an editorial's entry on the timeline; "no" keeps it off the timeline
             'head': str(r.get('Timeline headline') or '').strip(),
+            # '' = read from the page; excerpt = recorded by an assistant, unchecked; anything else = a lead, not yet read
+            'chk': reading_code(r.get('Reading'), who),
+            # the finder's own words about a page that has not been read (never the article's text)
+            'sum': str(r.get("Finder's summary") or '').strip(),
         })
     if no_genre:
         note('value to check', '%d articles have no Genre (Reporting or Editorial), so they appear under neither: %s%s'
@@ -550,6 +575,15 @@ def main(path):
     if missing_clips:
         note('clipping not in the repository', '%d articles name a clip file that is not in clips/, so they show the transcription only: %s%s'
              % (len(missing_clips), '; '.join(missing_clips[:8]), ' ...' if len(missing_clips) > 8 else ''))
+    if undated:
+        note('row held back', '%d article rows have no issue date and are left off the site: %s' % (len(undated), '; '.join(undated)))
+    if missing_leads:
+        note('clipping not in the repository', '%d articles that have not been read yet name a page capture in Drive. These are not copied to the site '
+             'until the article is read.' % len(missing_leads))
+    unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt'))
+    if unread:
+        note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '
+             '%d more are excerpts an assistant recorded and nobody has checked.' % (unread, len(articles), sum(1 for a in articles if a['chk'] == 'excerpt')))
     if no_finder:
         note('value to check', '%d articles have nothing under "Found by", so the AI section cannot credit them.' % no_finder)
 

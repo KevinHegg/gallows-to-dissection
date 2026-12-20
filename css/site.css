@@ -430,6 +430,7 @@ dialog.record[open]{display:flex;flex-direction:column}
 .art-meta{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin:.15rem 0 .5rem}
 .art-text{font-size:.95rem;line-height:1.5;margin:.5rem 0;padding-left:.8rem;border-left:2px solid var(--ink)}
 .art-note{font-size:.84rem;color:var(--ink-2);margin:.4rem 0}
+.art-sum{font-size:.92rem;margin:.3rem 0 .55rem;padding:.1rem 0 .1rem .7rem;border-left:2px dashed var(--gray);color:var(--ink-2)}
 .art details{margin-top:.5rem}
 .art summary{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:var(--ink-2)}
 .art details img{margin-top:.6rem;border:1px solid var(--rule);max-width:100%}

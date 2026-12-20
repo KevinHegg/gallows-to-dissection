@@ -14,6 +14,15 @@
   var V = ALL.filter(function (e) { return e.year <= CUTOFF_YEAR; });
   var AFTER = ALL.filter(function (e) { return e.year > CUTOFF_YEAR; });
   var A = DATA.articles;
+  /* A lead is an article somebody listed but nobody has read against the page: a summary, a search result, a clipping note. */
+  function isLead(a) { return !!a.chk && a.chk !== 'excerpt'; }
+  var AR = A.filter(function (a) { return !isLead(a); });   /* the articles that have been read */
+  var LEAD_NOTE = {
+    summary: 'Listed by Muse from the page. The passage has not been transcribed, so this is a summary, not the newspaper\u2019s words.',
+    search: 'Listed from a search result. The page has not been read.',
+    kevin: 'Kevin Hegg\u2019s note on his own Newspapers.com clipping. The clipping has not been transcribed here.',
+    quoted: 'As quoted in Kevin Hegg, \u201cUneven Justice.\u201d The page has not been seen for this site.'
+  };
   var byId = {}, artsBy = {};
   ALL.forEach(function (e) { byId[e.id] = e; });
   A.forEach(function (a) { if (a.eid) { (artsBy[a.eid] = artsBy[a.eid] || []).push(a); } });
@@ -116,13 +125,14 @@
   S.gap_total = count(V, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01'; });
   S.gap_unknown = count(V, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01' && !known(e); });
   S.n_age = count(V, function (e) { return e.age !== ''; });
-  S.n_articles = A.length;
-  S.n_editorial = count(A, function (a) { return a.genre === 'Editorial'; });
-  S.n_reporting = count(A, function (a) { return a.genre === 'Reporting'; });
-  S.n_editorial_tl = count(A, function (a) { return a.genre === 'Editorial' && !/^no$/i.test(a.head || ''); });
+  S.n_articles = AR.length;
+  S.n_leads = A.length - AR.length;
+  S.n_editorial = count(AR, function (a) { return a.genre === 'Editorial'; });
+  S.n_reporting = count(AR, function (a) { return a.genre === 'Reporting'; });
+  S.n_editorial_tl = count(AR, function (a) { return a.genre === 'Editorial' && !a.chk && !/^no$/i.test(a.head || ''); });
   S.sent_black = count(V, function (e) { return isY(e) && isB(e); });
   var papers = {};
-  A.forEach(function (a) { papers[a.paper.replace(/\s*\(.*\)\s*/, '').replace(/^The /, '').trim().toLowerCase()] = 1; });
+  AR.forEach(function (a) { papers[a.paper.replace(/\s*\(.*\)\s*/, '').replace(/^The /, '').trim().toLowerCase()] = 1; });
   S.n_papers = Object.keys(papers).length;
   S.n_mapped = count(V, function (e) { return !!e.fips; });
   S.n_unmapped = S.n_exec - S.n_mapped;
@@ -162,11 +172,11 @@
   S.ai_lost = count(ALL, function (e) { return wasDoc(e) && !known(e); });
   S.ai_confirmed = count(ALL, function (e) { return /^Confirmed/.test(e.change) && known(e); });
   S.ai_conflict = count(ALL, function (e) { return /^Conflict/.test(e.change); });
-  S.ai_art0 = count(A, function (a) { return /Kevin/.test(a.by); });
-  S.ai_art_add = A.length - S.ai_art0;
-  S.ai_art_claude = count(A, function (a) { return /Claude/.test(a.by); });
-  S.ai_art_muse = count(A, function (a) { return /Muse/.test(a.by); });
-  S.ai_art_muse_vc = count(A, function (a) { return /Muse/.test(a.by) && /Virginia Chronicle/.test(a.archive); });
+  S.ai_art0 = count(AR, function (a) { return /Kevin/.test(a.by); });
+  S.ai_art_add = AR.length - S.ai_art0;
+  S.ai_art_claude = count(AR, function (a) { return /Claude/.test(a.by); });
+  S.ai_art_muse = count(AR, function (a) { return /Muse/.test(a.by); });
+  S.ai_art_muse_vc = count(AR, function (a) { return /Muse/.test(a.by) && /Virginia Chronicle/.test(a.archive); });
   S.n_dc = count(ALL, function (e) { return /death certificate/i.test(e.basis); });
   S.n_certs = CERTS.length;
   var clusters = {};
@@ -847,6 +857,14 @@
   }
   function unchecked(a) { return /^Muse/.test(a.by) && a.text && !a.withheld && !/^\[/.test(a.text); }
   function transcriptionInto(p, a) {
+    if (isLead(a)) {
+      p.appendChild(el('p', { class: 'art-note', text: LEAD_NOTE[a.chk] || LEAD_NOTE.summary }));
+      if (a.sum) { p.appendChild(el('p', { class: 'art-sum', text: a.sum })); }
+      return;
+    }
+    if (a.chk === 'excerpt' && a.text && !a.withheld) {
+      p.appendChild(el('p', { class: 'art-note', text: 'An excerpt as Muse recorded it. It has not been checked against the page and may paraphrase.' }));
+    }
     if (a.withheld) {
       p.appendChild(el('p', { class: 'art-note', text: 'Published in 1929 or later, so the text is not reproduced here.' + (a.notes ? ' Summary: ' + cleanNote(a.notes) : '') }));
     } else if (/^\[Note in original sheet/.test(a.text)) {
@@ -879,7 +897,8 @@
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
     var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + ' \u00b7 ' + kindLabel(a) });
-    if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
+    if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Not yet read' })); }
+    else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     if (a.clip) {
@@ -1003,8 +1022,14 @@
     }
 
     var arts = (artsBy[e.id] || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    recBody.appendChild(el('h3', { text: arts.length ? 'Newspaper articles (' + arts.length + ')' : 'No newspaper articles attached yet' }));
+    var leads = arts.filter(isLead); arts = arts.filter(function (a) { return !isLead(a); });
+    recBody.appendChild(el('h3', { text: arts.length ? 'Newspaper articles (' + arts.length + ')' : 'No newspaper articles read yet' }));
     arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
+    if (leads.length) {
+      recBody.appendChild(el('h3', { text: 'Listed, not yet read (' + leads.length + ')' }));
+      recBody.appendChild(el('p', { class: 'art-note', text: 'These were found in a search or in a clipping list. Nobody has read the page for this site yet, so they are leads, not evidence.' }));
+      leads.forEach(function (a) { recBody.appendChild(articleCard(a)); });
+    }
   }
   function setHash(id) {
     try { history.replaceState(null, '', id ? '#r-' + id : location.pathname + location.search); } catch (err) { /* sandboxed frames may refuse */ }
@@ -1099,12 +1124,14 @@
   (function () {
     var list = $('presslist'), more = $('press-more'); if (!list) { return; }
     var FIRST = 5, kind = 'editorial', showAll = false;
-    var isEd = function (a) { return a.genre === 'Editorial'; };
+    var isEd = function (a) { return a.genre === 'Editorial' && !isLead(a); };
+    var read = function (a) { return !isLead(a); };
     var groups = {
+      leads: function (a) { return isLead(a) && !a.eid; },
       editorial: isEd,
-      law: function (a) { return !isEd(a) && (a.type === 'Editorial / law and policy' || a.type === 'Editorial or comment on this case'); },
-      other: function (a) { return !isEd(a) && a.type === 'Other body (not an execution)'; },
-      lynching: function (a) { return !isEd(a) && a.type === 'Lynching victim (not a legal execution)'; }
+      law: function (a) { return read(a) && !isEd(a) && (a.type === 'Editorial / law and policy' || a.type === 'Editorial or comment on this case'); },
+      other: function (a) { return read(a) && !isEd(a) && a.type === 'Other body (not an execution)'; },
+      lynching: function (a) { return read(a) && !isEd(a) && a.type === 'Lynching victim (not a legal execution)'; }
     };
     each('[data-press]', function (b) {
       var n = A.filter(groups[b.getAttribute('data-press')]).length;
@@ -1233,7 +1260,7 @@
     items.forEach(function (li) { var t = li.querySelector('time'); li._key = t ? key(t.textContent) : '0000'; });
     var shown = {};
     each('#tl [data-article]', function (li) { shown[li.getAttribute('data-article')] = 1; });
-    A.filter(function (a) { return a.genre === 'Editorial' && !shown[a.id] && !/^no$/i.test(a.head || ''); })
+    A.filter(function (a) { return a.genre === 'Editorial' && !a.chk && !shown[a.id] && !/^no$/i.test(a.head || ''); })
       .sort(function (a, b) { return a.date < b.date ? -1 : 1; })
       .forEach(function (a) {
         var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : a.topic;

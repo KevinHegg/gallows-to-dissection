@@ -50,6 +50,7 @@ by hand.
 | Appeal leads | Opinions not confirmed, or checked and rejected | no |
 | Photograph holdings | Where dissection photographs are held and how far each lead was checked | no |
 | Remains evidence | What is known about remains after dissection, how each item was checked, and where records may be | no |
+| Illustrations | Newspaper pictures of people in the records, their sources, and where each is used on the site | no |
 | Summary, Follow-up | Counts and open questions from the merge | no |
 
 ## Updating the data
@@ -111,6 +112,27 @@ For a new row in **Articles**, a newspaper and an issue date are needed.
 | Genre | `Reporting` (an account of something that happened) or `Editorial` (the paper's opinion, or a reader's letter). Blank is read as Reporting for execution reports and reported for anything else |
 | Timeline headline | Optional. The title of an editorial's entry on the timeline. Blank uses the headline in "Topic / headline". `no` keeps the editorial off the timeline |
 | Clip file | The file name of the clipping. It appears on the site once the PNG is in `clips/` |
+
+### Articles that are listed but not read
+
+An article row can be a lead rather than a reading: a summary an assistant wrote, a search result, or the
+title of a clipping. The **Reading** column says which.
+
+| Reading | Meaning | On the site |
+|---|---|---|
+| blank | The words under Transcription were read from the page or the clip | A normal article |
+| Excerpt recorded by Muse ... | An excerpt nobody has checked against the page | Shown with a warning that it may paraphrase |
+| Summary only ... | The finder's summary; nothing transcribed | "Listed, not yet read" |
+| Search result only ... | Seen in a list of search results; the page was not opened | "Listed, not yet read" |
+| Kevin Hegg's clipping note ... | The title Kevin gave his own Newspapers.com clipping | "Listed, not yet read" |
+| Quoted in ... | A sentence quoted in a book or chapter; the page was not seen | "Listed, not yet read" |
+
+For every value except blank and Excerpt, put the finder's words under **Finder's summary** and leave
+Transcription empty. The site lists these rows apart, in the press section and in each person's record,
+counts none of them as an article read, and never puts one on the timeline. When someone reads the page,
+paste the passage under Transcription and clear Reading.
+
+A row with no issue date stays in the sheet and off the site. The build names it in its report.
 
 ### Adding clippings
 

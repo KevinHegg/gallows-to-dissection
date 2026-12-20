@@ -37,6 +37,10 @@ Sheet, the **comprehensive master**:
   in the comprehensive master only.
 * Do not delete or trash files in his Drive.
 * Do not put a person's fate on the site without a source in the sheet. "Unknown" is an honest value.
+* Do not show a summary, a search result or a clipping title as a transcription. Such rows carry a value in
+  the **Reading** column and their words go under **Finder's summary** (see README, "Articles that are
+  listed but not read"). Muse's page captures are screenshots of a viewer, not clippings: do not copy them
+  into `clips/`.
 * Do not publish the text of an article from 1929 or later. The build withholds it; keep it that way.
 * Do not remove the `noindex` and `no-referrer` tags from `index.html` unless Kevin asks.
 
