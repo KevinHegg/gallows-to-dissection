@@ -1,28 +1,28 @@
 Build of 2026-12-20
 
 THE NUMBERS ON THE SITE
-  executed through 1948             379   (was 366)
-  sent to the Board                 159   (was 157)
-  buried by family or county        141   (was 139)
-  unknown                            79   (was 70)
-  all records, every year           408   (was 395)
-  newspaper articles                661   (was 608)
+  executed through 1948             392   (was 379)
+  sent to the Board                 160   (was 159)
+  buried by family or county        143   (was 141)
+  unknown                            89   (was 79)
+  all records, every year           421   (was 408)
+  newspaper articles                675   (was 661)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new person: Harry Chapman, 1896-08-07, Culpeper: Unknown
-  new person: Stephen Baptist, 1900-07-10, Mecklenburg: Unknown
-  new person: Robert Foy, 1902-08-29, Wise: No
-  new person: Sim Bagby, 1906-09-28, Middlesex: Yes
-  new person: Kit Leftwich, 1895-10-11, Bristol City: Unknown
-  new person: Robert Ridley, 1895-10-18, Sussex: Unknown
-  new person: Peter Coleman, 1897-12-24, Hanover: Unknown
-  new person: Archie Lockley, 1898-01-14, King and Queen: Unknown
-  new person: Isaac Paylor, 1898-05-20, Mecklenburg: No
-  new person: Parker Robinson Jr., 1904-03-04, Brunswick: Unknown
-  new person: William Turner, 1921-06-24, Henrico: Unknown
-  new person: Jacob Butler, 1885-11-20, York: Unknown
-  new person: William Henry Custis, 1891-11-10, Portsmouth City: Yes
-  new articles: 53 (ChatGPT: 52; Claude: 1)
+  new person: Absalom Russell, 1884-05-09, Lee: Unknown
+  new person: Walter Harris, 1889-05-03, Greensville: Unknown
+  new person: Robert Williams, 1889-05-03, Greensville: Unknown
+  new person: George Gaines, 1892-05-27, Essex: Unknown
+  new person: Silas Nash, 1893-02-24, Buckingham: Unknown
+  new person: William G. Taylor, 1894-08-17, Pulaski: Unknown
+  new person: John S. Weatherman, 1896-02-14, Carroll: Unknown
+  new person: Charles Bolling, 1880-05-28, Hanover: No
+  new person: Taylor Harmon, 1896-06-27, Albemarle: No
+  new person: George Robinson, 1902-08-01, Wise: Unknown
+  new person: Julian Warren, 1903-09-04, Southampton: Unknown
+  new person: John Clements, 1904-03-11, King William: Yes
+  new person: Leonard Clark, 1904-05-27, Amherst: Unknown
+  new articles: 14 (ChatGPT: 14)
 
 TO LOOK AT
   link broken:
@@ -35,9 +35,9 @@ TO LOOK AT
   value to check:
     - Article A0581 (The Richmond News Leader, 1948-06-28): Reading is "Duplicate lead for A0264 (full transcription there)". Treated as not yet read. Use blank, Excerpt, Summary only, Search result only, Kevin Hegg's clipping note, or Quoted in.
   clipping not in the repository:
-    - 150 articles name a clip file that is not in clips/, so they show the transcription only: A0038: 1895-05-08-hopkins-vc-state-p2.png; A0039: 1895-05-14-hopkins-vc-state-p2.png; A0041: 1895-05-04-editorial-vc-tpl-p2.png; A0047: 1895-12-14-legislature-vc-t-p5.png; A0048: 1895-12-21-parkerbill-vc-state-p2.png; A0055: 1896-10-28-unresolved-vc-tnl-p1.png; A0058: 1896-10-27-williams-vc-tpl-p1.png; A0060: 1896-10-28-williams-vc-nv-p2.png ...
+    - 164 articles name a clip file that is not in clips/, so they show the transcription only: A0038: 1895-05-08-hopkins-vc-state-p2.png; A0039: 1895-05-14-hopkins-vc-state-p2.png; A0041: 1895-05-04-editorial-vc-tpl-p2.png; A0047: 1895-12-14-legislature-vc-t-p5.png; A0048: 1895-12-21-parkerbill-vc-state-p2.png; A0055: 1896-10-28-unresolved-vc-tnl-p1.png; A0058: 1896-10-27-williams-vc-tpl-p1.png; A0060: 1896-10-28-williams-vc-nv-p2.png ...
     - 150 articles that have not been read yet name a page capture in Drive. These are not copied to the site until the article is read.
   row held back:
     - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
   not yet read:
-    - 304 of 661 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 16 more are excerpts an assistant recorded and nobody has checked.
+    - 304 of 675 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 16 more are excerpts an assistant recorded and nobody has checked.

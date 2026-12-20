@@ -319,9 +319,84 @@
               'Nothing read so far says how far the dissection had gone.'],
           credit: 'This file is built from two reports in the Richmond Dispatch, January 9 and 20, 1900.' }
       ]
+    },
+    {
+      id: 'mooring', title: 'James Mooring Jr.', when: '1943', eid: 'anat-19430319-51710-01',
+      pages: [
+        { t: 'cover', eid: 'anat-19430319-51710-01',
+          fate: 'The body went to the State Anatomical Board. The record does not name a school.',
+          lead: 'This file is one sheet of paper: his death certificate. Where an undertaker would sign, there is a rubber stamp.' },
+        { t: 'text', h: 'One sheet of paper', p: [
+          'The other files are built from newspapers. No newspaper report of James Mooring\u2019s trial or death has been read for this site. A search of the Library of Congress\u2019s newspapers for 1942 and 1943 found none.',
+          'What this site holds is his death certificate. The doctor who signed it dated it March 19, 1943, the day of the execution.',
+          'The next pages show the form whole, and then three parts of it.' ] },
+        { t: 'pic', img: 'img/certs/1943-03-19-mooring.jpg', iw: 1300, ih: 1124,
+          alt: 'A Virginia certificate of death, a printed form filled in by hand. The next three pages show parts of it and type out what they say.',
+          cap: 'Certificate of death for James Mooring Jr., Commonwealth of Virginia, 1943.',
+          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set. The Social Security number field is covered.' },
+        { t: 'doc', h: 'What the form says of him',
+          before: 'He was born in Norfolk and was twenty-two years old. The form names his father and mother.',
+          img: 'img/cases/mooring-1943-03-19-who.jpg', iw: 490, ih: 455,
+          alt: 'Lines 4 to 16 of the certificate, filled in by hand. The transcription follows.',
+          lines: [
+            '4. Sex: M. 5. Color or race: C. 6. (a) Single, married, widowed, divorced: single.',
+            '6. (b) Name of husband or wife: [left blank]',
+            '7. Date of birth of deceased: May 8, 1920.',
+            '8. Age: 22 years, 10 months.',
+            '9. Birthplace: Norfolk, Virginia.',
+            '10. Usual occupation: none.',
+            '11. Industry or business: [left blank]',
+            'Father. 12. Name: Bunch Mooring. 13. Birthplace: Norfolk, Va.',
+            'Mother. 14. Maiden name: Roxana Battle [first name uncertain]. 15. Birthplace: N.C.',
+            '16. (a) Informant\u2019s own signature: C. C. Peyton. (b) Address: 500 Spring St., Richmond, Va.' ],
+          note: 'His mother\u2019s first name is hard to read, and Roxana is a best reading. The informant is the person who supplied these facts. The doctor who signed the certificate gives the same address, 500 Spring Street. The form gives the place of death as the Virginia State Penitentiary.',
+          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
+        { t: 'doc', h: 'The cause of death',
+          before: 'He died at 8:39 in the morning.',
+          img: 'img/cases/mooring-1943-03-19-cause.jpg', iw: 585, ih: 222,
+          alt: 'The medical certification on the certificate, lines 20 and 21, lettered by hand in capitals. The transcription follows.',
+          lines: [
+            { hd: 'Medical certification' },
+            '20. Date of death: March 19, 1943, 8:39 A.M.',
+            '21. I hereby certify that I attended the deceased from [left blank] to [left blank]; that I last saw him alive on Mar. 19, 1943; and that death occurred on the date and hour stated above.',
+            'Immediate cause of death: Electrocution by order of Corp. Court Norfolk City, Va. Part II.' ],
+          note: 'Lower down, the form asks whether a death from external causes was an accident, a suicide or a homicide. The answer lettered in is \u201c(See above).\u201d The doctor signs C. C. Chewning Jr., M.D., and dates it 3/19/43.',
+          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
+        { t: 'doc', h: 'Where the undertaker signs',
+          before: 'Lines 17 and 18 say what was done with the body.',
+          img: 'img/cases/mooring-1943-03-19-lines.jpg', iw: 792, ih: 192,
+          alt: 'Lines 17 and 18 of the certificate. The words State Anatomical Board are stamped twice. The transcription follows.',
+          lines: [
+            '17. (a) Burial, cremation, or removal? removal',
+            '(b) Place: [left blank] Date: Mar 19 1943',
+            '18. (a) Signature of funeral director: State Anatomical Board',
+            '(b) Address: State Anatomical Board' ],
+          note: 'The word \u201cremoval\u201d and the date are written by hand. \u201cState Anatomical Board\u201d is a rubber stamp, struck once on each line. No place is given. The body left the penitentiary the day he died.',
+          src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
+        { t: 'stats', h: 'Often enough to have a stamp made', from: 1940, to: 1948, white: true,
+          before: 'A stamp is made for words that are written again and again. These are the site\u2019s counts for the years around his death.',
+          after: 'Since 1908 the law had let a family claim its dead, if the family learned the date and paid to bring the body home. Nothing on the certificate says whether his was told.' },
+        { t: 'doc', h: 'Seven months later, the same form',
+          before: 'Harry Farris, a white man, was electrocuted on October 15, 1943. His certificate is the same printed form. On his, the same lines are filled in by hand.',
+          img: 'img/cases/farris-1943-10-15-lines.jpg', iw: 900, ih: 223,
+          alt: 'Lines 17 and 18 of the certificate of Harry Farris, filled in by hand. The transcription follows.',
+          lines: [
+            '17. (a) Burial, cremation, or removal? removal',
+            '(b) Place: Forest Lawn [reading uncertain]. Date: Oct. 16, 1943',
+            '18. (a) Signature of funeral director: Jos. W. Bliley Co.',
+            '(b) Address: Richmond, Va.' ],
+          note: 'An undertaker signed for him, and a place is written on the line that Mooring\u2019s certificate leaves blank. The place name is hard to read. Forest Lawn is one reading; Kevin Hegg\u2019s notes give Crest Lawn.',
+          src: 'Virginia Department of Health, certificate of death for Harry Edward Farris, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
+        { t: 'end', h: 'What is not known', eid: 'anat-19430319-51710-01',
+          p: ['Which medical school received him. The certificate names only the Board.',
+              'Whether his father or mother asked for his body, or was told where it had gone.',
+              'What happened at his trial. The record used here gives the charge as murder and nothing more.',
+              'Where his remains are.'],
+          credit: 'This file is built from the death certificates of James Mooring Jr. and Harry Farris, and from the site\u2019s data for 1940 to 1948.' }
+      ]
     }
   ];
-  var PLANNED = ['James Mooring, 1943'];
+  var PLANNED = [];
 
   /* ---------- small helpers ---------- */
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -415,15 +490,20 @@
       return { cls: 'doc', kids: kids };
     },
     stats: function (pg) {
-      var V = D.executions.filter(function (e) { return e.year <= CUTOFF; });
+      var from = pg.from || 1880, to = pg.to || CUTOFF;
+      var V = D.executions.filter(function (e) { return e.year >= from && e.year <= to; });
       var sent = V.filter(function (e) { return e.status === 'Yes'; });
       var black = sent.filter(function (e) { return e.race === 'Black'; });
+      var white = V.filter(function (e) { return e.race === 'White'; });
+      var whiteSent = white.filter(function (e) { return e.status === 'Yes'; });
       return { cls: 'stats', kids: [
         el('h2', { text: pg.h }),
+        pg.before ? el('p', { text: pg.before }) : null,
         el('dl', null, [
-          el('div', null, [el('dt', { text: String(V.length) }), el('dd', { text: 'people executed by Virginia, 1880 to 1948' })]),
+          el('div', null, [el('dt', { text: String(V.length) }), el('dd', { text: 'people executed by Virginia, ' + from + ' to ' + to })]),
           el('div', null, [el('dt', { text: String(sent.length) }), el('dd', { text: 'bodies sent to the Board or straight to a medical school' })]),
-          el('div', null, [el('dt', { text: String(black.length) }), el('dd', { text: 'of those ' + sent.length + ' were Black' })])
+          el('div', null, [el('dt', { text: String(black.length) }), el('dd', { text: 'of those ' + sent.length + ' were Black' })]),
+          pg.white ? el('div', null, [el('dt', { text: String(whiteSent.length) }), el('dd', { text: 'of the ' + white.length + ' white people executed in those years were sent' })]) : null
         ]),
         pg.after ? el('p', { text: pg.after }) : null
       ] };
@@ -469,7 +549,7 @@
       el('h1', { text: 'Case files' }),
       el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'The main site counts everyone. Each file here follows one case, in the words of the newspapers that reported it.' }),
       list,
-      el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }),
+      PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
       el('p', { class: 'src', text: 'A first draft, December 2026. Research by Kevin Hegg.' })
     ]);
     track.appendChild(el('section', { class: 'pg', id: 'contents', 'aria-label': 'Contents' }, [sheet]));

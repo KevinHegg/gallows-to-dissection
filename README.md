@@ -337,7 +337,7 @@ pages, and each page has a kind:
 | `pic` | A picture with a caption (`img`, and `iw`, `ih` for its size) |
 | `doc` | A clipping cut from the page, with the same words typed out under "It reads" |
 | `clip` | An article's clipping from `clips/`, by article ID; `read: true` adds its transcription from the master under "The passage reads" (use only for articles whose transcription was checked against the clip) |
-| `stats` | Counts worked out from the data |
+| `stats` | Counts worked out from the data (`from` and `to` set the years; `white: true` adds a line on white people; `before` and `after` are paragraphs) |
 | `end` | What is not known, and links to the record and the next file |
 
 Rules for a file: every quotation is copied from the page image, not from machine text; a `doc` page types
@@ -358,6 +358,8 @@ and nothing is said about a person that the sources do not say. Pictures cut for
 * The readings of the death certificates in `data/certificates.js` were made by an AI assistant from Kevin's
   images. The clerk's "Antomical Board" (1912-1925) and the place on Harry Farris's certificate (read as
   "Forest Lawn"; Kevin's file name says Crest Lawn) need a human eye.
+* On James Mooring's certificate the mother's first name is hard to read. It is given as Roxana in his case
+  file and in the master's research notes; a human eye should confirm it.
 * William Brown's certificate gives March 27, 1959 as the date of death; the dataset has April 24, 1959.
 * Certificates and the dataset disagree on some ages (John Winzor 22 against 25, Mency Harris 20 against 19,
   Grover Lucas 51 against 57) and spellings (Ferby/Furby, Winzor/Winsor, Bunch/Burch, McCray/McGray).
