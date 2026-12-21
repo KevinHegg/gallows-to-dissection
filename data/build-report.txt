@@ -6,10 +6,10 @@ THE NUMBERS ON THE SITE
   other disposition                 154
   unknown                            64
   all records, every year           477
-  newspaper articles               1106   (was 826)
+  newspaper articles               1106
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new articles: 280 (Kevin Hegg (Virginia Executions for Rape Crimes): 280)
+  Nothing that changes a number.
 
 TO LOOK AT
   classification:

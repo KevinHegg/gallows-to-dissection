@@ -144,7 +144,7 @@
     const people=matches.map(v=>G.byId[v.eid]).filter(Boolean);
     return {a,id,people,from,to,kind,note:notes[id]||note,source:articles.get(source),stage:lifeStage(id),
       name:people.map(p=>p.name).join(' & ')||'Grant Goode',paper:a.paper.split(' (')[0]};
-  }).filter(r=>!r.a.chk&&r.a.url).sort((a,b)=>a.a.date.localeCompare(b.a.date));
+  }).filter(r=>!r.a.chk && (r.a.locator || r.a.clip)).sort((a,b)=>a.a.date.localeCompare(b.a.date));
   const host=document.getElementById('wire');
   const btn=(text,fn,cls='')=>{const b=el('button',{type:'button',text,class:cls});b.onclick=fn;return b;};
   function select(id,label,options){
@@ -236,11 +236,12 @@
     detail.replaceChildren(title,el('h4',{text:r.paper}),el('div',{class:'wire-route',text:r.from===r.to?'Richmond · Dispatch → Planet':route}));
     if(r.note)detail.append(el('p',{text:r.note}));
     else detail.append(el('p',{text:r.name+' · '+(r.a.topic||r.a.head||r.a.type)}));
-    const citation=a=>el('a',{href:a.url,target:'_blank',rel:'noopener',text:a.id+' · '+a.paper.split(' (')[0]+', '+G.fmtDate(a.date,true)+(a.page?', p. '+a.page:'')+' ↗'});
-    const refs=el('div',{class:'wire-cite'},[citation(r.a)]);
-    if(r.source)refs.append(citation(r.source));
-    detail.append(refs,showArticle(r.a,r.a.withheld?'Read the source summary':'Inspect the newspaper'));
-    if(r.source)detail.append(showArticle(r.source,'Compare with '+r.source.paper.split(' (')[0]));
+    function localSource(a,label) {
+      const title=a.paper.split(' (')[0]+', '+G.fmtDate(a.date,true)+(a.page?', p. '+a.page:'');
+      detail.append(showArticle(a,label+' · '+title));
+    }
+    localSource(r.a,r.a.clip?'View clipping':r.a.text?'Read the text':'View source note');
+    if(r.source)localSource(r.source,'Compare');
     for(const p of r.people)detail.append(btn('Record for '+p.name,()=>{stop();G.openRecord(p.id);},'link-btn'));
   }
   function draw(){

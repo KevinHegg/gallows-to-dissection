@@ -15,14 +15,8 @@
   var AFTER = ALL.filter(function (e) { return e.year > CUTOFF_YEAR; });
   var A = DATA.articles;
   /* Lead status describes this edition, independently of earlier research or clipping credit. */
-  function isLead(a) { return !!a.chk && a.chk !== 'excerpt'; }
+  const isLead = GTDPress.isLead;
   var AR = A.filter(function (a) { return !isLead(a); });   /* the articles that have been read */
-  var LEAD_NOTE = {
-    summary: 'Listed by Muse from the page. The passage has not been transcribed, so this is a summary, not the newspaper\u2019s words.',
-    search: 'Listed from a search result. The page has not been read.',
-    kevin: 'Kevin Hegg\u2019s note on his own Newspapers.com clipping. The clipping has not been transcribed here.',
-    quoted: 'As quoted in Kevin Hegg, \u201cUneven Justice.\u201d The page has not been seen for this site.'
-  };
   var byId = {}, artsBy = {};
   ALL.forEach(function (e) { byId[e.id] = e; });
   A.forEach(function (a) {
@@ -821,176 +815,11 @@
   /* ---------- record dialog ---------- */
   var dlg = $('record'), recBody = $('rec-body');
   var curList = ALL, curIdx = -1;
-  function archiveLabel(a) {
-    if (a.url.includes('newspaperarchive.com')) return 'NewspaperArchive (subscription)';
-    if (a.url.includes('newspapers.com/article/')) return 'Clipping at Newspapers.com';
-    if (a.url.includes('loc.gov') && !a.url.includes('?sp=')) return 'Issue at the Library of Congress';
-    if (/loc\.gov/.test(a.url)) { return 'Page image at the Library of Congress'; }
-    if (/virginiachronicle/.test(a.url)) { return 'Page at Virginia Chronicle'; }
-    if (/newspapers\.com/.test(a.url)) { return 'Page at Newspapers.com (subscription)'; }
-    return 'Source page';
-  }
   function withThe(school) {
     if (/^Medical college \(unspecified\)/i.test(school)) { return 'a medical college, not named'; }
     return (/^(Medical College|University|State)/.test(school) ? 'the ' : '') + school;
   }
-  function cleanNote(s) { return String(s || '').replace(/\s*#\d+\.?/g, '').replace(/\s+/g, ' ').trim(); }
-  /* Tabs: [{label, build(panel)}]. The first tab is shown; a panel is built the first time it is shown. */
-  var tabSeq = 0;
-  function tabset(tabs, label) {
-    var id = 'tab' + (++tabSeq);
-    var box = el('div', { class: 'tabs' });
-    var list = el('div', { class: 'tablist', role: 'tablist', 'aria-label': label });
-    var btns = [], panels = [];
-    function show(i, focus) {
-      tabs.forEach(function (t, k) {
-        var on = k === i;
-        btns[k].setAttribute('aria-selected', on ? 'true' : 'false');
-        btns[k].tabIndex = on ? 0 : -1;
-        panels[k].hidden = !on;
-        if (on && !panels[k].firstChild) { t.build(panels[k]); }
-      });
-      if (focus) { btns[i].focus(); }
-    }
-    tabs.forEach(function (t, k) {
-      var b = el('button', { type: 'button', role: 'tab', id: id + '-b' + k, 'aria-controls': id + '-p' + k, text: t.label });
-      var p = el('div', { class: 'tabpanel', role: 'tabpanel', id: id + '-p' + k, 'aria-labelledby': id + '-b' + k });
-      b.addEventListener('click', function () { show(k); });
-      b.addEventListener('keydown', function (ev) {
-        var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
-        if (d) { ev.preventDefault(); ev.stopPropagation(); show((k + d + tabs.length) % tabs.length, true); }
-      });
-      btns.push(b); panels.push(p); list.appendChild(b);
-    });
-    box.appendChild(list);
-    panels.forEach(function (p) { box.appendChild(p); });
-    show(0);
-    return box;
-  }
-  function restored(a) { return /Complete article transcribed from the scan/.test(a.notes); }
-  function excerpt(a) {
-    return a.extract || a.chk==='excerpt' ||
-      /(?:opening|closing|one|first|disposition|shipment|transfer) (?:excerpt|passage|(?:three )?paragraph)|^opening through|^continued from the first page/i.test(a.notes) || ['A0037','A0061','A0067','A0127','A0130'].includes(a.id) ||
-      /…|\.{3}|\[(?:further text|omitted|excerpt|continued|remainder)/i.test(a.text);
-  }
-  function unchecked(a) { return !restored(a) && /^(Muse|ChatGPT)/.test(a.by) && a.text && !a.withheld && !/^\[Note in original sheet/.test(a.text); }
-  function transcriptionInto(p, a) {
-    if (isLead(a)) {
-      p.appendChild(el('p', { class: 'art-note', text: LEAD_NOTE[a.chk] || LEAD_NOTE.summary }));
-      if (a.sum) { p.appendChild(el('p', { class: 'art-sum', text: a.sum })); }
-      return;
-    }
-    if (a.chk === 'excerpt' && a.text && !a.withheld) {
-      p.appendChild(el('p', { class: 'art-note', text: 'This excerpt may paraphrase the article. Check it against the image.' }));
-    }
-    if (excerpt(a) && !a.chk && !a.withheld) {
-      p.appendChild(el('p',{class:'art-note',text:'Only a passage is available here. Brackets indicate editorial additions or omissions.'}));
-    }
-    if (restored(a)) p.appendChild(el('p',{class:'art-note',text:'Transcribed from the scan with AI assistance. Line breaks normalized. Brackets mark uncertain readings.'}));
-    if(a.id==='A0067') {
-      const more=el('button',{type:'button',class:'link-btn',text:'Read the other passages and telegrams'});
-      more.onclick=()=>{
-        if(!dlg.open) openRecord(a.eid);
-        const first=recBody.querySelector('[data-passage="A0067"]');
-        if(first){first.open=true;first.querySelector('summary').focus();first.scrollIntoView({block:'start'});}
-      };
-      p.append(more);
-    }
-    if (a.withheld) {
-      p.appendChild(el('p', { class: 'art-note', text: 'The project links to the archive for articles from 1929 onward.' + (a.notes ? ' Summary: ' + cleanNote(a.notes) : '') }));
-    } else if (/^\[Note in original sheet/.test(a.text)) {
-      p.appendChild(el('p', { class: 'art-note', text: 'Researcher\u2019s note: ' + a.text.replace(/^\[[^\]]*\]\s*/, '') }));
-    } else if (a.text && !/^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text)) {
-      p.appendChild(el('p', { class: 'art-text', text: a.text }));
-      if (a.notes && /^Claude/.test(a.by)) { p.appendChild(el('p', { class: 'art-note', text: cleanNote(a.notes) })); }
-    } else if (a.notes) {
-      p.appendChild(el('p', { class: 'art-note', text: cleanNote(a.notes) }));
-    } else {
-      p.appendChild(el('p', { class: 'art-note', text: 'No transcription yet.' }));
-    }
-  }
-  function clipInto(p, a) {
-    if (!a.clip) {
-      p.appendChild(el('a',{class:'link-btn',href:a.url,target:'_blank',rel:'noopener',text:archiveLabel(a)+' ↗'}));
-      p.appendChild(el('p',{class:'art-note',text:'The archive hosts this image. Open the page in a new tab to compare it with the record.'}));
-      return;
-    }
-    p.appendChild(el('a', { class: 'clip', href: a.clip, target: '_blank', rel: 'noopener', title: 'Open the clipping full size' }, [
-      el('img', { src: a.clip, loading: 'lazy', alt: 'Clipping from ' + a.paper + ', ' + fmtDate(a.date) + '. Open the image for full size.' })
-    ]));
-  }
-  /* One newspaper article: the clipping in one tab and the transcription in the other. */
-  /* Editorial = opinion (the paper's own, or a reader's letter). Reporting = an account of something that happened. */
-  function kindLabel(a) {
-    if (a.genre === 'Editorial') { return /letter/i.test(a.topic + ' ' + (a.head || '')) ? 'Letter to the editor' : 'Editorial'; }
-    if (a.type === 'Editorial / law and policy') { return 'Report on the law or the Board'; }
-    if (a.type === 'Editorial or comment on this case') { return 'Comment on this case'; }
-    return a.type;
-  }
-  function archiveLinks(a, links) {
-    const urls = [a.url].concat((a.alternate_urls || '').split(' ')).filter(Boolean);
-    const labels = urls.map(url => archiveLabel({url}));
-    urls.forEach((href, i) => {
-      const n = labels.slice(0,i+1).filter(label => label === labels[i]).length;
-      let text = labels[i];
-      if (labels.indexOf(text) !== labels.lastIndexOf(text)) {
-        text += a.id === 'H0092' ? (n === 1 ? ' · p. 1' : ' · p. 5') : ' · ' + n;
-      }
-      links.appendChild(el('a', {class:'link-btn', href, rel:'noopener', target:'_blank', text}));
-    });
-  }
-  function articleCard(a, opts) {
-    opts = opts || {};
-    var card = el('article', { class: 'art', 'data-aid': a.id });
-    var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
-    card.appendChild(el('p', { class: 'art-head', text: a.paper }));
-    if (a.chk === 'index') {
-      const page = a.page ? (a.page.includes(',') ? ', pages ' : ', page ') + a.page : '';
-      card.appendChild(el('p', {class:'art-meta', text:fmtDate(a.date) + page}));
-      if (a.sum) card.appendChild(el('p', {class:'art-note', text:a.sum}));
-      if (a.index_note) card.appendChild(el('p', {class:'art-note', text:a.index_note}));
-      const sources = el('div', {class:'art-links'});
-      archiveLinks(a, sources);
-      card.appendChild(sources);
-      return card;
-    }
-    var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + ' \u00b7 ' + kindLabel(a) });
-    if (a.id==='A0102'||a.id==='A0103') card.appendChild(el('p',{class:'art-note',text:'The Norfolk daily of December 21 credits a telegram from Bristol. The twice-weekly edition of December 24 repeats the account without that credit. Both describe a planned shipment.'}));
-    if (a.id==='A0784') card.appendChild(el('p',{class:'art-note',text:'Context only. This report names Younger and George Pannell and Frank Waller. It does not name Sam Pannell.'}));
-    if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
-    else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
-    card.appendChild(m);
-    if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
-    if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
-      var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
-        /Uneven Justice|chapter citation/.test(a.by) ? 'Cited by Kevin Hegg in “Uneven Justice.”' :
-        /original sheet/.test(a.by) ? 'Cited in Kevin Hegg’s Anatomical Board register.' :
-        /earlier newspaper index/.test(a.by) ? 'Listed in Kevin Hegg’s earlier newspaper index.' :
-        'Source supplied by Kevin Hegg.';
-      card.appendChild(el('p',{class:'art-note',text:sourceCredit}));
-    }
-    if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
-    var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = isLead(a) ? 'Lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
-      noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
-      restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
-    var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };
-    if (a.clip || a.url) {
-      var imageView = { label: a.clip ? 'Original image' : 'Original page', build: function (p) { clipInto(p, a); } };
-      card.appendChild(tabset(a.clip ? [imageView, textView] : [textView, imageView], 'Newspaper source ' + a.id));
-    } else {
-      var solo = el('div', { class: 'tabpanel solo' });
-      transcriptionInto(solo, a);
-      card.appendChild(solo);
-      card.appendChild(el('p',{class:'art-note',text:'No image or page link in the collection.'}));
-    }
-    var links = el('div', { class: 'art-links' });
-    archiveLinks(a, links);
-    if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
-    if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
-    if (links.childNodes.length) { card.appendChild(links); }
-    return card;
-  }
+  const {articleCard,tabset,kindLabel} = GTDPress;
   api.articleCard = articleCard;
   /* The full return belongs with the person. Some forms also have a burial detail. */
   var CERT_KIND = { unknown:'Unclear', cremated:'Cremation', sent: 'Board or school', buried: 'Burial or removal', stored: '\u201cStored\u201d' };
@@ -1157,7 +986,7 @@
     arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
     if (citations.length) {
       recBody.appendChild(el('h3', { id:'rec-index', text:'Newspaper citations (' + citations.length + ')' }));
-      recBody.appendChild(el('p', {class:'art-note', text:'From Kevin Hegg’s newspaper index for “Uneven Justice.” Descriptions summarize the subject of each clipping. Some archives require a subscription.'}));
+      recBody.appendChild(el('p', {class:'art-note', text:'From Kevin Hegg’s newspaper index for “Uneven Justice.” Descriptions summarize the clippings. Scans and transcripts are unavailable for these entries.'}));
       citations.forEach(a => recBody.appendChild(articleCard(a)));
     }
     if (leads.length) {
@@ -1460,6 +1289,7 @@
   each('[data-record]', function (b) { if (!byId[b.getAttribute('data-record')]) { b.hidden = true; } });
   function fromHash() {
     var h = location.hash || '';
+    if (h.startsWith('#news-')) { GTDPress.show(h.slice(6)); return; }
     var m = /^#r-(.+)$/.exec(h);
     if (m && byId[m[1]]) { openRecord(m[1], ALL); } else if (h.length > 1) { reveal(h.slice(1)); }
   }

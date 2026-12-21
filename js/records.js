@@ -23,7 +23,7 @@
     const a=news.get(id);
     if (!a) return;
     if (a.eid===eid) return button(source(a),()=>go(root.querySelector('[data-aid="'+id+'"]')));
-    return a.url ? external(a.url,'Context · '+source(a)) : GTD.el('span',{text:'Context · '+source(a)});
+    return button('Context · '+source(a),()=>GTDPress.show(id));
   }
   // Each label is relative to the named person. No inference about parentage between other people.
   const kin={
@@ -76,19 +76,17 @@
     "9": "Ancestry collection 2442, record 17880939",
     "10": "Ancestry collection 62154, record 216363",
     "11": "Ancestry collection 9279, record 28524207",
-    "12": "https://www.newspapers.com/image/985789434/",
+    "12": "Newspapers.com image 985789434",
     "19": "Ancestry collection 9278, record 1387120",
-    "21": "https://www.styleweekly.com/excerpt-a-new-book-about-the-state-penitentiary-explores-how-the-electric-chair-came-to-virginia/"
+    "21": "Book excerpt in Style Weekly"
 };
   function indexCitation(id,title) {
     const source=indexes[id];
-    return source.startsWith('https://') ? external(source,title) :
-      GTD.el('span',{class:'index-citation'},[title,GTD.el('small',{text:source})]);
+    return GTD.el('span',{class:'index-citation'},[title,GTD.el('small',{text:source})]);
   }
   const labels={
     'uncommonwealth.lva.virginia.gov':'Library of Virginia · Martinsville Seven',
     'apps.charlottesville.gov':'Charlottesville · burial register',
-    'www.styleweekly.com':'Dale Brumfield · Virginia State Penitentiary',
     'law.justia.com':'Smyth v. Bunch, 202 Va. 126 (1960)','law.counselstack.com':'James Canter’s appeal · Canter v. Commonwealth (1918)',
     'www.deathpenaltyusa.org':'Death Penalty USA · reference',
     'apple-horse-29j8.squarespace.com':'Local historical society'
@@ -168,20 +166,26 @@
           for(const v of [].concat(value))item.append(el(v.hd?'strong':tag,{text:v.hd||v.sig||v}));
         }
         paragraphs(page.before);
-        if(page.img) {
+        const newspaper=page.img && page.lines && !page.img.startsWith('img/certs/');
+        if(newspaper){
+          const scan=el('a',{href:page.img,target:'_blank',rel:'noopener'},[
+            el('img',{src:page.img,alt:page.alt||title,loading:'lazy',decoding:'async'})]);
+          const text=el('div',{class:'art-text'},page.lines.map(v=>el('p',{text:v.hd||v.sig||v})));
+          item.append(GTDPress.passage(scan,text,title));
+        } else if(page.img) {
           const img=el('img',{src:page.img,alt:page.alt||title,loading:'lazy',decoding:'async'});
           item.append(el('a',{href:page.img,target:'_blank',rel:'noopener'},[img]));
         }
         paragraphs(page.cap);
         paragraphs(page.p);
-        if(page.lines) item.append(el('small',{text:story.id==='mooring'?'Certificate transcription':'Passage as printed in the newspaper'}));
-        paragraphs(page.lines,'blockquote');
+        if(page.lines && !newspaper) item.append(el('small',{text:story.id==='mooring'?'Certificate transcription':'Passage as printed in the newspaper'}));
+        if(!newspaper) paragraphs(page.lines,'blockquote');
         paragraphs(page.q,'blockquote');
         paragraphs(page.after);
         paragraphs(page.note);
         if(page.src) item.append(el('cite',{text:page.src}));
         if(page.url && page.url.startsWith('img/certs/')) item.append(button('View the death record',()=>go(root.querySelector('#rec-death'))));
-        else if(page.url) item.append(external(page.url,story.id==='parker' && page.url.includes('6919153')?'Later discussion in Hart v. Commonwealth':'Consult source'));
+        else if(page.url && /^https:\/\/(?:www\.courtlistener\.com|arvasarchive\.org|apps\.charlottesville\.gov)\//.test(page.url)) item.append(external(page.url,story.id==='parker' && page.url.includes('6919153')?'Later discussion in Hart v. Commonwealth':'Consult source'));
         if(page.art) item.append(reference(root,page.art,e.id));
         list.append(item);
       }

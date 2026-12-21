@@ -1,5 +1,5 @@
 /* Case files: a full-screen reader, one sheet per screen. Built phone first.
-   Same type and colours as the main site (css/site.css); nothing else is shared. */
+   Same type and colours as the main site (css/site.css); the newspaper reader is shared. */
 @font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
@@ -121,3 +121,24 @@ figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.55rem}
   .bar-btn,.bar-count{font-size:.72rem}
 }
 @media (prefers-reduced-motion:reduce){.line span{transition:none}}
+
+/* Newspaper cards in the essay reader */
+.art{border:1px solid var(--rule);background:var(--card);padding:.9rem 1rem;margin:0 0 .8rem}
+.art-head{font-weight:600;line-height:1.3;margin:0}
+.art-meta{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin:.15rem 0 .5rem}
+.art-text{font-size:.95rem;line-height:1.5;margin:.5rem 0;padding-left:.8rem;border-left:2px solid var(--ink)}
+.art-note{font-size:.84rem;color:var(--ink-2);margin:.4rem 0}
+.art-sum{font-size:.92rem;margin:.3rem 0 .55rem;padding:.1rem 0 .1rem .7rem;border-left:2px dashed var(--gray);color:var(--ink-2)}
+.tabs{margin:.6rem 0 .2rem}
+.tablist{display:flex;border-bottom:1px solid var(--ink)}
+.tablist button{white-space:nowrap;font-family:var(--mono);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;background:none;border:1px solid transparent;border-bottom:0;margin:0 0 -1px;padding:.55rem .8rem;min-height:2.5rem;cursor:pointer;color:var(--muted)}
+.tablist button:hover{color:var(--ink)}
+.tablist button[aria-selected="true"]{color:var(--ink);background:var(--card);border-color:var(--ink);border-bottom:1px solid var(--card)}
+.tabpanel{padding:.8rem 0 .2rem}
+.tabpanel.solo{padding-top:.1rem}
+.tabpanel img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+.tabpanel .art-text{margin-top:0}
+.clip{display:block}
+
+.art .badge{display:inline-block;font:inherit;border:1px solid var(--rule);padding:.2rem .4rem;margin:.25rem}
+.art .tablist button,.sheet .tablist button{letter-spacing:.03em;padding-inline:.55rem}

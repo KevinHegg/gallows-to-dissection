@@ -1,0 +1,18 @@
+/* The same source reader opens over the essay or exhibit without moving its scroll position. */
+.press-reader{width:min(44rem,96vw);max-width:none;max-height:92vh;max-height:92dvh;border:1px solid var(--rule);padding:0;color:var(--ink);background:var(--paper);overflow:hidden}
+.press-reader[open]{display:flex;flex-direction:column}
+.press-reader::backdrop{background:rgba(15,19,21,.72)}
+.press-reader>header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 1rem;background:var(--card);border-bottom:1px solid var(--rule);font:500 .74rem/1.4 var(--mono)}
+.press-reader>header button{padding:.6rem .8rem;background:transparent;color:var(--ink);font:inherit;border:1px solid var(--rule);cursor:pointer}
+.press-scroll{overflow:auto;overscroll-behavior:contain;padding:clamp(.4rem,2vw,1rem);overflow-wrap:anywhere}
+.press-scroll .art:last-child{margin-bottom:0}
+.source-button{border:0;background:none;color:var(--ink);font:inherit;padding:.45rem .1rem;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.18em;cursor:pointer}
+body:has(.press-reader[open]){overflow:hidden}
+.press-reader .art-text,.sheet .art-text{white-space:pre-line}
+.press-reader .clip,.sheet .clip{display:block;cursor:zoom-in}
+.press-reader .clip img,.sheet .clip img{height:auto;max-width:100%;display:block}
+.tablist[role=tablist] button{white-space:normal;overflow-wrap:anywhere}
+.tabpanel[hidden]{display:none}
+/* Show the column excerpt. Opening the scan at full size preserves the whole capture. */
+[data-aid=A0128] .clip{display:block;width:100%;max-width:100%;overflow:hidden;aspect-ratio:465/148}
+[data-aid=A0128] .clip img{width:215.054%;max-width:none;height:auto;transform:translate(-14.3%,-59.61%);border:0}

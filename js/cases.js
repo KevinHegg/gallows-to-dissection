@@ -72,13 +72,13 @@
         { t: 'pic', img: 'img/planet-1896-07-11-marable.jpg', iw: 526, ih: 704,
           alt: 'Newspaper halftone portrait of a man.',
           cap: 'Solomon Marable. The Planet printed the photograph on its front page.',
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'text', h: 'The charge', p: [
           'Solomon Marable was hanged at Farmville on July 3, 1896, for the murder of Lucy Pollard.',
           'He said to the end that another man had killed her, and that the women accused with him were innocent.' ] },
         { t: 'quote', h: 'His dying declaration',
           q: ['There is but one thing that worries me, that I should have to die while the man that killed Mrs Pollard should go free. David James Thompson killed Mrs. Pollard and got me in this scrape. Thompson got the money. The women are innocent.'],
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'doc', h: 'His last request',
           before: 'Before the hanging he spoke with John Mitchell, Jr., the editor of the Richmond Planet.',
           img: 'img/cases/marable-1896-07-11-last-request.jpg', iw: 720, ih: 369,
@@ -86,11 +86,11 @@
           lines: [
             { hd: 'His Last Request.' },
             'I received a letter from my wife. She wants my body sent to her. I would like to have it sent to her.\u201d Editor Mitchell promised that as far as he was able he would have it done. This seemed to relieve Marable. He had once before made a similar request;\u2014that his body be sent to his wife in North Carolina.' ],
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'text', h: 'The Board\u2019s claim', p: [
           'Dr. William P. Matthews, the secretary of the Anatomical Board, had already demanded the body. Behind the courthouse the judge and the sheriff went over the law. They decided the Board must have an agent on the ground and guarantee the expenses before it could take possession. Otherwise the sheriff would give the body to Marable\u2019s friends.',
           'An agent was found. A Farmville undertaker boxed the body and shipped it to Richmond, to the University College of Medicine. Mitchell and the Richmond funeral director W. S. Selden rode the same train.' ],
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'clip', h: 'The four o\u2019clock train', art: 'A0049', read: true,
           before: 'The Times of Richmond reported the shipment the next morning.' },
         { t: 'pic', img: 'img/planet-1896-08-08-depot.jpg', iw: 579, ih: 698,
@@ -107,7 +107,7 @@
             'Richmond, Va., July 4, 1896. Demonstrator in Anatomy, U. C. of M.',
             'Please deliver to Mr. John Mitchell and others the body of Marable.',
             { sig: 'Hunter McGuire, President U. C. M.' } ],
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'doc', h: 'Arrested again',
           before: 'Selden took the body to his undertaking rooms. Later that day Dr. Matthews met Mitchell in the street.',
           img: 'img/cases/marable-1896-07-11-arrest.jpg', iw: 720, ih: 540,
@@ -118,7 +118,7 @@
             { hd: 'Marable Again Arrested.' },
             'They had again arrested Solomon Marable. This time, they had to take his body by force, Selden refusing to deliver it.' ],
           note: 'Matthews swore out a warrant, and Mitchell was bailed at the police station. The body was carried to the Medical College of Virginia.',
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'pic', img: 'img/planet-1896-08-01-holmes-baker.jpg', iw: 781, ih: 508,
           alt: 'Newspaper line drawing of a group of men at night outside a building, one holding a lantern.',
           cap: '\u201cRev. J. H. Holmes calling upon Chris Baker to give up the body of Marable.\u201d That night Matthews gave way and wrote an order for the body. The party drove to the college near midnight.',
@@ -133,7 +133,7 @@
           alt: 'Newspaper paragraph. The transcription follows.',
           lines: [
             'Directly in front of him was the box and the coffin in which that afternoon Solomon Marable\u2019s remains had rested. Looking a few feet further was the naked body of a man extending from a barrel into which it had been forced. Every rag of clothes had been cast aside. The barrel had been placed on its side and vain efforts had been made to pull him out of it, but his doubled-up limbs rendered the task hopeless. He had been salted down and on the floor was a large quantity of it, mixed with blood.' ],
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'doc', h: 'Sunday morning',
           img: 'img/cases/marable-1896-07-11-wounds.jpg', iw: 720, ih: 668,
           alt: 'Two newspaper passages, the second under the heading Punturing the Dead Man. The transcription follows.',
@@ -142,7 +142,7 @@
             { hd: 'Punturing the Dead Man' },
             'An incision had been made in the throat, the artery severed and the body punctured in more than a dozen places. A surgeon\u2019s knife blade was found in Marable\u2019s neck. It seemed to have been done with a view to making embalming difficult, and to make it so that the railroad company would not receive it for shipment.' ],
           note: 'Spelling as printed. The last sentence is the Planet\u2019s belief about why it was done.',
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'clip', h: 'What the daily paper printed', art: 'A0052', read: true,
           before: 'The Richmond Dispatch told the same four days this way.' },
         { t: 'doc', h: 'Stovall, North Carolina',
@@ -152,7 +152,7 @@
           lines: [
             { hd: 'A Place Secured,' },
             'In a few minutes, afterwards, the news reached them that they had succeeded in getting a place to bury the body, at a Mr. J. S. Cox (white) about three miles from the station.' ],
-          src: 'Richmond Planet, July 11, 1896, page 1.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=1' },
+          src: 'Richmond Planet, July 11, 1896, page 1.', art: 'A0335' },
         { t: 'doc', h: 'The burial',
           img: 'img/cases/marable-1896-07-11-widow.jpg', iw: 720, ih: 474,
           alt: 'Newspaper column headed Sent for the Widow. The transcription follows.',
@@ -160,11 +160,11 @@
             { hd: 'Sent for the Widow.' },
             'The widow was not at the place for she did not know where her poor husband would be buried. She was sent for and was found about two miles from the place.',
             'She was brought in a cart with two sisters, and her child accompanied her with several other friends. The body was then taken from the house of Mr. Cox and carried about 400 yards to the grave. There was a large attendance, considering the rain continued to fall.' ],
-          src: 'Richmond Planet, July 11, 1896, page 4.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=4' },
+          src: 'Richmond Planet, July 11, 1896, page 4.', art: 'A0615' },
         { t: 'quote', h: 'At the grave',
           q: ['The widow shed tears and thanked the people of Virginia for their kindness toward her and may God bless John Mitchell, Jr.'],
           after: 'Selden had brought her five dollars from Mitchell. She received her husband because an editor with money, lawyers, ministers and a printing press made it his business.',
-          src: 'Richmond Planet, July 11, 1896, page 4.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=4' },
+          src: 'Richmond Planet, July 11, 1896, page 4.', art: 'A0615' },
         { t: 'end', h: 'What is not known', eid: 'anat-18960703-51147-01',
           p: ['The Planet puts the grave on the land of J. S. Cox, about three miles from Stovall station. Nothing has been done yet to find it.'],
           credit: 'This essay follows the account John Mitchell, Jr. printed in the Richmond Planet on July 11, 1896.' }
@@ -187,7 +187,7 @@
         { t: 'text', h: 'The hanging', p: [
           'The date was put off. On the morning of January 5, 1897, Williams and William Downing were hanged together in the yard of the Norfolk city jail.',
           'A doctor from a Richmond college had come for Downing\u2019s body.' ],
-          src: 'The Norfolk Virginian, January 6, 1897, page 6.', url: 'https://www.loc.gov/resource/sn85025715/1897-01-06/ed-1/?sp=6' },
+          src: 'The Norfolk Virginian, January 6, 1897, page 6.', art: 'A0061' },
         { t: 'clip', h: 'Two bodies', art: 'A0061', read: true,
           before: 'The Norfolk paper reported what became of each man.' },
         { t: 'clip', h: 'The grave robbers', art: 'A0062', read: true,
@@ -296,11 +296,11 @@
             { hd: 'It Was Shipped to the Medical College of Virginia.' },
             'The body of Walter W. Watts, the Roanoke man who was lynched at Newport News last week, is now at the Medical College of Virginia, whither it was shipped Saturday. It arrived too late for admission to the college Saturday, and remained in the express office Sunday.',
             'Under the law providing for furnishing the State Anatomical Board with subjects for vivisection in the various medical colleges, the bodies of all prisoners who die while in the custody of the State, are subjects. It sometimes happens, however, that the bodies are turned over to friends of the deceased, but inasmuch as Watts\u2019s father declined to receive the remains of his son, after learning the cause and manner of his death, the body was shipped here. It has not yet been determined what disposition will be made of the body.' ],
-          src: 'Richmond Dispatch, January 9, 1900, page 6.', url: 'https://www.loc.gov/resource/sn85038614/1900-01-09/ed-1/?sp=6' },
+          src: 'Richmond Dispatch, January 9, 1900, page 6.', art: 'A0088' },
         { t: 'text', h: 'How the law reached him', p: [
           'The anatomy law gave the Board the bodies the public would otherwise have to bury. With his father refusing, the burial fell to the county, and so the Board had a claim.',
           'It made no difference that he had been killed by a mob.' ],
-          src: 'Richmond Dispatch, January 20, 1900, page 6.', url: 'https://www.loc.gov/resource/sn85038614/1900-01-20/ed-1/?sp=6' },
+          src: 'Richmond Dispatch, January 20, 1900, page 6.', art: 'A0638' },
         { t: 'doc', h: 'Claimed from the dissecting table',
           before: 'Two weeks after the lynching his father sent for him.',
           img: 'clips/1900-01-20-watts-sn85038614-p6.png', iw: 760, ih: 1398,
@@ -313,7 +313,7 @@
             'The body was brought to the Medical College of Virginia, in this city, a day or two after the lynching. The third-year\u2019s class had begun dissecting it. Yesterday a representative of the father, who lives in Lynchburg, called on Dr. Clifton M. Miller, the secretary of the Anatomical Board, and asked the surrender of the body. It is presumed this was readily granted, though Dr. Miller declined to discuss the matter.',
             'At any rate, the students at the Medical College of Virginia say an undertaker came to the institution yesterday and took the body off to prepare it for burial. Mr. Richardson, of the undertaking firm of Richardson & Chappell, declined to discuss the subject when approached last night, though admitting that the body was then in his morgue.',
             'It was learned, however, that the body will, perhaps, be taken to Lynchburg this morning. The body was secured for the father by a friend in this city.' ],
-          src: 'Richmond Dispatch, January 20, 1900, page 6.', url: 'https://www.loc.gov/resource/sn85038614/1900-01-20/ed-1/?sp=6' },
+          src: 'Richmond Dispatch, January 20, 1900, page 6.', art: 'A0638' },
         { t: 'end', h: 'What is not known',
           p: ['The Dispatch expected the body to go to Lynchburg the next morning. Later papers say it was sent there for burial; those reports have not been read against the page for this essay.',
               'Nothing read so far says how far the dissection had gone.'],
@@ -422,7 +422,7 @@
             "The Shenandoah Herald called this the first trial under a Virginia law that made attempted rape punishable by death. The distinction between an attempt and a completed assault mattered to the people who challenged the law."
           ],
           "src": "Shenandoah Herald, April 26, 1895, p. 2",
-          "url": "https://www.newspapers.com/article/shenandoah-herald-thornton-parker-exec/81524420/"
+          "art": "A0031"
         },
         {
           "t": "text",
@@ -444,7 +444,7 @@
           ],
           "after": "The reporter placed these words just before the handkerchief fell. The trap opened at 9:48. A physician pronounced Parker dead at 10:07.",
           "src": "Shenandoah Herald, April 26, 1895, p. 2",
-          "url": "https://www.newspapers.com/article/shenandoah-herald-thornton-parker-exec/81524420/"
+          "art": "A0031"
         },
         {
           "t": "quote",
@@ -455,7 +455,7 @@
           ],
           "after": "The editor argued that the legislature had put racial violence into law. He predicted that a white man would one day face the same penalty.",
           "src": "Richmond Planet, May 11, 1895, p. 2",
-          "url": "https://www.newspapers.com/article/richmond-planet-thornton-parker-and-anat/81526881/"
+          "art": "A0032"
         },
         {
           "t": "quote",
@@ -466,7 +466,7 @@
           ],
           "after": "The reporter had seen the relatives. He did not report seeing the body leave Winchester.",
           "src": "Shenandoah Herald, April 26, 1895, p. 2",
-          "url": "https://www.newspapers.com/article/shenandoah-herald-thornton-parker-exec/81524420/"
+          "art": "A0031"
         },
         {
           "t": "text",
@@ -476,7 +476,7 @@
             "That father had come for Morris Hopkins. The story of his protest cannot establish what Parker’s relatives asked the sheriff to do."
           ],
           "src": "Richmond Planet, May 11, 1895, p. 2",
-          "url": "https://www.newspapers.com/article/richmond-planet-thornton-parker-and-anat/81526881/"
+          "art": "A0032"
         },
         {
           "t": "text",
@@ -486,7 +486,7 @@
             "The law, the paper wrote, “demands not only the life of the criminal, but the body as well.” For Hopkins, the family described what officials had refused. For Parker, we have a reporter’s prediction."
           ],
           "src": "Richmond Planet, “Morris Hopkins,” May 4, 1895",
-          "url": "https://blackvirginia.richmond.edu/items/show/1398"
+          "art": "A0036"
         },
         {
           "t": "end",
@@ -527,7 +527,7 @@
             "The newspaper described the girl as thirteen. The jury convicted Green of attempted criminal assault. The dispatch, dated September 26, said the court sentenced him that day to die on October 30."
           ],
           "src": "Richmond Times-Dispatch, September 27, 1908, p. 13",
-          "url": "https://www.newspapers.com/image/827205943/"
+          "art": "A0786"
         },
         {
           "t": "quote",
@@ -538,7 +538,7 @@
           ],
           "after": "The newspaper left no account of how the court handled representation. The order book and any surviving fee vouchers could test its claim.",
           "src": "Richmond Times-Dispatch, September 27, 1908, p. 13",
-          "url": "https://www.newspapers.com/image/827205943/"
+          "art": "A0786"
         },
         {
           "t": "text",
@@ -548,7 +548,7 @@
             "The Daily Press gave the sentencing date as September 20. The dispatch written at the courthouse on September 26 gives stronger evidence of the date."
           ],
           "src": "Daily Press, October 31, 1908, p. 8",
-          "url": "https://www.newspapers.com/article/daily-press-winston-green-electrocuted/142015696/"
+          "art": "A0785"
         },
         {
           "t": "text",
@@ -558,7 +558,7 @@
             "The paper named no adviser and quoted no words from Green. We cannot tell whether the two newspapers were describing the same conversation."
           ],
           "src": "The News, Lynchburg, October 31, 1908, p. 7",
-          "url": "https://www.newspapers.com/image/1014808348/"
+          "art": "A0795"
         },
         {
           "t": "text",
@@ -588,8 +588,7 @@
             "In a later history of the penitentiary, Dale Brumfield describes a visit from Green’s family on the eve of his execution and says his father received his body for burial.",
             "A father could have taken a coffin to Charlottesville. The register records a place. We still need a receipt, a removal permit or a burial entry to establish who took him there."
           ],
-          "src": "Dale M. Brumfield, Virginia State Penitentiary, excerpt in Style Weekly",
-          "url": "https://www.styleweekly.com/excerpt-a-new-book-about-the-state-penitentiary-explores-how-the-electric-chair-came-to-virginia/"
+          "src": "Dale M. Brumfield, Virginia State Penitentiary, excerpt in Style Weekly"
         },
         {
           "t": "end",
@@ -640,7 +639,7 @@
             "Officials told the paper that Hart admitted the facts. The appellate court later cited evidence that Hart had admitted intent at his first trial. The two accounts describe different occasions."
           ],
           "src": "The Roanoke Times, December 9, 1920, p. 9 · Hart v. Commonwealth, 131 Va. 726, 751",
-          "url": "https://www.newspapers.com/image/913121912/"
+          "art": "A0789"
         },
         {
           "t": "text",
@@ -650,7 +649,7 @@
             "The paper described the vote as what was understood at the time. It also reported that crowds had dispersed by two in the morning. National Guardsmen took up positions around the courthouse and jail."
           ],
           "src": "The Daily Progress, December 10, 1920, p. 1, including excerpts from the Staunton News-Leader",
-          "url": "https://www.newspapers.com/image/1071433199/"
+          "art": "A0790"
         },
         {
           "t": "text",
@@ -660,7 +659,7 @@
             "The appeals court treated the first jury’s disagreement as evidence that the lawyers had defended Hart ably. It found no request for a continuance and no reason in the record to conclude that the defense lacked time."
           ],
           "src": "The Daily Progress, December 13, 1920, p. 1 · Hart v. Commonwealth, 131 Va. 726, November 17, 1921",
-          "url": "https://www.newspapers.com/image/1071433353/"
+          "art": "A0791"
         },
         {
           "t": "text",
@@ -681,7 +680,7 @@
           ],
           "after": "The newspaper went to press before it could report whether they had arrived.",
           "src": "The News Leader, Staunton, January 24, 1922, p. 1",
-          "url": "https://www.newspapers.com/article/the-news-leader-harry-hart-executed-an/61366928/"
+          "art": "A0524"
         },
         {
           "t": "quote",
@@ -752,7 +751,7 @@
             "Two men in the dispatch shared Pannell’s surname. The brief item supplies no evidence against Sam Pannell. Establishing a link between the arrests and his prosecution requires the local court file."
           ],
           "src": "The News Leader, Staunton, January 31, 1932, p. 1",
-          "url": "https://www.newspapers.com/article/the-news-leader-sam-pannell-crass-sout/60765507/"
+          "art": "A0784"
         },
         {
           "t": "text",
@@ -762,7 +761,7 @@
             "Detective Edmund S. Glass described about three hours of questioning and read a confession. The defense argued that misleading statements had led Pannell to expect a benefit. Turnbull allowed the confession into evidence."
           ],
           "src": "The Danville Register, February 7, 1932, p. 1",
-          "url": "https://www.newspapers.com/image/1047960967/"
+          "art": "A0792"
         },
         {
           "t": "text",
@@ -772,7 +771,7 @@
             "The correspondent estimated that a thousand people had gathered in Halifax and described the crowd as orderly. Within five minutes of the verdict, Glass and two deputies had Pannell on the road to Richmond for safekeeping."
           ],
           "src": "The Danville Register, February 7, 1932, p. 1",
-          "url": "https://www.newspapers.com/image/1047960967/"
+          "art": "A0792"
         },
         {
           "t": "quote",
@@ -783,7 +782,7 @@
           ],
           "after": "The account gives us Pannell’s wishes. It leaves us to ask what Glass did with the request and whether word of it ever reached the penitentiary.",
           "src": "The Danville Register, February 7, 1932, p. 1, excerpt",
-          "url": "https://www.newspapers.com/image/1047960967/"
+          "art": "A0792"
         },
         {
           "t": "text",
@@ -793,7 +792,7 @@
             "Anonymous notes threatening to burn the Crews home also appeared. On March 24 Sheriff Tune told the paper he did not know who had written them."
           ],
           "src": "The Bee, March 24, 1932, p. 3",
-          "url": "https://www.newspapers.com/image/961851457/"
+          "art": "A0794"
         },
         {
           "t": "text",
@@ -803,7 +802,7 @@
             "The paper placed the conviction in Halifax Circuit Court and gave May 20 as the new execution date. It did not say what the officials were investigating."
           ],
           "src": "The Richmond News Leader, March 23, 1932, p. 16",
-          "url": "https://www.newspapers.com/image/759685640/"
+          "art": "A0793"
         },
         {
           "t": "quote",
@@ -814,7 +813,7 @@
           ],
           "after": "The death certificate gives 7:40 a.m. It names the Circuit Court of Pittsylvania County. The courtroom dispatch and the report of the stay both place the proceedings in Halifax.",
           "src": "The Richmond News Leader, May 20, 1932, p. 9",
-          "url": "https://www.newspapers.com/image/759692592/"
+          "art": "A0787"
         },
         {
           "t": "quote",
@@ -929,7 +928,7 @@
             "On July 26, Judge R. Watson Sadler granted a stay so that the defense could seek clemency from Governor John Battle. July 28 passed without an execution."
           ],
           "src": "The Daily Progress, August 25, 1952, p. 1",
-          "url": "https://www.newspapers.com/image/1066974138/"
+          "art": "A0783"
         },
         {
           "t": "text",
@@ -939,7 +938,7 @@
             "On Monday, August 25, 1952, prison superintendent W. Frank Smyth Jr. reported that Jackson had been pronounced dead at 7:39 a.m. He was twenty-four."
           ],
           "src": "The Daily Progress, August 25, 1952, p. 1",
-          "url": "https://www.newspapers.com/image/1066974138/"
+          "art": "A0783"
         },
         {
           "t": "quote",
@@ -1003,10 +1002,13 @@
     });
   }
   function srcLine(text, art, url) {
-    var a = url ? { url: url } : art && artById[art], p = el('p', { class: 'src' }, [text || '']);
-    if (a && a.url) {
-      p.appendChild(document.createTextNode(' '));
-      p.appendChild(el('a', { href: a.url, target: '_blank', rel: 'noopener', text: a.url.startsWith('img/certs/') ? 'View the death record ↗' : 'Open the page \u2192' }));
+    const p = el('p', {class:'src'}, [text || '']);
+    const a=artById[art];
+    if (a && (a.clip || a.text || a.notes)) {
+      p.append(' ',el('button',{class:'source-button',type:'button','data-newspaper':art,
+        text:a.clip?'View clipping':a.text?'Read text':'View source note'}));
+    } else if (url && /^(?:img\/certs\/|https:\/\/(?:www\.courtlistener\.com|arvasarchive\.org|apps\.charlottesville\.gov)\/)/.test(url)) {
+      p.append(' ',el('a',{href:url,target:'_blank',rel:'noopener',text:url.startsWith('img/')?'View the death record ↗':'Consult source ↗'}));
     }
     return p;
   }
@@ -1050,11 +1052,14 @@
       return { cls: 'pic', kids: [picture(pg), pg.src ? srcLine(pg.src, pg.art, pg.url) : null] };
     },
     doc: function (pg) {
+      const scan=picture(pg);
+      const text=el('div',{class:'read'},paras(pg.lines));
+      const newspaper=!pg.img.startsWith('img/certs/');
       return { cls: 'doc', kids: [
         el('h2', { text: pg.h }),
         pg.before ? el('p', { text: pg.before }) : null,
-        picture(pg),
-        el('div', { class: 'read' }, [el('p', { class: 'label', text: 'It reads' })].concat(paras(pg.lines))),
+        newspaper ? GTDPress.passage(scan,text,pg.h) : scan,
+        newspaper ? null : text,
         pg.note ? el('p', { class: 'note', text: pg.note }) : null,
         srcLine(pg.src, pg.art, pg.url)
       ] };
@@ -1062,13 +1067,8 @@
     clip: function (pg) {
       var a = artById[pg.art] || {}, kids = [el('h2', { text: pg.h }), pg.before ? el('p', { text: pg.before }) : null];
       if (pg.q) { kids.push(el('blockquote', null, [el('p', { text: pg.q })])); }
-      if (a.clip) {
-        kids.push(el('figure', { style: 'margin-top:.8rem' }, [el('img', { src: a.clip, loading: 'lazy', decoding: 'async',
-          alt: 'Clipping from ' + (a.paper || '') + ', ' + fmtDate(a.date) + (pg.read ? '. The transcription follows.' : '. The words quoted above are in its headline.') })]));
-      }
-      if (pg.read && a.text && !a.chk) { kids.push(el('div', { class: 'read' }, [el('p', { class: 'label', text: 'The passage reads' }), el('p', { text: a.text })])); }
+      if (a.clip || a.text) kids.push(GTDPress.articleCard(a));
       if (pg.note) { kids.push(el('p', { class: 'note', text: pg.note })); }
-      kids.push(srcLine((a.paper || '').replace(/\s*\(.*\)\s*/, '') + ', ' + fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + '.', pg.art));
       return { cls: 'doc', kids: kids };
     },
     stats: function (pg) {
@@ -1191,7 +1191,7 @@
   next.addEventListener('click', function () { go(cur + 1); });
   document.getElementById('to-contents').addEventListener('click', function () { go(0); });
   document.addEventListener('keydown', function (ev) {
-    if (ev.altKey || ev.ctrlKey || ev.metaKey) { return; }
+    if (document.querySelector('.press-reader[open]') || ev.altKey || ev.ctrlKey || ev.metaKey) { return; }
     if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { go(cur + 1); ev.preventDefault(); }
     else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { go(cur - 1); ev.preventDefault(); }
     else if (ev.key === 'Home') { go(0); ev.preventDefault(); }

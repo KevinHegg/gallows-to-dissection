@@ -5,7 +5,7 @@ Usage:
     python3 tools/build_data.py "path/to/COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board.xlsx"
 
 Download the comprehensive master Google Sheet as .xlsx, run this, then commit the changed files in data/.
-The build combines four tabs with data/hegg-index.csv and the early returns in tools/death-registers.json and writes:
+The build combines four tabs with tools/hegg-index.csv and the early returns in tools/death-registers.json and writes:
 
     from "Executions" and "Articles"
     data/site-data.js      everything the page loads (executions and articles)
@@ -432,7 +432,7 @@ def include_hegg_index(articles, executions):
     people = {e['id']: e['name'] for e in executions}
     original = {a['id']: a for a in articles}
     groups, seen = {}, set()
-    with open(os.path.join(ROOT, 'data', 'hegg-index.csv'), encoding='utf-8', newline='') as src:
+    with open(os.path.join(ROOT, 'tools', 'hegg-index.csv'), encoding='utf-8', newline='') as src:
         for row in csv.DictReader(src):
             key = row['index_id']
             ids = row['record_ids'].split()
@@ -479,6 +479,58 @@ def include_hegg_index(articles, executions):
         a.update(hegg_ids=' '.join(r['index_id'] for r in rows), related_eids=' '.join(ids[1:]),
                  alternate_urls=' '.join(url for url in urls if url != a['url']),
                  index_note=' '.join(r['note'] for r in rows if r['note']))
+
+
+# Archive addresses are matching keys in the source workbook and research crosswalk.
+# Public data retains bibliographic identifiers and sends readers to the local card.
+PRESS_URL = re.compile(r'https?://(?:[\w-]+\.)*(?:newspapers\.com|newspaperarchive\.com|virginiachronicle\.com|loc\.gov|styleweekly\.com|blackvirginia\.richmond\.edu)/[^\s)\]]+', re.I)
+
+
+def locator(url):
+    if not url:
+        return ''
+    if 'newspapers.com/' in url:
+        code = re.search(r'/(article|clip|image)/(?:[^/]+/)?(\d+)(?:/|\?|$)', url)
+        if code:
+            kind = 'image' if code[1] == 'image' else 'clipping'
+            return f'Newspapers.com {kind} {code[2]}'
+        return 'Newspapers.com search'
+    if 'virginiachronicle.com' in url:
+        key = re.search(r'[?&]d=([^&]+)', url)
+        return 'Virginia Chronicle' + (' ' + key[1] if key else '')
+    if 'loc.gov/' in url:
+        return 'Library of Congress ' + re.sub(r'^.+?/(resource|lccn)/', '', url).split('#')[0].strip('/')
+    if 'newspaperarchive.com/' in url:
+        return 'NewspaperArchive ' + url.split('.com/')[-1].split('?')[0]
+    if 'styleweekly.com/' in url:
+        return 'Dale Brumfield, Virginia State Penitentiary, excerpt in Style Weekly'
+    if 'blackvirginia.richmond.edu/' in url:
+        return 'Black Virginia, item ' + url.rstrip('/').split('/')[-1]
+    raise ValueError('Unrecognized newspaper reference: ' + url)
+
+
+def local_references(articles, executions, data):
+    for a in articles:
+        urls = [a['url']] + a.pop('alternate_urls').split()
+        a['locator'] = ' | '.join(dict.fromkeys(locator(url) for url in urls if url))
+        a['url'] = 'index.html#news-' + a['id']
+        if a['id'] in ('H0069', 'H0328'):
+            a['index_note'] = {
+                'H0069': 'The original reference pointed to an unrelated 1918 issue. A second clipping identifies the 1900 report.',
+                'H0328': 'Date uncertain. The index gives October 17, 1947. The archive lists October 7, page 3.'
+            }[a['id']]
+        elif a['index_note'].startswith(('Library of Congress link reconstructed', 'Link supplied by')):
+            a['index_note'] = ''
+    for row in articles + executions:
+        for key, value in row.items():
+            if isinstance(value, str) and 'http' in value:
+                row[key] = PRESS_URL.sub(lambda m: locator(m[0]), value)
+    with open(os.path.join(ROOT, 'tools', 'hegg-index.csv'), encoding='utf-8', newline='') as inp:
+        rows = list(csv.DictReader(inp))
+    for row in rows:
+        row['locator'] = locator(row['url'])
+        row['url'] = 'index.html#news-' + row['site_id']
+    write_csv(os.path.join(data, 'hegg-index.csv'), rows)
 
 
 def main(path):
@@ -707,6 +759,14 @@ def main(path):
             raise ValueError('Recheck the newspaper credit for ' + article['id'])
         if 'Kevin Hegg' not in article['by']:
             article['by'] += ' | Kevin Hegg (' + credit['source'] + ')'
+    # Verified issue, page and subject. The earlier worksheet only contained a note.
+    for a in articles:
+        if a['id'] == 'A0128' and a['date'] == '1904-03-23' and not a['clip']:
+            file = '1904-03-23-williams-vc-tvn-p1.png'
+            if file in have_clips:
+                a['clip'] = 'clips/' + file
+                # The scan gives Richmond as the dateline. It does not establish a place of publication.
+                a['paper'] = 'Evening News'
     add_readings(articles)
     include_hegg_index(articles, executions)
     if no_genre:
@@ -742,6 +802,7 @@ def main(path):
     scans = {c['eid']: 'img/certs/' + c['file'] + '.jpg' for c in certs if c['images']}
     for e in executions:
         e['dc'] = scans.get(e['id'], '')
+    local_references(articles, executions, data)
     old = read_previous(os.path.join(data, 'site-data.js'))
     with open(os.path.join(data, 'site-data.js'), 'w') as f:
         f.write('/* Generated by tools/build_data.py. Do not edit by hand. */\n')

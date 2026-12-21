@@ -99,7 +99,6 @@
 .wire-detail>p{margin:0 0 .6rem}
 .wire-detail h4{font:italic 400 1.45rem/1.2 var(--serif);margin:0 0 .2rem}
 .wire-route{margin-bottom:.6rem;color:#dce3dd}
-.wire-cite a{display:block;font:500 .78rem/1.55 var(--mono);margin:.45rem 0;color:#faf6e9;text-decoration-color:var(--red-dark);text-underline-offset:3px}
 .wire-proof .art{color:var(--ink);margin:.4rem 0}
 .wire-proof .art .link-btn{color:var(--red)}
 .wire-method summary,.wire-proof summary{cursor:pointer;padding:.6rem 0;color:#ffb398}

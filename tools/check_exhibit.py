@@ -26,6 +26,7 @@ def check(browser, width):
         GTD.E.length + GTD.S.early + GTD.S.n_after === GTD.ALL.length &&
         GTD.A.every(a=>a.date<'1929' || (!a.text && !a.clip)) &&
         GTD_CERTS.every(c=>ids.has(c.eid)) && GTD_APPEALS.every(a=>ids.has(a.eid)) &&
+        !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|virginiachronicle[.]com|loc[.]gov|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
         !/(drive|docs)\.google\.com/.test(JSON.stringify([GTD_DATA,GTD_CERTS,GTD_APPEALS])) &&
         [...document.querySelectorAll('[data-record]')].every(b=>ids.has(b.dataset.record)) &&
         [...document.querySelectorAll('[data-stat]')].every(b=>b.dataset.stat in GTD.S) &&
@@ -35,8 +36,7 @@ def check(browser, width):
     # Every index row belongs to exactly one citation. Shared items count once per record.
     assert page.evaluate("""() => {
       const works = GTD.A.filter(a=>a.hegg_ids), index = works.flatMap(a=>a.hegg_ids.split(' '));
-      const links = works.flatMap(a=>[a.url,...a.alternate_urls.split(' ')]).filter(Boolean);
-      const clips = new Set(links.map(url=>url.match(/newspapers[.]com[/]article[/].*[/]([0-9]+)[/]/)?.[1]).filter(Boolean));
+      const clips = new Set(works.flatMap(a=>[...a.locator.matchAll(/Newspapers[.]com clipping ([0-9]+)/g)].map(m=>m[1])));
       return index.length===341 && new Set(index).size===341 && clips.size===207 &&
         works.every(a=>a.by.includes('Kevin Hegg') && a.url && [a.eid,...a.related_eids.split(' ').filter(Boolean)]
           .every(id=>GTD.artsBy[id]?.filter(x=>x.id===a.id).length===1)) &&
@@ -49,7 +49,7 @@ def check(browser, width):
     page.select_option('#f-source','')
     page.evaluate("GTD.openRecord('anat-19020923-51127-01')")
     page.click('#record .source-jumps button:has-text("Citations")')
-    assert page.locator('#record [data-aid=H0092] a').count()==3
+    assert page.locator('#record [data-aid=H0092] a').count()==0
     assert 'page 5' in page.inner_text('#record [data-aid=H0092]')
     page.keyboard.press('Escape')
     assert '341 newspaper entries' in page.inner_text('#ai')
@@ -149,8 +149,7 @@ def check(browser, width):
         for (const a of (GTD.artsBy[e.id]||[])){
           const card=body.querySelector('[data-aid="'+a.id+'"]');
           if(!card || (a.clip && card.querySelector('img')?.getAttribute('src')!==a.clip))return false;
-          const shown = [...card.querySelectorAll('a')].map(link=>link.getAttribute('href'));
-          if([a.url, ...a.alternate_urls.split(' ')].some(url=>url&&!shown.includes(url)))return false;
+          if(card.querySelector('a[href^="http"]') || card.querySelectorAll('[role=tab]').length!==(a.clip?2:0))return false;
         }
         if(body.querySelectorAll('a[href*="courtlistener.com"]').length <
             GTD_APPEALS.filter(a=>a.eid===e.id).length)return false;
@@ -236,7 +235,7 @@ def check(browser, width):
     page.wait_for_function("document.querySelector('#wire-story').value==='hopkins'")
     assert page.locator('.dispatches button').count()==8
     page.locator('.dispatches button').filter(has_text='Credited reprint').click()
-    assert page.locator('.wire-cite a').count()==2
+    assert page.locator('.wire-detail a[href^="http"]').count()==0
     assert page.locator('.wire-proof').count()==2
     page.locator('.wire-proof summary').nth(1).click()
     page.locator('.wire-proof [data-aid=A0034]').wait_for()
@@ -255,7 +254,8 @@ def check(browser, width):
     page.click('#wire .btn')
     assert page.locator('.dispatches button').count()==68
     assert page.evaluate("""() => [...document.querySelectorAll('.dispatches button')].every(b=>{
-      b.click();return document.querySelector('.wire-detail a[href^="https://"]') &&
+      b.click();return document.querySelector('.wire-detail .wire-proof summary') &&
+        !document.querySelector('.wire-detail a[href^="http"]') &&
         b.getAttribute('aria-pressed')==='true' && !document.querySelector('#wire path[d*="NaN"]');
     })""")
     page.select_option('#wire-topic','board')
@@ -267,6 +267,33 @@ def check(browser, width):
     page.click('.wire-stats button')
     assert page.locator('.dispatches button').count()==68
     assert page.evaluate("document.documentElement.scrollWidth") <= width
+    assert page.evaluate("""() => GTD.A.every(a=>{
+      const card = GTD.articleCard(a), tabs=card.querySelectorAll('[role=tab]');
+      if (a.url!=='index.html#news-'+a.id || tabs.length!==(a.clip?2:0)) return false;
+      if(a.clip){
+        tabs[1].click();
+        if(!card.querySelector('.tabpanel:not([hidden])')?.textContent.trim()) return false;
+        tabs[0].click();
+        if(card.querySelector('.tabpanel:not([hidden]) img')?.getAttribute('src')!==a.clip) return false;
+      }
+      return !card.querySelector('a[href^="http"]');
+    })""")
+    page.goto(HOME+'#news-A0128')
+    page.locator('.press-reader[open] [role=tab]').last.click()
+    assert 'Laura Williams' in page.inner_text('.press-reader .art-text')
+    page.keyboard.press('Escape')
+    page.locator('[data-newspaper="A0036 A0037"]').first.click()
+    assert page.locator('.press-reader[open] .art').count()==2
+    page.click('.press-reader header button')
+    page.goto(READER+'#parker/2')
+    assert page.evaluate("""() => [...document.querySelectorAll('[data-newspaper]')].every(el=>
+      el.dataset.newspaper.split(' ').every(id=>GTD_DATA.articles.some(a=>a.id===id)))""")
+    page.locator('[data-newspaper=A0031]').first.click()
+    page.locator('.press-reader[open] [role=tab]').last.click()
+    assert page.locator('.press-reader .tabpanel:not([hidden])').inner_text().strip()
+    page.keyboard.press('Escape')
+    page.locator('.press-reader').wait_for(state='hidden')
+    assert page.url.endswith('#parker/2')
     for file in FILES:
         page.goto(READER+'#'+file)
         page.wait_for_function("name=>document.querySelector('#bar-title').textContent.toLowerCase().includes(name)",arg=file)
