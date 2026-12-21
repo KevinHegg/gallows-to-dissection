@@ -137,7 +137,8 @@
   const after=new Set('0033 0034 0035 0036 0037 0611 0628 0612 0524'.split(' '));
   const lifeStage=id=>({'0789':'Grand jury','0689':'Indictment & trial','0790':'Trial','0793':'Stay','0794':'Letter to the governor','0792':'Trial & sentence','0524':'Return home','0036':'Family testimony'})[id] ||
     (before.has(id)?'Sentence':after.has(id)?'Public debate':board.has(id)?'Execution & body':'Execution');
-  const articles=new Map(G.A.map(a=>[a.id.slice(1),a]));
+  // The curated routes refer to A-series numbers only.
+  const articles=new Map(G.A.filter(a=>a.id.startsWith('A')).map(a=>[a.id.slice(1),a]));
   const rows=entries.map(([ids,from,to,kind,note,source])=>{
     const matches=ids.split(' ').map(id=>articles.get(id)),a=matches[0],id=ids.split(' ')[0];
     const people=matches.map(v=>G.byId[v.eid]).filter(Boolean);

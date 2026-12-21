@@ -1002,7 +1002,7 @@
   <ol class="results" id="results"></ol>
   <div class="pager" id="pager"></div>
 
-  <p class="downloads"><a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
+  <p class="downloads"><a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/hegg-index.csv" download>Hegg’s newspaper index (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
 </section>
 
 <section class="mapband" id="circulation" aria-labelledby="press-title">
@@ -1074,7 +1074,7 @@
   <h2>The press and the reach of the Anatomical Board</h2>
   <p>Newspapers reported on the bodies of people who died in prisons, hospitals and almshouses, as well as those killed by lynch mobs. Editorials and readers’ letters debated the Board’s authority.</p>
   <p>The project has examined <span data-stat="n_articles">523</span> newspaper entries, including <span data-stat="n_reporting">478</span> reports and <span data-stat="n_editorial">24</span> editorials or letters. Reports of executions appear in the <a href="#records">individual records</a>.</p>
-  <p>Another <span data-stat="n_leads">303</span> entries await review for this site. These include clippings Hegg had already read and annotated.</p>
+  <p>The records also list <span data-stat="n_index">280</span> citations from Kevin Hegg’s newspaper index and <span data-stat="n_leads">303</span> research leads. To find these citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
   <div class="tl-filter" role="group" aria-label="Kind of article">
     <button type="button" class="chip is-on" data-press="editorial">Editorials and letters</button>
     <button type="button" class="chip" data-press="law">Reports on the law and the Board</button>
@@ -1108,9 +1108,10 @@
   <details class="fold">
     <summary><span class="fold-title">Kevin Hegg’s newspaper research</span><span class="fold-hint">How the collections overlap</span></summary>
     <div class="fold-body">
-      <p>Hegg’s <i>Virginia Executions for Rape Crimes</i> index brings together clippings from Newspapers.com and references to Chronicling America, Virginia Chronicle and NewspaperArchive. The count of 341 includes separate entries for clippings from the same page.</p>
+      <p>Hegg’s <i>Virginia Executions for Rape Crimes</i> index brings together clippings from Newspapers.com and references to Chronicling America, Virginia Chronicle and NewspaperArchive. The 341 entries include overlapping clippings and articles that continued on another page. The <a href="data/hegg-index.csv" download>newspaper index (CSV)</a> identifies each clipping and the records to which it belongs.</p>
+      <p>For example, the <i>Richmond Planet</i> of September 4, 1897, described how John Mitchell Jr. photographed <button type="button" class="inline-btn" data-record="anat-18970826-51760-01">Joseph Fife</button> with his father. That account appears on the first page. Hegg indexed the paper’s coverage of the disposition of Fife’s body separately.</p>
       <p>Hegg listed 33 entries on a separate worksheet for the Anatomical Board study. Both collections include the <i>Richmond Planet</i> of May 11, 1895. Hegg’s clipping note identifies <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button>, whose father sought to bury him. The same editorial also appears in the record for <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button>.</p>
-      <p>One printing can appear under several names in the <a href="#press">newspaper index</a>. A single entry can credit both the researcher who saved the clipping and the assistant that transcribed it. Some entries also credit more than one assistant.</p>
+      <p>One newspaper report can appear in several people’s records. A single entry can credit both the researcher who saved the clipping and the assistant that transcribed it. Some entries also credit more than one assistant.</p>
     </div>
   </details>
 
@@ -1268,14 +1269,14 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js"></script>
+<script src="data/site-data.js?v=hegg1"></script>
 <script src="data/certificates.js"></script>
 <script src="data/appeals.js"></script>
-<script src="js/cases.js"></script>
-<script src="js/records.js"></script>
-<script src="js/app.js"></script>
+<script src="js/cases.js?v=hegg1"></script>
+<script src="js/records.js?v=hegg1"></script>
+<script src="js/app.js?v=hegg1"></script>
 <script src="js/map.js"></script>
 <script src="js/coverage.js"></script>
-<script src="js/exhibit.js"></script>
+<script src="js/exhibit.js?v=hegg1"></script>
 </body>
 </html>

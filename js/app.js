@@ -25,7 +25,12 @@
   };
   var byId = {}, artsBy = {};
   ALL.forEach(function (e) { byId[e.id] = e; });
-  A.forEach(function (a) { if (a.eid) { (artsBy[a.eid] = artsBy[a.eid] || []).push(a); } });
+  A.forEach(function (a) {
+    if (!a.eid) return;
+    [a.eid].concat((a.related_eids || '').split(' ').filter(Boolean)).forEach(function (id) {
+      (artsBy[id] = artsBy[id] || []).push(a);
+    });
+  });
   var CERTS = window.GTD_CERTS || [];
   var certBy = {}, certsByEid = {};
   CERTS.forEach(function (c) { certBy[c.file] = c; (certsByEid[c.eid] = certsByEid[c.eid] || []).push(c); });
@@ -130,7 +135,8 @@
   S.gap_unknown = count(V, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01' && !known(e); });
   S.n_age = count(V, function (e) { return e.age !== ''; });
   S.n_articles = AR.length;
-  S.n_leads = A.length - AR.length;
+  S.n_index = count(A, a => a.chk === 'index');
+  S.n_leads = A.length - AR.length - S.n_index;
   S.n_editorial = count(AR, function (a) { return a.genre === 'Editorial'; });
   S.n_reporting = count(AR, function (a) { return a.genre === 'Reporting'; });
   S.n_editorial_tl = (function () { var seen = {}, n = 0; AR.forEach(function (a) { var k = a.paper + '|' + a.date + '|' + a.page; if (a.genre === 'Editorial' && !a.chk && !/^no$/i.test(a.head || '') && !seen[k]) { seen[k] = true; n++; } }); return n; }());
@@ -816,6 +822,9 @@
   var dlg = $('record'), recBody = $('rec-body');
   var curList = ALL, curIdx = -1;
   function archiveLabel(a) {
+    if (a.url.includes('newspaperarchive.com')) return 'NewspaperArchive (subscription)';
+    if (a.url.includes('newspapers.com/article/')) return 'Clipping at Newspapers.com';
+    if (a.url.includes('loc.gov') && !a.url.includes('?sp=')) return 'Issue at the Library of Congress';
     if (/loc\.gov/.test(a.url)) { return 'Page image at the Library of Congress'; }
     if (/virginiachronicle/.test(a.url)) { return 'Page at Virginia Chronicle'; }
     if (/newspapers\.com/.test(a.url)) { return 'Page at Newspapers.com (subscription)'; }
@@ -918,17 +927,40 @@
     if (a.type === 'Editorial or comment on this case') { return 'Comment on this case'; }
     return a.type;
   }
+  function archiveLinks(a, links) {
+    const urls = [a.url].concat((a.alternate_urls || '').split(' ')).filter(Boolean);
+    const labels = urls.map(url => archiveLabel({url}));
+    urls.forEach((href, i) => {
+      const n = labels.slice(0,i+1).filter(label => label === labels[i]).length;
+      let text = labels[i];
+      if (labels.indexOf(text) !== labels.lastIndexOf(text)) {
+        text += a.id === 'H0092' ? (n === 1 ? ' · p. 1' : ' · p. 5') : ' · ' + n;
+      }
+      links.appendChild(el('a', {class:'link-btn', href, rel:'noopener', target:'_blank', text}));
+    });
+  }
   function articleCard(a, opts) {
     opts = opts || {};
     var card = el('article', { class: 'art', 'data-aid': a.id });
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
+    if (a.chk === 'index') {
+      const page = a.page ? (a.page.includes(',') ? ', pages ' : ', page ') + a.page : '';
+      card.appendChild(el('p', {class:'art-meta', text:fmtDate(a.date) + page}));
+      if (a.sum) card.appendChild(el('p', {class:'art-note', text:a.sum}));
+      if (a.index_note) card.appendChild(el('p', {class:'art-note', text:a.index_note}));
+      const sources = el('div', {class:'art-links'});
+      archiveLinks(a, sources);
+      card.appendChild(sources);
+      return card;
+    }
     var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + ' \u00b7 ' + kindLabel(a) });
     if (a.id==='A0102'||a.id==='A0103') card.appendChild(el('p',{class:'art-note',text:'The Norfolk daily of December 21 credits a telegram from Bristol. The twice-weekly edition of December 24 repeats the account without that credit. Both describe a planned shipment.'}));
     if (a.id==='A0784') card.appendChild(el('p',{class:'art-note',text:'Context only. This report names Younger and George Pannell and Frank Waller. It does not name Sam Pannell.'}));
     if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
+    if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
     if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
         /Uneven Justice|chapter citation/.test(a.by) ? 'Cited by Kevin Hegg in “Uneven Justice.”' :
@@ -953,7 +985,7 @@
       card.appendChild(el('p',{class:'art-note',text:'No image or page link in the collection.'}));
     }
     var links = el('div', { class: 'art-links' });
-    if (a.url) { links.appendChild(el('a', { class: 'link-btn', href: a.url, rel: 'noopener', target: '_blank', text: archiveLabel(a) })); }
+    archiveLinks(a, links);
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
     if (links.childNodes.length) { card.appendChild(links); }
@@ -1036,7 +1068,8 @@
     recBody.appendChild(el('p', { class: 'rec-facts', text: facts.join(' \u00b7 ') }));
 
     var arts = (artsBy[e.id] || []).slice().sort(function (a,b) {return a.date.localeCompare(b.date);});
-    var leads = arts.filter(isLead); arts = arts.filter(function (a) { return !isLead(a); });
+    var citations = arts.filter(a => a.chk === 'index');
+    var leads = arts.filter(a => isLead(a) && a.chk !== 'index'); arts = arts.filter(function (a) { return !isLead(a); });
     var certs = certsByEid[e.id] || [], aps = appealsBy[e.id] || [];
     var nav = el('nav', { class:'source-jumps', 'aria-label':'Primary sources for '+e.name });
     function jump(target, label) {
@@ -1050,6 +1083,7 @@
     var deathLabel = certs.length && /death register/i.test(certs[0].form) ? 'Death register' : 'Death certificate';
     if (certs.length) jump('#rec-death',deathLabel);
     if (arts.length) jump('#rec-news','Newspapers · '+arts.length);
+    if (citations.length) jump('#rec-index','Citations · '+citations.length);
     if (aps.length) jump('#rec-court','Court · '+aps.length);
     if (records.hasFiling(e)) jump('#rec-filing','Legal request');
     if (records.hasKin(e)) jump('#rec-kin','Family');
@@ -1117,10 +1151,15 @@
 
     records.documents(recBody,e);
     if (arts.length) recBody.appendChild(el('h3', { id:'rec-news',text:'Newspaper articles (' + arts.length + ')' }));
-    if (!arts.length && !certs.length && !leads.length && !aps.length && !e.dc && !records.hasDocs(e)) {
+    if (!arts.length && !citations.length && !certs.length && !leads.length && !aps.length && !e.dc && !records.hasDocs(e)) {
       recBody.appendChild(el('p',{class:'empty-source',text:'No primary source is linked to this record yet.'}));
     }
     arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
+    if (citations.length) {
+      recBody.appendChild(el('h3', { id:'rec-index', text:'Newspaper citations (' + citations.length + ')' }));
+      recBody.appendChild(el('p', {class:'art-note', text:'From Kevin Hegg’s newspaper index for “Uneven Justice.” Descriptions summarize the subject of each clipping. Some archives require a subscription.'}));
+      citations.forEach(a => recBody.appendChild(articleCard(a)));
+    }
     if (leads.length) {
       recBody.appendChild(el('h3', { id:'rec-leads', text: 'Newspaper leads (' + leads.length + ')' }));
       recBody.appendChild(el('p', { class: 'art-note', text: 'The project has yet to verify these citations against the printed pages.' }));
@@ -1171,7 +1210,9 @@
       if (ch === 'other' && e.rape) { return false; }
       if (art && !e.n) { return false; }
       if (fApp && fApp.checked && !appealsBy[e.id]) { return false; }
-      if (fSource.value==='state' ? !ownVa[e.id] : !records.match(fSource.value,e)) return false;
+      if (fSource.value==='hegg') {
+        if (!(artsBy[e.id] || []).some(a => a.hegg_ids)) return false;
+      } else if (fSource.value==='state' ? !ownVa[e.id] : !records.match(fSource.value,e)) return false;
       if (terms.length) { var h = hay(e); for (var i = 0; i < terms.length; i++) { if (h.indexOf(terms[i]) < 0) { return false; } } }
       return true;
     });
@@ -1193,7 +1234,7 @@
         el('span', { class: 'res-meta', text: [e.county, e.race && e.race !== 'unknown' ? e.race : '', e.crime].filter(Boolean).join(' \u00b7 ') }),
         el('span', { class: 'res-side' }, [
           el('span', { class: 'st st-' + cat(e), text: statusWord(e) }),
-          e.n ? el('span', { class: 'res-n', text: plural(e.n, 'article') }) : null
+          e.n ? el('span', { class: 'res-n', text: plural(e.n, 'press item') }) : null
         ])
       ]);
       list.appendChild(el('li', null, [b]));
@@ -1212,6 +1253,7 @@
   }
   if (q) {
     records.coverage(applyFilters);
+    fSource.append(el('option',{value:'hegg',text:'Hegg’s newspaper index'}));
     fSource.append(el('option',{value:'state',text:'Virginia opinions'}));
     ['Black','White'].forEach(function(race){
       const group=ALL.filter(e=>e.race===race), n=group.filter(e=>ownVa[e.id]).length;
@@ -1298,6 +1340,8 @@
     if (box.firstChild) { return; }
     var arts = (artsBy[id] || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     if (!arts.length) { return; }
+    arts = arts.filter(a => a.chk !== 'index');
+    if (!arts.length) return;
     var shown = arts;
     if (arts.length > max) {   /* prefer articles that have a clipping, then keep date order */
       shown = arts.filter(function (a) { return a.clip; }).concat(arts.filter(function (a) { return !a.clip; })).slice(0, max)

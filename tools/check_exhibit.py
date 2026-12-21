@@ -32,6 +32,26 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
+    # Every index row belongs to exactly one citation. Shared items count once per record.
+    assert page.evaluate("""() => {
+      const works = GTD.A.filter(a=>a.hegg_ids), index = works.flatMap(a=>a.hegg_ids.split(' '));
+      const links = works.flatMap(a=>[a.url,...a.alternate_urls.split(' ')]).filter(Boolean);
+      const clips = new Set(links.map(url=>url.match(/newspapers[.]com[/]article[/].*[/]([0-9]+)[/]/)?.[1]).filter(Boolean));
+      return index.length===341 && new Set(index).size===341 && clips.size===207 &&
+        works.every(a=>a.by.includes('Kevin Hegg') && a.url && [a.eid,...a.related_eids.split(' ').filter(Boolean)]
+          .every(id=>GTD.artsBy[id]?.filter(x=>x.id===a.id).length===1)) &&
+        GTD.ALL.every(e=>e.n===(GTD.artsBy[e.id]||[]).length) &&
+        GTD.S.n_articles+GTD.S.n_index+GTD.S.n_leads===GTD.A.length &&
+        GTD.A.filter(a=>a.chk==='index').every(a=>!a.text&&!a.clip);
+    }""")
+    page.select_option('#f-source','hegg')
+    assert '73 records match' in page.inner_text('#result-count')
+    page.select_option('#f-source','')
+    page.evaluate("GTD.openRecord('anat-19020923-51127-01')")
+    page.click('#record .source-jumps button:has-text("Citations")')
+    assert page.locator('#record [data-aid=H0092] a').count()==3
+    assert 'page 5' in page.inner_text('#record [data-aid=H0092]')
+    page.keyboard.press('Escape')
     assert '341 newspaper entries' in page.inner_text('#ai')
     assert '207 distinct Newspapers.com clippings' in page.inner_text('#ai')
     assert 'Newspaper' not in page.inner_text('#ai table')
@@ -129,7 +149,8 @@ def check(browser, width):
         for (const a of (GTD.artsBy[e.id]||[])){
           const card=body.querySelector('[data-aid="'+a.id+'"]');
           if(!card || (a.clip && card.querySelector('img')?.getAttribute('src')!==a.clip))return false;
-          if(a.url && !Array.from(card.querySelectorAll('a')).some(link=>link.getAttribute('href')===a.url))return false;
+          const shown = [...card.querySelectorAll('a')].map(link=>link.getAttribute('href'));
+          if([a.url, ...a.alternate_urls.split(' ')].some(url=>url&&!shown.includes(url)))return false;
         }
         if(body.querySelectorAll('a[href*="courtlistener.com"]').length <
             GTD_APPEALS.filter(a=>a.eid===e.id).length)return false;

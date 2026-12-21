@@ -1091,7 +1091,7 @@
       ] };
     },
     end: function (pg, file, fi) {
-      var leads = pg.eid ? D.articles.filter(function (a) { return a.eid === pg.eid && a.chk && a.chk !== 'excerpt'; }).length : 0;
+      var leads = pg.eid ? D.articles.filter(function (a) { return a.eid === pg.eid && a.chk && a.chk !== 'excerpt' && a.chk !== 'index'; }).length : 0;
       var kids = [el('h2', { text: pg.h })].concat(paras(pg.p));
       if (leads) { kids.push(el('p', { text: leads + (leads === 1 ? ' more report is' : ' more reports are') + ' listed for this case and not yet read.' })); }
       var links = el('div', { class: 'links' });

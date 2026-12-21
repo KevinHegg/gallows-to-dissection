@@ -200,7 +200,7 @@
   }
   function hasFile(e){return (e.notes||'').includes('arvasarchive.org/catalog/vi_vi00990_');}
   const evidence={
-    press:['Newspapers',e=>(GTD.artsBy[e.id]||[]).some(a=>(!a.chk||a.chk==='excerpt') && a.id!=='A0784' && !/^\[Note in original sheet/.test(a.text))],
+    press:['Newspapers',e=>(GTD.artsBy[e.id]||[]).some(a=>a.eid===e.id && (!a.chk||a.chk==='excerpt') && a.id!=='A0784' && !/^\[Note in original sheet/.test(a.text))],
     court:['Court entries',e=>window.GTD_APPEALS.some(a=>a.eid===e.id)],
     file:['Prison files',hasFile],
     death:['Death records',e=>!!e.dc||window.GTD_CERTS.some(c=>c.eid===e.id)],

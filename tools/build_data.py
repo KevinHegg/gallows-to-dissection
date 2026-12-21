@@ -5,7 +5,7 @@ Usage:
     python3 tools/build_data.py "path/to/COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board.xlsx"
 
 Download the comprehensive master Google Sheet as .xlsx, run this, then commit the changed files in data/.
-The build combines four tabs with the early returns in tools/death-registers.json and writes:
+The build combines four tabs with data/hegg-index.csv and the early returns in tools/death-registers.json and writes:
 
     from "Executions" and "Articles"
     data/site-data.js      everything the page loads (executions and articles)
@@ -427,6 +427,60 @@ def add_readings(articles):
             a['notes'] += ' Complete article transcribed from the scan with AI assistance. Line breaks normalized.'
 
 
+def include_hegg_index(articles, executions):
+    """Resolve each earlier index ID once. A shared page can belong to several records."""
+    people = {e['id']: e['name'] for e in executions}
+    original = {a['id']: a for a in articles}
+    groups, seen = {}, set()
+    with open(os.path.join(ROOT, 'data', 'hegg-index.csv'), encoding='utf-8', newline='') as src:
+        for row in csv.DictReader(src):
+            key = row['index_id']
+            ids = row['record_ids'].split()
+            if not key or key in seen or not ids or len(ids) != len(set(ids)):
+                raise ValueError('Check index ID or person links for ' + key)
+            if [people.get(p) for p in ids] != row['people'].split(' | '):
+                raise ValueError('Reconcile the names against the execution register for ' + key)
+            if row['url'] and not re.match(r'https://(?:www\.loc\.gov/resource|www\.newspapers\.com/article|virginiachronicle\.com|access\.newspaperarchive\.com/us)/', row['url']):
+                raise ValueError('Check archive URL for ' + key)
+            seen.add(key)
+            groups.setdefault(row['site_id'], []).append(row)
+    for article in articles:
+        article.update(hegg_ids='', related_eids='', alternate_urls='', index_note='')
+    for aid, rows in groups.items():
+        first = rows[0]
+        if any(len({r[field] for r in rows}) != 1 for field in ('date', 'paper', 'record_ids', 'subject')):
+            raise ValueError('Inconsistent citation group ' + aid)
+        ids = first['record_ids'].split()
+        pages = ', '.join(dict.fromkeys(r['page'] for r in rows if r['page']))
+        urls = list(dict.fromkeys(r['url'] for r in rows if r['url']))
+        # Prefer open archives. Preserve the original order of clipped continuations.
+        urls.sort(key=lambda url: 'newspapers.com' in url or 'newspaperarchive.com' in url)
+        if not urls:
+            raise ValueError('Missing archive for ' + aid)
+        if aid.startswith('H') and aid not in original:
+            a = dict.fromkeys(articles[0], '')
+            a.update(id=aid, eid=ids[0], paper=first['paper'], date=first['date'], page=pages,
+                     type='Newspaper citation', chk='index', sum=first['subject'], extract=0,
+                     by='Kevin Hegg (Virginia Executions for Rape Crimes)', withheld=int(first['date'] >= '1929'))
+            articles.append(a)
+        else:
+            a = original[aid]
+            if a['date'] != first['date'] or a['eid'] != ids[0]:
+                raise ValueError('Check existing article match ' + aid)
+            if 'Kevin Hegg' not in a['by']:
+                a['by'] += ' | Kevin Hegg (earlier newspaper index)'
+            if not a['page']:
+                a['page'] = pages
+        if not a['url'] or 'chroniclingamerica.loc.gov' in a['url'] or 'virginiachronicle.com' in a['url']:
+            a['url'] = urls[0]
+            a['archive'] = next(label for host, label in (
+                ('loc.gov', 'Chronicling America (LOC)'), ('virginiachronicle.com', 'Virginia Chronicle'),
+                ('newspapers.com', 'Newspapers.com'), ('newspaperarchive.com', 'NewspaperArchive')) if host in a['url'])
+        a.update(hegg_ids=' '.join(r['index_id'] for r in rows), related_eids=' '.join(ids[1:]),
+                 alternate_urls=' '.join(url for url in urls if url != a['url']),
+                 index_note=' '.join(r['note'] for r in rows if r['note']))
+
+
 def main(path):
     wb = load_workbook(path, data_only=True)
     ex_rows = read_tab(wb['Executions'])
@@ -654,6 +708,7 @@ def main(path):
         if 'Kevin Hegg' not in article['by']:
             article['by'] += ' | Kevin Hegg (' + credit['source'] + ')'
     add_readings(articles)
+    include_hegg_index(articles, executions)
     if no_genre:
         note('value to check', '%d articles have no Genre (Reporting or Editorial), so they appear under neither: %s%s'
              % (len(no_genre), ', '.join(no_genre[:12]), ' ...' if len(no_genre) > 12 else ''))
@@ -665,7 +720,9 @@ def main(path):
     if missing_leads:
         note('clipping not in the repository', '%d articles that have not been read yet name a page capture in Drive. These are not copied to the site '
              'until the article is read.' % len(missing_leads))
-    unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt'))
+    indexed = sum(a['chk'] == 'index' for a in articles)
+    note('newspaper index', '%d additional citations from Kevin Hegg, kept separate from transcriptions.' % indexed)
+    unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))
     if unread:
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '
              '%d more are excerpts an assistant recorded and nobody has checked.' % (unread, len(articles), sum(1 for a in articles if a['chk'] == 'excerpt')))
@@ -674,8 +731,8 @@ def main(path):
 
     counts = {}
     for a in articles:
-        if a['eid']:
-            counts[a['eid']] = counts.get(a['eid'], 0) + 1
+        for linked in (a['eid'] + ' ' + a['related_eids']).split():
+            counts[linked] = counts.get(linked, 0) + 1
     for e in executions:
         e['n'] = counts.get(e['id'], 0)
 

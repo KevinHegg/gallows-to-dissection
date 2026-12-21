@@ -238,6 +238,37 @@ The entry field identifies the earlier index record, the related website record 
 date, page and subject or the clipping identifier before adding a credit. Repeated printings and excerpts
 indexed under several people may share a credit. The list documents confirmed matches and remains incomplete.
 
+### Cross-checking the newspaper index
+
+The build reads [data/hegg-index.csv](data/hegg-index.csv) alongside the master workbook.
+Each row keeps the original Article-ID and maps it to one site ID and one or more execution records.
+The CSV contains public citations, normalized archive links and editorial subject descriptions.
+Kevin Hegg’s working notes remain in his original index.
+
+The initial cross-check matched 38 rows to 32 existing A-series entries. The other 303 rows
+provided 280 H-series citations. The 312 entries link to 73 people. These are counts of
+catalog entries. A report can appear in more than one archive, continue on another page,
+or concern several people. The match used the clipping identifier or the paper, date,
+page and subject. Some clippings cover different articles on the same page.
+
+* Keep each index ID unique. Assign the same site ID to overlapping clippings and continuations.
+  When the master gains a transcription, change the group's site ID to its A-series ID.
+  Put the master record first in record_ids. Other IDs must follow in the same order as the names in people.
+* The first record appears under eid in articles.csv. The other records appear under related_eids.
+  The build counts a shared citation once in each person's record. The hegg_ids and alternate_urls
+  fields preserve separate index references and links. These three lists use spaces as delimiters.
+* The register reverses the earlier IDs for Matthews and Rollins and uses different identifiers for
+  Charles Hairston, Robert Williams and Arthur Neal (Albert Neale). The name check prevents silent swaps.
+  The March 25, 1905 report also names Peter Dancy. Two June 1912 reports also identify Byrd Jackson.
+* In the Richmond files before the merger, the Newspapers.com Times-Dispatch series includes
+  The Times. The Dispatch was a separate newspaper. For example, the Walter Johnson clipping
+  (H0008) and the Dispatch excerpt (A0020) disagree about how long his body hung.
+* The issue date in the index and the archive URL disagree for one Danville Bee citation (H0328).
+  Its date remains provisional. The card records both dates. The source links for incomplete
+  citations use the matching clipping or the relevant Library of Congress issue when available.
+* A row marked index has a citation and may have an editorial description. Keep it out of
+  transcription, newspaper coverage and press network totals until someone examines the text.
+
 ## Court decisions
 
 The Appeals tab of the master links 66 decisions to 62 people: 57 opinions of the Supreme Court of Appeals of
