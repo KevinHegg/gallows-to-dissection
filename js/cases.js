@@ -394,6 +394,442 @@
               'Where his remains are.'],
           credit: 'This file is built from the death certificates of James Mooring Jr. and Harry Farris, and from the site\u2019s data for 1940 to 1948.' }
       ]
+    },
+    {
+      "id": "parker",
+      "title": "Thornton Parker",
+      "when": "1895",
+      "eid": "anat-18950419-51069-01",
+      "pages": [
+        {
+          "t": "cover",
+          "eid": "anat-18950419-51069-01",
+          "title": "Thornton Parker",
+          "charge": "Attempted rape",
+          "stamp": false,
+          "lines": [
+            "1895-04-19 · Frederick",
+            "A reporter expected his body to go to Charlottesville."
+          ],
+          "fate": "A reporter expected his body to go to Charlottesville.",
+          "lead": "The sheriff waited for Parker to drop a handkerchief."
+        },
+        {
+          "t": "text",
+          "h": "March 5 to April 19",
+          "p": [
+            "The accusation arose on March 5 near Middletown in Frederick County. Forty-five days later, Sheriff Gore hanged Thornton Parker in Winchester.",
+            "The Shenandoah Herald called this the first trial under a Virginia law that made attempted rape punishable by death. The distinction between an attempt and a completed assault mattered to the people who challenged the law."
+          ],
+          "src": "Shenandoah Herald, April 26, 1895, p. 2",
+          "url": "https://www.newspapers.com/article/shenandoah-herald-thornton-parker-exec/81524420/"
+        },
+        {
+          "t": "text",
+          "h": "Three jails and a train",
+          "p": [
+            "The Rockingham Register traced Parker from Winchester to Berryville and on to Front Royal. Each move, the paper reported, came amid fears that a mob would lynch him.",
+            "On Thursday, fifty-two men of the Harrisonburg Guards boarded the 4:25 train. They knew only that they were to meet Colonel Baker at Woodstock. The trial was set for Friday.",
+            "The Register laid out the choice facing the jury if it convicted Parker. It could send him to the penitentiary for five to eighteen years or sentence him to death."
+          ],
+          "src": "The Rockingham Register, March 15, 1895, p. 3 · The Guards Called Out"
+        },
+        {
+          "t": "quote",
+          "h": "The signal",
+          "before": "The Herald reported that Parker acknowledged the act and asked forgiveness. Someone put a handkerchief in his hands. He was to let it fall when he was ready.",
+          "q": [
+            "O Lord search my heart"
+          ],
+          "after": "The reporter placed these words just before the handkerchief fell. The trap opened at 9:48. A physician pronounced Parker dead at 10:07.",
+          "src": "Shenandoah Herald, April 26, 1895, p. 2",
+          "url": "https://www.newspapers.com/article/shenandoah-herald-thornton-parker-exec/81524420/"
+        },
+        {
+          "t": "quote",
+          "h": "An editorial in Richmond",
+          "before": "Three weeks later the Richmond Planet asked what purpose the new law served. Its answer was blunt.",
+          "q": [
+            "Gentlemen it was a license to hang Negroes."
+          ],
+          "after": "The editor argued that the legislature had put racial violence into law. He predicted that a white man would one day face the same penalty.",
+          "src": "Richmond Planet, May 11, 1895, p. 2",
+          "url": "https://www.newspapers.com/article/richmond-planet-thornton-parker-and-anat/81526881/"
+        },
+        {
+          "t": "quote",
+          "h": "Who took his body?",
+          "before": "Several relatives had come to Winchester. The Herald ended its account of the hanging with a prediction.",
+          "q": [
+            "Several of his relatives were present, but his body not being claimed by them it is supposed it will be sent to the anatomical board at Charlottesville."
+          ],
+          "after": "The reporter had seen the relatives. He did not report seeing the body leave Winchester.",
+          "src": "Shenandoah Herald, April 26, 1895, p. 2",
+          "url": "https://www.newspapers.com/article/shenandoah-herald-thornton-parker-exec/81524420/"
+        },
+        {
+          "t": "text",
+          "h": "Two men on one page",
+          "p": [
+            "Farther down the same newspaper column, the Planet described a father driving twelve miles home with an empty wagon after officials refused to release his son’s body.",
+            "That father had come for Morris Hopkins. The story of his protest cannot establish what Parker’s relatives asked the sheriff to do."
+          ],
+          "src": "Richmond Planet, May 11, 1895, p. 2",
+          "url": "https://www.newspapers.com/article/richmond-planet-thornton-parker-and-anat/81526881/"
+        },
+        {
+          "t": "end",
+          "eid": "anat-18950419-51069-01",
+          "h": "What remains open",
+          "p": [
+            "Did anyone file a claim for Parker’s body? The sheriff’s correspondence or a burial account could show what followed the hanging.",
+            "A dated Board entry or a University of Virginia receipt would establish another step. No such entry has been identified here."
+          ],
+          "credit": "Research file for review · December 2026"
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "title": "Winston Green",
+      "when": "1908",
+      "eid": "anat-19081030-51041-01",
+      "pages": [
+        {
+          "t": "cover",
+          "eid": "anat-19081030-51041-01",
+          "title": "Winston Green",
+          "charge": "Attempted Rape",
+          "stamp": false,
+          "lines": [
+            "1908-10-30 · Chesterfield",
+            "The Richmond burial record says Charlottesville."
+          ],
+          "fate": "The Richmond burial record says Charlottesville.",
+          "lead": "The report of his sentence ended with five words about the defense."
+        },
+        {
+          "t": "text",
+          "h": "A buggy near Midlothian",
+          "p": [
+            "A Chesterfield dispatch reported that Winston Green stopped a buggy carrying a girl and her friends and ordered her out. The writer said he fled and was later held in the Manchester jail.",
+            "The newspaper described the girl as thirteen. The jury convicted Green of attempted criminal assault. The dispatch, dated September 26, said the court sentenced him that day to die on October 30."
+          ],
+          "src": "Richmond Times-Dispatch, September 27, 1908, p. 13",
+          "url": "https://www.newspapers.com/image/827205943/"
+        },
+        {
+          "t": "quote",
+          "h": "The last sentence",
+          "before": "The correspondent assured readers that the verdict pleased the community. The next sentence closed the report.",
+          "q": [
+            "The negro had no counsel."
+          ],
+          "after": "The newspaper left no account of how the court handled representation. The order book and any surviving fee vouchers could test its claim.",
+          "src": "Richmond Times-Dispatch, September 27, 1908, p. 13",
+          "url": "https://www.newspapers.com/image/827205943/"
+        },
+        {
+          "t": "text",
+          "h": "Two September dates",
+          "p": [
+            "After the execution, the Daily Press described an initial denial followed by what the paper called a confession. The clipping supplies no signed statement or account of the questioning.",
+            "The Daily Press gave the sentencing date as September 20. The dispatch written at the courthouse on September 26 gives stronger evidence of the date."
+          ],
+          "src": "Daily Press, October 31, 1908, p. 8",
+          "url": "https://www.newspapers.com/article/daily-press-winston-green-electrocuted/142015696/"
+        },
+        {
+          "t": "text",
+          "h": "How old was Green?",
+          "p": [
+            "The Richmond register lists Green as nineteen. Other accounts in the project put him at seventeen. No date of birth appears in the register.",
+            "The physician recorded death at 7:35 in the morning. The city received the record the following day. Both lines for his parents’ names are blank."
+          ],
+          "src": "Richmond death register, no. 2126, October 30, 1908",
+          "url": "https://www.ancestry.com/imageviewer/collections/62152/images/i3799516-01895?pid=60171464"
+        },
+        {
+          "t": "quote",
+          "h": "A word written twice",
+          "before": "Someone wrote over an earlier entry and repeated the destination beneath it.",
+          "q": [
+            "Charlottesville"
+          ],
+          "after": "The burial or removal date is October 31. The overwritten words are hard to read. The city name alone cannot tell us whether a relative, a cemetery or a medical school received him.",
+          "src": "Richmond death register, no. 2126, burial or removal field",
+          "url": "https://www.ancestry.com/imageviewer/collections/62152/images/i3799516-01895?pid=60171464"
+        },
+        {
+          "t": "end",
+          "eid": "anat-19081030-51041-01",
+          "h": "What remains open",
+          "p": [
+            "A family burial was reported as a plan in the project notes. The surviving clipping ends before that passage. Recover the complete column and compare it with the undertaker’s register.",
+            "Who petitioned for clemency? The names on an original petition could help identify Green’s family and establish his age."
+          ],
+          "credit": "Research file for review · December 2026"
+        }
+      ]
+    },
+    {
+      "id": "hart",
+      "title": "Harry Hart",
+      "when": "1922",
+      "eid": "anat-19220123-51015-01",
+      "pages": [
+        {
+          "t": "cover",
+          "eid": "anat-19220123-51015-01",
+          "title": "Harry Hart",
+          "charge": "Attempted Rape",
+          "stamp": false,
+          "lines": [
+            "1922-01-23 · Augusta",
+            "Relatives in Staunton expected his body the next morning."
+          ],
+          "fate": "Relatives in Staunton expected his body the next morning.",
+          "lead": "The first jury could not agree. Two days after the trial began, Harry Hart faced another jury."
+        },
+        {
+          "t": "text",
+          "h": "The road into Staunton",
+          "p": [
+            "A seventeen-year-old was walking toward work when she was attacked. Her sister heard her cries from the porch. The location of that porch mattered on appeal.",
+            "Hart’s lawyers questioned whether the prosecution had proved that the attack took place in Augusta County. The court used the road, the house and the distance the cries carried to put the attack outside the Staunton city line."
+          ],
+          "src": "Hart v. Commonwealth, 131 Va. 726, November 17, 1921",
+          "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
+        },
+        {
+          "t": "text",
+          "h": "The second jury",
+          "p": [
+            "The same court-appointed lawyers represented Hart in both trials. The first jury disagreed. The second convicted him of attempted rape and chose death.",
+            "The appeals court treated the first jury’s disagreement as evidence that the lawyers had defended Hart ably. It found no request for a continuance and no reason in the record to conclude that the defense lacked time."
+          ],
+          "src": "Hart v. Commonwealth, 131 Va. 726, November 17, 1921",
+          "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
+        },
+        {
+          "t": "text",
+          "h": "The prospect of a lynching",
+          "p": [
+            "Hart challenged the severity of a death sentence for an attempt. In upholding the law, the court reasoned that the threat of lynching could be nearly as great after an attempted rape as after a completed one.",
+            "That reasoning made the danger of mob violence part of the justification for the penalty. It does not establish who stood outside the courthouse during Hart’s trials."
+          ],
+          "src": "Hart v. Commonwealth, 131 Va. 726, November 17, 1921",
+          "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
+        },
+        {
+          "t": "quote",
+          "h": "The next morning in Staunton",
+          "before": "The News Leader reported that Hart’s spiritual advisers had been with him shortly before officials took him to the electric chair at 7:45 a.m. Describing his body, the report said it",
+          "q": [
+            "was expected to arrive here early this morning to be claimed by relatives."
+          ],
+          "after": "The newspaper went to press before it could report whether they had arrived.",
+          "src": "The News Leader, Staunton, January 24, 1922, p. 1",
+          "url": "https://www.newspapers.com/article/the-news-leader-harry-hart-executed-an/61366928/"
+        },
+        {
+          "t": "quote",
+          "h": "A place, no grave",
+          "before": "The certificate names Harry Hart, a married laborer of twenty-three, born in Augusta County. The destination appears in handwriting.",
+          "q": [
+            "Stanton Va."
+          ],
+          "after": "The local newspaper supports reading the place as Staunton. Neither record names a cemetery.",
+          "src": "Virginia death certificate 972, January 23, 1922",
+          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_162028006056_0009-00412?pid=359748"
+        },
+        {
+          "t": "end",
+          "eid": "anat-19220123-51015-01",
+          "h": "What remains open",
+          "p": [
+            "What did the second jury hear that the first did not? The trial record could help explain the different results.",
+            "An undertaker’s register, a cemetery entry or a burial notice could establish who claimed Hart’s body and where he was buried."
+          ],
+          "credit": "Research file for review · December 2026"
+        }
+      ]
+    },
+    {
+      "id": "pannell", "preferTitle": true,
+      "title": "Samuel Pannell",
+      "when": "1932",
+      "eid": "anat-19320520-51083-01",
+      "pages": [
+        {
+          "t": "cover",
+          "eid": "anat-19320520-51083-01",
+          "title": "Samuel Pannell",
+          "charge": "Rape",
+          "stamp": false,
+          "lines": [
+            "1932-05-20 · Halifax",
+            "The death certificate names M.C.V. as undertaker."
+          ],
+          "fate": "The death certificate names M.C.V. as undertaker.",
+          "lead": "Sam Pannell was eighteen. He worked on a farm. Two lines on his death certificate tell different parts of his story."
+        },
+        {
+          "t": "text",
+          "h": "The name on the record",
+          "p": [
+            "The certificate calls him Sam Pannell and lists his work as farm labor. He was born in Pittsylvania County. The clerk knew his age but entered his birth date as unknown.",
+            "The form gives 500 Spring Street as both the place of death and Pannell’s residence. In the space for length of stay, the clerk entered two months and twenty days."
+          ],
+          "src": "Virginia death certificate 10584, May 20, 1932",
+          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_172028008151_0094-00202?pid=696629"
+        },
+        {
+          "t": "text",
+          "h": "What the January item says",
+          "p": [
+            "A January dispatch from South Boston reported that officers had moved three men to Lynchburg for safekeeping because of public feeling in the area.",
+            "Two men in the dispatch shared Pannell’s surname. The brief item supplies no evidence against Sam Pannell. Establishing a link between the arrests and his prosecution requires the local court file."
+          ],
+          "src": "The News Leader, Staunton, January 31, 1932, p. 1",
+          "url": "https://www.newspapers.com/article/the-news-leader-sam-pannell-crass-sout/60765507/"
+        },
+        {
+          "t": "quote",
+          "h": "Two clocks on May 20",
+          "before": "The Richmond newspaper placed the attack in Halifax County. It said officials electrocuted Pannell at 7:45 that morning.",
+          "q": [
+            "He was pronounced dead five minutes later, Major Rice M. Youell, superintendent, said."
+          ],
+          "after": "The death certificate gives 7:40 a.m. and names the Circuit Court of Pittsylvania County. The place of the attack and the sentencing court require separate checks.",
+          "src": "The Richmond News Leader, May 20, 1932, p. 9",
+          "url": "https://www.newspapers.com/image/759692592/"
+        },
+        {
+          "t": "quote",
+          "h": "The disposition",
+          "before": "In the space for burial, cremation or removal someone wrote one word.",
+          "q": [
+            "Anatomical"
+          ],
+          "after": "The date beside it is May 21, the day after the execution. The undertaker line reads “M.C.V.” These entries connect the handling of his remains to the Medical College of Virginia.",
+          "src": "Virginia death certificate 10584, May 20, 1932",
+          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_172028008151_0094-00202?pid=696629"
+        },
+        {
+          "t": "quote",
+          "h": "A separate question",
+          "before": "The form also asked whether anyone performed an autopsy. The answer was typed.",
+          "q": [
+            "No"
+          ],
+          "after": "A medical examination, an autopsy and a later anatomical dissection are distinct events. This certificate answers the autopsy question. It supplies no account of a dissection.",
+          "src": "Virginia death certificate 10584, May 20, 1932",
+          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_172028008151_0094-00202?pid=696629"
+        },
+        {
+          "t": "end",
+          "eid": "anat-19320520-51083-01",
+          "h": "What remains open",
+          "p": [
+            "The death warrant and the trial order should identify the sentencing court. A clemency file might preserve Pannell’s own words and the reasons for a delay.",
+            "Did the Board take custody? A college intake entry or a transfer receipt could tell us who received his body on or after May 21."
+          ],
+          "credit": "Research file for review · December 2026"
+        }
+      ]
+    },
+    {
+      "id": "jackson",
+      "title": "Albert Jackson Jr.",
+      "when": "1952",
+      "eid": "anat-19520825-51540-01",
+      "pages": [
+        {
+          "t": "cover",
+          "eid": "anat-19520825-51540-01",
+          "title": "Albert Jackson Jr.",
+          "charge": "Rape",
+          "stamp": false,
+          "lines": [
+            "1952-08-25 · Charlottesville City",
+            "Oakwood Cemetery, Charlottesville, appears on his death certificate."
+          ],
+          "fate": "Oakwood Cemetery, Charlottesville, appears on his death certificate.",
+          "lead": "Virginia set at least three dates for Albert Jackson’s execution before it carried out the sentence."
+        },
+        {
+          "t": "text",
+          "h": "Charlottesville, May 5, 1951",
+          "p": [
+            "A woman leaving work at a restaurant testified that Jackson attacked and raped her near Main and Second streets. A police officer interrupted the assault. Jackson testified that he had been drinking and remembered little of the night.",
+            "On July 5, 1951, a jury of nine white men, two white women and one Black man chose death. The following day the judge set September 14 as the execution date. An appeal delayed it."
+          ],
+          "src": "Jackson v. Commonwealth, 193 Va. 664, April 21, 1952 · Jury and sentence dates from The Daily Progress, August 25, 1952, p. 1",
+          "url": "https://www.courtlistener.com/opinion/1319182/opinion/"
+        },
+        {
+          "t": "text",
+          "h": "What the jury learned about 1948",
+          "p": [
+            "The defense called the penitentiary psychiatrist who examined Jackson in April 1948, after a ten-year felony sentence. Jackson had left military service. The psychiatrist could not predict how he would adjust.",
+            "The parole board released him on August 28, 1950. In the later capital trial, the defense put the earlier examination and the parole decision before jurors as reasons to spare his life."
+          ],
+          "src": "Jackson v. Commonwealth, 193 Va. 664, April 21, 1952",
+          "url": "https://www.courtlistener.com/opinion/1319182/opinion/"
+        },
+        {
+          "t": "text",
+          "h": "The appeal",
+          "p": [
+            "Jackson challenged the sufficiency of the evidence, the admission of a written confession and the prosecutor’s closing argument. The prosecutor had asked jurors to consider dangerous animals in cages.",
+            "The judges treated the analogy as an argument about punishment and rejected the defense’s reading of it as a comparison of Jackson to a caged animal. They upheld the conviction on April 21, 1952."
+          ],
+          "src": "Jackson v. Commonwealth, 193 Va. 664, April 21, 1952",
+          "url": "https://www.courtlistener.com/opinion/1319182/opinion/"
+        },
+        {
+          "t": "text",
+          "h": "Lightning and a second stay",
+          "p": [
+            "Lightning interrupted the current to the electric chair on June 28, two days before Jackson was scheduled to die. Officials set another date, July 28.",
+            "On July 26, Judge R. Watson Sadler granted a stay so that the defense could seek clemency from Governor John Battle. July 28 passed without an execution."
+          ],
+          "src": "The Daily Progress, August 25, 1952, p. 1",
+          "url": "https://www.newspapers.com/image/1066974138/"
+        },
+        {
+          "t": "text",
+          "h": "The last weekend",
+          "p": [
+            "Lawyers Spottswood Robinson III and S. W. Tucker sought a federal order to halt the execution. Howard Carwile, retained by a committee organized to save Jackson, pursued habeas relief and sent the governor three telegrams.",
+            "On Monday, August 25, 1952, prison superintendent W. Frank Smyth Jr. reported that Jackson had been pronounced dead at 7:39 a.m. He was twenty-four."
+          ],
+          "src": "The Daily Progress, August 25, 1952, p. 1",
+          "url": "https://www.newspapers.com/image/1066974138/"
+        },
+        {
+          "t": "quote",
+          "h": "The cemetery line",
+          "before": "The clerk marked the first box in the disposition section with an X. In the space for the cemetery, a hand supplied a name.",
+          "q": [
+            "Oakwood Cemetery"
+          ],
+          "after": "The adjoining field reads “Charlottesville, Va”. The certificate dates disposition to August 25, the day of execution.",
+          "src": "Virginia death certificate 18771, August 25, 1952",
+          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43006_162028006073_0091-00116?pid=1867885"
+        },
+        {
+          "t": "end",
+          "eid": "anat-19520825-51540-01",
+          "h": "What remains open",
+          "p": [
+            "Can the Oakwood register locate the grave? A plot entry would corroborate the destination on the certificate.",
+            "The earlier case deserves its own record. Compare the 1948 judgment and parole file with the account of the earlier prosecution presented to the 1951 jury."
+          ],
+          "credit": "Research file for review · December 2026"
+        }
+      ]
     }
   ];
   var PLANNED = [];
@@ -439,13 +875,13 @@
   var KIND = {
     cover: function (pg, file, fi) {
       var e = pg.eid && exById[pg.eid], kids = [el('p', { class: 'kicker', text: 'File ' + (fi + 1) })];
-      kids.push(el('h1', { text: e ? e.name : pg.title }));
+      kids.push(el('h1', { text: e ? (file.preferTitle ? file.title : e.name) : pg.title }));
       if (e) {
         kids.push(el('p', { class: 'meta', text: 'Executed ' + fmtDate(e.date) + ' \u00b7 ' + e.method }));
-        kids.push(el('p', { class: 'meta', text: [[e.race, (e.sex || '').toLowerCase()].join(' ').trim(), e.county, 'Convicted of ' + (e.crime || '').toLowerCase()].filter(Boolean).join(' \u00b7 ') }));
-        if (e.status === 'Yes') { kids.push(el('span', { class: 'stamp', text: 'State Anatomical Board' })); }
+        kids.push(el('p', { class: 'meta', text: [[e.race, (e.sex || '').toLowerCase()].join(' ').trim(), e.county, 'Convicted of ' + (pg.charge || e.crime || '').toLowerCase()].filter(Boolean).join(' \u00b7 ') }));
+        if (pg.stamp !== false && e.status === 'Yes') { kids.push(el('span', { class: 'stamp', text: 'State Anatomical Board' })); }
         if (e.status === 'Yes' || pg.fate) {
-          kids.push(el('p', { class: 'fate', style: e.status === 'Yes' ? null : 'margin-top:1rem', text: pg.fate || 'The body was sent to ' + (/^University|^Medical/.test(e.school) ? 'the ' : '') + e.school + '.' }));
+          kids.push(el('p', { class: 'fate', style: pg.stamp !== false && e.status === 'Yes' ? null : 'margin-top:1rem', text: pg.fate || 'The body was sent to ' + (/^University|^Medical/.test(e.school) ? 'the ' : '') + e.school + '.' }));
         }
       } else { (pg.lines || []).forEach(function (l) { kids.push(el('p', { class: 'meta', text: l })); }); }
       if (pg.lead) { kids.push(el('p', { class: 'lead', style: 'margin-top:1rem', text: pg.lead })); }
@@ -453,7 +889,7 @@
       return { cls: 'cover', kids: kids };
     },
     text: function (pg) {
-      return { cls: 'text', kids: [el('h2', { text: pg.h })].concat(paras(pg.p), pg.src ? [srcLine(pg.src)] : []) };
+      return { cls: 'text', kids: [el('h2', { text: pg.h })].concat(paras(pg.p), pg.src ? [srcLine(pg.src, pg.art, pg.url)] : []) };
     },
     quote: function (pg) {
       return { cls: 'quote', kids: [
@@ -513,7 +949,7 @@
       var kids = [el('h2', { text: pg.h })].concat(paras(pg.p));
       if (leads) { kids.push(el('p', { text: leads + (leads === 1 ? ' more report is' : ' more reports are') + ' listed for this case and not yet read.' })); }
       var links = el('div', { class: 'links' });
-      if (pg.eid) { links.appendChild(el('a', { href: 'index.html#r-' + pg.eid }, [el('span', { class: 'arrow', text: '\u2192 ' }), 'His record, with every source'])); }
+      if (pg.eid) { links.appendChild(el('a', { href: 'index.html#r-' + pg.eid }, [el('span', { class: 'arrow', text: '\u2192 ' }), 'His entry in the execution register'])); }
       if (FILES[fi + 1]) { links.appendChild(jump(FILES[fi + 1].id, 'Next file: ' + FILES[fi + 1].title)); }
       links.appendChild(jump('contents', 'All files'));
       kids.push(links);
@@ -547,7 +983,7 @@
       el('span', { class: 'tab', text: 'Case files' }),
       el('p', { class: 'kicker', text: 'From the Gallows to the Dissection Table' }),
       el('h1', { text: 'Case files' }),
-      el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'The main site counts everyone. Each file here follows one case, in the words of the newspapers that reported it.' }),
+      el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'Follow one person from the courtroom to the last record of what happened to the body. Read the newspapers alongside court opinions and death certificates.' }),
       list,
       PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
       el('p', { class: 'src', text: 'A first draft, December 2026. Research by Kevin Hegg.' })
