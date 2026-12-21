@@ -254,6 +254,21 @@ catalog entries. A report can appear in more than one archive, continue on anoth
 or concern several people. The match used the clipping identifier or the paper, date,
 page and subject. Some clippings cover different articles on the same page.
 
+The build applies `tools/index-readings.json` after matching the index. Each reading
+identifies the person, publication date, page, local images in reading order and transcript.
+The first scan goes in `clip` and additional scans in `clip_more`. The reader shows all
+images together. The `ocr` label identifies uncorrected machine output, which is excluded
+from the geographic coverage map. The `checked` and `passage` labels identify
+AI-assisted readings made from the images, including incomplete passages. None implies
+independent historical verification. The `private` label records a holding only.
+Do not put restricted images or text in this repository.
+
+Of 296 entries lacking a local image, 194 matched 200 of Hegg’s saved clippings
+and five matched additional pages in his files. Among those 199 entries, 171 now have
+public images and readings. The remaining 28 have research copies dated 1929 or later.
+The December 23, 1902 Kimbrough report replaces a prior excerpt and is outside the 296.
+The copy labeled December 22 shows the December 23 page, so A0117 remains unresolved.
+
 * Keep each index ID unique. Assign the same site ID to overlapping clippings and continuations.
   When the master gains a transcription, change the group's site ID to its A-series ID.
   Put the master record first in record_ids. Other IDs must follow in the same order as the names in people.

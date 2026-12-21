@@ -67,12 +67,15 @@ window.GTDPress = (function () {
   }
   function restored(a) { return /Complete article transcribed from the scan/.test(a.notes); }
   function excerpt(a) {
+    if (a.reading) return a.reading === 'passage';
     return a.extract || a.chk==='excerpt' ||
       /(?:opening|closing|one|first|disposition|shipment|transfer) (?:excerpt|passage|(?:three )?paragraph)|^opening through|^continued from the first page/i.test(a.notes) || ['A0037','A0061','A0067','A0127','A0130'].includes(a.id) ||
       /…|\.{3}|\[(?:further text|omitted|excerpt|continued|remainder)/i.test(a.text);
   }
-  function unchecked(a) { return !restored(a) && /^(Muse|ChatGPT)/.test(a.by) && a.text && !a.withheld && !/^\[Note in original sheet/.test(a.text); }
+  function unchecked(a) { return !a.reading && !restored(a) && /^(Muse|ChatGPT)/.test(a.by) && a.text && !a.withheld && !/^\[Note in original sheet/.test(a.text); }
   function transcriptionInto(p, a) {
+    if (a.reading==='ocr') p.appendChild(el('p',{class:'art-note',text:'Uncorrected machine transcription. Words may be missing or drawn from adjacent columns. Check names and quotations against the image.'}));
+    if (['checked','passage'].includes(a.reading)) p.appendChild(el('p',{class:'art-note',text:'Transcribed from the image with AI assistance. Line breaks have been normalized.'}));
     if (isLead(a)) {
       p.appendChild(el('p', { class: 'art-note', text: LEAD_NOTE[a.chk] || LEAD_NOTE.summary }));
       if (a.sum) { p.appendChild(el('p', { class: 'art-sum', text: a.sum })); }
@@ -109,10 +112,16 @@ window.GTDPress = (function () {
     }
   }
   function clipInto(p, a) {
-    if (!/^clips\/[a-z0-9._-]+$/i.test(a.clip)) throw new Error('Invalid local clipping '+a.id);
-    p.appendChild(el('a', { class: 'clip', href: a.clip, target: '_blank', rel: 'noopener', title: 'Open the clipping full size' }, [
-      el('img', { src: a.clip, loading: 'lazy', alt: 'Clipping from ' + a.paper + ', ' + fmtDate(a.date) + '. Open the image for full size.' })
-    ]));
+    const images = [a.clip, ...(a.clip_more || '').split(' ').filter(Boolean)];
+    const labels = {H0092:['Page 1','Page 5'],H0257:['Page 1 · Headline and photograph','Page 1 · Report','Page 3 · Photograph','Page 3 · Continuation']};
+    images.forEach((src,i)=>{
+      if (!/^clips\/[a-z0-9._-]+$/i.test(src)) throw new Error('Invalid local clipping '+a.id);
+      const label = labels[a.id]?.[i] || (images.length>1 ? 'Clipping '+(i+1)+' of '+images.length : 'Clipping');
+      if (images.length>1) p.appendChild(el('p',{class:'art-meta',text:label}));
+      p.appendChild(el('a', {class:'clip',href:src,target:'_blank',rel:'noopener',title:'Open the clipping full size'}, [
+        el('img',{src,loading:'lazy',alt:label+' from '+a.paper+', '+fmtDate(a.date)+'. Open the image for full size.'})
+      ]));
+    });
   }
   /* One newspaper article: the clipping in one tab and the transcription in the other. */
   /* Editorial = opinion (the paper's own, or a reader's letter). Reporting = an account of something that happened. */
@@ -127,6 +136,8 @@ window.GTDPress = (function () {
     var card = el('article', { class: 'art', 'data-aid': a.id });
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
+    if (a.reading_note) card.appendChild(el('p',{class:'art-note',text:a.reading_note}));
+    if (a.id==='A0117') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0118',text:'Read the December 23 report'}));
     if (a.chk === 'index' && !a.clip && !a.text) {
       const page = a.page ? (a.page.includes(',') ? ', pages ' : ', page ') + a.page : '';
       card.appendChild(el('p', {class:'art-meta', text:fmtDate(a.date) + page}));
@@ -134,10 +145,11 @@ window.GTDPress = (function () {
       if (a.index_note) card.appendChild(el('p', {class:'art-note', text:a.index_note}));
       return card;
     }
-    var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + ' \u00b7 ' + kindLabel(a) });
+    var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? (a.page.includes(',') ? ', pages ' : ', page ') + a.page : '') + ' \u00b7 ' + kindLabel(a) });
     if (a.id==='A0102'||a.id==='A0103') card.appendChild(el('p',{class:'art-note',text:'The Norfolk daily of December 21 credits a telegram from Bristol. The twice-weekly edition of December 24 repeats the account without that credit. Both describe a planned shipment.'}));
     if (a.id==='A0784') card.appendChild(el('p',{class:'art-note',text:'Context only. This report names Younger and George Pannell and Frank Waller. It does not name Sam Pannell.'}));
-    if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
+    if (a.reading==='ocr') m.appendChild(el('span',{class:'badge',text:'Uncorrected OCR'}));
+    else if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
@@ -151,7 +163,7 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = isLead(a) ? 'Lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? 'Transcript' : isLead(a) ? 'Lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };

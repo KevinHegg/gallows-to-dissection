@@ -129,6 +129,7 @@
   S.gap_unknown = count(V, function (e) { return e.date >= '1908-10-01' && e.date < '1912-07-01' && !known(e); });
   S.n_age = count(V, function (e) { return e.age !== ''; });
   S.n_articles = AR.length;
+  S.n_ocr = count(A, a => a.reading === 'ocr');
   S.n_index = count(A, a => a.chk === 'index');
   S.n_leads = A.length - AR.length - S.n_index;
   S.n_editorial = count(AR, function (a) { return a.genre === 'Editorial'; });
@@ -986,7 +987,7 @@
     arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
     if (citations.length) {
       recBody.appendChild(el('h3', { id:'rec-index', text:'Newspaper citations (' + citations.length + ')' }));
-      recBody.appendChild(el('p', {class:'art-note', text:'From Kevin Hegg’s newspaper index for “Uneven Justice.” Descriptions summarize the clippings. Scans and transcripts are unavailable for these entries.'}));
+      recBody.appendChild(el('p', {class:'art-note', text:'From Kevin Hegg’s newspaper index for “Uneven Justice.” These entries give bibliographic details and research notes. Some later clippings are held in the research files.'}));
       citations.forEach(a => recBody.appendChild(articleCard(a)));
     }
     if (leads.length) {

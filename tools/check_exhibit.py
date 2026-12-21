@@ -48,9 +48,21 @@ def check(browser, width):
     assert '73 records match' in page.inner_text('#result-count')
     page.select_option('#f-source','')
     page.evaluate("GTD.openRecord('anat-19020923-51127-01')")
-    page.click('#record .source-jumps button:has-text("Citations")')
-    assert page.locator('#record [data-aid=H0092] a').count()==0
+    page.click('#record .source-jumps button:has-text("Newspapers")')
+    assert page.locator('#record [data-aid=H0092] a.clip img').count()==2
+    page.locator('#record [data-aid=H0092] [role=tab]').last.click()
+    assert 'Page 5' in page.inner_text('#record [data-aid=H0092] .art-text')
+    assert page.evaluate('''() => GTD.A.filter(a=>a.reading).every(a=>{
+      const card=GTD.articleCard(a);
+      if(a.reading==='private') return !a.text && !a.clip && !a.clip_more && a.date>='1929';
+      return a.date<'1929' && a.text && a.clip &&
+        [...card.querySelectorAll('a.clip img')].map(i=>i.getAttribute('src')).join(' ') === [a.clip,a.clip_more].filter(Boolean).join(' ');
+    })''')
     assert 'page 5' in page.inner_text('#record [data-aid=H0092]')
+    page.keyboard.press('Escape')
+    page.evaluate("GTDPress.show('A0068')")
+    page.locator('.press-reader[open] [role=tab]').last.click()
+    assert 'ROBBED OF HER ALL' in page.inner_text('.press-reader .art-text')
     page.keyboard.press('Escape')
     assert '341 newspaper entries' in page.inner_text('#ai')
     assert '207 distinct Newspapers.com clippings' in page.inner_text('#ai')
@@ -166,11 +178,11 @@ def check(browser, width):
         assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
         page.keyboard.press('Escape')
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['435','entries','36','towns','·','221','paths']
-    assert page.locator('#pn-case option').count()==246
+    assert page.inner_text('#pn-totals').split()==['440','entries','36','towns','·','221','paths']
+    assert page.locator('#pn-case option').count()==247
     assert page.locator('#pn-map g[role=button]').count()==36
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==435
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==440
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -189,9 +201,9 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.locator('#pn-holder #pn-map').wait_for()
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '209 entries' in page.inner_text('#pn-totals')
+    assert '214 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',35),('cases',400),('board',227),('before',31)]:
+    for section,n in [('law',35),('cases',405),('board',230),('before',32)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':

@@ -35,7 +35,7 @@
   const rows=[];
   for(const a of G.A){
     const e=G.byId[a.eid], law=policy.has(a.id);
-    if(!e&&!law || a.chk&&a.chk!=='excerpt')continue;
+    if(a.reading==='ocr' || !e&&!law || a.chk&&a.chk!=='excerpt')continue;
     const to=city(a), c=e&&byFips.get(e.fips);
     if(!(to in xy)||(!law&&!c)||!a.date||(!a.locator&&!a.clip)||/^\[Note in original sheet/.test(a.text)||a.id==='A0784'){
       continue;
@@ -47,7 +47,7 @@
   rows.sort((x,y)=>x.a.date.localeCompare(y.a.date)||x.a.id.localeCompare(y.a.id));
   const distinct=(rs,f)=>new Set(rs.map(f)).size;
   const cases=rows.filter(r=>r.e);
-  $('method').textContent=cases.length+' case entries connect '+distinct(cases,r=>r.e.id)+' people to the press. Another '+(rows.length-cases.length)+' entries cover anatomical policy. The map leaves out unread leads, original worksheet notes, uncertain matches and unresolved locations. Some readings still need checking against the scans.';
+  $('method').textContent=cases.length+' case entries connect '+distinct(cases,r=>r.e.id)+' people to the press. Another '+(rows.length-cases.length)+' entries cover anatomical policy. The map leaves out uncorrected OCR, unread leads, original worksheet notes, uncertain matches and unresolved locations. Some readings still need checking against the scans.';
   function options(node,caption,data){
     node.replaceChildren(el('option',{value:'',text:caption}));
     for(const [key,label] of data)node.append(el('option',{value:key,text:label}));

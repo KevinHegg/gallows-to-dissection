@@ -481,6 +481,45 @@ def include_hegg_index(articles, executions):
                  index_note=' '.join(r['note'] for r in rows if r['note']))
 
 
+def attach_index_readings(articles):
+    """Apply transcriptions only after the edition, person and article match."""
+    with open(os.path.join(ROOT, 'tools', 'index-readings.json'), encoding='utf-8') as src:
+        readings = json.load(src)
+    for a in articles:
+        a.update(reading='', reading_note='', clip_more='')
+        if a['id'] == 'A0117':
+            a['reading_note'] = ('The file labeled December 22 shows the December 23 issue. '
+                                 'A separate December 22 report has yet to be verified.')
+        d = readings.pop(a['id'], None)
+        if not d:
+            continue
+        if not a['hegg_ids'] or (d['date'], d['eid']) != (a['date'], a['eid']):
+            raise ValueError('Recheck indexed clipping ' + a['id'])
+        a.update(reading=d['status'], reading_note=d['note'], page=d['page'])
+        if a['date'][:4] >= PUBLIC_DOMAIN_BEFORE:
+            if d['status'] != 'private' or d['text'] or d['images'] or a['clip'] or a['text']:
+                raise ValueError('Restricted newspaper content ' + a['id'])
+            continue
+        if d['status'] not in ('ocr', 'checked', 'passage') or not d['images'] or not d['text'].strip():
+            raise ValueError('Incomplete reading ' + a['id'])
+        for path in d['images']:
+            if not re.fullmatch(r'clips/[a-z0-9_-]+\.(jpg|png)', path):
+                raise ValueError('Check local image ' + path)
+            with open(os.path.join(ROOT, path), 'rb') as f:
+                if not f.read(8).startswith((b'\xff\xd8\xff', b'\x89PNG\r\n\x1a\n')):
+                    raise ValueError('Invalid clipping ' + path)
+        if a['chk'] == 'index':
+            a['type'] = 'Newspaper clipping'
+        if a['id'] in ('H0021', 'A0068'):
+            a.update(genre='Editorial', type='Editorial or comment on this case')
+        if 'ChatGPT' not in a['by']:
+            a['by'] += ' | ChatGPT (OCR processing)' if d['status'] == 'ocr' else ' | ChatGPT (transcription)'
+        a.update(clip=d['images'][0], clip_more=' '.join(d['images'][1:]), chk='',
+                 text=d['text'], extract=int(d['status'] == 'passage'))
+    if readings:
+        raise ValueError('Unassigned readings ' + ', '.join(readings))
+
+
 # Archive addresses are matching keys in the source workbook and research crosswalk.
 # Public data retains bibliographic identifiers and sends readers to the local card.
 PRESS_URL = re.compile(r'https?://(?:[\w-]+\.)*(?:newspapers\.com|newspaperarchive\.com|virginiachronicle\.com|loc\.gov|styleweekly\.com|blackvirginia\.richmond\.edu)/[^\s)\]]+', re.I)
@@ -527,7 +566,10 @@ def local_references(articles, executions, data):
                 row[key] = PRESS_URL.sub(lambda m: locator(m[0]), value)
     with open(os.path.join(ROOT, 'tools', 'hegg-index.csv'), encoding='utf-8', newline='') as inp:
         rows = list(csv.DictReader(inp))
+    page_numbers = {a['id']: a['page'] for a in articles if a['reading'] and not a['clip_more'] or a['id']=='H0257'}
     for row in rows:
+        if row['site_id'] in page_numbers and (not row['page'] or row['site_id']=='H0257'):
+            row['page'] = page_numbers[row['site_id']]
         row['locator'] = locator(row['url'])
         row['url'] = 'index.html#news-' + row['site_id']
     write_csv(os.path.join(data, 'hegg-index.csv'), rows)
@@ -769,6 +811,7 @@ def main(path):
                 a['paper'] = 'Evening News'
     add_readings(articles)
     include_hegg_index(articles, executions)
+    attach_index_readings(articles)
     if no_genre:
         note('value to check', '%d articles have no Genre (Reporting or Editorial), so they appear under neither: %s%s'
              % (len(no_genre), ', '.join(no_genre[:12]), ' ...' if len(no_genre) > 12 else ''))
@@ -834,7 +877,7 @@ def main(path):
         write_csv(os.path.join(data, 'appeals.csv'),
                   [dict(a, url='https://www.courtlistener.com/opinion/%d/opinion/' % a['cluster']) for a in appeals])
         print('appeals', len(appeals), '| people', len({a['eid'] for a in appeals}))
-    used = {a['clip'][6:] for a in articles if a['clip']}
+    used = {p[6:] for a in articles for p in (a['clip'] + ' ' + a['clip_more']).split()}
     print('executions', len(executions), '| articles', len(articles), '| clips attached', len(used),
           '| unused clip files', len(have_clips - used))
     nofips = [e for e in executions if not e['fips']]

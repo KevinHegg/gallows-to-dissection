@@ -52,6 +52,6 @@ TO LOOK AT
   row held back:
     - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
   newspaper index:
-    - 280 additional citations from Kevin Hegg, kept separate from transcriptions.
+    - 119 additional citations from Kevin Hegg, kept separate from transcriptions.
   not yet read:
-    - 303 of 1106 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 18 more are excerpts an assistant recorded and nobody has checked.
+    - 300 of 1106 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 18 more are excerpts an assistant recorded and nobody has checked.
