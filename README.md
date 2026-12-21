@@ -39,10 +39,9 @@ All the data lives in one Google Sheet in Kevin's Drive:
 **COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board, 1880-1962 (drives the website)**
 https://docs.google.com/spreadsheets/d/17tydLsccEtl04-FhA-buhH-A4HuVio0JqCP-VO4HF5M
 
-It holds everything Kevin compiled, everything the AI assistants compiled, and whatever is compiled later.
+It holds the data used by the exhibit. Hegg also maintained a separate newspaper index for his research on rape prosecutions.
 It was copied on December 19, 2026 from the earlier "MASTER" sheet, which is kept unchanged, as is Kevin's
-original research sheet. The data is edited only in the comprehensive master; nothing in `data/` is edited
-by hand.
+original research sheet. The build combines workbook entries with the editorial files in `tools/`. Regenerate the files in `data/` after a correction.
 
 | Tab | What it holds | Read by the build |
 |---|---|---|
@@ -126,10 +125,10 @@ title of a clipping. The **Reading** column says which.
 |---|---|---|
 | blank | The words under Transcription were read from the page or the clip | A normal article |
 | Excerpt recorded by Muse ... | An excerpt nobody has checked against the page | Shown with a warning that it may paraphrase |
-| Summary only ... | The finder's summary; nothing transcribed | "Listed, not yet read" |
-| Search result only ... | Seen in a list of search results; the page was not opened | "Listed, not yet read" |
-| Kevin Hegg's clipping note ... | The title Kevin gave his own Newspapers.com clipping | "Listed, not yet read" |
-| Quoted in ... | A sentence quoted in a book or chapter; the page was not seen | "Listed, not yet read" |
+| Summary only ... | The finder's summary; nothing transcribed | "Research lead" |
+| Search result only ... | Seen in a list of search results; the page was not opened | "Research lead" |
+| Kevin Hegg's clipping note ... | The title Kevin gave his own Newspapers.com clipping | "Research lead" |
+| Quoted in ... | A sentence quoted in a book or chapter; the page was not seen | "Research lead" |
 
 For every value except blank and Excerpt, put the finder's words under **Finder's summary** and leave
 Transcription empty. The site lists these rows apart, in the press section and in each person's record,
@@ -227,6 +226,17 @@ Keep source URLs in the research master. Check each scan against the name and da
 
 The before-and-after table in `#ai` is computed from the `Original sheet status` and `Change vs. original`
 columns of the master workbook (exported as `was` and `change`). Keep those columns when the sheet is updated.
+
+The table compares execution records and dispositions. Newspaper collection and transcription are separate activities.
+On December 21, 2026, the Articles tab of Kevin Hegg’s *Virginia Executions for Rape Crimes* contained 341
+distinct article IDs, including 207 distinct Newspapers.com clipping IDs. The Related Newspaper Clippings tab
+of his Anatomical Board sheet contained 33 rows. These counts overlap. They cannot be added together or
+subtracted from the website’s index to calculate how many articles an assistant discovered.
+
+The build uses `tools/newspaper-credits.json` to retain earlier source credits alongside later indexing work.
+The entry field identifies the earlier index record, the related website record or the chapter. Match the source,
+date, page and subject or the clipping identifier before adding a credit. Repeated printings and excerpts
+indexed under several people may share a credit. The list documents confirmed matches and remains incomplete.
 
 ## Court decisions
 

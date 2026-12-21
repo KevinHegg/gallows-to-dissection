@@ -32,6 +32,19 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
+    assert '341 newspaper entries' in page.inner_text('#ai')
+    assert '207 distinct Newspapers.com clippings' in page.inner_text('#ai')
+    assert 'Newspaper' not in page.inner_text('#ai table')
+    assert page.evaluate("""() => ['A0784','A0785','A0612','A0613'].every(id=>{
+      const a=GTD.A.find(a=>a.id===id);
+      return a.by.includes('Kevin Hegg') && a.by.includes('ChatGPT');
+    })""")
+    page.click('#ai details:first-of-type summary')
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    page.click('#ai button:has-text("Morris Hopkins")')
+    assert 'Clipping saved by Kevin Hegg' in page.inner_text('#record [data-aid=A0612]')
+    page.keyboard.press('Escape')
+    page.click('#ai details:first-of-type summary')
     assert page.locator('#years i').count() == page.evaluate('GTD.ALL.length')
     page.select_option('#years+select', '1865')
     assert '1865' in page.inner_text('#annual')

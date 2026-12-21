@@ -1073,14 +1073,14 @@
   <p class="eyebrow">The press</p>
   <h2>The press and the reach of the Anatomical Board</h2>
   <p>Newspapers reported on the bodies of people who died in prisons, hospitals and almshouses, as well as those killed by lynch mobs. Editorials and readers’ letters debated the Board’s authority.</p>
-  <p>Of <span data-stat="n_articles">523</span> articles examined, <span data-stat="n_reporting">478</span> are classified as reports and <span data-stat="n_editorial">24</span> as editorials or letters. Reports of executions appear in the <a href="#records">individual records</a>.</p>
-  <p>The project lists <span data-stat="n_leads">303</span> additional citations as leads pending examination of the page.</p>
+  <p>The project has examined <span data-stat="n_articles">523</span> newspaper entries, including <span data-stat="n_reporting">478</span> reports and <span data-stat="n_editorial">24</span> editorials or letters. Reports of executions appear in the <a href="#records">individual records</a>.</p>
+  <p>Another <span data-stat="n_leads">303</span> entries await review for this site. These include clippings Hegg had already read and annotated.</p>
   <div class="tl-filter" role="group" aria-label="Kind of article">
     <button type="button" class="chip is-on" data-press="editorial">Editorials and letters</button>
     <button type="button" class="chip" data-press="law">Reports on the law and the Board</button>
     <button type="button" class="chip" data-press="other">Reports of other bodies</button>
     <button type="button" class="chip" data-press="lynching">Reports of lynching victims</button>
-    <button type="button" class="chip" data-press="leads">Listed, not yet read</button>
+    <button type="button" class="chip" data-press="leads">Research leads</button>
   </div>
   <ol class="presslist" id="presslist"></ol>
   <p class="fold-tools"><button type="button" class="chip" id="press-more" hidden>Show all</button></p>
@@ -1088,30 +1088,38 @@
 
 <section class="prose wide" id="ai">
   <p class="eyebrow">How AI was used</p>
-  <h2>Changes to the research register</h2>
-  <p>Kevin Hegg compiled the original register from the Espy file, death certificates and newspaper reports. In 2026 he used Claude, Muse and ChatGPT to locate and transcribe additional sources. The comparison below records additions and revisions.</p>
+  <h2>Newspaper research and the execution register</h2>
+  <p>Kevin Hegg drew on Virginia newspapers for his chapter “Uneven Justice” in <i>Lynching in Virginia</i> (2024). His index of executions for rape and attempted rape contains <strong>341 newspaper entries</strong>, including <strong>207 distinct Newspapers.com clippings</strong>. His separate study of the State Anatomical Board drew on some of the same reports.</p>
+  <p>Hegg compiled the execution register from the Espy file, death certificates and newspaper accounts. In 2026 he used Claude, Muse and ChatGPT to expand the register, locate additional sources and transcribe material he had already collected.</p>
 
   <div class="ba-wrap">
     <table class="ba">
-      <thead><tr><th scope="col"><span class="vh">Measure</span></th><th scope="col">Before</th><th scope="col">Added</th><th scope="col">Now</th></tr></thead>
+      <thead><tr><th scope="col"><span class="vh">Measure</span></th><th scope="col">Before</th><th scope="col">Change</th><th scope="col">Now</th></tr></thead>
       <tbody>
         <tr><th scope="row">Executions on the list</th><td data-stat="ai_rows0">361</td><td class="ba-add">+<span data-stat="ai_added">116</span></td><td data-stat="n_all">477</td></tr>
         <tr><th scope="row">Bodies with a documented fate</th><td data-stat="ai_doc0">302</td><td class="ba-add">+<span data-stat="ai_doc_net">63</span></td><td data-stat="ai_doc1">365</td></tr>
         <tr class="ba-sub"><th scope="row">Board or school</th><td data-stat="ai_yes0">150</td><td class="ba-add">+<span data-stat="ai_yes_add">30</span></td><td data-stat="ai_yes1">180</td></tr>
         <tr class="ba-sub"><th scope="row">other disposition</th><td data-stat="ai_no0">152</td><td class="ba-add">+<span data-stat="ai_no_add">33</span></td><td data-stat="ai_no1">185</td></tr>
-        <tr><th scope="row">Newspaper articles cited</th><td data-stat="ai_art0">33</td><td class="ba-add">+<span data-stat="ai_art_add">490</span></td><td data-stat="n_articles">523</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="chart-note">All records, 1865–1962. The newspaper figures count index entries. One printing may have an entry for each person mentioned. The coverage map counts entries. The dispatch and reprint view combines duplicate entries for the same printing.</p>
+  <p class="chart-note">The register spans 1865–1962. The middle column shows the net change in each category.</p>
 
   <details class="fold">
-    <summary><span class="fold-title">What the assistants found</span><span class="fold-hint"><span data-stat="ai_added">116</span> executions, <span data-stat="ai_newdisp">75</span> fates, <span data-stat="ai_art_add">490</span> articles</span></summary>
+    <summary><span class="fold-title">Kevin Hegg’s newspaper research</span><span class="fold-hint">How the collections overlap</span></summary>
+    <div class="fold-body">
+      <p>Hegg’s <i>Virginia Executions for Rape Crimes</i> index brings together clippings from Newspapers.com and references to Chronicling America, Virginia Chronicle and NewspaperArchive. The count of 341 includes separate entries for clippings from the same page.</p>
+      <p>Hegg listed 33 entries on a separate worksheet for the Anatomical Board study. Both collections include the <i>Richmond Planet</i> of May 11, 1895. Hegg’s clipping note identifies <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button>, whose father sought to bury him. The same editorial also appears in the record for <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button>.</p>
+      <p>One printing can appear under several names in the <a href="#press">newspaper index</a>. A single entry can credit both the researcher who saved the clipping and the assistant that transcribed it. Some entries also credit more than one assistant.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary><span class="fold-title">Changes to the register</span><span class="fold-hint"><span data-stat="ai_added">116</span> executions, <span data-stat="ai_newdisp">75</span> newly documented dispositions</span></summary>
     <div class="fold-body">
       <ul class="plain">
         <li>The figures compare the surviving rows with their original classifications. The expanded register reaches back to 1865. Excluded duplicates, a police shooting and an unconfirmed hanging remain in the working sheet for cross-reference.</li>
         <li>Of the newly documented dispositions, <span data-stat="ai_newdisp_added">44</span> concern additions to the register and <span data-stat="ai_resolved">31</span> concern existing records.</li>
-        <li><b><span data-stat="ai_art_add">490</span> newspaper articles were added</b> to the <span data-stat="ai_art0">33</span> the sheet already cited.</li>
       </ul>
     </div>
   </details>
@@ -1119,7 +1127,7 @@
   <details class="fold">
     <summary><span class="fold-title">Claude</span><span class="fold-hint">Chronicling America, the merged dataset, and this site</span></summary>
     <div class="fold-body">
-      <p>Claude located <span data-stat="ai_art_claude">129</span> entries in Chronicling America, prepared clippings and transcriptions, compared the register with the Espy file and integrated findings from Muse.</p>
+      <p>Claude searched Chronicling America, prepared clippings and transcriptions, compared the register with the Espy file and integrated findings from Muse. The newspaper index credits Claude with work on <span data-stat="ai_art_claude">129</span> entries.</p>
       <p>Claude prepared the original site, examined certificates and searched archival catalogs. Subsequent revisions incorporate additional readings and links to the sources in each record.</p>
       <p>The master spreadsheet supplies the register. The site also incorporates editorial corrections, supplemental transcriptions and family research.</p>
     </div>
@@ -1128,8 +1136,8 @@
   <details class="fold">
       <summary><span class="fold-title">Muse</span><span class="fold-hint">Virginia Chronicle and Newspapers.com</span></summary>
     <div class="fold-body">
-      <p>Muse identified <span data-stat="ai_art_muse">163</span> newspaper entries, including <span data-stat="ai_art_muse_vc">136</span> in Virginia Chronicle. It also located reports of executions absent from the Espy file.</p>
-      <p>A second search covered Virginia Chronicle, Newspapers.com and Hegg’s clippings. Of the resulting leads, <span data-stat="n_leads">303</span> await review. The <i>Times-Dispatch</i> corroborates the 1903 hanging of Samuel Watters. The report that officials refused to release Morris Cremeans’s body to his son in 1906 remains unchecked.</p>
+      <p>Muse contributed to <span data-stat="ai_art_muse">163</span> newspaper entries, including <span data-stat="ai_art_muse_vc">136</span> in Virginia Chronicle. It also located reports of executions absent from the Espy file.</p>
+      <p>Muse also catalogued clippings Hegg had saved on Newspapers.com. The <i>Times-Dispatch</i> corroborates the 1903 hanging of Samuel Watters. The report that officials refused to release Morris Cremeans’s body to his son in 1906 remains unchecked.</p>
       <p>Muse&rsquo;s transcriptions are labeled &ldquo;AI transcription, unchecked&rdquo; until a person has compared them with the page.</p>
     </div>
   </details>
@@ -1137,7 +1145,7 @@
   <details class="fold">
     <summary><span class="fold-title">ChatGPT</span><span class="fold-hint">A longer list of executions, checked against the papers</span></summary>
     <div class="fold-body">
-      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition narratives and the maps. The newspaper data credit it with <span data-stat="ai_art_chatgpt">219</span> entries, including reports indexed under more than one person.</p>
+      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition narratives and the maps. The newspaper index credits ChatGPT with work on <span data-stat="ai_art_chatgpt">219</span> entries, including transcriptions of Hegg’s clippings.</p>
       <p>Newspaper accounts identified transfers to medical schools in three additional cases. They reported that William Henry Custis went to the University of Virginia in 1891, John Clements to a Richmond medical college in 1904 and Sim Bagby to the Medical College of Virginia in 1906.</p>
       <p>Five reports were checked against Library of Congress pages with a second model. AI transcriptions still require human verification.</p>
     </div>
@@ -1220,7 +1228,7 @@
     <summary><span class="fold-title">Credits and further reading</span><span class="fold-hint">Photographs, newspapers, statutes, books</span></summary>
     <div class="fold-body">
       <ul class="refs">
-        <li>This site grows out of Kevin Hegg, &ldquo;Unquiet Repose: The Role of Virginia&rsquo;s State Anatomical Board in the Jim Crow Era,&rdquo; Virginia Forum, April 2024, and his chapter in Gianluca De Fazio, ed., <i>Lynching in Virginia: Racial Terror and Its Legacy</i> (University of Virginia Press, 2024).</li>
+        <li>This site grows out of Kevin Hegg, &ldquo;Unquiet Repose: The Role of Virginia&rsquo;s State Anatomical Board in the Jim Crow Era,&rdquo; Virginia Forum, April 2024, and his chapter “Uneven Justice” in Gianluca De Fazio, ed., <i>Lynching in Virginia: Racial Terror and Its Legacy</i> (University of Virginia Press, 2024), 173–196.</li>
         <li>Photographs: University of Virginia Visual History Collection, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va. Cadavers erased by Kevin Hegg.</li>
         <li>What the photographs showed: captions to the Cadaver Society images in <a href="https://encyclopediavirginia.org/12439-d6a63040186f43a/" rel="noopener">Encyclopedia Virginia</a>, and the Claude Moore library&rsquo;s exhibit on the Anatomical Theatre, <a href="https://exhibits.hsl.virginia.edu/anatomical-theatre/subjects-for-anatomy-class" rel="noopener">&ldquo;Subjects&rdquo; for Anatomy Class</a>.</li>
         <li>The remains: Acts of Assembly 1883&ndash;84, chap. 48, &sect;&sect; 1 and 3; &ldquo;A Study in Real Life,&rdquo; <i>Richmond Dispatch</i>, Oct. 29, 1893, p. 1; <i>The Times</i> (Richmond), June 27, 1895, p. 5, and <i>Richmond Dispatch</i>, June 27, 1895, p. 3; <i>The Times Dispatch</i>, July 18, 1911, p. 3, and July 20, 1911, p. 12; Jodi L. Koste, &ldquo;<a href="https://core.ac.uk/download/51287418.pdf" rel="noopener">Anatomical and Surgical Training in Nineteenth-Century Richmond</a>&rdquo; (2012), part of the Smithsonian report &ldquo;Artifacts and Commingled Skeletal Remains from a Well on the Medical College of Virginia Campus&rdquo;; Tiffany Schmitz, &ldquo;<a href="https://richmondcemeteries.org/wp-content/uploads/2012/09/Schmitz_ChrisBaker.pdf" rel="noopener">A &lsquo;Professor Without Degrees&rsquo;: The Medical College of Virginia&rsquo;s Chris Baker</a>&rdquo;; <a href="https://emsw.vcu.edu/" rel="noopener">East Marshall Street Well Project</a> (Virginia Commonwealth University); &ldquo;<a href="https://uvamagazine.org/articles/theatre_of_the_macabre" rel="noopener">Theatre of the Macabre</a>,&rdquo; <i>UVA Magazine</i>, 2017; Thomas A. J. Crist, &ldquo;Analysis of Human Remains from the Former Anatomical Theatre Charnal at the University of Virginia Campus,&rdquo; 1997, Claude Moore Health Sciences Library, RG-17-1-32; University of Virginia <a href="https://bov.library.virginia.edu/" rel="noopener">Board of Visitors minutes</a>; Code of Virginia &sect;&sect; 32.1-300 and 32.1-301.</li>

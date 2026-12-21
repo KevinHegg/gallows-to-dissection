@@ -14,7 +14,7 @@
   var V = ALL.filter(function (e) { return e.year >= 1880 && e.year <= CUTOFF_YEAR; });
   var AFTER = ALL.filter(function (e) { return e.year > CUTOFF_YEAR; });
   var A = DATA.articles;
-  /* A lead is an article somebody listed but nobody has read against the page: a summary, a search result, a clipping note. */
+  /* Lead status describes this edition, independently of earlier research or clipping credit. */
   function isLead(a) { return !!a.chk && a.chk !== 'excerpt'; }
   var AR = A.filter(function (a) { return !isLead(a); });   /* the articles that have been read */
   var LEAD_NOTE = {
@@ -176,8 +176,6 @@
   S.ai_lost = count(ALL, function (e) { return wasDoc(e) && !known(e); });
   S.ai_confirmed = count(ALL, function (e) { return /^Confirmed/.test(e.change) && known(e); });
   S.ai_conflict = count(ALL, function (e) { return /^Conflict/.test(e.change); });
-  S.ai_art0 = count(AR, function (a) { return /original sheet/.test(a.by); });
-  S.ai_art_add = AR.length - S.ai_art0;
   S.ai_art_claude = count(AR, function (a) { return /Claude/.test(a.by); });
   S.ai_art_muse = count(AR, function (a) { return /Muse/.test(a.by); });
   S.ai_art_muse_vc = count(AR, function (a) { return /Muse/.test(a.by) && /Virginia Chronicle/.test(a.archive); });
@@ -928,9 +926,17 @@
     var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? ', page ' + a.page : '') + ' \u00b7 ' + kindLabel(a) });
     if (a.id==='A0102'||a.id==='A0103') card.appendChild(el('p',{class:'art-note',text:'The Norfolk daily of December 21 credits a telegram from Bristol. The twice-weekly edition of December 24 repeats the account without that credit. Both describe a planned shipment.'}));
     if (a.id==='A0784') card.appendChild(el('p',{class:'art-note',text:'Context only. This report names Younger and George Pannell and Frank Waller. It does not name Sam Pannell.'}));
-    if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Not yet read' })); }
+    if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
+    if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
+      var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
+        /Uneven Justice|chapter citation/.test(a.by) ? 'Cited by Kevin Hegg in “Uneven Justice.”' :
+        /original sheet/.test(a.by) ? 'Cited in Kevin Hegg’s Anatomical Board register.' :
+        /earlier newspaper index/.test(a.by) ? 'Listed in Kevin Hegg’s earlier newspaper index.' :
+        'Source supplied by Kevin Hegg.';
+      card.appendChild(el('p',{class:'art-note',text:sourceCredit}));
+    }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
     var label = isLead(a) ? 'Lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :

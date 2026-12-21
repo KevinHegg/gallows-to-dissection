@@ -642,6 +642,17 @@ def main(path):
             # the finder's own words about a page that has not been read (never the article's text)
             'sum': str(r.get("Finder's summary") or '').strip(),
         })
+    # A clipping or citation can predate the person or tool that indexed it here.
+    with open(os.path.join(ROOT, 'tools', 'newspaper-credits.json')) as src:
+        credits = json.load(src)
+    for article in articles:
+        credit = credits.get(article['id'])
+        if not credit:
+            continue
+        if article['date'] != credit['date']:
+            raise ValueError('Recheck the newspaper credit for ' + article['id'])
+        if 'Kevin Hegg' not in article['by']:
+            article['by'] += ' | Kevin Hegg (' + credit['source'] + ')'
     add_readings(articles)
     if no_genre:
         note('value to check', '%d articles have no Genre (Reporting or Editorial), so they appear under neither: %s%s'
