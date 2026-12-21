@@ -1,139 +1,28 @@
 Build of 2026-12-21
 
 THE NUMBERS ON THE SITE
-  executions 1880 through 1948      396   (was 392)
-  sent to the Board                 175   (was 160)
-  other disposition                 145   (was 143)
-  unknown                            76   (was 89)
-  all records, every year           477   (was 421)
-  newspaper articles                793   (was 675)
+  executions 1880 through 1948      396
+  sent to the Board                 178   (was 175)
+  other disposition                 154   (was 145)
+  unknown                            64   (was 76)
+  all records, every year           477
+  newspaper articles                826   (was 793)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new person: Henry Albert Coleman, 1889-05-31, Portsmouth City: No
-  new person: Henrietta Murrell, 1891-09-28, Charlotte: Unknown
-  new person: Sam Marshall, 1895-03-01, Lee: Unknown
-  new person: Ed Hubbard, 1895-11-01, Halifax: Unknown
-  new person: John Johnson, 1896-06-12, Lancaster: Unknown
-  new person: George Easter, 1902-08-22, Greensville: Unknown
-  new person: John Henry Banks, 1904-09-30, Buckingham: Unknown
-  new person: Thomas Shields, 1866-04-20, Richmond City: Unknown
-  new person: Isaac Chaney, 1866-07-16, Richmond City: Unknown
-  new person: Glenroy Baker, 1866-11-16, Spotsylvania: Unknown
-  new person: Caesar Wooldridge, 1866-12-07, Chesterfield: Unknown
-  new person: John G. Robertson, 1866-12-28, Stafford: Unknown
-  new person: Isaac Yarborough, 1867-11-01, Lunenburg: Unknown
-  new person: Harrison Young, 1868-08-25, Newport News City: Unknown
-  new person: John Perkins, 1868-10-09, Portsmouth City: Unknown
-  new person: Adam Franklin, 1869-05-28, Appomattox: Unknown
-  new person: Peter Riddick, 1869-07-23, Portsmouth City: Unknown
-  new person: Alexander Gardiner, 1870-02-11, New Kent: Unknown
-  new person: Spencer Wright, 1870-06-03, Northampton: Unknown
-  new person: William Taylor, 1870-06-17, King George: Unknown
-  new person: Lewis Kennedy, 1870-07-01, New Kent: Unknown
-  new person: James Jeter Phillips, 1870-07-22, Henrico: No
-  new person: York Campbell, 1870-08-05, Culpeper: Unknown
-  new person: Warner Taylor, 1870-08-12, King George: Unknown
-  new person: Archer Hines, 1870-10-07, Prince Edward: Unknown
-  new person: Kit Hubbard, 1870-11-25, Pittsylvania: Unknown
-  new person: John Jackson, 1871-02-24, Pittsylvania: Unknown
-  new person: Thomas McGiffin, 1871-07-21, Greensville: No
-  new person: Richard Green, 1871-07-28, Prince George: Unknown
-  new person: William Henry Johnson, 1871-07-28, Prince George: Unknown
-  new person: Jacob Brock, 1871-12-08, Louisa: Unknown
-  new person: Charles Manley, 1873-03-28, Alexandria City: Unknown
-  new person: Jim Brown, 1873-07-11, Suffolk City: Unknown
-  new person: William Jackson, 1873-08-15, Alexandria City: Unknown
-  new person: Edward Brown, 1874-06-12, Culpeper: Unknown
-  new person: John Diggs, 1874-11-13, Nelson: Unknown
-  new person: Lewis Adams, 1875-01-08, Pittsylvania: Unknown
-  new person: Joe Clarke, 1875-04-30, Pittsylvania: Unknown
-  new person: Thomas Withers, 1875-08-13, Campbell: Unknown
-  new person: Isiah Griffin, 1876-03-02, Portsmouth City: Unknown
-  new person: Hillary Page, 1876-09-01, Chesterfield: Unknown
-  new person: Jack Pleasants, 1877-06-08, Dinwiddie: Unknown
-  new person: Anderson Shifflett, 1877-09-25, Rockingham: No
-  new person: Lewis (alias Henry Williams) Hill, 1878-02-22, Isle of Wight: Unknown
-  new person: Albert Tyler, 1869-05-29, Henrico: Unknown
-  new person: Henry Costen, 1870-09-16, Isle of Wight: Unknown
-  new person: Peter Newby, 1870-09-16, Isle of Wight: Unknown
-  new person: Moses Newby, 1870-09-16, Isle of Wight: Unknown
-  new person: Jacob Wallace, 1870-09-16, Isle of Wight: Unknown
-  new person: Jesse Fowlkes, 1875-03-19, Prince William: No
-  new person: Julius Christian, 1879-03-25, New Kent: No
-  new person: Patrick Smith, 1879-03-25, New Kent: No
-  new person: Winter Payne, 1879-07-11, Fauquier: No
-  new person: John Williams, 1879-07-11, Fauquier: No
-  new person: John Walkabout, 1870-08-05, Accomack: Unknown
-  new person: Frank Smith, 1877-11-09, Virginia Beach City: Unknown
-  new person: William Henry Robinson, 1878-05-31, Caroline: Unknown
-  new person: Frank Baker, 1879-12-19, Sussex: Unknown
-  new person: John Dean, 1879-12-19, Scott: Unknown
-  new person: John Cephas Johnson, 1889-01-11, Richmond: Unknown
-  removed: John Kennedy, 1904-02-12 (anat-19040212-unknown-01)
-  removed: Arizona Wilson, 1910-11-00 (anat-19101100-51540-01)
-  removed: Albert Neale, 1915-01-08 (anat-19150108-unknown-01)
-  removed: Andrew Chabrol, 1915-03-26 (anat-19150326-51083-01)
-  body status changed: Charles William Beaner, 1883-03-30: Unknown -> No
-  body status changed: Horace Terrell, 1885-06-18: Unknown -> No
-  body status changed: Thornton Parker, 1895-04-19: Yes -> Maybe
-  body status changed: Winston Green, 1908-10-30: No -> Conflicting
-  body status changed: Frank Davenport, 1909-01-04: Unknown -> Yes
-  body status changed: Charles Gillespie, 1909-02-18: Unknown -> No
-  body status changed: James Smith, 1909-04-08: Unknown -> Yes
-  body status changed: Berry Seaborne, 1909-04-16: Unknown -> Yes
-  body status changed: John Brown, 1909-04-30: No -> Conflicting
-  body status changed: William Brown, 1909-04-30: No -> Conflicting
-  body status changed: Lewis Jenkins, 1909-05-07: No -> Conflicting
-  body status changed: Howard Bragg, 1909-09-24: Unknown -> Yes
-  body status changed: Jack Traynham, 1909-11-12: Unknown -> Yes
-  body status changed: Clifton Breckenridge, 1909-12-17: Unknown -> Yes
-  body status changed: Thurman Skinner, 1910-01-14: Unknown -> Yes
-  body status changed: Walter P. Parker, 1910-01-25: Yes -> No
-  body status changed: Elijah Rouse, 1910-04-25: Unknown -> Yes
-  body status changed: Henry Smith, 1910-06-03: Unknown -> Yes
-  body status changed: Thomas Noel, 1910-06-10: Unknown -> No
-  body status changed: Pink Barbour, 1910-09-23: Unknown -> Yes
-  body status changed: John Eccles, 1910-11-11: Unknown -> No
-  body status changed: Waverly Coles, 1910-11-25: Unknown -> Yes
-  body status changed: Harry Sitlington, 1910-12-16: Unknown -> Yes
-  body status changed: Richard Biggs, 1911-01-07: Unknown -> No
-  body status changed: Alex Holloman, 1911-06-02: Unknown -> Yes
-  body status changed: John Williamson, 1912-03-15: Unknown -> Yes
-  body status changed: William Price, 1912-06-14: Unknown -> Yes
-  body status changed: Richard Temple Quarles, 1913-01-03: Unknown -> Yes
-  body status changed: Walter Boyd, 1914-03-27: Yes -> Conflicting
-  body status changed: Henry Coarch, 1914-08-21: Unknown -> Yes
-  body status changed: John Edmond, 1914-12-18: Unknown -> Yes
-  body status changed: Charles Miller, 1915-03-26: Unknown -> No
-  body status changed: Robert Jones, 1917-06-20: Unknown -> Yes
-  body status changed: Henry Barnes, 1922-04-04: Unknown -> Yes
-  body status changed: Robert Samuel Haskins, 1929-09-06: No -> Unknown
-  body status changed: Ollie Dorsett, 1931-02-03: Unknown -> No
-  body status changed: Ernest Edward Fagan, 1946-02-15: No -> Maybe
-  body status changed: Robert S. Holland, 1946-09-13: No -> Maybe
-  body status changed: Harry Eugene Fuller, 1960-06-30: No -> Maybe
-  body status changed: William Turner, 1921-06-24: Unknown -> No
-  destination changed: Junius Robinson, 1900-01-02: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: Willie Blake, 1910-02-11: "Medical college (unspecified)" -> "State Anatomical Board (school not named)"
-  destination changed: George Woods, 1914-05-22: "Medical college (unspecified)" -> "State Anatomical Board (school not named)"
-  destination changed: Albert Barrett, 1917-08-31: "State Anatomical Board (school not named)" -> "State Anatomical Board. Medical College of Virginia listed as undertaker."
-  destination changed: Guy Nixon, 1918-07-02: "Medical college (unspecified)" -> "Medical College of Virginia"
-  destination changed: Sam Riddick, 1923-06-25: "State Anatomical Board (school not named)" -> "State Anatomical Board. M.C.V. listed as undertaker."
-  destination changed: John Jr. Fields, 1930-02-20: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: Elwood Payne, 1930-09-19: "Medical college (unspecified)" -> "State Anatomical Board. Medical college unspecified."
-  destination changed: Calvin Grooms, 1931-06-26: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: Sam Pannell, 1932-05-20: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: Frank Mann, 1933-10-06: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: John Shell, 1936-02-21: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: Isaac Watson, 1936-07-03: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: Willie Leake, 1937-08-20: "" -> "Dunn, N.C. on certificate"
-  destination changed: Lawrence Benj. Wyche, 1937-08-20: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: James Jackson, 1938-03-25: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: Jasper Lee Tillman McNeal, 1938-03-25: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: Otis Cypress, 1938-11-25: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  destination changed: John F. Anderson, 1939-02-10: "State Anatomical Board (school not named)" -> "Medical College of Virginia listed as undertaker"
-  destination changed: Sam Swanson, 1939-12-15: "State Anatomical Board (school not named)" -> "Medical College of Virginia"
-  new articles: 118 (ChatGPT: 117; Kevin Hegg (source), ChatGPT (transcription): 1)
+  body status changed: Lucinda Fowlkes, 1881-04-22: Unknown -> No
+  body status changed: Dock Wright, 1882-03-31: Unknown -> No
+  body status changed: Louis Carter, 1883-06-22: Unknown -> No
+  body status changed: George Gibson, 1885-02-06: Unknown -> No
+  body status changed: Wayne Powers, 1885-02-06: Unknown -> No
+  body status changed: William Finchum, 1887-12-30: Unknown -> No
+  body status changed: William Treadwell, 1903-01-16: Unknown -> Yes
+  body status changed: Robert Gleeson, 1903-12-30: Unknown -> Yes
+  body status changed: William E. Wilcher, 1906-08-03: Unknown -> No
+  body status changed: Walter Harris, 1889-05-03: Unknown -> No
+  body status changed: Robert Williams, 1889-05-03: Unknown -> No
+  body status changed: William G. Taylor, 1894-08-17: Unknown -> Yes
+  body status changed: Leonard Clark, 1904-05-27: Unknown -> Maybe
+  new articles: 33 (ChatGPT: 33)
 
 TO LOOK AT
   classification:
@@ -173,10 +62,7 @@ TO LOOK AT
     - Article A0698 (Staunton Spectator and Vindicator (Staunton, Va.), 1904-03-18) points to the execution ID "anat-19040212-unknown-01", which is not in the Executions tab. Shown as a general article.
     - Article A0768 (The Norfolk Virginian (Norfolk, Va.), 1873-12-16) names "Croxton, Andrew" but no row in the Executions tab matches that name and execution date. Shown as a general article.
     - Article A0770 (Pittsburgh Commercial Gazette (Pittsburgh, Pa.), 1881-11-12) names "Jenkins, Henry" but no row in the Executions tab matches that name and execution date. Shown as a general article.
-  clipping not in the repository:
-    - 272 articles name a clip file that is not in clips/, so they show the transcription only: A0031: 1895-04-26-parker-sn85026941-p2.png; A0032: 1895-05-11-parker-sn84025841-p2.png; A0038: 1895-05-08-hopkins-vc-state-p2.png; A0039: 1895-05-14-hopkins-vc-state-p2.png; A0041: 1895-05-04-editorial-vc-tpl-p2.png; A0047: 1895-12-14-legislature-vc-t-p5.png; A0048: 1895-12-21-parkerbill-vc-state-p2.png; A0055: 1896-10-28-unresolved-vc-tnl-p1.png ...
-    - 150 articles that have not been read yet name a page capture in Drive. These are not copied to the site until the article is read.
   row held back:
     - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
   not yet read:
-    - 303 of 793 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 18 more are excerpts an assistant recorded and nobody has checked.
+    - 303 of 826 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 18 more are excerpts an assistant recorded and nobody has checked.

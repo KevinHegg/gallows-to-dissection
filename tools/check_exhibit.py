@@ -66,17 +66,76 @@ def check(browser, width):
           document.querySelectorAll('.strips .seen').length===sent.length;
       });
     }""")
-    assert page.locator('.dispatches button').count() == 3
+    # Test all records by stable execution ID. Full-size scans can be hosted at Ancestry.
+    assert page.evaluate("""() => {
+      const dlg=document.querySelector('#record'),body=document.querySelector('#rec-body');
+      for(const e of GTD.ALL){
+        GTD.openRecord(e.id);
+        if(body.querySelectorAll('.art[data-aid]').length!==(GTD.artsBy[e.id]||[]).length ||
+           body.querySelectorAll('.cert').length!==GTD_CERTS.filter(c=>c.eid===e.id).length ||
+           body.querySelector('.cert[data-person]')?.dataset.person && body.querySelector('.cert').dataset.person!==e.id ||
+           body.querySelector('.cert-src')?.href!==(e.dc || undefined) ||
+           body.textContent.includes('Notes from the original research sheet'))return false;
+        for (const a of (GTD.artsBy[e.id]||[])){
+          const card=body.querySelector('[data-aid="'+a.id+'"]');
+          if(!card || (a.clip && card.querySelector('img')?.getAttribute('src')!==a.clip))return false;
+          if(a.url && !Array.from(card.querySelectorAll('a')).some(link=>link.getAttribute('href')===a.url))return false;
+        }
+        if(innerWidth===320 && body.scrollWidth>body.clientWidth+1)return false;
+      }
+      dlg.close();return true;
+    }""")
+    assert page.evaluate("""()=>Array.from(new Set(Array.from(document.querySelectorAll('.nav a'),a=>a.dataset.group))).slice(0,4).join()""")=='Life,Body,Dignity,Law'
+    if width<500:
+        page.click('#here')
+        assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
+        page.keyboard.press('Escape')
+    def person(d):
+        page.evaluate("d=>GTD.openRecord(GTD.ALL.find(e=>e.id.includes(d)).id)",d)
+    person('19070607')
+    assert 'Death certificate' not in page.inner_text('#rec-body')
+    page.keyboard.press('Escape')
+    person('19371231')
+    page.click('#record .source-jumps button')
+    page.click('#record .cert [role=tab]:nth-child(2)')
+    assert '1937-12-31-winzor.jpg' in page.get_attribute('#record .cert .clip','href')
+    page.keyboard.press('Escape')
+    person('18950424')
+    page.click('#record .source-jumps button:has-text("Newspapers")')
+    card=page.locator('#record [data-aid=A0034]')
+    assert card.locator('.clip').count()==1
+    card.locator('[role=tab]').nth(1).click()
+    assert 'Morris Hopkins' in card.inner_text()
+    card.locator('[role=tab]').nth(1).press('ArrowLeft')
+    assert card.locator('.clip').is_visible()
+    page.click('#record .to-story')
+    page.wait_for_function("document.querySelector('#wire-story').value==='hopkins'")
+    assert page.locator('.dispatches button').count()==8
+    page.locator('.dispatches button').filter(has_text='Credited reprint').click()
+    assert page.locator('.wire-cite a').count()==2
+    assert page.locator('.wire-proof').count()==2
+    page.locator('.wire-proof summary').nth(1).click()
+    page.locator('.wire-proof [data-aid=A0034]').wait_for()
+    page.select_option('#wire-story','hart')
+    assert page.locator('.dispatches button').count()==6
+    page.select_option('#wire-story','walker')
+    page.click('.wire-rail button:last-of-type')
+    assert page.locator('.wire-rail input').input_value()=='1'
     page.click('#wire .btn')
-    assert page.locator('.dispatches button').count() == 43
+    assert page.locator('.dispatches button').count()==65
     assert page.evaluate("""() => [...document.querySelectorAll('.dispatches button')].every(b=>{
       b.click();return document.querySelector('.wire-detail a[href^="https://"]') &&
         b.getAttribute('aria-pressed')==='true' && !document.querySelector('#wire path[d*="NaN"]');
     })""")
-    page.select_option('#wire select:first-child','hopkins')
-    assert page.locator('.wire-detail a').count() == 2
-    page.select_option('#wire select:first-child','pannell')
-    assert page.locator('.dispatches button').count() == 2
+    page.select_option('#wire-topic','board')
+    assert page.locator('.dispatches button').count()==20
+    page.select_option('#wire-kind','ap')
+    assert 'Walker' in page.inner_text('.dispatches')
+    page.select_option('#wire-era','early')
+    assert not page.locator('.wire-layout').is_visible()
+    page.click('.wire-stats button')
+    assert page.locator('.dispatches button').count()==65
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
     for file in FILES:
         page.goto(READER+'#'+file)
         page.wait_for_function("name=>document.querySelector('#bar-title').textContent.toLowerCase().includes(name)",arg=file)

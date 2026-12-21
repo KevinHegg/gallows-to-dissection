@@ -24,18 +24,18 @@
     <a href="#files" data-group="Life">Cases</a>
     <a href="#pattern" data-group="Life" data-label="Who was executed">The life</a>
     <a href="#map" data-group="Life" data-label="The map">Map</a>
-    <a href="#law" data-group="Law">The law</a>
-    <a href="#timeline" data-group="Law">Timeline</a>
-    <a href="#marable" data-group="Law">Marable</a>
     <a href="#numbers" data-group="Body" data-label="Who was sent">The body</a>
     <a href="#paper" data-group="Body">Certificates</a>
     <a href="#dignity" data-group="Dignity" data-label="Photographs">The dignity</a>
     <a href="#richmond-1901" data-group="Dignity" data-menu-only>Richmond, 1901</a>
     <a href="#card-session" data-group="Dignity" data-menu-only>Same years</a>
     <a href="#remains" data-group="Dignity" data-menu-only>Remains</a>
+    <a href="#law" data-group="Law">The law</a>
+    <a href="#timeline" data-group="Law">Timeline</a>
+    <a href="#marable" data-group="Law">Marable</a>
     <a href="#names" data-group="Record">Names</a>
     <a href="#records" data-group="Record">Records</a>
-    <a href="#circulation" data-group="Record" data-menu-only>Press map</a>
+    <a href="#circulation" data-group="Record" data-label="Press network">Press map</a>
     <a href="#press" data-group="Record" data-label="The press">Press</a>
     <a href="#ai" data-group="About" data-label="How AI was used">AI</a>
     <a href="#sources" data-group="About">Sources</a>
@@ -53,7 +53,7 @@
       <p class="deck">Morris Hopkins wanted to be buried beside his sister Julia. His father brought a wagon to the gallows. He went home with the flowers.</p>
       <p class="byline"><a href="casefiles.html#hopkins">Read the Hopkins file →</a></p>
       <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>I</small> The life</a><a href="#numbers"><small>II</small> The body</a><a href="#dignity"><small>III</small> The dignity</a></nav>
-      <div class="shortcuts"><a href="#files">Six cases</a><a href="#map">Execution map</a><a href="#circulation">Newspaper map</a><a href="#records">Search records</a></div>
+      <div class="shortcuts"><a href="#files">Six cases</a><a href="#map">Execution map</a><a href="#circulation">Press network</a><a href="#records">Search records</a></div>
       <details class="more">
         <summary>How it worked</summary>
         <p>An 1884 law created the State Anatomical Board, a board of anatomy professors, and gave it the bodies of the executed. Until 1908 its agent could claim a body at the foot of the scaffold, over the pleas of a father, a mother or a wife, and ship it to Charlottesville or Richmond. After 1908 a family could claim its dead. A body no one claimed, or no one could afford to claim, still went to the Board, until the Board was abolished in 1948.</p>
@@ -103,8 +103,8 @@
 <section class="band tiles" aria-label="Key figures for 1880 through 1948">
   <div class="tile"><b data-stat="n_exec">396</b><span>people executed in Virginia, 1880–1948</span></div>
   <div class="tile"><b><span data-stat="black_share">84</span>%</b><span>were Black. Black Virginians made up about 42 percent of the population in 1880 and 22 percent in 1950.</span></div>
-  <div class="tile tile-red"><b data-stat="n_sent">175</b><span>records link a body to the Board or a medical school</span></div>
-  <div class="tile"><b><span data-stat="black_pct">62</span>% <i>vs.</i> <span data-stat="white_pct">19</span>%</b><span>of Black and white people respectively, among those with a classified disposition</span></div>
+  <div class="tile tile-red"><b data-stat="n_sent">178</b><span>records link a body to the Board or a medical school</span></div>
+  <div class="tile"><b><span data-stat="black_pct">61</span>% <i>vs.</i> <span data-stat="white_pct">20</span>%</b><span>of Black and white people respectively, among those with a classified disposition</span></div>
 </section>
 
 <section class="prose wide" id="pattern">
@@ -122,7 +122,7 @@
     <li>
       <p class="tk-n">II</p>
       <h3>The body</h3>
-      <p>Among people whose disposition is classified here, the record places <span data-stat="black_pct">62</span> percent of Black people and <span data-stat="white_pct">19</span> percent of white people in the Board or medical school category. A death certificate may name the Board and say nothing about which school took delivery.</p>
+      <p>Among people whose disposition is classified here, the record places <span data-stat="black_pct">61</span> percent of Black people and <span data-stat="white_pct">20</span> percent of white people in the Board or medical school category. A death certificate may name the Board and say nothing about which school took delivery.</p>
       <p class="tk-links"><a class="link-btn" href="#numbers">Who was sent</a> <a class="link-btn" href="#paper">The certificates</a></p>
     </li>
     <li>
@@ -201,7 +201,7 @@
         </div>
 
         <div class="hubs" aria-label="Cumulative records by named school location"></div>
-        <p class="map-caption" id="map-caption">Through 1948 · <span data-stat="n_mapped">389</span> people plotted by trial locality. The counts include people whose trial locality is missing.</p>
+        <p class="map-caption" id="map-caption">Through 1948 · <span data-stat="n_mapped">394</span> people plotted by trial locality. The counts include people whose trial locality is missing.</p>
         <div class="map-below">
           <div class="tally" aria-live="off">
             <div><b id="tally-sent">0</b><span>Board or school</span></div>
@@ -215,10 +215,246 @@
 
     <details class="more map-more">
       <summary>How to read the map</summary>
-      <p>Figures accumulate by execution date. <span data-stat="map_uva">25</span> records name the University of Virginia, <span data-stat="map_named_richmond">41</span> name one or both Richmond colleges, and <span data-stat="map_noline">109</span> name no specific school. We count each person once. A school may appear as undertaker, intended recipient or custodian. No line establishes a travel route, receipt or dissection.</p>
-      <p>Marks use modern boundaries and spread apart near the center of a locality. Nansemond appears in modern Suffolk. <span data-stat="n_unmapped">7</span> records lack a location. Tap a mark to read the evidence. <a href="#records">Search all years</a>.</p>
+      <p>Figures accumulate by execution date. <span data-stat="map_uva">28</span> records name the University of Virginia, <span data-stat="map_named_richmond">41</span> name one or both Richmond colleges, and <span data-stat="map_noline">109</span> name no specific school. We count each person once. A school may appear as undertaker, intended recipient or custodian. No line establishes a travel route, receipt or dissection.</p>
+      <p>Marks use modern boundaries and spread apart near the center of a locality. Nansemond appears in modern Suffolk. <span data-stat="n_unmapped">2</span> records lack a location. Tap a mark to read the evidence. <a href="#records">Search all years</a>.</p>
     </details>
   </div>
+</section>
+
+<section class="prose wide" id="numbers">
+  <p class="eyebrow">II. The body</p>
+  <h2>Who took custody of the body?</h2>
+  <p>Of the <span data-stat="n_exec">396</span> people executed in 1880–1948, <span data-stat="n_sent">178</span> have records linking their bodies to the Board or a medical school. For <span data-stat="n_buried">154</span> others the record indicates another disposition, including burial, removal or release. We leave the <span data-stat="n_unknown">64</span> uncertain or conflicting cases out of both percentages.</p>
+  <p>Among Black people the figure is <span data-stat="black_sent">167</span> of <span data-stat="black_known">274</span>. Among white people it is <span data-stat="white_sent">11</span> of <span data-stat="white_known">55</span>. The records rarely tell us what happened after a school took custody.</p>
+  <details class="more"><summary>How we count a disputed entry</summary><p>The register marks <a href="casefiles.html#parker">Thornton Parker</a> “Yes” but describes the expected transfer as unconfirmed. The website and its downloads count him as uncertain. A newspaper predicted what would happen. We still need evidence that it did.</p></details>
+  <div class="charts">
+    <figure class="chart-card chart-wide" id="card-flow">
+      <h3><span data-stat="n_sent">178</span> of <span data-stat="n_exec">396</span> records link a body to the Board or a school. <span data-stat="sent_black">167</span> of them were Black</h3>
+      <p class="chart-sub">Everyone executed, 1880&ndash;<span data-stat="cutoff">1948</span>, followed from top to bottom: race, the charge, what happened to the body, and where it went. The width of a band is the number of people. Select a band to read its count.</p>
+      <div class="legend" data-legend="outcome"></div>
+      <div class="chart" id="chart-flow"></div>
+      <div class="chart-note" id="note-flow"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-flow"></div></details>
+    </figure>
+
+    <figure class="chart-card" id="card-race">
+      <h3>Whose bodies did the Board and the schools claim?</h3>
+      <p class="chart-sub">Share of people executed whose body was sent to the Board, where the fate of the body is known</p>
+      <div class="chart" id="chart-race"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-race"></div></details>
+    </figure>
+
+    <figure class="chart-card" id="card-era">
+      <h3>Giving families a right to claim did not close the gap</h3>
+      <p class="chart-sub">Share sent to the Board, by race, under each legal regime</p>
+      <div class="chart" id="chart-era"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-era"></div></details>
+    </figure>
+
+    <figure class="chart-card chart-wide" id="card-time">
+      <h3>In every period most of the people executed were Black</h3>
+      <p class="chart-sub">People executed in each five-year period, by race and by what happened to the body. Both panels use the same scale. Gray marks include conflicting accounts. Richmond burial records help fill gaps before statewide death registration.</p>
+      <div class="legend" data-legend="outcome"></div>
+      <div class="chart" id="chart-time"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-time"></div></details>
+    </figure>
+
+    <figure class="chart-card chart-wide" id="card-dest">
+      <h3>Which school did the record name?</h3>
+      <p class="chart-sub">Each mark represents one person, grouped by year and by the institution named in the record.</p>
+      <div class="chart" id="chart-dest"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-dest"></div></details>
+    </figure>
+
+    <figure class="chart-card" id="card-age">
+      <h3>How old were they?</h3>
+      <p class="chart-sub">Age at execution, where it is recorded (<span data-stat="n_age">281</span> of <span data-stat="n_exec">396</span> people). Both panels use the same scale.</p>
+      <div class="legend" data-legend="outcome"></div>
+      <div class="chart" id="chart-age"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-age"></div></details>
+    </figure>
+
+    <figure class="chart-card" id="card-charge">
+      <h3>Did the recorded charge make a difference?</h3>
+      <p class="chart-sub">Black people executed: share whose body was sent to the Board, by charge</p>
+      <div class="chart" id="chart-charge"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-charge"></div></details>
+    </figure>
+
+    <figure class="chart-card chart-wide" id="card-place">
+      <h3>Where were people tried?</h3>
+      <p class="chart-sub">The ten cities and counties with the most executions, by what happened to the body. Places are named as they are today.</p>
+      <div class="legend" data-legend="outcome"></div>
+      <div class="chart" id="chart-place"></div>
+      <details class="tableview"><summary>View as a table</summary><div id="table-place"></div></details>
+    </figure>
+  </div>
+
+  <details class="fold">
+    <summary><span class="fold-title">How to read these charts</span><span class="fold-hint">What changed in 1908, and what the numbers cannot show</span></summary>
+    <div class="fold-body">
+      <p>Read the two race charts together. Before 1908 the Board decided, and it waived its claim for white men like <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button> and <button type="button" class="inline-btn" data-record="anat-19050210-51540-01">Samuel McCue</button> while holding to it for <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button> and <button type="button" class="inline-btn" data-record="anat-18970826-51760-01">Joseph Fife</button>. After 1908, families often had to learn the date and find the money to bring a body home from Richmond. The disparity persisted.</p>
+      <p>These figures will change as the <span data-stat="n_unknown">64</span> unknown cases are resolved. The register draws racial classifications from the Espy file and contemporary records. &ldquo;Rape charge&rdquo; means any conviction for rape or attempted rape, alone or with another crime. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
+    </div>
+  </details>
+</section>
+
+<section class="prose wide" id="paper">
+  <p class="eyebrow">II. The body &middot; the paper trail</p>
+  <h2>The state wrote it down, then had a stamp made</h2>
+  <p>Virginia began statewide death registration in June 1912. Near the bottom the form asks for the place of burial or removal and the name of the undertaker. For a person the state had just killed, that line is where the Anatomical Board appears. Some earlier city registers also name the undertaker.</p>
+
+  <ol class="stages" aria-label="How the entry changed">
+    <li><b>1912&ndash;1925</b><span>On several early certificates a clerk writes &ldquo;Antomical Board.&rdquo; The undertaker is the Bliley company of Richmond.</span></li>
+    <li><b>1937</b><span>&ldquo;M.C.V.&rdquo; is written in first, then struck out and replaced with Leesburg, the man&rsquo;s home.</span></li>
+    <li><b>1943</b><span>The funeral director&rsquo;s signature is a rubber stamp: State Anatomical Board.</span></li>
+    <li><b>1948</b><span>Four months after the Board is abolished: &ldquo;St. Anatomical Board, 12th &amp; Clay Sts.&rdquo;</span></li>
+    <li><b>1955&ndash;1961</b><span>&ldquo;Stored.&rdquo; Then a new stamp, in capitals: STATE ANATOMICAL DIVISION.</span></li>
+  </ol>
+
+  <p>Read the burial and undertaker lines in <span data-stat="n_certs">243</span> death records. Compare <span data-stat="n_images">21</span> forms here or follow the links to the original records at Ancestry. Access there may require a subscription.</p>
+  <div class="tl-filter" role="group" aria-label="Which certificates to show">
+    <button type="button" class="chip is-on" data-certs="key">Six to start</button>
+    <button type="button" class="chip" data-certs="all">All <span data-stat="n_certs">243</span></button>
+    <button type="button" class="chip" data-certs="sent">Board or school</button>
+    <button type="button" class="chip" data-certs="buried">Burial or removal</button>
+    <button type="button" class="chip" data-certs="stored">“Stored”</button>
+    <button type="button" class="chip" data-certs="unknown">Unclear</button>
+    <button type="button" class="chip" data-certs="cremated">Cremation</button>
+  </div>
+  <div class="certs" id="certs"></div>
+
+  <details class="fold">
+    <summary><span class="fold-title">About these certificates</span><span class="fold-hint">Where they come from, what is covered, and where they disagree with the list</span></summary>
+    <div class="fold-body">
+      <p>Kevin Hegg began with certificates he located on Ancestry. Later research added municipal records and additional readings with AI assistance. Some records predate statewide registration. Check the handwriting against the original before relying on a name, date or disposition. The later images shown here mask the Social Security number field.</p>
+      <p>William Brown’s certificate gives March 27, 1959. The register now follows that date and retains the original record identifier so older links still work.</p>
+    </div>
+  </details>
+</section>
+
+<section class="prose wide" id="dignity">
+  <p class="eyebrow">III. The dignity</p>
+  <h2>Then the students posed with the dead</h2>
+  <p>Look at the coffin lids. &ldquo;6th Club.&rdquo; &ldquo;8th Club.&rdquo; &ldquo;3rd Club.&rdquo; The numbers belonged to groups of students who learned anatomy together at the University of Virginia. The <a href="https://encyclopediavirginia.org/entries/anatomical-theatre/">account of the university&rsquo;s 1896&ndash;97 catalogue</a> puts about eight men in a dissecting club. The laboratory admitted as many as five clubs at a time.</p>
+  <p>The catalogue explains why they worked together. The photograph at the top of this page shows what they chose to do together. Someone propped a dead person upright and put a cigarette in the person&rsquo;s mouth. The students left a list of their own names.</p>
+  <p>We have concealed the remains in the photographs shown here. The captions leave the dead unnamed. We cannot identify their race or connect any one of them to an execution from the year of a photograph.</p>
+
+  <div class="gallery">
+    <figure id="photo-1892"><img loading="lazy" src="img/cadaver-society-1893.jpg" width="1500" height="1195" alt="White students in gowns and bowler hats pose behind a dissecting table marked 6th Club 93. A Black man sits low at the left. The body and other remains have been blanked out."><figcaption>1893. <cite>Cadaver Society, 1893, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
+    <figure id="photo-1898"><img loading="lazy" src="img/cadaver-society-1898-99.jpg" width="1080" height="810" alt="White students pose around a dissecting table beside a coffin lid chalked 8th Club with a list of names. A Black man sits on the ground in front. The body and a skeleton have been blanked out."><figcaption>1898&ndash;99. <cite>Cadaver Society, 1898&ndash;99, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
+    <figure id="photo-1908"><img loading="lazy" src="img/cadaver-society-1909.jpg" width="1600" height="1259" alt="White students in white coats stand behind a dissecting table beside a coffin lid chalked 3rd Club 1909. A Black man in an apron crouches in front holding a knife. The body and other remains have been blanked out."><figcaption>1909. <cite>Cadaver Society, 1909, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
+  </div>
+
+  <div id="richmond-1901">
+    <p class="eyebrow">Medical College of Virginia &middot; Richmond, 1901</p>
+    <h3>Six students named. One person unnamed.</h3>
+    <p>R. B. Davis, Cassell, Willingham, P. Harris, Tucker and Pettit. The Scottsville Museum gives their names from left to right. We know where to find Percy Harris in the photograph, fourth from the left. We know little about the person on whose body he learned anatomy.</p>
+    <p>The photograph survives on a page about a Scottsville physician. A search for the words &ldquo;cadaver society&rdquo; alone would miss a picture catalogued as an anatomy class. The caption identifies the college. It gives us no reason to assign the students to a numbered club or the body to the Anatomical Board.</p>
+    <details class="more">
+      <summary>Source and image warning</summary>
+      <p>The museum page shows human remains without masking. <a href="https://scottsvillemuseum.com/scottsvillemuseum/business/homeRM11ccdRM02.html" rel="noopener noreferrer">Scottsville Museum, Dr. Percy Harris, Sr.</a> Look below the automobile portrait for the 1901 MCV anatomy class. The museum identifies the file as <i>Capturing Our Heritage</i>, PH01cdPH01.tif. This Richmond photograph is outside the Charlottesville comparison below.</p>
+    </details>
+  </div>
+
+  <figure class="chart-card chart-wide" id="card-session">
+    <h3>In <span data-stat="session_hit">4</span> of the <span data-stat="session_photos">5</span> school years pictured here, a record names the University as an executed man&rsquo;s destination</h3>
+    <p class="chart-sub">A red mark links to the record naming the University. A picture marks a school year with a surviving photograph. Years can coincide even when a newspaper only predicted a transfer. No one on the table has been identified.</p>
+    <div class="chart" id="chart-session" data-photos='[
+      {"y":1892,"label":"1893","club":"Sixth Club","img":"img/cadaver-society-1893.jpg","href":"#photo-1892","loose":true},
+      {"y":1898,"label":"1898\u201399","club":"Eighth Club","img":"img/cadaver-society-1898-99.jpg","href":"#photo-1898"},
+      {"y":1899,"label":"1899\u20131900","club":"Sixth Club","img":"img/cadaver-society-1899-1900.jpg","href":"#photo-1899"},
+      {"y":1906,"label":"1906\u201307","club":"A dissecting club, photographed by Holsinger\u2019s studio. Held at the University; not shown here."},
+      {"y":1908,"label":"1909","club":"Third Club","img":"img/cadaver-society-1909.jpg","href":"#photo-1908","loose":true}
+    ]'></div>
+    <p class="chart-note" id="note-session"></p>
+    <details class="tableview"><summary>View as a table</summary><div id="table-session"></div></details>
+    <details class="more">
+      <summary>What this does and does not show</summary>
+      <p>One 1893 account put the number of bodies the University used each year at about fifty. A prediction of shipment, proof of delivery and identification in a photograph would each require different evidence. Read the individual record before drawing a conclusion about any man.</p>
+      <p>A school year ran from September to June. A body sent after the session closed in mid-June is placed with the session that opened that September. The photographs of 1893 and 1909 are dated only by year. They are placed with the school year that ended that spring, and may belong to the one that began that fall. After 1908 the records name only the Board, so later photographs cannot be matched to anyone.</p>
+    </details>
+  </figure>
+
+  <details class="fold">
+    <summary><span class="fold-title">What was in the pictures</span><span class="fold-hint">A body across the students&rsquo; laps, and another with a cigarette in its mouth</span></summary>
+    <div class="fold-body">
+      <p>The university&rsquo;s own library describes the photograph of 1899&ndash;1900, the one at the top of this page. One body lies across the laps of the front row. Another has been stood up in the back row to look alive, a cigarette in its mouth, its arms laid over the shoulders of two students. A board cut like a coffin lid carries a skull and crossbones and the club&rsquo;s roll.</p>
+      <p>In the 1893 picture the Sixth Club poses with bodies and a skeleton, and the lid announces, as a joke, the death of the law class. In 1909 the &ldquo;3rd Club&rdquo; poses with bodies and body parts.</p>
+      <p>None of this was a private lapse. The pictures were composed, printed and kept. In 1906&ndash;07 a professional studio, Holsinger&rsquo;s of Charlottesville, photographed a dissecting club with a professor seated in the front row. Historians of medicine have collected hundreds like them from schools across the country, made between 1880 and 1930, and read them as a rite of passage. The comparison with souvenir photographs of lynchings begins with the pose. The living arrange themselves around the dead and look into the camera. The racial hierarchy is also visible in where the students placed the living Black men who appear in these portraits.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary><span class="fold-title">The Black man in every picture</span><span class="fold-hint">Seated on the ground, holding the saw</span></summary>
+    <div class="fold-body">
+      <p>Look at who else remains. In each of the four photographs on this site a Black man is posed below the white students, seated or crouching on the ground. In two of them he holds a saw or a knife. The university&rsquo;s library identifies these men as probably custodians of the anatomical laboratory. In the 1899&ndash;1900 picture an eleventh name is just visible on the lid, set apart from the ten students&rsquo; names by two ruled lines. It may be his.</p>
+      <p>Black men worked as custodians of the dissecting rooms at both schools. In Richmond the man was Chris Baker, who also procured the bodies, and who stands in the background of a portrait of the Medical College of Virginia&rsquo;s class of 1900. The students put these men in the picture, on the ground, holding the tools.</p>
+    </div>
+  </details>
+
+  <details class="fold" id="remains">
+    <summary><span class="fold-title">What became of the remains</span><span class="fold-hint">The law said &ldquo;decently interred.&rdquo; The papers recorded a caldron, a shared grave and a well.</span></summary>
+    <div class="fold-body">
+      <p>The 1884 act told the schools that once a body had been &ldquo;sufficiently used for the purposes of instruction,&rdquo; it was to be &ldquo;decently interred.&rdquo; It also told the Board to keep minutes and a record of every body it received and gave out. Those records would say where the executed were finally put. They have not been found. The Library of Virginia does not hold them and does not know whether they survive.</p>
+      <p>No source found for this site says where the remains of any executed person went after dissection. What survives is a general picture of what the Medical College of Virginia did with its dead in the years when the executed were sent there.</p>
+
+      <h4 class="sub">Richmond: boiled, mounted, buried a dozen to a grave</h4>
+      <p>In October 1893 a Richmond Dispatch reporter visited the college&rsquo;s dissecting room and its Black janitor, Chris Baker. Baker, he wrote, &ldquo;cleans the bones of the dead men and fixes them up for mounting.&rdquo; &ldquo;After the bodies have been dissected he boils the bones.&rdquo; As for the rest: &ldquo;The remains of the bodies are all carefully collected and buried.&rdquo; The reporter did not say where. He put the college&rsquo;s use at fifty or more bodies a year.</p>
+      <p>Two years later the city answered part of that question. In June 1895, two months after the Board took the body of Morris Hopkins from his father at the Henrico gallows, the Board&rsquo;s secretary asked Richmond for a permit to bury &ldquo;a body used by that organization&rdquo; in Oakwood Cemetery. The city&rsquo;s superintendent of public charities refused. Burying its dead was the Board&rsquo;s own rule, he said, and no such request had come to him before. Oakwood&rsquo;s superintendent added that the Board &ldquo;utilized one grave for the interment of about a dozen persons.&rdquo; The council&rsquo;s cemetery committee upheld the refusal. Neither paper names the body or says where the Board&rsquo;s graves were.</p>
+      <div data-articles="A0270,A0271,A0272"></div>
+      <p>The city was still refusing in 1911. That July Frank Bliley of the Joseph W. Bliley Company, the undertaking firm named on the death certificates of executed men, said of a woman&rsquo;s body the firm had delivered to the Board: &ldquo;we would gladly have buried it in the potter&rsquo;s field, but we could not obtain permission from the city.&rdquo; Her body had been in the college&rsquo;s &ldquo;pickling vat&rdquo; for ten weeks. The same reports show that both the city Health Department and Bliley&rsquo;s firm kept records of bodies delivered to the Board.</p>
+
+      <h4 class="sub">The well under the Egyptian Building</h4>
+      <p>In 1939, the year the college&rsquo;s Egyptian Building was rebuilt inside, a large refuse well was found under its basement. According to Jodi Koste, long the university&rsquo;s archivist, the Richmond Times-Dispatch of March 8, 1939 reported a long-serving administrator as saying the well had been used for cadavers and specimens in the late nineteenth and early twentieth centuries. Those are the years when the executed were sent to that building. The 1939 article could not be read for this site, so this rests on Koste&rsquo;s report. If it holds, some of the people named here may have ended in that well.</p>
+      <p>A college bulletin of 1940 recalled that Baker stripped the bones with quicklime and sold unjoined skeletons to students at five dollars apiece. An alumnus recalled in 1954 paying him five dollars for a skull. These too are second-hand here.</p>
+
+      <h4 class="sub">One body followed out of a dissecting room</h4>
+      <p>In January 1900 the Medical College of Virginia&rsquo;s third-year class had already begun dissecting W. W. Watts, lynched at Newport News, when his father&rsquo;s representative arrived. The college gave up what was left, and it was sent to Lynchburg for burial. He was not executed by the state. No executed person&rsquo;s remains can be followed this far.</p>
+
+      <h4 class="sub">Before the Board</h4>
+      <p>What the schools did with remains before 1884, when the dead came from graves rather than the gallows, is known from the ground.</p>
+      <ul class="holdings">
+        <li><b>Richmond, 1994.</b> Workers building a medical sciences building on the Medical College of Virginia campus opened a nineteenth-century well under East Marshall Street. It held the bones of at least 53 people, 9 of them children, most of African descent, mixed with medical waste. Cut marks on the bones show dissection. Faculty minutes of the 1850s order dissecting-room refuse put in &ldquo;the sink provided for that purpose.&rdquo; The remains came back to Richmond in 2019, and the <a href="https://emsw.vcu.edu/" rel="noopener">East Marshall Street Well Project</a> is working with descendants toward their reburial.</li>
+        <li><b>Charlottesville, 1997.</b> Archaeologists digging at the site of the University of Virginia&rsquo;s Anatomical Theatre found part of a hand, part of a foot, pieces of a forearm and two ribs, probably from one young person. In the 1830s the university had built a small brick house behind the Theatre for boiling the bodies after dissection. Enslaved men hired by the university washed the bodies and disposed of what remained.</li>
+        <li><b>Charlottesville, 2008.</b> Workers uncovered human bones near a West Range dormitory. The archaeologists&rsquo; report suggests that medical students buried remains around the Grounds. The bones are not dated.</li>
+      </ul>
+      <p>For the years after 1884 the University of Virginia&rsquo;s trail is thinner. Its Board of Visitors minutes carry yearly budget lines for &ldquo;anatomical material&rdquo; and a janitor for the Anatomical Hall. The searches made for this site found no rule in them about remains.</p>
+
+      <h4 class="sub">Cremation, and where an answer may still be</h4>
+      <p>By 1957 the State Anatomical Division was cremating: an unclaimed infant sent to it from the Medical College was cremated the same day, and the governor asked what had become of the body. Virginia law now reads &ldquo;decently interred or cremated,&rdquo; and requires the Health Commissioner to keep a record of how each body is disposed of.</p>
+      <ul class="holdings">
+        <li><b>The Board&rsquo;s own minutes and register,</b> if they survive: with the Virginia Department of Health, which inherited the Board&rsquo;s work in 1948, or in the two schools&rsquo; archives.</li>
+        <li><b>Richmond Health Department records</b> and the ledgers of <b>Joseph W. Bliley Company</b>, the Board&rsquo;s undertaker, both of which recorded deliveries to the Board in 1911.</li>
+        <li><b>Oakwood Cemetery&rsquo;s interment registers</b> for the 1890s, for graves holding about a dozen people.</li>
+        <li><b>The Richmond Times-Dispatch of March 8, 1939,</b> for the well under the Egyptian Building.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fold" id="erasure">
+    <summary><span class="fold-title">Why the dead have been removed here</span><span class="fold-hint">Looking at the people who posed</span></summary>
+    <div class="fold-body">
+      <p>The artist Ken Gonzales-Day, in his series <i>Erased Lynchings</i>, removed the victims from lynching photographs so that the viewer is left looking at the people who did it and the people who watched. The photographs here follow that practice. The bodies have been removed. The students remain.</p>
+      <p>To show the dead again as the students arranged them would repeat what the students did. The white shapes mark where they were.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary><span class="fold-title">Where other photographs are held</span><span class="fold-hint">Charlottesville, Richmond, and two collections outside Virginia</span></summary>
+    <div class="fold-body">
+      <p>A search of archive catalogs and finding aids in December 2026 turned up the following. Entries marked &ldquo;not yet seen&rdquo; come from a catalog or a published description and have not been checked against the item.</p>
+      <ul class="holdings">
+        <li><b>University of Virginia, Claude Moore Health Sciences Library, Historical Collections &amp; Services.</b> University of Virginia Visual History Collection, RG-30/1/10.011: the Sixth Club in 1893 (prints21917) and 1899&ndash;1900 (prints21919), the &ldquo;3rd Club&rdquo; in 1909 (prints21920), two students with a body in the Anatomical Laboratory about 1890, and a &ldquo;Dissecting Club&rdquo; of 1906&ndash;07 by Holsinger&rsquo;s Studio. Encyclopedia Virginia publishes several with captions. The photographs on this site come from this collection.</li>
+        <li><b>University of Virginia, Albert and Shirley Small Special Collections Library.</b> Frederick Pilcher Jr. scrapbook, MSS 16824, about 1923&ndash;1932. The finding aid describes a photograph of Pilcher, a medical student, posing with the body of an African American man, over a caption the library calls racially offensive. The catalog also lists &ldquo;Photographs of University of Virginia Medical Students, 1890s&rdquo; (not yet seen).</li>
+        <li><b>Scottsville Museum.</b> <a href="#richmond-1901">1901 Medical College of Virginia anatomy class</a>, PH01cdPH01.tif. The museum identifies six students in this photograph.</li>
+        <li><b>Virginia Commonwealth University, Tompkins-McCaw Library, Special Collections and Archives.</b> For the Medical College of Virginia: a file titled &ldquo;Anatomy Class,&rdquo; twelve undated photographs described in a published guide as showing African American cadavers, and the class portrait of 1900 with Chris Baker in the background (both not yet seen). The <a href="https://commonwealthtimes.org/2006/11/02/b-o-d-y-s-n-a-t-c-h-e-r-s-played-important-role-in-mcvs-early-days/">report of Shannon Jones&rsquo;s 2006 illustrated talk</a> offers another trail. The credits for those slides could tell us where the originals are held.</li>
+        <li><b>East Carolina University, Laupus Library History Collections.</b> Cadaver Laboratory Photograph Collection (CD01.124), from the Country Doctor Museum: a Medical College of Virginia cadaver laboratory photograph dated March 20, 1917, which belonged to a student in the picture.</li>
+        <li><b>Dittrick Medical History Center, Case Western Reserve University, Cleveland.</b> About three hundred dissection photographs from American schools, searchable online and the basis of Warner and Edmonson&rsquo;s book <i>Dissection</i>. The group portrait exhibit offers comparisons. A Virginia example in this collection has yet to be verified.</li>
+        <li><b>Not found.</b> No dissection photographs turned up in the online catalogs of the Library of Virginia, The Valentine or the Virginia Museum of History &amp; Culture, and none from the University College of Medicine. The catalogs may not describe everything the boxes hold.</li>
+      </ul>
+    </div>
+  </details>
 </section>
 
 <section class="prose" id="law">
@@ -275,7 +511,7 @@
     <summary><span class="fold-title">1908: the family may claim the body, if it can pay</span><span class="fold-hint">The electric chair, a gag on the press, and a right that cost money</span></summary>
     <div class="fold-body">
       <p>The act of March 16, 1908, that brought the electric chair to the state penitentiary changed the rule. Executions left the county jail yards for a basement room in Richmond, before twelve chosen witnesses. Newspapers were forbidden to print anything but the fact that a person had been executed. And for the first time relatives had a right in law: on their request the body would be returned to their address, at their cost. A Richmond paper explained the other half in 1911: &ldquo;Otherwise, it would go to the anatomical board for dissecting purposes.&rdquo;</p>
-      <p>So the Board&rsquo;s power stopped being absolute in 1908. What replaced it was a test of distance, money and notice. A family had to learn the date, write to the penitentiary, and pay the freight on a coffin from Richmond. Among documented cases, <span data-stat="era1_black_pct">57</span>% of Black bodies went to the Board before the change and <span data-stat="era2_black_pct">67</span>% in the forty years after it.</p>
+      <p>So the Board&rsquo;s power stopped being absolute in 1908. What replaced it was a test of distance, money and notice. A family had to learn the date, write to the penitentiary, and pay the freight on a coffin from Richmond. Among documented cases, <span data-stat="era1_black_pct">56</span>% of Black bodies went to the Board before the change and <span data-stat="era2_black_pct">67</span>% in the forty years after it.</p>
     </div>
   </details>
 
@@ -294,7 +530,7 @@
 <section class="prose" id="timeline">
   <p class="eyebrow">Timeline</p>
   <h2>The laws, the cases, the silence</h2>
-  <p>Laws are marked in red. Open an entry to read it. Each case carries its newspaper evidence: the clipping in one tab, the transcription in the other.</p>
+  <p>Laws are marked in red. Open an entry to read it. Open a clipping to see the original image and compare it with the available text.</p>
   <p>The newspapers did two different things. They reported what happened: a hanging, a body claimed, a bill introduced. And they argued, in editorials and readers&rsquo; letters, about whether the law was right. The reports are filed with the cases they describe. The <span data-stat="n_editorial_tl">19</span> editorials and letters found so far have entries of their own.</p>
 
   <div class="tl-filter" role="group" aria-label="Show">
@@ -687,246 +923,10 @@
   </div>
 </section>
 
-<section class="prose wide" id="numbers">
-  <p class="eyebrow">II. The body</p>
-  <h2>Who took custody of the body?</h2>
-  <p>Of the <span data-stat="n_exec">396</span> people executed in 1880–1948, <span data-stat="n_sent">175</span> have records linking their bodies to the Board or a medical school. For <span data-stat="n_buried">145</span> others the record indicates another disposition, including burial, removal or release. We leave the <span data-stat="n_unknown">76</span> uncertain or conflicting cases out of both percentages.</p>
-  <p>Among Black people the figure is <span data-stat="black_sent">165</span> of <span data-stat="black_known">267</span>. Among white people it is <span data-stat="white_sent">10</span> of <span data-stat="white_known">53</span>. The records rarely tell us what happened after a school took custody.</p>
-  <details class="more"><summary>How we count a disputed entry</summary><p>The register marks <a href="casefiles.html#parker">Thornton Parker</a> “Yes” but describes the expected transfer as unconfirmed. The website and its downloads count him as uncertain. A newspaper predicted what would happen. We still need evidence that it did.</p></details>
-  <div class="charts">
-    <figure class="chart-card chart-wide" id="card-flow">
-      <h3><span data-stat="n_sent">175</span> of <span data-stat="n_exec">396</span> records link a body to the Board or a school. <span data-stat="sent_black">165</span> of them were Black</h3>
-      <p class="chart-sub">Everyone executed, 1880&ndash;<span data-stat="cutoff">1948</span>, followed from top to bottom: race, the charge, what happened to the body, and where it went. The width of a band is the number of people. Select a band to read its count.</p>
-      <div class="legend" data-legend="outcome"></div>
-      <div class="chart" id="chart-flow"></div>
-      <div class="chart-note" id="note-flow"></div>
-      <details class="tableview"><summary>View as a table</summary><div id="table-flow"></div></details>
-    </figure>
-
-    <figure class="chart-card" id="card-race">
-      <h3>Whose bodies did the Board and the schools claim?</h3>
-      <p class="chart-sub">Share of people executed whose body was sent to the Board, where the fate of the body is known</p>
-      <div class="chart" id="chart-race"></div>
-      <details class="tableview"><summary>View as a table</summary><div id="table-race"></div></details>
-    </figure>
-
-    <figure class="chart-card" id="card-era">
-      <h3>Giving families a right to claim did not close the gap</h3>
-      <p class="chart-sub">Share sent to the Board, by race, under each legal regime</p>
-      <div class="chart" id="chart-era"></div>
-      <details class="tableview"><summary>View as a table</summary><div id="table-era"></div></details>
-    </figure>
-
-    <figure class="chart-card chart-wide" id="card-time">
-      <h3>In every period most of the people executed were Black</h3>
-      <p class="chart-sub">People executed in each five-year period, by race and by what happened to the body. Both panels use the same scale. Gray marks include conflicting accounts. Richmond burial records help fill gaps before statewide death registration.</p>
-      <div class="legend" data-legend="outcome"></div>
-      <div class="chart" id="chart-time"></div>
-      <details class="tableview"><summary>View as a table</summary><div id="table-time"></div></details>
-    </figure>
-
-    <figure class="chart-card chart-wide" id="card-dest">
-      <h3>Which school did the record name?</h3>
-      <p class="chart-sub">Each mark represents one person, grouped by year and by the institution named in the record.</p>
-      <div class="chart" id="chart-dest"></div>
-      <details class="tableview"><summary>View as a table</summary><div id="table-dest"></div></details>
-    </figure>
-
-    <figure class="chart-card" id="card-age">
-      <h3>How old were they?</h3>
-      <p class="chart-sub">Age at execution, where it is recorded (<span data-stat="n_age">281</span> of <span data-stat="n_exec">396</span> people). Both panels use the same scale.</p>
-      <div class="legend" data-legend="outcome"></div>
-      <div class="chart" id="chart-age"></div>
-      <details class="tableview"><summary>View as a table</summary><div id="table-age"></div></details>
-    </figure>
-
-    <figure class="chart-card" id="card-charge">
-      <h3>Did the recorded charge make a difference?</h3>
-      <p class="chart-sub">Black people executed: share whose body was sent to the Board, by charge</p>
-      <div class="chart" id="chart-charge"></div>
-      <details class="tableview"><summary>View as a table</summary><div id="table-charge"></div></details>
-    </figure>
-
-    <figure class="chart-card chart-wide" id="card-place">
-      <h3>Where were people tried?</h3>
-      <p class="chart-sub">The ten cities and counties with the most executions, by what happened to the body. Places are named as they are today.</p>
-      <div class="legend" data-legend="outcome"></div>
-      <div class="chart" id="chart-place"></div>
-      <details class="tableview"><summary>View as a table</summary><div id="table-place"></div></details>
-    </figure>
-  </div>
-
-  <details class="fold">
-    <summary><span class="fold-title">How to read these charts</span><span class="fold-hint">What changed in 1908, and what the numbers cannot show</span></summary>
-    <div class="fold-body">
-      <p>Read the two race charts together. Before 1908 the Board decided, and it waived its claim for white men like <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button> and <button type="button" class="inline-btn" data-record="anat-19050210-51540-01">Samuel McCue</button> while holding to it for <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button> and <button type="button" class="inline-btn" data-record="anat-18970826-51760-01">Joseph Fife</button>. After 1908, families often had to learn the date and find the money to bring a body home from Richmond. The disparity persisted.</p>
-      <p>These figures will change as the <span data-stat="n_unknown">76</span> unknown cases are resolved. The register draws racial classifications from the Espy file and contemporary records. &ldquo;Rape charge&rdquo; means any conviction for rape or attempted rape, alone or with another crime. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
-    </div>
-  </details>
-</section>
-
-<section class="prose wide" id="paper">
-  <p class="eyebrow">II. The body &middot; the paper trail</p>
-  <h2>The state wrote it down, then had a stamp made</h2>
-  <p>Virginia began statewide death registration in June 1912. Near the bottom the form asks for the place of burial or removal and the name of the undertaker. For a person the state had just killed, that line is where the Anatomical Board appears. <span data-stat="n_dc">245</span> of the findings in these records rest on it.</p>
-
-  <ol class="stages" aria-label="How the entry changed">
-    <li><b>1912&ndash;1925</b><span>On several early certificates a clerk writes &ldquo;Antomical Board.&rdquo; The undertaker is the Bliley company of Richmond.</span></li>
-    <li><b>1937</b><span>&ldquo;M.C.V.&rdquo; is written in first, then struck out and replaced with Leesburg, the man&rsquo;s home.</span></li>
-    <li><b>1943</b><span>The funeral director&rsquo;s signature is a rubber stamp: State Anatomical Board.</span></li>
-    <li><b>1948</b><span>Four months after the Board is abolished: &ldquo;St. Anatomical Board, 12th &amp; Clay Sts.&rdquo;</span></li>
-    <li><b>1955&ndash;1961</b><span>&ldquo;Stored.&rdquo; Then a new stamp, in capitals: STATE ANATOMICAL DIVISION.</span></li>
-  </ol>
-
-  <p>Read the burial and undertaker lines in <span data-stat="n_certs">243</span> death records. For <span data-stat="n_images">21</span> of them you can compare the reading with the form.</p>
-  <div class="tl-filter" role="group" aria-label="Which certificates to show">
-    <button type="button" class="chip is-on" data-certs="key">Six to start</button>
-    <button type="button" class="chip" data-certs="all">All <span data-stat="n_certs">243</span></button>
-    <button type="button" class="chip" data-certs="sent">Board or school</button>
-    <button type="button" class="chip" data-certs="buried">Burial or removal</button>
-    <button type="button" class="chip" data-certs="stored">“Stored”</button>
-    <button type="button" class="chip" data-certs="unknown">Unclear</button>
-    <button type="button" class="chip" data-certs="cremated">Cremation</button>
-  </div>
-  <div class="certs" id="certs"></div>
-
-  <details class="fold">
-    <summary><span class="fold-title">About these certificates</span><span class="fold-hint">Where they come from, what is covered, and where they disagree with the list</span></summary>
-    <div class="fold-body">
-      <p>Kevin Hegg began with certificates he located on Ancestry. Later research added municipal records and additional readings with AI assistance. Some records predate statewide registration. Check the handwriting against the original before relying on a name, date or disposition. The later images shown here mask the Social Security number field.</p>
-      <p>William Brown’s certificate gives March 27, 1959. The register now follows that date and retains the original record identifier so older links still work.</p>
-    </div>
-  </details>
-</section>
-
-<section class="prose wide" id="dignity">
-  <p class="eyebrow">III. The dignity</p>
-  <h2>Then the students posed with the dead</h2>
-  <p>Look at the coffin lids. &ldquo;6th Club.&rdquo; &ldquo;8th Club.&rdquo; &ldquo;3rd Club.&rdquo; The numbers belonged to groups of students who learned anatomy together at the University of Virginia. The <a href="https://encyclopediavirginia.org/entries/anatomical-theatre/">account of the university&rsquo;s 1896&ndash;97 catalogue</a> puts about eight men in a dissecting club. The laboratory admitted as many as five clubs at a time.</p>
-  <p>The catalogue explains why they worked together. The photograph at the top of this page shows what they chose to do together. Someone propped a dead person upright and put a cigarette in the person&rsquo;s mouth. The students left a list of their own names.</p>
-  <p>We have concealed the remains in the photographs shown here. The captions leave the dead unnamed. We cannot identify their race or connect any one of them to an execution from the year of a photograph.</p>
-
-  <div class="gallery">
-    <figure id="photo-1892"><img loading="lazy" src="img/cadaver-society-1893.jpg" width="1500" height="1195" alt="White students in gowns and bowler hats pose behind a dissecting table marked 6th Club 93. A Black man sits low at the left. The body and other remains have been blanked out."><figcaption>1893. <cite>Cadaver Society, 1893, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
-    <figure id="photo-1898"><img loading="lazy" src="img/cadaver-society-1898-99.jpg" width="1080" height="810" alt="White students pose around a dissecting table beside a coffin lid chalked 8th Club with a list of names. A Black man sits on the ground in front. The body and a skeleton have been blanked out."><figcaption>1898&ndash;99. <cite>Cadaver Society, 1898&ndash;99, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
-    <figure id="photo-1908"><img loading="lazy" src="img/cadaver-society-1909.jpg" width="1600" height="1259" alt="White students in white coats stand behind a dissecting table beside a coffin lid chalked 3rd Club 1909. A Black man in an apron crouches in front holding a knife. The body and other remains have been blanked out."><figcaption>1909. <cite>Cadaver Society, 1909, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va.</cite></figcaption></figure>
-  </div>
-
-  <div id="richmond-1901">
-    <p class="eyebrow">Medical College of Virginia &middot; Richmond, 1901</p>
-    <h3>Six students named. One person unnamed.</h3>
-    <p>R. B. Davis, Cassell, Willingham, P. Harris, Tucker and Pettit. The Scottsville Museum gives their names from left to right. We know where to find Percy Harris in the photograph, fourth from the left. We know little about the person on whose body he learned anatomy.</p>
-    <p>The photograph survives on a page about a Scottsville physician. A search for the words &ldquo;cadaver society&rdquo; alone would miss a picture catalogued as an anatomy class. The caption identifies the college. It gives us no reason to assign the students to a numbered club or the body to the Anatomical Board.</p>
-    <details class="more">
-      <summary>Source and image warning</summary>
-      <p>The museum page shows human remains without masking. <a href="https://scottsvillemuseum.com/scottsvillemuseum/business/homeRM11ccdRM02.html" rel="noopener noreferrer">Scottsville Museum, Dr. Percy Harris, Sr.</a> Look below the automobile portrait for the 1901 MCV anatomy class. The museum identifies the file as <i>Capturing Our Heritage</i>, PH01cdPH01.tif. This Richmond photograph is outside the Charlottesville comparison below.</p>
-    </details>
-  </div>
-
-  <figure class="chart-card chart-wide" id="card-session">
-    <h3>In <span data-stat="session_hit">4</span> of the <span data-stat="session_photos">5</span> school years pictured here, a record names the University as an executed man&rsquo;s destination</h3>
-    <p class="chart-sub">A red mark links to the record naming the University. A picture marks a school year with a surviving photograph. Years can coincide even when a newspaper only predicted a transfer. No one on the table has been identified.</p>
-    <div class="chart" id="chart-session" data-photos='[
-      {"y":1892,"label":"1893","club":"Sixth Club","img":"img/cadaver-society-1893.jpg","href":"#photo-1892","loose":true},
-      {"y":1898,"label":"1898\u201399","club":"Eighth Club","img":"img/cadaver-society-1898-99.jpg","href":"#photo-1898"},
-      {"y":1899,"label":"1899\u20131900","club":"Sixth Club","img":"img/cadaver-society-1899-1900.jpg","href":"#photo-1899"},
-      {"y":1906,"label":"1906\u201307","club":"A dissecting club, photographed by Holsinger\u2019s studio. Held at the University; not shown here."},
-      {"y":1908,"label":"1909","club":"Third Club","img":"img/cadaver-society-1909.jpg","href":"#photo-1908","loose":true}
-    ]'></div>
-    <p class="chart-note" id="note-session"></p>
-    <details class="tableview"><summary>View as a table</summary><div id="table-session"></div></details>
-    <details class="more">
-      <summary>What this does and does not show</summary>
-      <p>One 1893 account put the number of bodies the University used each year at about fifty. A prediction of shipment, proof of delivery and identification in a photograph would each require different evidence. Read the individual record before drawing a conclusion about any man.</p>
-      <p>A school year ran from September to June. A body sent after the session closed in mid-June is placed with the session that opened that September. The photographs of 1893 and 1909 are dated only by year. They are placed with the school year that ended that spring, and may belong to the one that began that fall. After 1908 the records name only the Board, so later photographs cannot be matched to anyone.</p>
-    </details>
-  </figure>
-
-  <details class="fold">
-    <summary><span class="fold-title">What was in the pictures</span><span class="fold-hint">A body across the students&rsquo; laps, and another with a cigarette in its mouth</span></summary>
-    <div class="fold-body">
-      <p>The university&rsquo;s own library describes the photograph of 1899&ndash;1900, the one at the top of this page. One body lies across the laps of the front row. Another has been stood up in the back row to look alive, a cigarette in its mouth, its arms laid over the shoulders of two students. A board cut like a coffin lid carries a skull and crossbones and the club&rsquo;s roll.</p>
-      <p>In the 1893 picture the Sixth Club poses with bodies and a skeleton, and the lid announces, as a joke, the death of the law class. In 1909 the &ldquo;3rd Club&rdquo; poses with bodies and body parts.</p>
-      <p>None of this was a private lapse. The pictures were composed, printed and kept. In 1906&ndash;07 a professional studio, Holsinger&rsquo;s of Charlottesville, photographed a dissecting club with a professor seated in the front row. Historians of medicine have collected hundreds like them from schools across the country, made between 1880 and 1930, and read them as a rite of passage. The comparison with souvenir photographs of lynchings begins with the pose. The living arrange themselves around the dead and look into the camera. The racial hierarchy is also visible in where the students placed the living Black men who appear in these portraits.</p>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fold-title">The Black man in every picture</span><span class="fold-hint">Seated on the ground, holding the saw</span></summary>
-    <div class="fold-body">
-      <p>Look at who else remains. In each of the four photographs on this site a Black man is posed below the white students, seated or crouching on the ground. In two of them he holds a saw or a knife. The university&rsquo;s library identifies these men as probably custodians of the anatomical laboratory. In the 1899&ndash;1900 picture an eleventh name is just visible on the lid, set apart from the ten students&rsquo; names by two ruled lines. It may be his.</p>
-      <p>Black men worked as custodians of the dissecting rooms at both schools. In Richmond the man was Chris Baker, who also procured the bodies, and who stands in the background of a portrait of the Medical College of Virginia&rsquo;s class of 1900. The students put these men in the picture, on the ground, holding the tools.</p>
-    </div>
-  </details>
-
-  <details class="fold" id="remains">
-    <summary><span class="fold-title">What became of the remains</span><span class="fold-hint">The law said &ldquo;decently interred.&rdquo; The papers recorded a caldron, a shared grave and a well.</span></summary>
-    <div class="fold-body">
-      <p>The 1884 act told the schools that once a body had been &ldquo;sufficiently used for the purposes of instruction,&rdquo; it was to be &ldquo;decently interred.&rdquo; It also told the Board to keep minutes and a record of every body it received and gave out. Those records would say where the executed were finally put. They have not been found. The Library of Virginia does not hold them and does not know whether they survive.</p>
-      <p>No source found for this site says where the remains of any executed person went after dissection. What survives is a general picture of what the Medical College of Virginia did with its dead in the years when the executed were sent there.</p>
-
-      <h4 class="sub">Richmond: boiled, mounted, buried a dozen to a grave</h4>
-      <p>In October 1893 a Richmond Dispatch reporter visited the college&rsquo;s dissecting room and its Black janitor, Chris Baker. Baker, he wrote, &ldquo;cleans the bones of the dead men and fixes them up for mounting.&rdquo; &ldquo;After the bodies have been dissected he boils the bones.&rdquo; As for the rest: &ldquo;The remains of the bodies are all carefully collected and buried.&rdquo; The reporter did not say where. He put the college&rsquo;s use at fifty or more bodies a year.</p>
-      <p>Two years later the city answered part of that question. In June 1895, two months after the Board took the body of Morris Hopkins from his father at the Henrico gallows, the Board&rsquo;s secretary asked Richmond for a permit to bury &ldquo;a body used by that organization&rdquo; in Oakwood Cemetery. The city&rsquo;s superintendent of public charities refused. Burying its dead was the Board&rsquo;s own rule, he said, and no such request had come to him before. Oakwood&rsquo;s superintendent added that the Board &ldquo;utilized one grave for the interment of about a dozen persons.&rdquo; The council&rsquo;s cemetery committee upheld the refusal. Neither paper names the body or says where the Board&rsquo;s graves were.</p>
-      <div data-articles="A0270,A0271,A0272"></div>
-      <p>The city was still refusing in 1911. That July Frank Bliley of the Joseph W. Bliley Company, the undertaking firm named on the death certificates of executed men, said of a woman&rsquo;s body the firm had delivered to the Board: &ldquo;we would gladly have buried it in the potter&rsquo;s field, but we could not obtain permission from the city.&rdquo; Her body had been in the college&rsquo;s &ldquo;pickling vat&rdquo; for ten weeks. The same reports show that both the city Health Department and Bliley&rsquo;s firm kept records of bodies delivered to the Board.</p>
-
-      <h4 class="sub">The well under the Egyptian Building</h4>
-      <p>In 1939, the year the college&rsquo;s Egyptian Building was rebuilt inside, a large refuse well was found under its basement. According to Jodi Koste, long the university&rsquo;s archivist, the Richmond Times-Dispatch of March 8, 1939 reported a long-serving administrator as saying the well had been used for cadavers and specimens in the late nineteenth and early twentieth centuries. Those are the years when the executed were sent to that building. The 1939 article could not be read for this site, so this rests on Koste&rsquo;s report. If it holds, some of the people named here may have ended in that well.</p>
-      <p>A college bulletin of 1940 recalled that Baker stripped the bones with quicklime and sold unjoined skeletons to students at five dollars apiece. An alumnus recalled in 1954 paying him five dollars for a skull. These too are second-hand here.</p>
-
-      <h4 class="sub">One body followed out of a dissecting room</h4>
-      <p>In January 1900 the Medical College of Virginia&rsquo;s third-year class had already begun dissecting W. W. Watts, lynched at Newport News, when his father&rsquo;s representative arrived. The college gave up what was left, and it was sent to Lynchburg for burial. He was not executed by the state. No executed person&rsquo;s remains can be followed this far.</p>
-
-      <h4 class="sub">Before the Board</h4>
-      <p>What the schools did with remains before 1884, when the dead came from graves rather than the gallows, is known from the ground.</p>
-      <ul class="holdings">
-        <li><b>Richmond, 1994.</b> Workers building a medical sciences building on the Medical College of Virginia campus opened a nineteenth-century well under East Marshall Street. It held the bones of at least 53 people, 9 of them children, most of African descent, mixed with medical waste. Cut marks on the bones show dissection. Faculty minutes of the 1850s order dissecting-room refuse put in &ldquo;the sink provided for that purpose.&rdquo; The remains came back to Richmond in 2019, and the <a href="https://emsw.vcu.edu/" rel="noopener">East Marshall Street Well Project</a> is working with descendants toward their reburial.</li>
-        <li><b>Charlottesville, 1997.</b> Archaeologists digging at the site of the University of Virginia&rsquo;s Anatomical Theatre found part of a hand, part of a foot, pieces of a forearm and two ribs, probably from one young person. In the 1830s the university had built a small brick house behind the Theatre for boiling the bodies after dissection. Enslaved men hired by the university washed the bodies and disposed of what remained.</li>
-        <li><b>Charlottesville, 2008.</b> Workers uncovered human bones near a West Range dormitory. The archaeologists&rsquo; report suggests that medical students buried remains around the Grounds. The bones are not dated.</li>
-      </ul>
-      <p>For the years after 1884 the University of Virginia&rsquo;s trail is thinner. Its Board of Visitors minutes carry yearly budget lines for &ldquo;anatomical material&rdquo; and a janitor for the Anatomical Hall. The searches made for this site found no rule in them about remains.</p>
-
-      <h4 class="sub">Cremation, and where an answer may still be</h4>
-      <p>By 1957 the State Anatomical Division was cremating: an unclaimed infant sent to it from the Medical College was cremated the same day, and the governor asked what had become of the body. Virginia law now reads &ldquo;decently interred or cremated,&rdquo; and requires the Health Commissioner to keep a record of how each body is disposed of.</p>
-      <ul class="holdings">
-        <li><b>The Board&rsquo;s own minutes and register,</b> if they survive: with the Virginia Department of Health, which inherited the Board&rsquo;s work in 1948, or in the two schools&rsquo; archives.</li>
-        <li><b>Richmond Health Department records</b> and the ledgers of <b>Joseph W. Bliley Company</b>, the Board&rsquo;s undertaker, both of which recorded deliveries to the Board in 1911.</li>
-        <li><b>Oakwood Cemetery&rsquo;s interment registers</b> for the 1890s, for graves holding about a dozen people.</li>
-        <li><b>The Richmond Times-Dispatch of March 8, 1939,</b> for the well under the Egyptian Building.</li>
-      </ul>
-    </div>
-  </details>
-
-  <details class="fold" id="erasure">
-    <summary><span class="fold-title">Why the dead have been removed here</span><span class="fold-hint">Looking at the people who posed</span></summary>
-    <div class="fold-body">
-      <p>The artist Ken Gonzales-Day, in his series <i>Erased Lynchings</i>, removed the victims from lynching photographs so that the viewer is left looking at the people who did it and the people who watched. The photographs here follow that practice. The bodies have been removed. The students remain.</p>
-      <p>To show the dead again as the students arranged them would repeat what the students did. The white shapes mark where they were.</p>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fold-title">Where other photographs are held</span><span class="fold-hint">Charlottesville, Richmond, and two collections outside Virginia</span></summary>
-    <div class="fold-body">
-      <p>A search of archive catalogs and finding aids in December 2026 turned up the following. Entries marked &ldquo;not yet seen&rdquo; come from a catalog or a published description and have not been checked against the item.</p>
-      <ul class="holdings">
-        <li><b>University of Virginia, Claude Moore Health Sciences Library, Historical Collections &amp; Services.</b> University of Virginia Visual History Collection, RG-30/1/10.011: the Sixth Club in 1893 (prints21917) and 1899&ndash;1900 (prints21919), the &ldquo;3rd Club&rdquo; in 1909 (prints21920), two students with a body in the Anatomical Laboratory about 1890, and a &ldquo;Dissecting Club&rdquo; of 1906&ndash;07 by Holsinger&rsquo;s Studio. Encyclopedia Virginia publishes several with captions. The photographs on this site come from this collection.</li>
-        <li><b>University of Virginia, Albert and Shirley Small Special Collections Library.</b> Frederick Pilcher Jr. scrapbook, MSS 16824, about 1923&ndash;1932. The finding aid describes a photograph of Pilcher, a medical student, posing with the body of an African American man, over a caption the library calls racially offensive. The catalog also lists &ldquo;Photographs of University of Virginia Medical Students, 1890s&rdquo; (not yet seen).</li>
-        <li><b>Scottsville Museum.</b> <a href="#richmond-1901">1901 Medical College of Virginia anatomy class</a>, PH01cdPH01.tif. The museum identifies six students in this photograph.</li>
-        <li><b>Virginia Commonwealth University, Tompkins-McCaw Library, Special Collections and Archives.</b> For the Medical College of Virginia: a file titled &ldquo;Anatomy Class,&rdquo; twelve undated photographs described in a published guide as showing African American cadavers, and the class portrait of 1900 with Chris Baker in the background (both not yet seen). The <a href="https://commonwealthtimes.org/2006/11/02/b-o-d-y-s-n-a-t-c-h-e-r-s-played-important-role-in-mcvs-early-days/">report of Shannon Jones&rsquo;s 2006 illustrated talk</a> offers another trail. The credits for those slides could tell us where the originals are held.</li>
-        <li><b>East Carolina University, Laupus Library History Collections.</b> Cadaver Laboratory Photograph Collection (CD01.124), from the Country Doctor Museum: a Medical College of Virginia cadaver laboratory photograph dated March 20, 1917, which belonged to a student in the picture.</li>
-        <li><b>Dittrick Medical History Center, Case Western Reserve University, Cleveland.</b> About three hundred dissection photographs from American schools, searchable online and the basis of Warner and Edmonson&rsquo;s book <i>Dissection</i>. The group portrait exhibit offers comparisons. A Virginia example in this collection has yet to be verified.</li>
-        <li><b>Not found.</b> No dissection photographs turned up in the online catalogs of the Library of Virginia, The Valentine or the Virginia Museum of History &amp; Culture, and none from the University College of Medicine. The catalogs may not describe everything the boxes hold.</li>
-      </ul>
-    </div>
-  </details>
-</section>
-
 <section class="names" id="names" aria-labelledby="names-h">
   <div class="names-in">
     <p class="eyebrow">The names</p>
-    <h2 id="names-h"><span data-stat="all_yes">177</span> people</h2>
+    <h2 id="names-h"><span data-stat="all_yes">180</span> people</h2>
     <p class="names-intro">The records link each of these people to the Board or a medical school. Two entries after 1948 refer to storage. Select a name to read the evidence.</p>
     <ol class="namewall" id="namewall"></ol>
     <p class="names-note">An open circle marks a body that the Board took and later released to the family. The last group lists men whose certificates say &ldquo;stored&rdquo; by the Anatomical Board after it was abolished.</p>
@@ -936,7 +936,7 @@
 <section class="prose wide" id="records">
   <p class="eyebrow">The records</p>
   <h2>Every execution, with its sources</h2>
-  <p>Search all <span data-stat="n_all">477</span> records, 1865 to 1962. Each opens to show what the sources say about the body, with the newspaper clippings, their transcriptions and the death certificate behind it.</p>
+  <p>Search all <span data-stat="n_all">477</span> records, 1865 to 1962. Open a name to read the evidence about the person’s body. Where available, compare the newspaper image with the transcript, inspect the death record or read the court decision.</p>
 
   <form class="filters" id="filters" role="search">
     <label class="f-search"><span>Search name, place or charge</span>
@@ -988,20 +988,24 @@
   <p class="downloads">The data: <a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
 </section>
 
-<section class="mapband" id="circulation">
+<section class="mapband" id="circulation" aria-labelledby="press-title">
   <div class="mapband-in">
-    <p class="eyebrow">Reading the newspapers</p>
-    <h2>Three accounts on one page</h2>
-    <p class="map-intro">On December 10, 1920, Charlottesville’s <i>Daily Progress</i> reported that Harry Hart’s jury was still deliberating. On the same page, a later account said the judge had dismissed the jury. The printed credits tell us how the editors assembled the story. <a href="casefiles.html#hart">Read Hart’s case file</a>.</p>
+    <p class="eyebrow">The newspaper network · Virginia and beyond</p>
+    <h2 id="press-title">How news of racial terror traveled</h2>
+    <p class="map-intro">A courthouse dispatch might reach several cities by nightfall. An editor could cut out another paper’s argument and print it days later. Follow the coverage from indictment and trial through execution to the struggle over who could bury the dead.</p>
     <div id="wire"></div>
-    <p class="chart-note">This selection links a printed dateline to the city of publication, or a credited paper to the paper that quoted it. Circles mark origins and squares mark publication cities. A special dispatch does not specify how it traveled. An AP credit identifies the service. Only an explicit credit supports a claim that one paper used another. Locations are approximate. Some newspaper scans require a subscription.</p>
+    <details class="wire-method"><summary>How to read the evidence</summary>
+      <p>Each entry links to a newspaper page. An arrow starts at a printed dateline or a newspaper credited by the editor. A square alone marks where an item appeared when its source is unknown. A dispatch could pass through other offices. The lines show the places named in print, not the route of a wire or a body.</p>
+      <p>A reprint credits another paper. An editorial response discusses it. A special dispatch identifies a report sent to a paper. It may leave the means of transmission unstated. Matching text suggests shared copy. It cannot tell us which editor copied whom.</p>
+      <p>Dates are publication dates. Items on the same day have no implied order. These selected examples include several stages of one case and sometimes several credits on one page. Two people in a single dispatch count as one printing. Locations are approximate. Some archives require a subscription.</p>
+    </details>
   </div>
 </section>
 <section class="prose wide" id="press">
   <p class="eyebrow">The press</p>
   <h2>What the newspapers said, and who else the Board took</h2>
   <p>Not every article is about an execution. Some argue about the law. Others report the bodies of convicts, hospital patients, the poor and victims of lynching going the same way.</p>
-  <p>Each article here is marked as one of two things. An <b>editorial</b> is opinion: the newspaper&rsquo;s own, or a reader&rsquo;s letter. A <b>report</b> is an account of something that happened. Of <span data-stat="n_articles">490</span> articles read for this site, <span data-stat="n_reporting">445</span> are reports and <span data-stat="n_editorial">24</span> are editorials or letters. Reports of executions are filed with each person&rsquo;s <a href="#records">record</a>.</p>
+  <p>Each article here is marked as one of two things. An <b>editorial</b> is opinion: the newspaper&rsquo;s own, or a reader&rsquo;s letter. A <b>report</b> is an account of something that happened. Of <span data-stat="n_articles">523</span> articles read for this site, <span data-stat="n_reporting">478</span> are reports and <span data-stat="n_editorial">24</span> are editorials or letters. Reports of executions are filed with each person&rsquo;s <a href="#records">record</a>.</p>
   <p>Another <span data-stat="n_leads">303</span> articles have been listed from searches and clipping lists, and nobody has yet read the page for this site. They are leads, not evidence. They are kept apart, under &ldquo;Listed, not yet read&rdquo; here and in each person&rsquo;s record, and no transcription is shown for them.</p>
   <div class="tl-filter" role="group" aria-label="Kind of article">
     <button type="button" class="chip is-on" data-press="editorial">Editorials and letters</button>
@@ -1024,22 +1028,22 @@
       <thead><tr><th scope="col"><span class="vh">Measure</span></th><th scope="col">Before</th><th scope="col">Added</th><th scope="col">Now</th></tr></thead>
       <tbody>
         <tr><th scope="row">Executions on the list</th><td data-stat="ai_rows0">361</td><td class="ba-add">+<span data-stat="ai_added">116</span></td><td data-stat="n_all">477</td></tr>
-        <tr><th scope="row">Bodies with a documented fate</th><td data-stat="ai_doc0">302</td><td class="ba-add">+<span data-stat="ai_doc_net">51</span></td><td data-stat="ai_doc1">353</td></tr>
-        <tr class="ba-sub"><th scope="row">Board or school</th><td data-stat="ai_yes0">150</td><td class="ba-add">+<span data-stat="ai_yes_add">27</span></td><td data-stat="ai_yes1">177</td></tr>
-        <tr class="ba-sub"><th scope="row">other disposition</th><td data-stat="ai_no0">152</td><td class="ba-add">+<span data-stat="ai_no_add">24</span></td><td data-stat="ai_no1">176</td></tr>
-        <tr><th scope="row">Newspaper articles cited</th><td data-stat="ai_art0">33</td><td class="ba-add">+<span data-stat="ai_art_add">457</span></td><td data-stat="n_articles">490</td></tr>
+        <tr><th scope="row">Bodies with a documented fate</th><td data-stat="ai_doc0">302</td><td class="ba-add">+<span data-stat="ai_doc_net">63</span></td><td data-stat="ai_doc1">365</td></tr>
+        <tr class="ba-sub"><th scope="row">Board or school</th><td data-stat="ai_yes0">150</td><td class="ba-add">+<span data-stat="ai_yes_add">30</span></td><td data-stat="ai_yes1">180</td></tr>
+        <tr class="ba-sub"><th scope="row">other disposition</th><td data-stat="ai_no0">152</td><td class="ba-add">+<span data-stat="ai_no_add">33</span></td><td data-stat="ai_no1">185</td></tr>
+        <tr><th scope="row">Newspaper articles cited</th><td data-stat="ai_art0">33</td><td class="ba-add">+<span data-stat="ai_art_add">490</span></td><td data-stat="n_articles">523</td></tr>
       </tbody>
     </table>
   </div>
   <p class="chart-note">All records, 1865–1962. The newspaper figures count index entries. One printing may have an entry for each person mentioned. The press map combines duplicate entries.</p>
 
   <details class="fold">
-    <summary><span class="fold-title">What the assistants found</span><span class="fold-hint"><span data-stat="ai_added">116</span> executions, <span data-stat="ai_newdisp">63</span> fates, <span data-stat="ai_art_add">457</span> articles</span></summary>
+    <summary><span class="fold-title">What the assistants found</span><span class="fold-hint"><span data-stat="ai_added">116</span> executions, <span data-stat="ai_newdisp">75</span> fates, <span data-stat="ai_art_add">490</span> articles</span></summary>
     <div class="fold-body">
       <ul class="plain">
         <li>The figures compare the surviving rows with their original classifications. The expanded register reaches back to 1865. Excluded duplicates, a police shooting and an unconfirmed hanging remain in the working sheet for cross-reference.</li>
-        <li>Of the newly documented dispositions, <span data-stat="ai_newdisp_added">35</span> concern additions to the register and <span data-stat="ai_resolved">28</span> concern existing records.</li>
-        <li><b><span data-stat="ai_art_add">457</span> newspaper articles were added</b> to the <span data-stat="ai_art0">33</span> the sheet already cited.</li>
+        <li>Of the newly documented dispositions, <span data-stat="ai_newdisp_added">44</span> concern additions to the register and <span data-stat="ai_resolved">31</span> concern existing records.</li>
+        <li><b><span data-stat="ai_art_add">490</span> newspaper articles were added</b> to the <span data-stat="ai_art0">33</span> the sheet already cited.</li>
       </ul>
     </div>
   </details>
@@ -1065,7 +1069,7 @@
   <details class="fold">
     <summary><span class="fold-title">ChatGPT</span><span class="fold-hint">A longer list of executions, checked against the papers</span></summary>
     <div class="fold-body">
-      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition files and maps. The newspaper data credit it with <span data-stat="ai_art_chatgpt">186</span> entries, including reports indexed under more than one person.</p>
+      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition files and maps. The newspaper data credit it with <span data-stat="ai_art_chatgpt">219</span> entries, including reports indexed under more than one person.</p>
       <p>Among the people it added are three whose bodies the papers say were sent to medical schools: William Henry Custis, hanged at Portsmouth in 1891, to the University of Virginia; John Clements, hanged at King William Court House in 1904, to a medical college in Richmond; and Sim Bagby, hanged in Middlesex County in 1906, to the Medical College of Virginia. For most of the others the papers it found report the hanging and say nothing of the body.</p>
       <p>Claude compared five of its reports with the same pages at the Library of Congress and found them as described. Its transcriptions carry the same &ldquo;AI transcription, unchecked&rdquo; label as Muse&rsquo;s.</p>
     </div>

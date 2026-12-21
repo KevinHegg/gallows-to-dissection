@@ -102,7 +102,7 @@ def reading_code(value, who):
     """How far an article has been read. Blank = read from the page or the clip.
     Anything else is a lead: the site lists it and never shows it as a transcription."""
     s = str(value or '').strip().lower()
-    if not s or s.startswith(('read', 'yes', 'checked', 'transcribed from clipping', 'selected passages transcribed')):
+    if not s or s.startswith(('excerpt from page image', 'read', 'yes', 'checked', 'transcribed from clipping', 'selected passages transcribed')):
         return ''
     for start, code in READING_CODES:
         if s.startswith(start):
@@ -110,6 +110,15 @@ def reading_code(value, who):
     note('value to check', '%s: Reading is "%s". Treated as not yet read. Use blank, Excerpt, Summary only, Search result only, '
          'Kevin Hegg\'s clipping note, or Quoted in.' % (who, value))
     return 'summary'
+
+
+def death_source(row):
+    """Only durable, record-specific Ancestry URLs from the master belong here."""
+    for field in ('Ancestry source', 'Death certificate URL'):
+        url = str(row.get(field) or '').strip()
+        if re.fullmatch(r'https://www\.ancestry(?:library)?\.com/(?:imageviewer/collections/\d+/images/[\w-]+(?:\?pid=\d+)?|search/collections/\d+/records/\d+)', url):
+            return url
+    return ''
 
 
 def slug(name):
@@ -463,13 +472,16 @@ def main(path):
             'family': str(r.get('Family claim / opposition') or ''),
             'board': str(r.get('Anatomical Board involvement') or ''),
             'basis': str(r.get('Evidence basis') or ''),
-            'dc': str(r.get('Death certificate URL') or ''),
+            'dc': death_source(r),
             'notes': str(r.get('Research notes') or ''),
             'orig': str(r.get('Notes (original sheet)') or ''),
             'change': str(r.get('Change vs. original') or ''),
             # what Kevin's sheet said before the AI-assisted pass: Yes, No, No data, Maybe, or (not in original sheet)
             'was': str(r.get('Original sheet status') or '') or '(not in original sheet)',
         }
+        # Two inherited labels name a certificate without a corresponding source.
+        if eid in ('anat-19070607-51071-01', 'anat-19070322-51139-01') and not rec['dc'] and rec['basis'] == 'Death certificate':
+            rec['basis'] = 'None' if not rec['body'] else 'Burial reference'
         rec.update(OVERRIDES.get(eid, {}))
         # The project distinguishes an anticipated transfer from evidence of custody.
         if rec['status'] == 'Yes' and rec['outcome'] == 'Board transfer anticipated • unconfirmed':
@@ -576,6 +588,7 @@ def main(path):
             # title for an editorial's entry on the timeline; "no" keeps it off the timeline
             'head': str(r.get('Timeline headline') or '').strip(),
             # '' = read from the page; excerpt = recorded by an assistant, unchecked; anything else = a lead, not yet read
+            'extract': int(str(r.get('Reading') or '').lower().startswith(('excerpt', 'selected passages'))),
             'chk': reading_code(r.get('Reading'), who),
             # the finder's own words about a page that has not been read (never the article's text)
             'sum': str(r.get("Finder's summary") or '').strip(),

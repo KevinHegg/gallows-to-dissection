@@ -10,23 +10,27 @@ The comparison covers 1880–1948. There are 52 dated entries earlier and 29 lat
 
 | Recorded race | Executions | Board or school | Other disposition | Uncertain or missing | Board or school among classified cases |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Black | 331 | 165 | 102 | 64 | 165/267 (61.8%) |
-| White | 62 | 10 | 43 | 9 | 10/53 (18.9%) |
-| Unrecorded | 3 | 0 | 0 | 3 | — |
-| Total | 396 | 175 | 145 | 76 | 175/320 (54.7%) |
+| Black | 331 | 167 | 107 | 57 | 167/274 (60.9%) |
+| White | 62 | 11 | 44 | 7 | 11/55 (20.0%) |
+| Unrecorded | 3 | 0 | 3 | 0 | 0/3 (0.0%) |
+| Total | 396 | 178 | 154 | 64 | 178/332 (53.6%) |
 
-The master gives 176 affirmative entries in this period. The site counts Thornton Parker as uncertain because A0031 describes an anticipated transfer. That single adjustment is explicit in the build. The master is unchanged. Records naming a college as undertaker count as institutional links. No evidence in this grouping warrants calling all 175 dissections. The 25 Charlottesville and 41 Richmond links count people once each. Another 109 lack a named school. The trial localities of seven people are missing. Their records still contribute to totals.
+Newspaper evidence resolved 12 of the previous 76 uncertain cases. Three reports name the University of Virginia. Nine describe another disposition. Leonard Clark remains among the 64 uncertain cases.
+
+The master gives 179 affirmative entries in this period. The site counts Thornton Parker as uncertain because A0031 describes an anticipated transfer. Records naming a college as undertaker count as institutional links. A transfer cannot establish that dissection took place. The 28 Charlottesville and 41 Richmond links count people once each. Another 109 lack a named school. Two people lack a mapped trial locality. Their records still contribute to totals.
 
 The comparison contains 93 people charged with rape or attempted rape alone or in combination, 92 of them Black. This is a different population from the original 93 Black men in the longer study. The three white men across the full register are John Perkins (rape), Luther Canter and George Hailey (both rape and murder). Check sentencing orders before attributing a death sentence in a combined case to a particular count.
 
 ## Reading the press map
 
-The 43 credits represent 41 selected printings. Each connects a dateline to a publication city or explicitly identifies a newspaper source. The project transcriptions supplied the credits. The underlying page images were not all independently rechecked for this map. Three pairs of article IDs describe single printings (A0139/A0142, A0735/A0736, A0772/A0773). A0790 carries three distinct credits. A0628 explicitly reproduces A0034. A0642 and A0643 have matching wording and a common dateline. Neither provides a basis for an arrow from one Roanoke paper to the other.
+Eight stories draw on a selection of 63 printings in 13 cities. The map has 65 entries because A0790 combines an Associated Press account, a dispatch and a newspaper quotation. Four pairs of article IDs each describe a single printing (A0139/A0142, A0735/A0736, A0772/A0773 and A0824/A0825). The project transcriptions supplied the credits. Some await independent review against the page images.
+
+A0628 explicitly reproduces A0034. A0611 responds to the Staunton Vindicator. A0640 identifies a telegram, while A0639 and A0641 share its wording without identifying the service. A0642 and A0643 have matching wording and a common dateline. Neither provides a basis for an arrow from one Roanoke paper to the other.
 
 The calendar uses publication dates. Locations are approximate. A named agency or a shared dateline cannot document the intermediate offices, wire route or physical handling of a clipping.
 
 ## Rebuilding and testing
 
-Run the workbook build described in the README from a full checkout. The December 21 review used the four native Sheet tabs read in row order and a temporary workbook. Existing published clip and certificate paths were retained from the previous data files. The website supplies readings for all 243 death records and image comparisons for the 21 existing pairs. Missing scans, indirect leads and excluded rows remain visible in the [build report](../data/build-report.txt). Do not upload the workbook, private links or additional scans without checking them.
+Run the workbook build described in the README from a full checkout. The December 21 review used the four native Sheet tabs read in row order and a temporary workbook. The exhibit uses 511 distinct pre-1929 clippings. Entries marked as leads still require review. Later articles link to the source where available. The site supplies readings for 243 death records, links to 225 Ancestry records and reuses the 21 existing image pairs. These sets overlap. The record viewer matches certificates by the execution identifier, preserving variant spellings. Missing scans, indirect leads and excluded rows remain visible in the [build report](../data/build-report.txt). Do not upload the workbook, private links or additional scans without checking them.
 
 Run `python tools/check_exhibit.py` with Playwright and Chromium installed. The checks cover the four viewport sizes, article restrictions, record references, six case links, the two maps, annual counts, search and certificate views. Revise the expected press selection if editing the curated examples in `js/exhibit.js`.
