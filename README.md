@@ -1,3 +1,7 @@
+> **December 21 review edition**  
+> See [Research scope, counts and checks](research/review.md) and [Samuel Pannell’s letter](research/pannell.md). The notes below describe the earlier site where they conflict with the review edition.
+> The full register covers 1865–1962. The comparison and execution map cover 1880–1948. The newspaper map and annual register use `js/exhibit.js` and `css/exhibit.css`.
+
 # From the Gallows to the Dissection Table
 
 A documentary site about Virginia's State Anatomical Board, which from 1884 to 1948 claimed the bodies

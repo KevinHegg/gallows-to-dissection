@@ -11,7 +11,7 @@
 
   var DATA = window.GTD_DATA || { executions: [], articles: [], built: '' };
   var ALL = DATA.executions.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-  var V = ALL.filter(function (e) { return e.year <= CUTOFF_YEAR; });
+  var V = ALL.filter(function (e) { return e.year >= 1880 && e.year <= CUTOFF_YEAR; });
   var AFTER = ALL.filter(function (e) { return e.year > CUTOFF_YEAR; });
   var A = DATA.articles;
   /* A lead is an article somebody listed but nobody has read against the page: a summary, a search result, a clipping note. */
@@ -36,7 +36,7 @@
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var RELEASED = 'Board took custody, later released to family';
   var CATS = ['sent', 'buried', 'unknown'];
-  var LABEL = { sent: 'Sent to the Board', buried: 'Buried by family or county', unknown: 'Unknown' };
+  var LABEL = { sent: 'Board or school', buried: 'Other disposition', unknown: 'Unknown' };
   var BIN0 = 1879, BIN = 5;   /* five-year periods that start in 1884 and 1894, the years the law changed */
 
   /* ---------- helpers ---------- */
@@ -77,8 +77,8 @@
   function tallyOf(list) { var c = { sent: 0, buried: 0, unknown: 0 }; list.forEach(function (e) { c[cat(e)]++; }); return c; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function statusWord(e) {
-    if (e.status === 'Yes') { return e.outcome === RELEASED ? 'To the Board, released' : 'To the Board'; }
-    if (e.status === 'No') { return 'Buried'; }
+    if (e.status === 'Yes') { return e.outcome === RELEASED ? 'To the Board, released' : 'Board or school'; }
+    if (e.status === 'No') { return 'Other disposition'; }
     if (e.status === 'Conflicting') { return 'Sources conflict'; }
     if (e.status === 'Maybe') { return 'Uncertain'; }
     return 'Unknown';
@@ -103,6 +103,9 @@
   }
   var S = { cutoff: CUTOFF_YEAR };
   S.n_all = ALL.length;
+  S.early = count(ALL, function(e){ return e.year < 1880; });
+  S.all_yes = count(ALL, isY);
+  S.n_images = count(CERTS, function(c){return c.images !== 0;});
   S.n_after = AFTER.length;
   S.n_exec = V.length;
   S.n_sent = count(V, isY);
@@ -136,13 +139,10 @@
   S.n_papers = Object.keys(papers).length;
   S.n_mapped = count(V, function (e) { return !!e.fips; });
   S.n_unmapped = S.n_exec - S.n_mapped;
-  /* the map's lines: to a named school, or to the Board in Richmond for people who died in the electric chair (same rule as map.js) */
-  var mapSent = V.filter(function (e) { return isY(e) && !!e.fips; });
-  S.map_uva = count(mapSent, function (e) { return e.dest === 'uva'; });
-  S.map_named_richmond = count(mapSent, function (e) { return e.dest === 'mcv' || e.dest === 'ucm'; });
-  S.map_board_richmond = count(mapSent, function (e) { return e.dest === 'board' && e.method === 'Electrocution'; });
-  S.map_richmond = S.map_named_richmond + S.map_board_richmond;
-  S.map_noline = mapSent.length - S.map_uva - S.map_richmond;
+  // Only a named school establishes a link to a particular city.
+  S.map_uva = count(V, function(e){ return e.dest === 'uva'; });
+  S.map_named_richmond = count(V, function(e){ return e.dest === 'mcv' || e.dest === 'ucm'; });
+  S.map_noline = S.n_sent - S.map_uva - S.map_named_richmond;
   var notEspy = count(ALL, function (e) { return /not in (the )?Espy/i.test(e.change); });
   var WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
   S.n_not_espy = notEspy <= 10 ? WORDS[notEspy] : String(notEspy);
@@ -239,22 +239,22 @@
     return t;
   }
   each('[data-legend="outcome"]', function (n) {
-    n.appendChild(el('span', null, [el('i', { class: 'key key-sent' }), 'Sent to the Board']));
-    n.appendChild(el('span', null, [el('i', { class: 'key key-buried' }), 'Buried by family or county']));
+    n.appendChild(el('span', null, [el('i', { class: 'key key-sent' }), 'Board or school']));
+    n.appendChild(el('span', null, [el('i', { class: 'key key-buried' }), 'Other disposition']));
     n.appendChild(el('span', null, [el('i', { class: 'key key-unknown' }), 'Unknown']));
   });
 
-  /* A 100% bar: the share sent to the Board against the share buried. */
+  /* A 100% bar: the share linked to the Board or a school against the share buried. */
   function shareRow(label, sent, kn, long) {
     var p = pct(sent, kn);
     var row = el('div', { class: 'hb-row' + (long ? ' long' : '') });
     row.appendChild(el('div', { class: 'hb-label', text: label }));
-    var track = el('div', { class: 'hb-track', role: 'img', 'aria-label': label + ': ' + p + ' percent sent to the Board, ' + sent + ' of ' + kn + ' known' });
+    var track = el('div', { class: 'hb-track', role: 'img', 'aria-label': label + ': ' + p + ' percent linked to the Board or a school, ' + sent + ' of ' + kn + ' known' });
     if (kn) {
       var a = el('div', { class: 'hb-seg s-sent', style: 'flex:' + Math.max(sent, 0.0001) + ' 1 0' });
       var b = el('div', { class: 'hb-seg s-buried', style: 'flex:' + Math.max(kn - sent, 0.0001) + ' 1 0' });
-      bindTip(a, '<b>' + label + '</b>Sent to the Board: ' + sent + ' of ' + kn + ' (' + p + '%)');
-      bindTip(b, '<b>' + label + '</b>Buried by family or county: ' + (kn - sent) + ' of ' + kn + ' (' + (100 - p) + '%)');
+      bindTip(a, '<b>' + label + '</b>Board or school: ' + sent + ' of ' + kn + ' (' + p + '%)');
+      bindTip(b, '<b>' + label + '</b>Other disposition: ' + (kn - sent) + ' of ' + kn + ' (' + (100 - p) + '%)');
       if (sent) { track.appendChild(a); }
       if (kn - sent) { track.appendChild(b); }
     } else {
@@ -269,8 +269,8 @@
   }
   function shareLegend() {
     return el('div', { class: 'legend' }, [
-      el('span', null, [el('i', { class: 'key key-sent' }), 'Sent to the Board']),
-      el('span', null, [el('i', { class: 'key key-buried' }), 'Buried by family or county'])
+      el('span', null, [el('i', { class: 'key key-sent' }), 'Board or school']),
+      el('span', null, [el('i', { class: 'key key-buried' }), 'Other disposition'])
     ]);
   }
   /* Count bars stacked by what happened to the body; every row shares one scale. */
@@ -279,7 +279,7 @@
       var c = tallyOf(r.list), n = r.list.length;
       var row = el('div', { class: 'sr-row' + (n ? '' : ' is-zero') });
       row.appendChild(el('div', { class: 'sr-label', text: r.label }));
-      var track = el('div', { class: 'sr-track', role: 'img', 'aria-label': r.label + ': ' + n + '. Sent to the Board ' + c.sent + ', buried ' + c.buried + ', unknown ' + c.unknown });
+      var track = el('div', { class: 'sr-track', role: 'img', 'aria-label': r.label + ': ' + n + '. Board or school ' + c.sent + ', buried ' + c.buried + ', unknown ' + c.unknown });
       CATS.forEach(function (k) {
         if (!c[k]) { return; }
         var seg = el('div', { class: 'sr-seg s-' + k, style: 'width:calc(' + (84 * c[k] / max).toFixed(2) + '% - 2px)' });
@@ -322,7 +322,7 @@
       if (!g[1].length) { return; }
       var c = tallyOf(g[1]);
       box.appendChild(el('p', { class: 'u-head' }, [el('b', { text: g[0] }),
-        people(g[1].length) + ': ' + c.sent + ' sent to the Board, ' + c.buried + ' buried, ' + c.unknown + ' unknown']));
+        people(g[1].length) + ': ' + c.sent + ' linked to the Board or a school, ' + c.buried + ' other, ' + c.unknown + ' unknown']));
       var grid = el('div', { class: 'u-grid' });
       g[1].slice().sort(function (a, b) { return CATS.indexOf(cat(a)) - CATS.indexOf(cat(b)) || (a.date < b.date ? -1 : 1); }).forEach(function (e) {
         var sq = el('i', { class: 'u c-' + cat(e), 'data-record': e.id });
@@ -332,13 +332,13 @@
       box.appendChild(grid);
       rows.push([g[0], g[1].length, pct(g[1].length, V.length) + '%', c.sent, c.buried, c.unknown]);
     });
-    $('table-units').appendChild(table(['Race', 'Executed', 'Share of all executed', 'Sent to the Board', 'Buried by family or county', 'Unknown'], rows));
+    $('table-units').appendChild(table(['Race', 'Executed', 'Share of all executed', 'Board or school', 'Other disposition', 'Unknown'], rows));
   })();
 
   /* ---------- chart: the sorting (race, charge, the body, where it went) ---------- */
   (function () {
     var box = $('chart-flow'); if (!box) { return; }
-    var FATE_WORD = { sent: 'sent to the Board', buried: 'buried by family or county', unknown: 'fate of the body unknown' };
+    var FATE_WORD = { sent: 'linked to the Board or a school', buried: 'other disposition', unknown: 'fate of the body unknown' };
     function raceOf(e) { return isB(e) ? 'Black' : isW(e) ? 'White' : 'Race not recorded'; }
     function chargeGroup(e) {
       var c = chargeOf(e);
@@ -353,17 +353,17 @@
         return e.dest === 'uva' ? 'University of Virginia' : (e.dest === 'mcv' || e.dest === 'ucm') ? 'Richmond colleges'
           : e.dest === 'college' ? 'A college, not named' : 'The Board, no school named';
       }
-      if (k === 'buried') { return /county/i.test(e.outcome) ? 'The county' : 'Family or friends'; }
+      if (k === 'buried') { return /county/i.test(e.outcome) ? 'The county' : 'Other disposition'; }
       return 'Not recorded';
     }
     var SHORT = { 'Race not recorded': '', 'University of Virginia': 'Univ. of Va.', 'Richmond colleges': 'Richmond', 'A college, not named': '',
-      'The Board, no school named': 'The Board', 'Family or friends': 'Family', 'The county': '', 'Not recorded': 'Unknown', sent: 'To the Board', buried: 'Buried', unknown: 'Unknown' };
+      'The Board, no school named': 'The Board', 'Other disposition': 'Other', 'The county': '', 'Not recorded': 'Unknown', sent: 'Board or school', buried: 'Other', unknown: 'Unknown' };
     var stages = [
       { name: 'Race', of: raceOf, order: ['Black', 'White', 'Race not recorded'] },
       { name: 'Charge', of: chargeGroup, order: ['Rape', 'Attempted rape', 'Other', 'Murder'] },
       { name: 'The body', of: cat, order: CATS, full: LABEL },
       { name: 'Where it went', of: whereOf, order: ['University of Virginia', 'Richmond colleges', 'A college, not named', 'The Board, no school named',
-        'Family or friends', 'The county', 'Not recorded'] }
+        'Other disposition', 'The county', 'Not recorded'] }
     ];
     var rows = V.map(function (e) { return { p: stages.map(function (s) { return s.of(e); }), f: cat(e) }; });
     function fullName(st, k) { return st.full ? st.full[k] : k; }
@@ -429,7 +429,7 @@
           var n = st.nodes[c];
           var fate = k < 2 ? '' : (k === 2 ? c : rows.filter(function (r) { return r.p[k] === c; })[0].f);
           var rect = svgEl('rect', { x: n.x.toFixed(1), y: st.y, width: Math.max(1, n.w).toFixed(1), height: BH, class: 'flow-bar' + (fate ? ' c-' + fate : '') });
-          bindTip(rect, '<b>' + esc(fullName(st, c)) + '</b>' + people(n.n) + (k < 2 ? '<br>' + n.t.sent + ' sent to the Board, ' + n.t.buried + ' buried, ' + n.t.unknown + ' unknown' : ''));
+          bindTip(rect, '<b>' + esc(fullName(st, c)) + '</b>' + people(n.n) + (k < 2 ? '<br>' + n.t.sent + ' linked to the Board or a school, ' + n.t.buried + ' other, ' + n.t.unknown + ' unknown' : ''));
           gN.appendChild(rect);
           /* a label goes inside the bar when it fits; the list under the chart names every group */
           var opts = [fullName(st, c), SHORT[c] || ''];
@@ -466,7 +466,7 @@
       });
     });
     var holder = $('table-flow');
-    holder.appendChild(table(['Race and charge', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown'], trows));
+    holder.appendChild(table(['Race and charge', 'Executed', 'Board or school', 'Other disposition', 'Unknown'], trows));
     holder.appendChild(table(['Where the body went', 'People'], last.order.filter(function (c) { return last.nodes[c]; }).map(function (c) { return [c, last.nodes[c].n]; })));
   })();
 
@@ -506,6 +506,7 @@
     }
     box.appendChild(list);
     var hit = photos.filter(function (p) { return by[p.y]; });
+    S.session_hit = hit.length; S.session_photos = photos.length;
     each('[data-stat="session_hit"]', function (n) { n.textContent = hit.length; });
     each('[data-stat="session_photos"]', function (n) { n.textContent = photos.length; });
     $('note-session').textContent = people(men.length).replace('people', 'men') + ' in all are recorded as sent to the University, ' +
@@ -552,7 +553,7 @@
     var box = $('chart-rape'); if (!box) { return; }
     var bins = binList(), cols = {}, labs = [];
     var list = V.filter(function (e) { return e.rape; });
-    box.appendChild(el('p', { class: 'col-flag', text: 'The line marks January 1894, when attempted rape became a capital crime.' }));
+    box.appendChild(el('p', { class: 'col-flag', text: 'The line marks the January 1894 change in the penalty for attempted rape.' }));
     var wrap = el('div', { class: 'cols' });
     bins.forEach(function (b) {
       cols[b] = el('div', { class: 'col' + (b === 1894 ? ' is-law' : '') });
@@ -570,7 +571,7 @@
     $('note-rape').textContent = S.rape_black + ' of the ' + S.rape_total + ' were Black' +
       (others.length ? '. The exception: ' + others.map(function (e) { return e.name + ' (' + (e.race && e.race !== 'unknown' ? e.race.toLowerCase() : 'race not recorded') + ', ' + e.year + ', ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ') + ')'; }).join('; ') : '') +
       '. Each column is a five-year period, labeled by its first year.';
-    $('table-rape').appendChild(table(['Years', 'Rape', 'Attempted rape', 'Of these, sent to the Board'], bins.map(function (b) {
+    $('table-rape').appendChild(table(['Years', 'Rape', 'Attempted rape', 'Of these, linked to the Board or a school'], bins.map(function (b) {
       var inb = list.filter(function (e) { return binStart(e.year) === b; });
       var a = count(inb, function (e) { return /attempt/i.test(e.crime); });
       return [binLabel(b), inb.length - a, a, count(inb, isY)];
@@ -585,7 +586,7 @@
     wrap.appendChild(shareRow('Black', S.black_sent, S.black_known));
     wrap.appendChild(shareRow('White', S.white_sent, S.white_known));
     box.appendChild(wrap);
-    $('table-race').appendChild(table(['Race', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown', '% sent, of known'], [
+    $('table-race').appendChild(table(['Race', 'Executed', 'Board or school', 'Other disposition', 'Unknown', '% sent, of known'], [
       ['Black', S.black_total, S.black_sent, S.black_known - S.black_sent, S.black_total - S.black_known, S.black_pct + '%'],
       ['White', S.white_total, S.white_sent, S.white_known - S.white_sent, S.white_total - S.white_known, S.white_pct + '%']
     ]));
@@ -613,7 +614,7 @@
       });
       box.appendChild(wrap);
     });
-    $('table-era').appendChild(table(['Period and race', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown', '% sent, of known'], rows));
+    $('table-era').appendChild(table(['Period and race', 'Executed', 'Board or school', 'Other disposition', 'Unknown', '% sent, of known'], rows));
   })();
 
   /* ---------- chart: charge, Black people only ---------- */
@@ -630,7 +631,7 @@
       rows.push([r[0], all, t, k - t, all - k, pct(t, k) + '%']);
     });
     box.appendChild(wrap);
-    $('table-charge').appendChild(table(['Charge (Black people executed)', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown', '% sent, of known'], rows));
+    $('table-charge').appendChild(table(['Charge (Black people executed)', 'Executed', 'Board or school', 'Other disposition', 'Unknown', '% sent, of known'], rows));
   })();
 
   /* ---------- chart: five-year periods, one panel per race ---------- */
@@ -676,7 +677,7 @@
           lt.textContent = '\u2019' + String(b.y).slice(2); svg.appendChild(lt);
         }
         var hit = svgEl('rect', { class: 'hit', x: L + i * pw, y: T, width: pw, height: H - T - B });
-        bindTip(hit, '<b>' + name + ', ' + binLabel(b.y) + '</b>Sent to the Board: ' + b.sent + '<br>Buried by family or county: ' + b.buried + '<br>Unknown: ' + b.unknown);
+        bindTip(hit, '<b>' + name + ', ' + binLabel(b.y) + '</b>Board or school: ' + b.sent + '<br>Other disposition: ' + b.buried + '<br>Unknown: ' + b.unknown);
         svg.appendChild(hit);
       });
       holder.appendChild(svg);
@@ -788,7 +789,7 @@
     var top = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length || (a < b ? -1 : 1); }).slice(0, 10);
     var rows = top.map(function (k) { return { label: k, list: by[k] }; });
     stackRows(box, rows, rows.length ? rows[0].list.length : 1);
-    $('table-place').appendChild(table(['City or county', 'Executed', 'Sent to the Board', 'Buried by family or county', 'Unknown'], rows.map(function (r) {
+    $('table-place').appendChild(table(['City or county', 'Executed', 'Board or school', 'Other disposition', 'Unknown'], rows.map(function (r) {
       var c = tallyOf(r.list); return [r.label, r.list.length, c.sent, c.buried, c.unknown];
     })));
   })();
@@ -924,12 +925,13 @@
     return card;
   }
   /* One death certificate: the burial line in one tab, the whole form in the other, the reading below. */
-  var CERT_KIND = { sent: 'To the Board', buried: 'Claimed and buried', stored: '\u201cStored\u201d' };
+  var CERT_KIND = { unknown:'Unclear', cremated:'Cremation', sent: 'Board or school', buried: 'Burial or removal', stored: '\u201cStored\u201d' };
   function certCard(c, opts) {
     opts = opts || {};
     var card = el('article', { class: 'cert k-' + c.kind });
     card.appendChild(el('p', { class: 'cert-head' }, [el('time', { text: fmtDate(c.date) }), el('span', { class: 'cert-kind', text: CERT_KIND[c.kind] || '' })]));
     if (!opts.noName) { card.appendChild(el(opts.h || 'h3', { class: 'cert-name', text: c.name })); }
+    if (c.images !== 0) {
     var full = 'img/certs/' + c.file + '.jpg';
     card.appendChild(tabset([
       { label: 'Burial line', build: function (p) {
@@ -948,6 +950,9 @@
         p.appendChild(el('p', { class: 'art-note', text: c.form + '. Select the image to open it full size.' }));
       } }
     ], 'Views of the certificate'));
+    } else {
+      card.appendChild(el('p',{class:'art-note',text:c.form + ' · Transcription only'}));
+    }
     var dl = el('dl', { class: 'cert-dl' });
     c.lines.forEach(function (l) {
       dl.appendChild(el('div', null, [el('dt', { text: l[0] }), el('dd', null, [l[1], l[2] ? el('span', { class: 'how', text: l[2] }) : null])]));
@@ -977,17 +982,16 @@
     if (who) { facts.push(who.charAt(0).toUpperCase() + who.slice(1) + (e.age ? ', age ' + e.age : '')); }
     else if (e.age) { facts.push('Age ' + e.age); }
     facts.push(place);
-    if (e.crime) { facts.push('Convicted of ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ')); }
+    if (e.crime) { facts.push('Recorded charge · ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ')); }
     recBody.appendChild(el('p', { class: 'rec-facts', text: facts.join(' \u00b7 ') }));
 
     var st = el('div', { class: 'rec-status' });
     if (c === 'sent') {
-      st.appendChild(el('span', { class: 'stamp', text: 'State Anatomical Board' }));
-      st.appendChild(el('p', { text: e.outcome === RELEASED ? 'The Board took custody of the body and later released it to the family.'
-        : 'The body was sent to ' + (e.dest && e.dest !== 'board' ? withThe(e.school) : 'the State Anatomical Board') + '.' }));
+      st.appendChild(el('span',{class:'stamp',text:'Board or medical school'}));
+      st.appendChild(el('p',{text:e.outcome === RELEASED ? 'The Board took custody and later released the body to the family.' : e.school}));
     } else if (c === 'buried') {
-      st.appendChild(el('span', { class: 'rec-label buried', text: 'Not sent to the Board' }));
-      st.appendChild(el('p', { text: e.outcome === 'Board waived its claim' ? 'The Board waived its claim and the family buried the body.' : e.outcome === 'Authorities refused to give the body to the Board' ? 'Local authorities refused to give the body to the Board.' : e.outcome === 'Buried by the county' ? 'The body was buried by the county.' : 'The body was buried by family or friends, or the record names a cemetery or undertaker.' }));
+      st.appendChild(el('span',{class:'rec-label buried',text:'Other disposition'}));
+      st.appendChild(el('p',{text:e.outcome || 'See the record below.'}));
     } else {
       st.appendChild(el('span', { class: 'rec-label unknown', text: statusWord(e) }));
       st.appendChild(el('p', { text: e.status === 'Conflicting' ? 'The sources disagree about what happened to the body.' : e.status === 'Maybe' ? 'The record is suggestive but not conclusive.' : 'No source has yet been found that says what happened to the body.' }));
@@ -999,7 +1003,13 @@
     dlRow(dl, 'The family', e.family);
     dlRow(dl, 'The Board', e.board);
     dlRow(dl, 'Evidence', e.basis && e.basis !== 'None' ? e.basis : '');
-    dlRow(dl, 'Death certificate', e.dc);
+    if (e.dc) dlRow(dl, 'Death certificate', e.dc);
+    const files = {'anat-18950419-51069-01':'parker','anat-19081030-51041-01':'green',
+      'anat-19220123-51015-01':'hart','anat-19320520-51083-01':'pannell',
+      'anat-19520825-51540-01':'jackson','anat-18960703-51147-01':'marable',
+      'anat-18950424-unknown-01':'hopkins','anat-18970826-51760-01':'fife',
+      'anat-18970106-51710-02':'williams','anat-19430319-51710-01':'mooring'};
+    if(files[e.id]) recBody.appendChild(el('a',{class:'link-btn',href:'casefiles.html#'+files[e.id],text:'Read the case file'}));
     dlRow(dl, 'Research notes', e.notes);
     dlRow(dl, 'Notes from the original research sheet', e.orig);
     if (dl.childNodes.length) { recBody.appendChild(dl); }
@@ -1066,7 +1076,7 @@
   /* ---------- records explorer ---------- */
   var PAGE = 25, page = 0, filtered = ALL;
   var q = $('q'), fStatus = $('f-status'), fRace = $('f-race'), fEra = $('f-era'), fCharge = $('f-charge'), fArt = $('f-articles'), fApp = $('f-appeal');
-  function hay(e) { return (e.name + ' ' + e.sort + ' ' + e.county + ' ' + e.crime + ' ' + e.year + ' ' + e.school).toLowerCase(); }
+  function hay(e) { return ((e.id === 'anat-19320520-51083-01' ? 'Samuel Pannell ' : '') + e.name + ' ' + e.sort + ' ' + e.county + ' ' + e.crime + ' ' + e.year + ' ' + e.school).toLowerCase(); }
   function applyFilters() {
     var terms = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
     var st = fStatus.value, race = fRace.value, er = fEra.value.split('-'), ch = fCharge.value, art = fArt.checked;
@@ -1090,7 +1100,7 @@
     list.textContent = '';
     $('result-count').textContent = filtered.length === ALL.length
       ? 'All ' + ALL.length + ' records, oldest first.'
-      : plural(filtered.length, 'record') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + ' sent to the Board.';
+      : plural(filtered.length, 'record') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + ' linked to the Board or a school.';
     if (!filtered.length) { list.appendChild(el('li', { class: 'empty', text: 'No records match. Clear a filter or try a shorter search.' })); }
     filtered.slice(page * PAGE, page * PAGE + PAGE).forEach(function (e) {
       var b = el('button', { type: 'button', class: 'res', 'data-record': e.id, 'data-list': 'filtered' }, [
@@ -1117,7 +1127,7 @@
     }
   }
   if (q) {
-    [q, fStatus, fRace, fEra, fCharge, fArt, fApp].forEach(function (n) { if (!n) { return; } n.addEventListener('input', applyFilters); n.addEventListener('change', applyFilters); });
+    [q, fStatus, fRace, fEra, fCharge, fArt, fApp].forEach(function (n) { if (!n) { return; } n.addEventListener('input', applyFilters); if(n !== q) n.addEventListener('change', applyFilters); });
     $('filters').addEventListener('submit', function (ev) { ev.preventDefault(); });
     $('filters').addEventListener('reset', function () { setTimeout(applyFilters, 0); });
     renderResults();

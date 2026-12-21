@@ -47,7 +47,7 @@ PLACE_FIPS = {
     'Fincastle': '51023', 'Bowling Green': '51033', 'Petersburg City': '51730', 'Norfolk City': '51710',
     'Dinwiddie': '51053', 'Henry County': '51089', 'Madison County': '51113', 'Lovingston': '51125',
     'Newcastle': '51045', 'Emporia': '51081', 'Bedford City': '51019', 'King William': '51101',
-    'Lynchburg City': '51680',
+    'Lynchburg City': '51680', 'Nansemond': '51800',  # modern Suffolk, for plotting only
 }
 
 # Corrections that the workbook's derived columns get wrong. Keep this list short and explain each one.
@@ -89,7 +89,10 @@ def clean(v):
         return ''
     if isinstance(v, float) and v == int(v):
         return int(v)
-    return v.strip() if isinstance(v, str) else v
+    if isinstance(v, str):
+        # Research links in free text as well as in dedicated link columns.
+        return re.sub(r'https?://(?:drive|docs)\.google\.com/[^\s)\]]+', '', v).strip()
+    return v
 
 
 READING_CODES = (('excerpt', 'excerpt'), ('summary', 'summary'), ('search', 'search'), ('kevin', 'kevin'), ('quoted', 'quoted'))
@@ -99,7 +102,7 @@ def reading_code(value, who):
     """How far an article has been read. Blank = read from the page or the clip.
     Anything else is a lead: the site lists it and never shows it as a transcription."""
     s = str(value or '').strip().lower()
-    if not s or s.startswith(('read', 'yes', 'checked')):
+    if not s or s.startswith(('read', 'yes', 'checked', 'transcribed from clipping', 'selected passages transcribed')):
         return ''
     for start, code in READING_CODES:
         if s.startswith(start):
@@ -142,16 +145,15 @@ def build_certificates(rows, ids):
         eid = str(r.get('Execution ID') or '').strip()
         if eid not in ids:
             print('  certificate', cid, 'points to an execution ID that is not in the Executions tab:', eid)
-        for suffix in ('.jpg', '-line.jpg'):
-            if not os.path.exists(os.path.join(ROOT, 'img', 'certs', cid + suffix)):
-                print('  certificate image missing: img/certs/' + cid + suffix)
+        images = all(os.path.isfile(os.path.join(ROOT, 'img', 'certs', cid + suffix))
+                     for suffix in ('.jpg', '-line.jpg'))
         lines = []
         for line in str(r.get('Burial and undertaker lines (label | what is written | how)') or '').split('\n'):
             parts = [p.strip() for p in line.split('|')]
             if parts and parts[0]:
                 lines.append((parts + ['', ''])[:3])
         size = re.match(r'(\d+)\s*x\s*(\d+)', str(r.get('Line image size') or ''))
-        c = {'file': cid, 'eid': eid, 'name': str(r.get('Name on certificate') or '').strip(),
+        c = {'file': cid, 'images': int(images), 'eid': eid, 'name': str(r.get('Name on certificate') or '').strip(),
              'date': iso(r.get('Date of death on certificate')), 'kind': str(r.get('Kind') or '').strip().lower(),
              'w': [int(size.group(1)), int(size.group(2))] if size else [1300, 320],
              'form': str(r.get('Form') or '').strip(), 'lines': lines, 'note': str(r.get('Note') or '').strip()}
@@ -283,6 +285,8 @@ def school_key(school):
     s = school.lower()
     if s.startswith('university of virginia') or re.match(r'(uva|u\.? ?va\.?|univ\.? of v)', s):
         return 'uva'
+    if re.search(r'medical college of virginia|m\.c\.v\.', s) and 'undertaker' in s:
+        return 'mcv'
     if s.startswith('medical college of virginia') or re.match(r'mcv\b', s):
         return 'mcv'
     if s.startswith('university college of medicine') or re.match(r'ucm\b', s):
@@ -305,10 +309,10 @@ def read_previous(path):
 
 
 def headline(execs):
-    v = [e for e in execs if e['year'] <= CUTOFF_YEAR]
-    return [('executed through %d' % CUTOFF_YEAR, len(v)),
+    v = [e for e in execs if 1880 <= e['year'] <= CUTOFF_YEAR]
+    return [('executions 1880 through %d' % CUTOFF_YEAR, len(v)),
             ('sent to the Board', sum(e['status'] == 'Yes' for e in v)),
-            ('buried by family or county', sum(e['status'] == 'No' for e in v)),
+            ('other disposition', sum(e['status'] == 'No' for e in v)),
             ('unknown', sum(e['status'] not in ('Yes', 'No') for e in v)),
             ('all records, every year', len(execs))]
 
@@ -399,6 +403,9 @@ def main(path):
     for n, r in enumerate(ex_rows, start=2):
         raw_name = str(r.get('Name of Offender') or '').strip()
         date = norm_date(r.get('Execution date'))
+        if not date and str(r.get('Change vs. original', '')).startswith('Excluded'):
+            note('excluded by master', '%s — %s' % (raw_name, r['Change vs. original']))
+            continue
         if not raw_name and not date:
             note('row skipped', 'Executions row %d has no name and no date.' % n)
             continue
@@ -464,6 +471,10 @@ def main(path):
             'was': str(r.get('Original sheet status') or '') or '(not in original sheet)',
         }
         rec.update(OVERRIDES.get(eid, {}))
+        # The project distinguishes an anticipated transfer from evidence of custody.
+        if rec['status'] == 'Yes' and rec['outcome'] == 'Board transfer anticipated • unconfirmed':
+            rec['status'] = 'Maybe'
+            note('classification', who + ': master Yes counted as uncertain. The only report predicts a transfer.')
         rec['dest'] = school_key(rec['school']) if rec['status'] == 'Yes' else ''
         if rec['dest'] in SCHOOL_NAME and len(rec['school']) <= 8:   # an abbreviation such as MCV or UVA
             rec['school'] = SCHOOL_NAME[rec['dest']]

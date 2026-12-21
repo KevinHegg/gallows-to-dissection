@@ -27,7 +27,7 @@
           cap: '\u201cAn ACT to promote Medical Science, and to protect Graves and Cemeteries from desecration.\u201d In force January 28, 1884.',
           src: 'Acts of Assembly, 1883\u201384, chapter 48.' },
         { t: 'text', h: 'Two more laws', p: [
-          'In 1894 Virginia made attempted rape a capital crime. For rape and attempted rape it executed only Black people.',
+          'In 1894 Virginia made attempted rape a capital crime. Every person in the 1880–1948 register executed on an attempted rape charge was Black.',
           'In 1908 a new law let a family claim its dead. The family had to learn the date and pay to bring the body home.' ] },
         { t: 'stats', h: 'What it came to',
           after: 'The files that follow are about one person each. They are built from the newspapers of the time. Each quotation is copied from the page, and the page can be opened and checked.' }
@@ -790,7 +790,7 @@
           "t": "text",
           "h": "The letter to Governor Pollard",
           "p": [
-            "A few days before he was to die, Pannell wrote Governor John Garland Pollard. According to the Danville Bee, he asked for time to prove his innocence. The paper gave no account of the evidence he had in mind. His letter has yet to surface.",
+            "The Danville Bee reported that Pannell wrote Governor John Garland Pollard a few days before his scheduled execution. He asked for time to prove his innocence. The paper gave no account of the evidence he had in mind. His letter has yet to surface.",
             "Anonymous notes threatening to burn the Crews home also appeared. On March 24 Sheriff Tune told the paper he did not know who had written them."
           ],
           "src": "The Bee, March 24, 1932, p. 3",
@@ -840,11 +840,31 @@
           "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_172028008151_0094-00202?pid=696629"
         },
         {
+          "t": "text",
+          "h": "Where might the letter be?",
+          "p": [
+            "The governor’s staff kept a folder for electrocutions from 1930 through 1932. Two more hold penitentiary correspondence for January through March and April through December 1932. The finding aid describes the folders. It does not name Pannell.",
+            "The first place to look for the governor’s reply is the order postponing the execution. The prison kept such orders among its execution files."
+          ],
+          "src": "Pollard papers, 23344a, I, box 118, folder 2 and box 117, folders 5–6",
+          "url": "https://arvasarchive.org/catalog/vi_vi04700_c01_c983"
+        },
+        {
+          "t": "text",
+          "h": "The prison filed him under Sam",
+          "p": [
+            "File 150 bears his name and the date May 20, 1932. The warrant could settle which court sentenced him. A receipt could tell us who took custody of his remains.",
+            "The archive lists correspondence, orders, respites and telegrams for this series. Only the folder itself can tell us which of those papers survive for Sam Pannell."
+          ],
+          "src": "Virginia Penitentiary, 41558, II.E, box 375, folder 30",
+          "url": "https://arvasarchive.org/catalog/vi_vi00990_c02_c05_c150"
+        },
+        {
           "t": "end",
           "eid": "anat-19320520-51083-01",
           "h": "What remains open",
           "p": [
-            "What did Pannell hope to prove? The reprieve index in Governor Pollard’s papers may lead to his letter, the recommendations and the order. The paper’s account leaves his reasons out.",
+            "What did Pannell hope to prove? The Bee paraphrased his request. The original letter and the evidence he had in mind remain missing.",
             "Who took custody on May 21? An entry in the college register or a receipt from the Board could tell us how far the body traveled."
           ],
           "credit": "Research file for review · December 2026",
@@ -1061,8 +1081,8 @@
         el('h2', { text: pg.h }),
         pg.before ? el('p', { text: pg.before }) : null,
         el('dl', null, [
-          el('div', null, [el('dt', { text: String(V.length) }), el('dd', { text: 'people executed by Virginia, ' + from + ' to ' + to })]),
-          el('div', null, [el('dt', { text: String(sent.length) }), el('dd', { text: 'bodies sent to the Board or straight to a medical school' })]),
+          el('div', null, [el('dt', { text: String(V.length) }), el('dd', { text: 'people executed in Virginia, ' + from + ' to ' + to })]),
+          el('div', null, [el('dt', { text: String(sent.length) }), el('dd', { text: 'records linking a body to the Board or a medical school' })]),
           el('div', null, [el('dt', { text: String(black.length) }), el('dd', { text: 'of those ' + sent.length + ' were Black' })]),
           pg.white ? el('div', null, [el('dt', { text: String(whiteSent.length) }), el('dd', { text: 'of the ' + white.length + ' white people executed in those years were sent' })]) : null
         ]),

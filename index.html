@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>From the Gallows to the Dissection Table</title>
-<meta name="claude:search" content="A documentary history site about racial violence and Virginia's State Anatomical Board, which from 1884 to 1948 sent the bodies of executed people, most of them Black, to medical schools for dissection. Visitors play an animated map of executions from 1880 to 1948, read charts on race, charge and outcome, open a timeline of laws and cases, compare newspaper clippings with their transcriptions in tabs, look at death certificates stamped State Anatomical Board, and search the records behind them. It tells the story as three takings: the life, the body and the dignity. A long scrolling page with serif type, a dark map panel, red and blue marks and expandable sections. Also called Gallows to Dissection Table or Unquiet Repose.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Racial terror and the dissecting room: Virginia's State Anatomical Board and the bodies of the executed, 1880 to 1948.">
+<meta name="description" content="Execution, race and the State Anatomical Board in Virginia. Six cases, a register of executions from 1865 to 1962, and the evidence families left behind.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/exhibit.css">
 <noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
 </head>
 <body>
@@ -21,6 +21,7 @@
        section being read, which opens two rows: the parts (data-group), then the sections of the part chosen.
        data-label is the longer name used in the two-row menu. data-menu-only links appear only there. -->
   <nav class="nav" aria-label="Sections">
+    <a href="#files" data-group="Life">Cases</a>
     <a href="#pattern" data-group="Life" data-label="Who was executed">The life</a>
     <a href="#map" data-group="Life" data-label="The map">Map</a>
     <a href="#law" data-group="Law">The law</a>
@@ -34,6 +35,7 @@
     <a href="#remains" data-group="Dignity" data-menu-only>Remains</a>
     <a href="#names" data-group="Record">Names</a>
     <a href="#records" data-group="Record">Records</a>
+    <a href="#circulation" data-group="Record" data-menu-only>Press map</a>
     <a href="#press" data-group="Record" data-label="The press">Press</a>
     <a href="#ai" data-group="About" data-label="How AI was used">AI</a>
     <a href="#sources" data-group="About">Sources</a>
@@ -46,19 +48,18 @@
 <header class="masthead" id="top">
   <div class="hero">
     <div class="hero-text">
-      <p class="kicker">Racial terror and the dissecting room &middot; Virginia, 1880&ndash;1948</p>
+      <p class="kicker">Virginia &nbsp; / &nbsp; 1865–1962</p>
       <h1>From the gallows to the dissection table</h1>
-      <p class="deck">The law &ldquo;demands not only the life of the criminal, but the body as well.&rdquo;</p>
-      <p class="byline"><a href="https://blackvirginia.richmond.edu/items/show/1398">Richmond Planet, &ldquo;Morris Hopkins,&rdquo; May 4, 1895</a></p>
-      <p class="lede">Morris Hopkins wanted to be buried beside his sister Julia. His father brought a wagon to the gallows. He went home with the flowers.</p>
-      <p class="lede">The <i>Planet</i> named two things Virginia took. The photographs in the medical school archives raise a third question. Who could pose a dead man for a joke and keep the picture?</p>
-      <p class="tk-links"><a class="link-btn" href="#pattern">I. The life</a> <a class="link-btn" href="#numbers">II. The body</a> <a class="link-btn" href="#dignity">III. The dignity</a></p>
+      <p class="deck">Morris Hopkins wanted to be buried beside his sister Julia. His father brought a wagon to the gallows. He went home with the flowers.</p>
+      <p class="byline"><a href="casefiles.html#hopkins">Read the Hopkins file →</a></p>
+      <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>I</small> The life</a><a href="#numbers"><small>II</small> The body</a><a href="#dignity"><small>III</small> The dignity</a></nav>
+      <div class="shortcuts"><a href="#files">Six cases</a><a href="#map">Execution map</a><a href="#circulation">Newspaper map</a><a href="#records">Search records</a></div>
       <details class="more">
         <summary>How it worked</summary>
         <p>An 1884 law created the State Anatomical Board, a board of anatomy professors, and gave it the bodies of the executed. Until 1908 its agent could claim a body at the foot of the scaffold, over the pleas of a father, a mother or a wife, and ship it to Charlottesville or Richmond. After 1908 a family could claim its dead. A body no one claimed, or no one could afford to claim, still went to the Board, until the Board was abolished in 1948.</p>
         <p>This site names the people it happened to and documents how it was done.</p>
       </details>
-      <p class="byline">Research by Kevin Hegg. A work in progress, last built <span data-stat="built">December 20, 2026</span>.</p>
+      <p class="byline">Research by Kevin Hegg. A work in progress, last built <span data-stat="built">December 21, 2026</span>.</p>
     </div>
     <figure class="hero-photo" id="photo-1899">
       <img src="img/cadaver-society-1899-1900.jpg" width="1600" height="1259" alt="White medical students in aprons pose outdoors around a dissecting table beside a coffin lid chalked with their names. A Black man sits on the ground in front of them holding a saw. The body on the table, a skeleton and body parts have been blanked out of the photograph, leaving white silhouettes.">
@@ -77,29 +78,51 @@
 
 <main id="main">
 
-<section class="band tiles" aria-label="Key figures">
-  <div class="tile"><b data-stat="n_exec">392</b><span>people executed by Virginia, 1880&ndash;<span data-stat="cutoff">1948</span></span></div>
-  <div class="tile"><b><span data-stat="black_share">83</span>%</b><span>of them were Black. Black Virginians were 42 percent of the state&rsquo;s people in 1880 and 22 percent in 1950.</span></div>
-  <div class="tile tile-red"><b data-stat="n_sent">160</b><span>bodies were sent to the State Anatomical Board or a medical school</span></div>
-  <div class="tile"><b><span data-stat="black_pct">60</span>% <i>vs.</i> <span data-stat="white_pct">17</span>%</b><span>of the Black and of the white dead went to the Board, where the fate of the body is known</span></div>
+<section class="prose wide" id="files">
+  <p class="eyebrow">Five men named in a pardon petition</p>
+  <h2>What did the jury hear?</h2>
+  <p>A confession a lawyer tried to keep out. A second trial two days after the first began. A man’s request that his body be sent home. These files follow five men from the courtroom to the records of their deaths. Each closes with questions the surviving evidence leaves open.</p>
+  <div class="files-grid">
+    <a href="casefiles.html#parker"><small>1895 · Frederick</small><h3>Thornton Parker</h3><p>A newspaper predicted a transfer to Charlottesville. Did the university receive his body?</p></a>
+    <a href="casefiles.html#green"><small>1908 · Chesterfield</small><h3>Winston Green</h3><p>A newspaper said his father would take him home. The Richmond register says Charlottesville.</p></a>
+    <a href="casefiles.html#hart"><small>1922 · Augusta</small><h3>Harry Hart</h3><p>When one jury failed to agree, the judge called for another. Troops stood guard outside.</p></a>
+    <a href="casefiles.html#pannell"><small>1932 · Halifax</small><h3>Samuel Pannell</h3><p>He asked for time to prove his innocence. The judge and the prosecutor both recommended a stay.</p></a>
+    <a href="casefiles.html#jackson"><small>1952 · Charlottesville</small><h3>Albert Jackson Jr.</h3><p>Virginia set at least three execution dates. A city register records where he lies at Oakwood.</p></a>
+    <a href="casefiles.html#marable"><small>Related case · 1896</small><h3>Solomon Marable</h3><p>His widow wanted to bury him. The editor of the <i>Richmond Planet</i> went into the dissecting room to get him back.</p></a>
+  </div>
+  <p class="chart-note">Marable’s case stands apart from the five in the petition. <a href="#marable">Read the longer account</a> or <a href="casefiles.html">browse all the case files</a>.</p>
+  <div class="century">
+    <p class="eyebrow">The register · 1865–1962</p>
+    <h2>One mark for each person</h2>
+    <p>The register contains <span data-stat="n_all">477</span> executions. The earliest we have documented took place in 1866. The gaps in the first years after the Civil War deserve particular attention.</p>
+    <div id="years"></div>
+    <p class="chart-note">Select a year to read the names. The shaded years, 1880–1948, are the period used for the comparison below. The Board began in 1884. Its powers passed to the state health commissioner in July 1948.</p>
+    <div id="annual" aria-live="polite"></div>
+  </div>
+</section>
+<section class="band tiles" aria-label="Key figures for 1880 through 1948">
+  <div class="tile"><b data-stat="n_exec">396</b><span>people executed in Virginia, 1880–1948</span></div>
+  <div class="tile"><b><span data-stat="black_share">84</span>%</b><span>were Black. Black Virginians made up about 42 percent of the population in 1880 and 22 percent in 1950.</span></div>
+  <div class="tile tile-red"><b data-stat="n_sent">175</b><span>records link a body to the Board or a medical school</span></div>
+  <div class="tile"><b><span data-stat="black_pct">62</span>% <i>vs.</i> <span data-stat="white_pct">19</span>%</b><span>of Black and white people respectively, among those with a classified disposition</span></div>
 </section>
 
 <section class="prose wide" id="pattern">
-  <p class="eyebrow">The pattern</p>
+  <p class="eyebrow">I. The life · 1880–1948</p>
   <h2>The life, then the body, then the dignity</h2>
-  <p>After the hanging, a reporter went to see Morris Hopkins&rsquo;s mother. She remembered where her son had asked to be buried. The <i>Planet</i> closed its <a href="https://blackvirginia.richmond.edu/items/show/1398">account of that visit</a> with a condemnation of the law. We follow the paper from the gallows to the disposition of the body. The third part, on dignity, is our interpretation of what medical students did in front of the camera.</p>
-
+  <p>After the hanging a reporter went to see Morris Hopkins’s mother. The <a href="https://blackvirginia.richmond.edu/items/show/1398"><i>Richmond Planet</i> of May 4, 1895</a> closed its account by condemning a law that “demands not only the life of the criminal, but the body as well.”</p>
+  <p>The <i>Planet</i> named two things Virginia took. The photographs in the medical school archives raise a third question. Who could pose a dead man for a joke and keep the picture?</p>
   <ol class="takings">
     <li>
       <p class="tk-n">I</p>
       <h3>The life</h3>
-      <p>Virginia executed <span data-stat="n_exec">392</span> people in these years. <span data-stat="black_share">83</span> percent were Black. For rape, attempted rape, robbery and arson it executed only Black people.</p>
+      <p>Virginia executed <span data-stat="n_exec">396</span> people in these years. <span data-stat="black_share">84</span> percent were Black. Of the <span data-stat="rape_total">93</span> people whose charges included rape or attempted rape, <span data-stat="rape_black">92</span> were Black.</p>
       <p class="tk-links"><a class="link-btn" href="#card-units">Who was executed</a></p>
     </li>
     <li>
       <p class="tk-n">II</p>
       <h3>The body</h3>
-      <p>Among people whose disposition is classified here, the record places <span data-stat="black_pct">60</span> percent of Black people and <span data-stat="white_pct">17</span> percent of white people in the Board or medical school category. A death certificate may name the Board and say nothing about which school took delivery.</p>
+      <p>Among people whose disposition is classified here, the record places <span data-stat="black_pct">62</span> percent of Black people and <span data-stat="white_pct">19</span> percent of white people in the Board or medical school category. A death certificate may name the Board and say nothing about which school took delivery.</p>
       <p class="tk-links"><a class="link-btn" href="#numbers">Who was sent</a> <a class="link-btn" href="#paper">The certificates</a></p>
     </li>
     <li>
@@ -122,7 +145,7 @@
     </figure>
 
     <figure class="chart-card" id="card-charges">
-      <h3>For rape, attempted rape, robbery and arson, Virginia executed only Black people</h3>
+      <h3>Who faced death on each charge?</h3>
       <p class="chart-sub">People executed, by the charge they were convicted on. Both panels use the same scale.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-charges"></div>
@@ -131,7 +154,7 @@
     </figure>
 
     <figure class="chart-card" id="card-rape">
-      <h3>After 1894 an accusation of attempted rape could hang a Black man</h3>
+      <h3>In 1894 Virginia made attempted rape punishable by death</h3>
       <p class="chart-sub">People executed on a rape charge, in five-year periods. A square is an attempted rape; a circle is rape.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-rape"></div>
@@ -140,6 +163,7 @@
     </figure>
   </div>
 
+  <p class="chart-note">The dates and the charge matter. Inside this period, <a href="#r-anat-19150611-51191-01">Luther Canter</a> is the one white man whose charge includes rape. It also includes murder. The full register adds <a href="#r-anat-18681009-51740-01">John Perkins</a> in 1868, listed for rape, and <a href="#r-anat-19510202-51083-01">George Hailey</a> in 1951, listed for rape and murder. A combined entry alone cannot tell us which conviction carried the death sentence.</p>
   <details class="fold">
     <summary><span class="fold-title">The Board claimed the victims of lynch mobs too</span><span class="fold-hint">Newport News and Emporia, 1900</span></summary>
     <div class="fold-body">
@@ -152,17 +176,10 @@
 
 <section class="mapband" id="map" aria-labelledby="map-h">
   <div class="mapband-in">
-    <p class="eyebrow">The map</p>
-    <h2 id="map-h">Sixty-nine years, one county at a time</h2>
-    <p class="map-intro">Each mark is a person Virginia executed. Press play to watch them appear in the order they died. A red line follows each body the Board took, and the lines stay, so the count at each city grows.</p>
-
-    <div class="map-legend" aria-label="Legend">
-      <span><i class="dot dot-sent"></i>Body sent to the Anatomical Board or a medical school</span>
-      <span><i class="dot dot-buried"></i>Buried by family, friends or the county</span>
-      <span><i class="dot dot-unknown"></i>Unknown: no record found, or sources conflict</span>
-      <span><i class="sq sq-school"></i>Medical schools, and from 1908 the Board</span>
-    </div>
-
+    <p class="eyebrow">Virginia · 1880–1948</p>
+    <h2 id="map-h">Where the records lead</h2>
+    <p class="map-intro">Each dot marks a trial locality. A line connects it to a named medical school. After 1908 most of these men died in Richmond, far from the place a jury sentenced them.</p>
+    <div class="map-legend"><span><i class="dot dot-sent"></i>Board or school</span><span><i class="dot dot-buried"></i>Other disposition</span><span><i class="dot dot-unknown"></i>Unknown or disputed</span></div>
     <div class="map-grid">
       <div class="map-stage">
         <div class="map-year" aria-live="off"><span id="map-year">1948</span></div>
@@ -171,7 +188,7 @@
       </div>
 
       <div class="map-panel">
-        <p class="map-caption" id="map-caption">All <span data-stat="n_mapped">382</span> executions through <span data-stat="cutoff">1948</span> that can be placed on the map.</p>
+
 
         <div class="map-controls">
           <button type="button" class="btn btn-play" id="map-play" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Play the timeline</span></button>
@@ -183,10 +200,12 @@
           <button type="button" class="btn btn-ghost" id="map-zoom" aria-pressed="false">Zoom in</button>
         </div>
 
+        <div class="hubs" aria-label="Cumulative records by named school location"></div>
+        <p class="map-caption" id="map-caption">Through 1948 · <span data-stat="n_mapped">389</span> people plotted by trial locality. The counts include people whose trial locality is missing.</p>
         <div class="map-below">
           <div class="tally" aria-live="off">
-            <div><b id="tally-sent">0</b><span>sent to the Board</span></div>
-            <div><b id="tally-buried">0</b><span>buried by family or county</span></div>
+            <div><b id="tally-sent">0</b><span>Board or school</span></div>
+            <div><b id="tally-buried">0</b><span>other disposition</span></div>
             <div><b id="tally-unknown">0</b><span>unknown</span></div>
           </div>
           <ol class="ledger" id="map-ledger" aria-label="Most recent executions at this point in the timeline"></ol>
@@ -196,8 +215,8 @@
 
     <details class="more map-more">
       <summary>How to read the map</summary>
-      <p>Marks are placed in the county or city where the person was tried, spread out a little so that they do not hide each other. Until October 1908 that is also where the person was hanged. After that every execution took place in the penitentiary in Richmond. The animation pauses briefly when the law changes. It ends in <span data-stat="cutoff">1948</span>, the year the Board was abolished and the last year a death certificate names a medical school. <span data-stat="n_unmapped">10</span> people whose county is not recorded are left off the map but are in the <a href="#records">records</a>. Tap a mark to see who it is.</p>
-      <p>A red line runs to Charlottesville or Richmond when the record names a medical school there: <span data-stat="map_uva">26</span> people to the University of Virginia and <span data-stat="map_named_richmond">23</span> to the two Richmond colleges. For <span data-stat="map_board_richmond">90</span> more, who died in the electric chair in Richmond, the record names only the Anatomical Board. Their lines run to Richmond, where the Board took the body. Which school it went on to is not recorded. The number beside each city counts the lines that end there. <span data-stat="map_noline">21</span> people have a red mark and no line, because the record does not say where the body went.</p>
+      <p>Figures accumulate by execution date. <span data-stat="map_uva">25</span> records name the University of Virginia, <span data-stat="map_named_richmond">41</span> name one or both Richmond colleges, and <span data-stat="map_noline">109</span> name no specific school. We count each person once. A school may appear as undertaker, intended recipient or custodian. No line establishes a travel route, receipt or dissection.</p>
+      <p>Marks use modern boundaries and spread apart near the center of a locality. Nansemond appears in modern Suffolk. <span data-stat="n_unmapped">7</span> records lack a location. Tap a mark to read the evidence. <a href="#records">Search all years</a>.</p>
     </details>
   </div>
 </section>
@@ -247,7 +266,7 @@
   <details class="fold">
     <summary><span class="fold-title">1894: attempted rape becomes a capital crime</span><span class="fold-hint">A second law fed the first</span></summary>
     <div class="fold-body">
-      <p>On January 15, 1894, two weeks after Governor Charles O&rsquo;Ferrall took office, the General Assembly amended section 3888 of the Code so that an <em>attempted</em> rape could be punished with death at the discretion of the jury. Juries were almost always white. Of the <span data-stat="att_total">29</span> people in this record whom Virginia executed for attempted rape, <span data-stat="att_black">29</span> were Black. Of the <span data-stat="rape_total">93</span> executed on any rape charge, <span data-stat="rape_black">92</span> were Black.</p>
+      <p>On January 15, 1894, two weeks after Governor Charles O&rsquo;Ferrall took office, the General Assembly amended section 3888 of the Code so that an <em>attempted</em> rape could be punished with death at the discretion of the jury. Juries were almost always white. Of the <span data-stat="att_total">29</span> people in the 1880–1948 comparison whom Virginia executed for attempted rape, <span data-stat="att_black">29</span> were Black. Of the <span data-stat="rape_total">93</span> executed on any rape charge, <span data-stat="rape_black">92</span> were Black.</p>
       <p>The two laws worked together. One widened the road to the gallows for Black men. The other waited at the foot of the gallows with a wagon from the medical college.</p>
     </div>
   </details>
@@ -256,7 +275,7 @@
     <summary><span class="fold-title">1908: the family may claim the body, if it can pay</span><span class="fold-hint">The electric chair, a gag on the press, and a right that cost money</span></summary>
     <div class="fold-body">
       <p>The act of March 16, 1908, that brought the electric chair to the state penitentiary changed the rule. Executions left the county jail yards for a basement room in Richmond, before twelve chosen witnesses. Newspapers were forbidden to print anything but the fact that a person had been executed. And for the first time relatives had a right in law: on their request the body would be returned to their address, at their cost. A Richmond paper explained the other half in 1911: &ldquo;Otherwise, it would go to the anatomical board for dissecting purposes.&rdquo;</p>
-      <p>So the Board&rsquo;s power stopped being absolute in 1908. What replaced it was a test of distance, money and notice. A family had to learn the date, write to the penitentiary, and pay the freight on a coffin from Richmond. Among documented cases, <span data-stat="era1_black_pct">58</span>% of Black bodies went to the Board before the change and <span data-stat="era2_black_pct">63</span>% in the forty years after it.</p>
+      <p>So the Board&rsquo;s power stopped being absolute in 1908. What replaced it was a test of distance, money and notice. A family had to learn the date, write to the penitentiary, and pay the freight on a coffin from Richmond. Among documented cases, <span data-stat="era1_black_pct">57</span>% of Black bodies went to the Board before the change and <span data-stat="era2_black_pct">67</span>% in the forty years after it.</p>
     </div>
   </details>
 
@@ -471,19 +490,19 @@
 
     <li class="tl-item" data-kind="record">
       <details>
-        <summary><time>1908&ndash;1912</time><span class="tag">The record</span><h3>The record goes dark</h3></summary>
+        <summary><time>1908&ndash;1912</time><span class="tag">The record</span><h3>What the city recorded</h3></summary>
         <div class="tl-body">
-          <p>With executions held in private and reporters barred from describing them, the newspapers stop saying what became of the dead. Death certificates do not begin until 1912. Of the <span data-stat="gap_total">44</span> people executed between October 1908 and June 1912, the fate of <span data-stat="gap_unknown">22</span> is unknown.</p>
+          <p>Virginia limited what newspapers could say about an execution. Richmond’s municipal records help fill the gap before statewide death registration. Of the <span data-stat="gap_total">43</span> people executed between October 1908 and June 1912, <span data-stat="gap_unknown">7</span> still have no clear disposition. <a href="casefiles.html#green">Winston Green’s case</a> shows how a newspaper and a burial entry can disagree.</p>
         </div>
       </details>
     </li>
 
     <li class="tl-item" data-kind="case">
       <details>
-        <summary><time>November 1910</time><span class="tag">Case</span><h3>Arizona Wilson: friends could not raise the money</h3></summary>
+        <summary><time>November 1910</time><span class="tag">Case</span><h3>Arizona Wilson and the reach of the Board</h3></summary>
         <div class="tl-body">
-          <p>&ldquo;Body of Wilson goes to doctors,&rdquo; the Roanoke Times reports after a hanging at Charlottesville. Friends had promised him a burial and could not pay for one. The paper explains the routine: &ldquo;The medical colleges take turns in the receipt of the bodies.&rdquo;</p>
-          <button type="button" class="link-btn" data-record="anat-19101100-51540-01">Open the record for Arizona Wilson</button>
+          <p>The <a href="https://www.newspapers.com/image/911778665/"><i>Roanoke Times</i> of November 30</a> reports that Policeman Thompson shot and killed Arizona Wilson. It also reports that Wilson’s body was sent to Richmond. An earlier reading of the article mistakenly put Wilson among those hanged. His case belongs in the history of the Board. We exclude it from the count of executions.</p>
+          <div data-articles="A0695"></div>
         </div>
       </details>
     </li>
@@ -670,12 +689,13 @@
 
 <section class="prose wide" id="numbers">
   <p class="eyebrow">II. The body</p>
-  <h2>Who was sent to the dissecting room</h2>
-  <p>Of <span data-stat="n_exec">392</span> people executed through <span data-stat="cutoff">1948</span>, the fate of the body is known for <span data-stat="n_known">303</span>. <span data-stat="n_sent">160</span> were sent to the Board or straight to a medical school. <span data-stat="n_buried">143</span> were buried by family, friends or the county. For <span data-stat="n_unknown">89</span> no record has been found or the sources conflict. They are drawn as open gray marks and left out of the percentages.</p>
-
+  <h2>Who took custody of the body?</h2>
+  <p>Of the <span data-stat="n_exec">396</span> people executed in 1880–1948, <span data-stat="n_sent">175</span> have records linking their bodies to the Board or a medical school. For <span data-stat="n_buried">145</span> others the record indicates another disposition, including burial, removal or release. We leave the <span data-stat="n_unknown">76</span> uncertain or conflicting cases out of both percentages.</p>
+  <p>Among Black people the figure is <span data-stat="black_sent">165</span> of <span data-stat="black_known">267</span>. Among white people it is <span data-stat="white_sent">10</span> of <span data-stat="white_known">53</span>. The records rarely tell us what happened after a school took custody.</p>
+  <details class="more"><summary>How we count a disputed entry</summary><p>The register marks <a href="casefiles.html#parker">Thornton Parker</a> “Yes” but describes the expected transfer as unconfirmed. The website and its downloads count him as uncertain. A newspaper predicted what would happen. We still need evidence that it did.</p></details>
   <div class="charts">
     <figure class="chart-card chart-wide" id="card-flow">
-      <h3><span data-stat="n_sent">160</span> of <span data-stat="n_exec">392</span> people went to the Board. <span data-stat="sent_black">149</span> of them were Black</h3>
+      <h3><span data-stat="n_sent">175</span> of <span data-stat="n_exec">396</span> records link a body to the Board or a school. <span data-stat="sent_black">165</span> of them were Black</h3>
       <p class="chart-sub">Everyone executed, 1880&ndash;<span data-stat="cutoff">1948</span>, followed from top to bottom: race, the charge, what happened to the body, and where it went. The width of a band is the number of people. Select a band to read its count.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-flow"></div>
@@ -684,7 +704,7 @@
     </figure>
 
     <figure class="chart-card" id="card-race">
-      <h3>The Board got most Black bodies and few white ones</h3>
+      <h3>Whose bodies did the Board and the schools claim?</h3>
       <p class="chart-sub">Share of people executed whose body was sent to the Board, where the fate of the body is known</p>
       <div class="chart" id="chart-race"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-race"></div></details>
@@ -699,36 +719,36 @@
 
     <figure class="chart-card chart-wide" id="card-time">
       <h3>In every period most of the people executed were Black</h3>
-      <p class="chart-sub">People executed in each five-year period, by race and by what happened to the body. Both panels use the same scale. The gray around 1910 is the gag law: newspapers could no longer report, and death certificates had not begun.</p>
+      <p class="chart-sub">People executed in each five-year period, by race and by what happened to the body. Both panels use the same scale. Gray marks include conflicting accounts. Richmond burial records help fill gaps before statewide death registration.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-time"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-time"></div></details>
     </figure>
 
     <figure class="chart-card chart-wide" id="card-dest">
-      <h3>Newspapers named the school. Death certificates named only the Board.</h3>
-      <p class="chart-sub">Each mark is one body sent, placed by year and by the destination the source gives</p>
+      <h3>Which school did the record name?</h3>
+      <p class="chart-sub">Each mark represents one person, grouped by year and by the institution named in the record.</p>
       <div class="chart" id="chart-dest"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-dest"></div></details>
     </figure>
 
     <figure class="chart-card" id="card-age">
-      <h3>More than half of the Black people executed were 25 or younger</h3>
-      <p class="chart-sub">Age at execution, where it is recorded (<span data-stat="n_age">266</span> of <span data-stat="n_exec">392</span> people). Both panels use the same scale.</p>
+      <h3>How old were they?</h3>
+      <p class="chart-sub">Age at execution, where it is recorded (<span data-stat="n_age">281</span> of <span data-stat="n_exec">396</span> people). Both panels use the same scale.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-age"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-age"></div></details>
     </figure>
 
     <figure class="chart-card" id="card-charge">
-      <h3>On a rape charge, two in three Black bodies went to the Board</h3>
+      <h3>Did the recorded charge make a difference?</h3>
       <p class="chart-sub">Black people executed: share whose body was sent to the Board, by charge</p>
       <div class="chart" id="chart-charge"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-charge"></div></details>
     </figure>
 
     <figure class="chart-card chart-wide" id="card-place">
-      <h3>Norfolk sent the most people to their deaths, and the most bodies to the Board</h3>
+      <h3>Where were people tried?</h3>
       <p class="chart-sub">The ten cities and counties with the most executions, by what happened to the body. Places are named as they are today.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-place"></div>
@@ -739,8 +759,8 @@
   <details class="fold">
     <summary><span class="fold-title">How to read these charts</span><span class="fold-hint">What changed in 1908, and what the numbers cannot show</span></summary>
     <div class="fold-body">
-      <p>Read the two race charts together. Before 1908 the Board decided, and it waived its claim for white men like <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button> and <button type="button" class="inline-btn" data-record="anat-19050210-51540-01">Samuel McCue</button> while holding to it for <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button> and <button type="button" class="inline-btn" data-record="anat-18970826-51760-01">Joseph Fife</button>. After 1908 no one had to decide anything. A body went to the Board unless a family, often poor and far from Richmond, could find out the date and pay to bring it home. The result was the same.</p>
-      <p>These figures will change as the <span data-stat="n_unknown">89</span> unknown cases are resolved. Counts by race use the race recorded in the Espy file. &ldquo;Rape charge&rdquo; means any conviction for rape or attempted rape, alone or with another crime. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
+      <p>Read the two race charts together. Before 1908 the Board decided, and it waived its claim for white men like <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button> and <button type="button" class="inline-btn" data-record="anat-19050210-51540-01">Samuel McCue</button> while holding to it for <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button> and <button type="button" class="inline-btn" data-record="anat-18970826-51760-01">Joseph Fife</button>. After 1908, families often had to learn the date and find the money to bring a body home from Richmond. The disparity persisted.</p>
+      <p>These figures will change as the <span data-stat="n_unknown">76</span> unknown cases are resolved. The register draws racial classifications from the Espy file and contemporary records. &ldquo;Rape charge&rdquo; means any conviction for rape or attempted rape, alone or with another crime. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
     </div>
   </details>
 </section>
@@ -748,32 +768,33 @@
 <section class="prose wide" id="paper">
   <p class="eyebrow">II. The body &middot; the paper trail</p>
   <h2>The state wrote it down, then had a stamp made</h2>
-  <p>From June 1912 Virginia required a certificate for every death. Near the bottom the form asks for the place of burial or removal and the name of the undertaker. For a person the state had just killed, that line is where the Anatomical Board appears. <span data-stat="n_dc">136</span> of the findings in these records rest on it.</p>
+  <p>Virginia began statewide death registration in June 1912. Near the bottom the form asks for the place of burial or removal and the name of the undertaker. For a person the state had just killed, that line is where the Anatomical Board appears. <span data-stat="n_dc">245</span> of the findings in these records rest on it.</p>
 
   <ol class="stages" aria-label="How the entry changed">
-    <li><b>1912&ndash;1925</b><span>A clerk writes &ldquo;Antomical Board,&rdquo; misspelled the same way every time. The undertaker is the Bliley company of Richmond.</span></li>
+    <li><b>1912&ndash;1925</b><span>On several early certificates a clerk writes &ldquo;Antomical Board.&rdquo; The undertaker is the Bliley company of Richmond.</span></li>
     <li><b>1937</b><span>&ldquo;M.C.V.&rdquo; is written in first, then struck out and replaced with Leesburg, the man&rsquo;s home.</span></li>
     <li><b>1943</b><span>The funeral director&rsquo;s signature is a rubber stamp: State Anatomical Board.</span></li>
     <li><b>1948</b><span>Four months after the Board is abolished: &ldquo;St. Anatomical Board, 12th &amp; Clay Sts.&rdquo;</span></li>
     <li><b>1955&ndash;1961</b><span>&ldquo;Stored.&rdquo; Then a new stamp, in capitals: STATE ANATOMICAL DIVISION.</span></li>
   </ol>
 
-  <p>Each certificate below opens on the burial line. Switch to the whole certificate to check the reading.</p>
+  <p>Read the burial and undertaker lines in <span data-stat="n_certs">243</span> death records. For <span data-stat="n_images">21</span> of them you can compare the reading with the form.</p>
   <div class="tl-filter" role="group" aria-label="Which certificates to show">
     <button type="button" class="chip is-on" data-certs="key">Six to start</button>
-    <button type="button" class="chip" data-certs="all">All <span data-stat="n_certs">21</span></button>
-    <button type="button" class="chip" data-certs="sent">To the Board</button>
-    <button type="button" class="chip" data-certs="buried">Claimed and buried</button>
-    <button type="button" class="chip" data-certs="stored">&ldquo;Stored,&rdquo; after 1948</button>
+    <button type="button" class="chip" data-certs="all">All <span data-stat="n_certs">243</span></button>
+    <button type="button" class="chip" data-certs="sent">Board or school</button>
+    <button type="button" class="chip" data-certs="buried">Burial or removal</button>
+    <button type="button" class="chip" data-certs="stored">“Stored”</button>
+    <button type="button" class="chip" data-certs="unknown">Unclear</button>
+    <button type="button" class="chip" data-certs="cremated">Cremation</button>
   </div>
   <div class="certs" id="certs"></div>
 
   <details class="fold">
     <summary><span class="fold-title">About these certificates</span><span class="fold-hint">Where they come from, what is covered, and where they disagree with the list</span></summary>
     <div class="fold-body">
-      <p>These are Virginia Department of Health death certificates, which Kevin Hegg located and read one at a time in Ancestry&rsquo;s digitized set. The <span data-stat="n_certs">21</span> shown here are the ones he saved as images. The white box on the later forms covers the Social Security number field.</p>
-      <p>The clerk&rsquo;s spelling of a name does not always match the Espy file: Ferby for Furby, Winzor for Winsor, Bunch for Burch. The records keep the Espy spelling. William Brown&rsquo;s certificate gives March 27, 1959 as the date of death. The Espy file gives April 24, and that conflict is not yet resolved.</p>
-      <p>The readings of the handwriting printed under each image were made by an AI assistant and should be checked against the image beside them.</p>
+      <p>Kevin Hegg began with certificates he located on Ancestry. Later research added municipal records and additional readings with AI assistance. Some records predate statewide registration. Check the handwriting against the original before relying on a name, date or disposition. The later images shown here mask the Social Security number field.</p>
+      <p>William Brown’s certificate gives March 27, 1959. The register now follows that date and retains the original record identifier so older links still work.</p>
     </div>
   </details>
 </section>
@@ -905,8 +926,8 @@
 <section class="names" id="names" aria-labelledby="names-h">
   <div class="names-in">
     <p class="eyebrow">The names</p>
-    <h2 id="names-h"><span data-stat="n_sent">160</span> people</h2>
-    <p class="names-intro">These are the people whose bodies are known to have been sent to the State Anatomical Board or a medical school, in the order they died. Their remains are mostly lost to history. Choose a name to read what is known.</p>
+    <h2 id="names-h"><span data-stat="all_yes">177</span> people</h2>
+    <p class="names-intro">The records link each of these people to the Board or a medical school. Two entries after 1948 refer to storage. Select a name to read the evidence.</p>
     <ol class="namewall" id="namewall"></ol>
     <p class="names-note">An open circle marks a body that the Board took and later released to the family. The last group lists men whose certificates say &ldquo;stored&rdquo; by the Anatomical Board after it was abolished.</p>
   </div>
@@ -915,7 +936,7 @@
 <section class="prose wide" id="records">
   <p class="eyebrow">The records</p>
   <h2>Every execution, with its sources</h2>
-  <p>Search all <span data-stat="n_all">421</span> records, 1880 to 1962. Each opens to show what the sources say about the body, with the newspaper clippings, their transcriptions and the death certificate behind it.</p>
+  <p>Search all <span data-stat="n_all">477</span> records, 1865 to 1962. Each opens to show what the sources say about the body, with the newspaper clippings, their transcriptions and the death certificate behind it.</p>
 
   <form class="filters" id="filters" role="search">
     <label class="f-search"><span>Search name, place or charge</span>
@@ -923,8 +944,8 @@
     <label><span>Body</span>
       <select id="f-status">
         <option value="">Any outcome</option>
-        <option value="Yes">Sent to the Board</option>
-        <option value="No">Buried by family or county</option>
+        <option value="Yes">Board or school</option>
+        <option value="No">Other disposition</option>
         <option value="Unknown">Unknown</option>
         <option value="Other">Uncertain or conflicting</option>
       </select></label>
@@ -933,11 +954,13 @@
         <option value="">Any</option>
         <option value="Black">Black</option>
         <option value="White">White</option>
-        <option value="other">Not recorded</option>
+        <option value="other">Other or unrecorded</option>
       </select></label>
     <label><span>Years</span>
       <select id="f-era">
-        <option value="">1880&ndash;1962</option>
+        <option value="">1865&ndash;1962</option>
+        <option value="1865-1869">1865–1869</option>
+        <option value="1870-1879">1870s</option>
         <option value="1880-1889">1880s</option>
         <option value="1890-1899">1890s</option>
         <option value="1900-1909">1900s</option>
@@ -965,12 +988,21 @@
   <p class="downloads">The data: <a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
 </section>
 
+<section class="mapband" id="circulation">
+  <div class="mapband-in">
+    <p class="eyebrow">Reading the newspapers</p>
+    <h2>Three accounts on one page</h2>
+    <p class="map-intro">On December 10, 1920, Charlottesville’s <i>Daily Progress</i> reported that Harry Hart’s jury was still deliberating. On the same page, a later account said the judge had dismissed the jury. The printed credits tell us how the editors assembled the story. <a href="casefiles.html#hart">Read Hart’s case file</a>.</p>
+    <div id="wire"></div>
+    <p class="chart-note">This selection links a printed dateline to the city of publication, or a credited paper to the paper that quoted it. Circles mark origins and squares mark publication cities. A special dispatch does not specify how it traveled. An AP credit identifies the service. Only an explicit credit supports a claim that one paper used another. Locations are approximate. Some newspaper scans require a subscription.</p>
+  </div>
+</section>
 <section class="prose wide" id="press">
   <p class="eyebrow">The press</p>
   <h2>What the newspapers said, and who else the Board took</h2>
   <p>Not every article is about an execution. Some argue about the law. Others report the bodies of convicts, hospital patients, the poor and victims of lynching going the same way.</p>
-  <p>Each article here is marked as one of two things. An <b>editorial</b> is opinion: the newspaper&rsquo;s own, or a reader&rsquo;s letter. A <b>report</b> is an account of something that happened. Of <span data-stat="n_articles">371</span> articles read for this site, <span data-stat="n_reporting">337</span> are reports and <span data-stat="n_editorial">23</span> are editorials or letters. Reports of executions are filed with each person&rsquo;s <a href="#records">record</a>.</p>
-  <p>Another <span data-stat="n_leads">304</span> articles have been listed from searches and clipping lists, and nobody has yet read the page for this site. They are leads, not evidence. They are kept apart, under &ldquo;Listed, not yet read&rdquo; here and in each person&rsquo;s record, and no transcription is shown for them.</p>
+  <p>Each article here is marked as one of two things. An <b>editorial</b> is opinion: the newspaper&rsquo;s own, or a reader&rsquo;s letter. A <b>report</b> is an account of something that happened. Of <span data-stat="n_articles">490</span> articles read for this site, <span data-stat="n_reporting">445</span> are reports and <span data-stat="n_editorial">24</span> are editorials or letters. Reports of executions are filed with each person&rsquo;s <a href="#records">record</a>.</p>
+  <p>Another <span data-stat="n_leads">303</span> articles have been listed from searches and clipping lists, and nobody has yet read the page for this site. They are leads, not evidence. They are kept apart, under &ldquo;Listed, not yet read&rdquo; here and in each person&rsquo;s record, and no transcription is shown for them.</p>
   <div class="tl-filter" role="group" aria-label="Kind of article">
     <button type="button" class="chip is-on" data-press="editorial">Editorials and letters</button>
     <button type="button" class="chip" data-press="law">Reports on the law and the Board</button>
@@ -991,25 +1023,23 @@
     <table class="ba">
       <thead><tr><th scope="col"><span class="vh">Measure</span></th><th scope="col">Before</th><th scope="col">Added</th><th scope="col">Now</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Executions on the list</th><td data-stat="ai_rows0">363</td><td class="ba-add">+<span data-stat="ai_added">58</span></td><td data-stat="n_all">421</td></tr>
-        <tr><th scope="row">Bodies with a documented fate</th><td data-stat="ai_doc0">304</td><td class="ba-add">+<span data-stat="ai_doc_net">25</span></td><td data-stat="ai_doc1">329</td></tr>
-        <tr class="ba-sub"><th scope="row">sent to the Board</th><td data-stat="ai_yes0">151</td><td class="ba-add">+<span data-stat="ai_yes_add">11</span></td><td data-stat="ai_yes1">162</td></tr>
-        <tr class="ba-sub"><th scope="row">buried by family or county</th><td data-stat="ai_no0">153</td><td class="ba-add">+<span data-stat="ai_no_add">14</span></td><td data-stat="ai_no1">167</td></tr>
-        <tr><th scope="row">Newspaper articles cited</th><td data-stat="ai_art0">33</td><td class="ba-add">+<span data-stat="ai_art_add">338</span></td><td data-stat="n_articles">371</td></tr>
+        <tr><th scope="row">Executions on the list</th><td data-stat="ai_rows0">361</td><td class="ba-add">+<span data-stat="ai_added">116</span></td><td data-stat="n_all">477</td></tr>
+        <tr><th scope="row">Bodies with a documented fate</th><td data-stat="ai_doc0">302</td><td class="ba-add">+<span data-stat="ai_doc_net">51</span></td><td data-stat="ai_doc1">353</td></tr>
+        <tr class="ba-sub"><th scope="row">Board or school</th><td data-stat="ai_yes0">150</td><td class="ba-add">+<span data-stat="ai_yes_add">27</span></td><td data-stat="ai_yes1">177</td></tr>
+        <tr class="ba-sub"><th scope="row">other disposition</th><td data-stat="ai_no0">152</td><td class="ba-add">+<span data-stat="ai_no_add">24</span></td><td data-stat="ai_no1">176</td></tr>
+        <tr><th scope="row">Newspaper articles cited</th><td data-stat="ai_art0">33</td><td class="ba-add">+<span data-stat="ai_art_add">457</span></td><td data-stat="n_articles">490</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="chart-note">All records, 1880&ndash;1962. These figures are computed from the data file each time the site is built.</p>
+  <p class="chart-note">All records, 1865–1962. The newspaper figures count index entries. One printing may have an entry for each person mentioned. The press map combines duplicate entries.</p>
 
   <details class="fold">
-    <summary><span class="fold-title">What the assistants found</span><span class="fold-hint"><span data-stat="ai_added">58</span> executions, <span data-stat="ai_newdisp">27</span> fates, <span data-stat="ai_art_add">338</span> articles</span></summary>
+    <summary><span class="fold-title">What the assistants found</span><span class="fold-hint"><span data-stat="ai_added">116</span> executions, <span data-stat="ai_newdisp">63</span> fates, <span data-stat="ai_art_add">457</span> articles</span></summary>
     <div class="fold-body">
       <ul class="plain">
-        <li><b><span data-stat="ai_added">58</span> executions were added.</b> <span data-stat="ai_added_espy">27</span> were in the Espy file but missing from the sheet. <span data-stat="n_not_espy">Five</span> were found in newspapers and are not in Espy at all. <span data-stat="ai_press_list">26</span> more are on a longer published list of Virginia executions, and were added once a newspaper report of the hanging had been found.</li>
-        <li><b><span data-stat="ai_newdisp">27</span> fates were newly documented:</b> <span data-stat="ai_newdisp_added">24</span> among the added people and <span data-stat="ai_resolved">3</span> on rows the sheet had marked &ldquo;no data.&rdquo;</li>
-        <li><b><span data-stat="ai_confirmed">76</span> of Kevin&rsquo;s findings now have a newspaper report beside them.</b> The sheet recorded the finding. The assistants attached the page that shows it.</li>
-        <li><b><span data-stat="ai_conflict">3</span> findings were challenged</b> by a newspaper that says something different. <span data-stat="ai_lost">2</span> of those are now marked as conflicting, which is why the count of documented fates rose by <span data-stat="ai_doc_net">25</span> and not <span data-stat="ai_newdisp">27</span>.</li>
-        <li><b><span data-stat="ai_art_add">338</span> newspaper articles were added</b> to the <span data-stat="ai_art0">33</span> the sheet already cited.</li>
+        <li>The figures compare the surviving rows with their original classifications. The expanded register reaches back to 1865. Excluded duplicates, a police shooting and an unconfirmed hanging remain in the working sheet for cross-reference.</li>
+        <li>Of the newly documented dispositions, <span data-stat="ai_newdisp_added">35</span> concern additions to the register and <span data-stat="ai_resolved">28</span> concern existing records.</li>
+        <li><b><span data-stat="ai_art_add">457</span> newspaper articles were added</b> to the <span data-stat="ai_art0">33</span> the sheet already cited.</li>
       </ul>
     </div>
   </details>
@@ -1026,8 +1056,8 @@
   <details class="fold">
     <summary><span class="fold-title">Muse</span><span class="fold-hint">Virginia Chronicle, which Claude could not open</span></summary>
     <div class="fold-body">
-      <p>The Library of Virginia&rsquo;s Virginia Chronicle holds many Virginia papers that the Library of Congress does not, and it sits behind a check that turns automated readers away. Claude could not get past it. Muse, working in its own browser, could. It found <span data-stat="ai_art_muse">162</span> of the articles, <span data-stat="ai_art_muse_vc">136</span> of them in Virginia Chronicle, and transcribed them. It also found three of the five executions that are missing from Espy, and a fourth that Claude found as well.</p>
-      <p>In a second pass Muse searched Virginia Chronicle for more than a dozen further phrases, and went through Kevin&rsquo;s own Newspapers.com clippings and that archive&rsquo;s results for &ldquo;anatomical board.&rdquo; After that pass <span data-stat="n_leads">304</span> articles are on a list and not yet read. Most are recorded as a summary or a search result, not as the newspaper&rsquo;s words, so the site shows them as &ldquo;Listed, not yet read&rdquo; and counts none of them as evidence. Two findings from that pass are in the numbers. Samuel Watters was hanged at Norfolk in 1903; he is not in Espy, and Claude confirmed the hanging in The Times Dispatch. For Morris Cremeans, hanged in Giles County in 1906, Muse found a report that his son was refused the body and that it went to the University of Virginia. That reading still has to be checked against the page.</p>
+      <p>The Library of Virginia&rsquo;s Virginia Chronicle holds many Virginia papers that the Library of Congress does not, and it sits behind a check that turns automated readers away. Claude could not get past it. Muse, working in its own browser, could. It found <span data-stat="ai_art_muse">163</span> of the articles, <span data-stat="ai_art_muse_vc">136</span> of them in Virginia Chronicle, and transcribed them. It also found three of the five executions that are missing from Espy, and a fourth that Claude found as well.</p>
+      <p>In a second pass Muse searched Virginia Chronicle for more than a dozen further phrases, and went through Kevin&rsquo;s own Newspapers.com clippings and that archive&rsquo;s results for &ldquo;anatomical board.&rdquo; After that pass <span data-stat="n_leads">303</span> articles are on a list and not yet read. Most are recorded as a summary or a search result, not as the newspaper&rsquo;s words, so the site shows them as &ldquo;Listed, not yet read&rdquo; and counts none of them as evidence. Two findings from that pass are in the numbers. Samuel Watters was hanged at Norfolk in 1903; he is not in Espy, and Claude confirmed the hanging in The Times Dispatch. For Morris Cremeans, hanged in Giles County in 1906, Muse found a report that his son was refused the body and that it went to the University of Virginia. That reading still has to be checked against the page.</p>
       <p>Muse&rsquo;s transcriptions are labeled &ldquo;AI transcription, unchecked&rdquo; until a person has compared them with the page.</p>
     </div>
   </details>
@@ -1035,17 +1065,17 @@
   <details class="fold">
     <summary><span class="fold-title">ChatGPT</span><span class="fold-hint">A longer list of executions, checked against the papers</span></summary>
     <div class="fold-body">
-      <p>ChatGPT is OpenAI&rsquo;s AI assistant. In December 2026 it compared the master spreadsheet with a published list of Virginia executions before 1972 and searched Newspapers.com for the names the spreadsheet lacked. It added <span data-stat="ai_press_list">26</span> executions for which it found a newspaper report of the hanging, and left the rest on a list of candidates still to be checked. It found <span data-stat="ai_art_chatgpt">68</span> of the articles and transcribed them from the page images.</p>
+      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition files and maps. The newspaper data credit it with <span data-stat="ai_art_chatgpt">186</span> entries, including reports indexed under more than one person.</p>
       <p>Among the people it added are three whose bodies the papers say were sent to medical schools: William Henry Custis, hanged at Portsmouth in 1891, to the University of Virginia; John Clements, hanged at King William Court House in 1904, to a medical college in Richmond; and Sim Bagby, hanged in Middlesex County in 1906, to the Medical College of Virginia. For most of the others the papers it found report the hanging and say nothing of the body.</p>
       <p>Claude compared five of its reports with the same pages at the Library of Congress and found them as described. Its transcriptions carry the same &ldquo;AI transcription, unchecked&rdquo; label as Muse&rsquo;s.</p>
     </div>
   </details>
 
   <details class="fold">
-    <summary><span class="fold-title">What the assistants did not do</span><span class="fold-hint">The certificates, the argument, and the checking</span></summary>
+    <summary><span class="fold-title">Responsibility for the research</span><span class="fold-hint">The argument and the checking</span></summary>
     <div class="fold-body">
       <ul class="plain">
-        <li>The death certificates are Kevin&rsquo;s work. <span data-stat="n_dc">136</span> findings rest on a certificate he located and read himself.</li>
+        <li>Kevin began the certificate research. Subsequent readings by AI assistants require verification.</li>
         <li>The question, the argument and the decisions about what counts as evidence are his, as are the conference paper and book chapter this site grows from, and the erasure of the photographs.</li>
         <li>The assistants make mistakes. Some labels and transcriptions they produced have already been found wrong and corrected, and more will be. Nothing here should be cited without opening the source, which is why each article shows the clipping beside the transcription.</li>
       </ul>
@@ -1059,20 +1089,20 @@
   <p>The list of executions comes from the Espy file. What happened to each body comes from newspapers before 1912 and from death certificates after.</p>
 
   <details class="fold">
-    <summary><span class="fold-title">The list of executions</span><span class="fold-hint">The Espy file, plus four cases found in newspapers</span></summary>
+    <summary><span class="fold-title">The list of executions</span><span class="fold-hint">The Espy file, newspapers and death records</span></summary>
     <div class="fold-body">
-      <p>The starting point is the Espy file, M. Watt Espy&rsquo;s catalog of legal executions in the United States, for Virginia from 1880 to 1962. <span data-stat="n_not_espy">Five</span> executions found in newspapers but missing from Espy have been added and are flagged for checking. The map, the charts and the headline figures stop at <span data-stat="cutoff">1948</span>. All <span data-stat="n_all">421</span> records through 1962 can be searched.</p>
+      <p>Research began with the Espy file, a catalog of executions in the United States. The register now covers 1865–1962. It includes state and federal executions in Virginia. The principal charts cover 1880–1948. Search all <span data-stat="n_all">477</span> dated entries in the register.</p>
     </div>
   </details>
 
   <details class="fold">
-    <summary><span class="fold-title">What happened to each body, and how it is coded</span><span class="fold-hint">Sent to the Board, buried, or unknown</span></summary>
+    <summary><span class="fold-title">What happened to each body, and how it is coded</span><span class="fold-hint">Board or school, other disposition, or unknown</span></summary>
     <div class="fold-body">
-      <p>Before 1912 the evidence is the newspaper report of the execution, which often ends with a sentence about the body. From 1912 it is mainly the death certificate, which has a line for the place of burial and the undertaker. Newspapers were searched in the Library of Congress&rsquo;s Chronicling America, the Library of Virginia&rsquo;s Virginia Chronicle and Newspapers.com. In all, <span data-stat="n_articles">371</span> articles from <span data-stat="n_papers">73</span> newspapers have been read and attached to the records. Another <span data-stat="n_leads">304</span> are listed and not yet read.</p>
+      <p>Newspapers, municipal death registers and state certificates answer different questions. The map and charts group people by the evidence available about each disposition.</p>
       <ul class="plain">
-        <li><b>Sent to the Board</b> means a source says the body was delivered to the State Anatomical Board, its agent or a medical school, even if it was later released.</li>
-        <li><b>Buried by family or county</b> means a source says the body went to relatives or friends, was buried by the county, or the death certificate names a cemetery or undertaker.</li>
-        <li><b>Unknown</b> means no source has been found, the sources disagree, or a certificate says only &ldquo;storage.&rdquo; It does not mean the body was returned.</li>
+        <li><b>Board or school.</b> A record connects a person’s remains to a medical college, the Board or its agent. This includes later releases and schools named as undertakers. It does not establish dissection. The full register also includes two post-1948 entries naming Board storage.</li>
+        <li><b>Other disposition.</b> Evidence of burial, removal, release, or another disposition. A named cemetery is stronger evidence of burial than a removal permit.</li>
+        <li><b>Unknown or disputed.</b> The evidence is missing, conflicting or inconclusive. A plan to claim a body may never have been carried out.</li>
       </ul>
     </div>
   </details>
@@ -1080,8 +1110,8 @@
   <details class="fold" id="appeals">
     <summary><span class="fold-title">Appellate decisions</span><span class="fold-hint"><span data-stat="n_appeals">66</span> decisions for <span data-stat="n_appeal_people">62</span> people, and none about a body</span></summary>
     <div class="fold-body">
-      <p>Court decisions were searched in CourtListener, the Free Law Project&rsquo;s database, for every surname in the records. <span data-stat="n_appeals">66</span> decisions were matched to <span data-stat="n_appeal_people">62</span> people: <span data-stat="n_appeals_va">57</span> opinions of the Supreme Court of Appeals of Virginia and <span data-stat="n_appeals_fed">9</span> federal decisions, most of them petitions to the U.S. Supreme Court. Each is linked from the person&rsquo;s record with the basis for the match.</p>
-      <p>There was no appeal as of right. The state court had to grant a writ of error, and most of the condemned never got one. A reported opinion in a person&rsquo;s own case exists for <span data-stat="appeal_white_pct">22</span> percent of the white people executed (<span data-stat="appeal_white">15</span>) and <span data-stat="appeal_black_pct">13</span> percent of the Black people (<span data-stat="appeal_black">44</span>).</p>
+      <p>Court decisions were searched in CourtListener, the Free Law Project&rsquo;s database, during the initial review of the register. <span data-stat="n_appeals">66</span> decisions were matched to <span data-stat="n_appeal_people">62</span> people: <span data-stat="n_appeals_va">57</span> opinions of the Supreme Court of Appeals of Virginia and <span data-stat="n_appeals_fed">9</span> federal decisions, most of them petitions to the U.S. Supreme Court. Each is linked from the person&rsquo;s record with the basis for the match.</p>
+      <p>There was no appeal as of right. The state court had to grant a writ of error, and most of the condemned never got one. A reported opinion in a person&rsquo;s own case exists for <span data-stat="appeal_white_pct">20</span> percent of the white people executed (<span data-stat="appeal_white">15</span>) and <span data-stat="appeal_black_pct">11</span> percent of the Black people (<span data-stat="appeal_black">44</span>).</p>
       <p>No case was found in which a family, the Board or a medical school went to court over a body. Searches for the Anatomical Board, dissection and rights in a dead body returned nothing from Virginia for these years.</p>
       <p>A shared surname and a plausible date are not enough. Nearly thirty opinions that fit both turned out, when read, to be about other people: a liquor seller, a man who poisoned a well, a merchant without a license. A match was kept only when the text gave a first name, a county or the charge, and two remain unconfirmed and are not shown. The matching was done by an AI assistant, so read a decision before citing it.</p>
     </div>
@@ -1118,7 +1148,7 @@
         <li>Other holdings: <a href="https://archives.lib.virginia.edu/ark:/59853/196226" rel="noopener">Frederick Pilcher Jr. scrapbook</a>, Small Special Collections Library, University of Virginia; <a href="https://digital.lib.ecu.edu/special/ead/findingaids/cd01-124" rel="noopener">Cadaver Laboratory Photograph Collection</a>, East Carolina University; Michael Plunkett, <i>Afro-American Sources in Virginia: A Guide to Manuscripts</i> (University Press of Virginia); &ldquo;Black Market,&rdquo; Style Weekly, on Chris Baker and the class portrait of 1900.</li>
         <li>John Harley Warner and James M. Edmonson, <i>Dissection: Photographs of a Rite of Passage in American Medicine, 1880&ndash;1930</i> (Blast Books, 2009), and the <a href="https://artsci.case.edu/dittrick/?p=264" rel="noopener">Dittrick Medical History Center&rsquo;s</a> online exhibit.</li>
         <li>Court decisions: Virginia Reports and federal reporters, as published by <a href="https://www.courtlistener.com/" rel="noopener">CourtListener</a> (Free Law Project).</li>
-        <li>Death certificates: Virginia Department of Health, certificates of death from 1912, viewed as images at Ancestry (library subscription). Located, read and saved by Kevin Hegg.</li>
+        <li>Death certificates: Virginia Department of Health, certificates of death from 1912, viewed as images at Ancestry (library subscription). Initial research by Kevin Hegg, supplemented by AI-assisted readings and municipal records.</li>
         <li>Newspaper engravings and clippings: Richmond Planet and other titles, from <a href="https://www.loc.gov/collections/chronicling-america/" rel="noopener">Chronicling America</a> (Library of Congress) and <a href="https://virginiachronicle.com/" rel="noopener">Virginia Chronicle</a> (Library of Virginia).</li>
         <li>Statutes: Acts of the General Assembly, 1883&ndash;84, ch. 48; 1893&ndash;94, ch. 32; 1908, ch. 398; 1948, ch. 76; and the 1948 reorganization, Code &sect; 32-354. Texts are online at <a href="https://modelingjimcrow.virginia.edu/" rel="noopener">Modeling Jim Crow</a> (University of Virginia).</li>
         <li>The Espy file: <i>Executions in the United States, 1608&ndash;2002</i>, as published by the <a href="https://deathpenaltyinfo.org/" rel="noopener">Death Penalty Information Center</a>.</li>
@@ -1156,5 +1186,6 @@
 <script src="data/appeals.js"></script>
 <script src="js/app.js"></script>
 <script src="js/map.js"></script>
+<script src="js/exhibit.js"></script>
 </body>
 </html>
