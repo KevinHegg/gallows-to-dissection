@@ -90,6 +90,48 @@ def check(browser, width):
         page.click('#here')
         assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
         page.keyboard.press('Escape')
+    # Distinguish entries, town counts and distinct case-locality/town pairs.
+    assert page.inner_text('#pn-totals').split()==['435','entries','36','towns','·','221','paths']
+    assert page.locator('#pn-case option').count()==246
+    assert page.locator('#pn-map g[role=button]').count()==36
+    assert page.locator('#pn-map path[d*="NaN"]').count()==0
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==435
+    assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
+    page.click('#pn-play')
+    page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
+    page.click('#pn-pace')
+    page.wait_for_function("parseInt(document.querySelector('#pn-totals').innerText)>1")
+    page.click('#pn-play')
+    assert 'Resume' in page.inner_text('#pn-play')
+    page.locator('#pn-time').press('End')
+    assert '1961' in page.inner_text('#pn-date')
+    if width<500:
+        page.click('#pn-zoom')
+        assert page.evaluate("document.querySelector('#pn-scroll').scrollWidth>innerWidth")
+        page.click('#pn-zoom')
+    page.click('#pn-size')
+    assert page.locator('#pn-big[open] #pn-map').is_visible()
+    page.keyboard.press('Escape')
+    page.locator('#pn-holder #pn-map').wait_for()
+    page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
+    assert '209 entries' in page.inner_text('#pn-totals')
+    page.click('#pn-clear')
+    for section,n in [('law',35),('cases',400),('board',225),('before',31)]:
+        page.select_option('#pn-subject',section)
+        assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
+        if section=='law':
+            assert '0 paths' in page.inner_text('#pn-totals')
+            assert not page.locator('#pn-map path[stroke]').count()
+    page.click('#pn-clear')
+    page.select_option('#pn-case','anat-19440526-51840-01')
+    assert '3 entries' in page.inner_text('#pn-totals')
+    assert page.locator('#pn-items details').count()==3
+    page.locator('#pn-items summary').first.click()
+    page.locator('#pn-items .art').first.wait_for()
+    page.locator('#pn-items button').filter(has_text="See this report").first.click()
+    assert page.locator('#pn-evidence').is_visible()
+    page.click('#pn-open')
+    page.click('#pn-clear')
     def person(d):
         page.evaluate("d=>GTD.openRecord(GTD.ALL.find(e=>e.id.includes(d)).id)",d)
     person('19070607')

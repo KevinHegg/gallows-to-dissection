@@ -147,12 +147,12 @@
     options.forEach(([value,text])=>input.append(el('option',{value,text})));
     return input;
   }
-  const pick=select('wire-story','Follow a story',[...Object.entries(stories).map(([key,v])=>[key,v[1]]),['all','Entire network']]);
+  const pick=select('wire-story','Follow a story',[...Object.entries(stories).map(([key,v])=>[key,v[1]]),['all','All examples']]);
   const topic=select('wire-topic','Subject',[['all','All subjects'],['before','Indictment, trial & sentence'],['death','Executions'],['board','Board & medical schools'],['debate','Families & public debate']]);
   const mode=select('wire-kind','How the news traveled',[['all','All sources'],...Object.entries(kinds)]);
   const period=select('wire-era','Publication period',[['all','All years'],['early','1865–1899'],['mid','1900–1929'],['late','1930–1962']]);
   const controls=el('div',{class:'wire-controls'}), filters=el('div',{class:'wire-filters'});
-  const overview=btn('Entire network',()=>{pick.value='all';reset();},'btn btn-ghost');
+  const overview=btn('All examples',()=>{pick.value='all';reset();},'btn btn-ghost');
   controls.append(el('label',{for:'wire-story',text:'Follow a story'}),pick,overview);
   filters.append(topic,mode,period);
   const head=el('div',{class:'wire-head'}),stats=el('div',{class:'wire-stats'});
@@ -249,7 +249,7 @@
         ({all:true,before:before.has(r.id),death:!before.has(r.id)&&!after.has(r.id),board:board.has(r.id),debate:after.has(r.id)})[topic.value] &&
         ({all:true,early:y<1900,mid:y>=1900&&y<1930,late:y>=1930})[period.value];
     });
-    head.replaceChildren(el('h3',{text:all?'Across the network':story[0]}),
+    head.replaceChildren(el('h3',{text:all?'Selected reports':story[0]}),
       el('p',{text:all?'Select an account to trace its source. Filter by subject, credit or year. Overlapping routes can carry several reports.':story[2]}));
     const n=new Set(selected.map(r=>r.id)).size,cities=new Set(selected.map(r=>r.to)).size;
     stats.textContent=n?n+' printing'+(n===1?'':'s')+' · '+cities+' publication '+(cities===1?'city':'cities')+' · '+selected.length+' entries':'No accounts match. Change a filter or reset the selection.';
@@ -300,7 +300,7 @@
     nav.append(btn('Press network',()=>{
       const dlg=document.getElementById('record');
       dlg.addEventListener('close',()=>{
-        pick.value=story;reset();
+        G.pressMode(true);pick.value=story;reset();
         history.replaceState(null,'','#circulation');
         pick.focus({preventScroll:true});host.scrollIntoView({block:'start'});
       },{once:true});
@@ -309,6 +309,15 @@
   };
   const openNav=document.querySelector('#record[open] .source-jumps');
   if(openNav)G.storyLink(location.hash.slice(3),openNav);
+  document.getElementById('pn-open').addEventListener('click',stop);
+  G.showCredit=aid=>{
+    const index=rows.findIndex(r=>r.a.id===aid);
+    if(index<0)return;
+    G.pressMode(true);pick.value='all';reset();choose(index);
+    document.getElementById('circulation').scrollIntoView({block:'start'});
+    pick.focus({preventScroll:true});
+  };
+  G.creditIds=new Set(rows.map(r=>r.a.id));
   pick.onchange=reset;
   for(const input of [period,topic,mode])input.onchange=draw;
   draw();

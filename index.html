@@ -35,7 +35,7 @@
     <a href="#marable" data-group="Law">Marable</a>
     <a href="#names" data-group="Record">Names</a>
     <a href="#records" data-group="Record">Records</a>
-    <a href="#circulation" data-group="Record" data-label="Press network">Press map</a>
+    <a href="#circulation" data-group="Record" data-label="Press network">Press network</a>
     <a href="#press" data-group="Record" data-label="The press">Press</a>
     <a href="#ai" data-group="About" data-label="How AI was used">AI</a>
     <a href="#sources" data-group="About">Sources</a>
@@ -990,15 +990,66 @@
 
 <section class="mapband" id="circulation" aria-labelledby="press-title">
   <div class="mapband-in">
-    <p class="eyebrow">The newspaper network · Virginia and beyond</p>
     <h2 id="press-title">How news of racial terror traveled</h2>
-    <p class="map-intro">A courthouse dispatch might reach several cities by nightfall. An editor could cut out another paper’s argument and print it days later. Follow the coverage from indictment and trial through execution to the struggle over who could bury the dead.</p>
+    <div class="pn-modes" role="group" aria-label="Newspaper maps">
+      <button id="pn-open" type="button" aria-pressed="true">Coverage over time</button>
+      <button id="pn-trace" type="button" aria-pressed="false">Dispatches &amp; reprints</button>
+    </div>
+    <div id="pn-view">
+      <p class="pn-intro">Each line connects a trial locality to a town where a newspaper covered the case. Play the timeline or choose a town to read its papers.</p>
+      <div id="pn-holder">
+        <div id="pn-player">
+          <div class="pn-tools">
+            <button id="pn-play" type="button">Play from 1866</button>
+            <input id="pn-time" type="range" aria-label="Coverage through publication quarter">
+            <output id="pn-date" for="pn-time" aria-live="off"></output>
+            <button id="pn-pace" type="button">Pace · Medium</button>
+            <button id="pn-size" type="button">Full screen</button>
+          </div>
+          <div class="pn-canvas">
+            <div id="pn-feed" aria-live="off"></div>
+            <div id="pn-scroll"><svg id="pn-map" viewBox="0 0 960 476" role="group" aria-label="Newspaper coverage by town. The town list below offers the same controls."></svg></div>
+            <div id="pn-totals"></div>
+            <div id="pn-peek" hidden></div>
+            <button id="pn-zoom" type="button" aria-pressed="false">Zoom in</button>
+          </div>
+          <div class="pn-legend">
+            <span><i></i> Trial locality</span><span><i></i> Newspaper town</span><span><i></i> Board or medical school</span>
+            <label><input id="pn-names" type="checkbox" checked> Names</label>
+          </div>
+          <div class="pn-picks">
+            <select id="pn-subject" aria-label="Coverage to display">
+              <option value="all">All coverage</option><option value="before">Before execution</option>
+              <option value="cases">Execution cases</option><option value="board">Board &amp; medical schools</option>
+              <option value="law">Anatomical law &amp; policy</option>
+            </select>
+            <select id="pn-town" aria-label="Newspaper town"></select>
+            <select id="pn-case" aria-label="Person in the execution register"></select>
+            <button id="pn-clear" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+      <dialog id="pn-big" aria-label="Expanded newspaper map"></dialog>
+      <div class="pn-browse">
+        <div><h3>Newspaper towns</h3><div id="pn-ranking"></div></div>
+        <div id="pn-source"><h3>In the papers</h3><div id="pn-items"></div></div>
+      </div>
+      <details class="wire-method"><summary>What the map counts</summary>
+        <p id="pn-method"></p>
+        <p>A dot marks the approximate center of the trial locality recorded in the register. A circle grows with the number of newspaper entries in that town. A loop means the trial and the paper share a locality. Articles on anatomical policy without an execution record add to the newspaper circle alone. A line marks coverage. To see where a newspaper credited another source, choose Dispatches &amp; reprints.</p>
+        <p>The blue circle counts all entries. The rust center shows coverage of the Board, medical schools and anatomical use of bodies. This includes proposed, refused and disputed transfers, as well as the public debate about dissection. It cannot establish what happened to anyone’s body. The filters overlap. Before execution uses the article classification in the index.</p>
+        <p>Dates follow publication. Playback skips quarters without matching entries. A paper covering several people can contribute an entry for each, and separate passages can share a page. The counts reflect the surviving material collected here. They cannot measure all newspaper coverage or readership.</p>
+      </details>
+    </div>
+    <div id="pn-evidence" hidden>
+    <p class="pn-intro">A dispatch, a quotation and a reprint can carry the same story in different ways. Compare the pages and the credits their editors printed.</p>
     <div id="wire"></div>
     <details class="wire-method"><summary>How to read the evidence</summary>
       <p>Each entry links to a newspaper page. An arrow starts at a printed dateline or a newspaper credited by the editor. A square alone marks where an item appeared when its source is unknown. A dispatch could pass through other offices. The lines show the places named in print, not the route of a wire or a body.</p>
       <p>A reprint credits another paper. An editorial response discusses it. A special dispatch identifies a report sent to a paper. It may leave the means of transmission unstated. Matching text suggests shared copy. It cannot tell us which editor copied whom.</p>
       <p>Dates are publication dates. Items on the same day have no implied order. These selected examples include several stages of one case and sometimes several credits on one page. Two people in a single dispatch count as one printing. Locations are approximate. Some archives require a subscription.</p>
     </details>
+    </div>
   </div>
 </section>
 <section class="prose wide" id="press">
@@ -1035,7 +1086,7 @@
       </tbody>
     </table>
   </div>
-  <p class="chart-note">All records, 1865–1962. The newspaper figures count index entries. One printing may have an entry for each person mentioned. The press map combines duplicate entries.</p>
+  <p class="chart-note">All records, 1865–1962. The newspaper figures count index entries. One printing may have an entry for each person mentioned. The coverage map counts entries. The dispatch and reprint view combines duplicate entries for the same printing.</p>
 
   <details class="fold">
     <summary><span class="fold-title">What the assistants found</span><span class="fold-hint"><span data-stat="ai_added">116</span> executions, <span data-stat="ai_newdisp">75</span> fates, <span data-stat="ai_art_add">490</span> articles</span></summary>
@@ -1190,6 +1241,7 @@
 <script src="data/appeals.js"></script>
 <script src="js/app.js"></script>
 <script src="js/map.js"></script>
+<script src="js/coverage.js"></script>
 <script src="js/exhibit.js"></script>
 </body>
 </html>

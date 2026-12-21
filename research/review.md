@@ -23,6 +23,18 @@ The comparison contains 93 people charged with rape or attempted rape alone or i
 
 ## Reading the press map
 
+### Coverage over time
+
+The opening map follows the [threatened lynchings exhibit](https://kevinhegg.github.io/virginia-threats-dashboard/newspaper-network/#network). Each line connects the approximate trial locality to a newspaper town. Its direction in playback illustrates geographic reach. A separate map shows the editorial evidence for transmission.
+
+The present index provides 418 case entries after unread leads are set aside. Of those, 400 entries for 245 people have usable geography and a linked source. The 18 exclusions include 14 worksheet notes, Marcus Hawley (A0002, no trial locality), News and Virginia Star (A0245 and A0250, publication place unconfirmed), and A0784 (does not name Sam Pannell). A further 35 selected Virginia policy entries contribute at the newspaper end only. Together the 435 entries represent 36 newspaper towns and 221 distinct trial-locality and newspaper-town pairs. Some entries share a newspaper page. Richmond's 209 entries reflect the scope of this collection. The map cannot establish what fraction of all reporting came from Richmond.
+
+The published metadata for “Alexandria, D.C.” identifies the Alexandria Gazette. It is placed at Alexandria, Virginia. The town list in `js/coverage.js` resolves short titles and supplements the independent city coordinates from the execution map. The [Charlotte Gazette catalog](https://www.loc.gov/item/sn85025300/) locates the 1908 and 1910 issues in Charlotte Court House.
+
+The rust overlay uses terms in the recorded passages and a supplemental list of article IDs including later pages where only a summary can be displayed. It is an aid to finding coverage, independent of the register's classification of disposition. Recheck new passages and short titles with each workbook refresh. Playback advances through 156 occupied publication quarters, allowing more time for larger groups. The slider includes intervening quarters.
+
+### Dispatches and reprints
+
 Eight stories draw on a selection of 63 printings in 13 cities. The map has 65 entries because A0790 combines an Associated Press account, a dispatch and a newspaper quotation. Four pairs of article IDs each describe a single printing (A0139/A0142, A0735/A0736, A0772/A0773 and A0824/A0825). The project transcriptions supplied the credits. Some await independent review against the page images.
 
 A0628 explicitly reproduces A0034. A0611 responds to the Staunton Vindicator. A0640 identifies a telegram, while A0639 and A0641 share its wording without identifying the service. A0642 and A0643 have matching wording and a common dateline. Neither provides a basis for an arrow from one Roanoke paper to the other.
@@ -33,4 +45,4 @@ The calendar uses publication dates. Locations are approximate. A named agency o
 
 Run the workbook build described in the README from a full checkout. The December 21 review used the four native Sheet tabs read in row order and a temporary workbook. The exhibit uses 511 distinct pre-1929 clippings. Entries marked as leads still require review. Later articles link to the source where available. The site supplies readings for 243 death records, links to 225 Ancestry records and reuses the 21 existing image pairs. These sets overlap. The record viewer matches certificates by the execution identifier, preserving variant spellings. Missing scans, indirect leads and excluded rows remain visible in the [build report](../data/build-report.txt). Do not upload the workbook, private links or additional scans without checking them.
 
-Run `python tools/check_exhibit.py` with Playwright and Chromium installed. The checks cover the four viewport sizes, article restrictions, record references, six case links, the two maps, annual counts, search and certificate views. Revise the expected press selection if editing the curated examples in `js/exhibit.js`.
+Run `python tools/check_exhibit.py` with Playwright and Chromium installed. The checks cover the four viewport sizes, article restrictions, record references, six case links, the execution and press maps, annual counts, search and certificate views. Reconcile totals in the tests after checking any changes to the article index or the selections in `js/coverage.js` and `js/exhibit.js`.
