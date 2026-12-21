@@ -479,6 +479,16 @@
           "url": "https://www.newspapers.com/article/richmond-planet-thornton-parker-and-anat/81526881/"
         },
         {
+          "t": "text",
+          "h": "A mother in Richmond",
+          "p": [
+            "A week before its May 11 editorial, the Planet had interviewed Morris Hopkins’s mother. Her son wanted to lie beside his sister Julia. The family had made arrangements to take him home.",
+            "The law, the paper wrote, “demands not only the life of the criminal, but the body as well.” For Hopkins, the family described what officials had refused. For Parker, we have a reporter’s prediction."
+          ],
+          "src": "Richmond Planet, “Morris Hopkins,” May 4, 1895",
+          "url": "https://blackvirginia.richmond.edu/items/show/1398"
+        },
+        {
           "t": "end",
           "eid": "anat-18950419-51069-01",
           "h": "What remains open",
@@ -542,6 +552,16 @@
         },
         {
           "t": "text",
+          "h": "What the advisers heard",
+          "p": [
+            "A Lynchburg dispatch said Green entered the chamber without speaking. It also claimed that he had confessed to his spiritual advisers before he died.",
+            "The paper named no adviser and quoted no words from Green. We cannot tell whether the two newspapers were describing the same conversation."
+          ],
+          "src": "The News, Lynchburg, October 31, 1908, p. 7",
+          "url": "https://www.newspapers.com/image/1014808348/"
+        },
+        {
+          "t": "text",
           "h": "How old was Green?",
           "p": [
             "The Richmond register lists Green as nineteen. Other accounts in the project put him at seventeen. No date of birth appears in the register.",
@@ -560,6 +580,16 @@
           "after": "The burial or removal date is October 31. The overwritten words are hard to read. The city name alone cannot tell us whether a relative, a cemetery or a medical school received him.",
           "src": "Richmond death register, no. 2126, burial or removal field",
           "url": "https://www.ancestry.com/imageviewer/collections/62152/images/i3799516-01895?pid=60171464"
+        },
+        {
+          "t": "text",
+          "h": "Who met the coffin?",
+          "p": [
+            "In a later history of the penitentiary, Dale Brumfield describes a visit from Green’s family on the eve of his execution and says his father received his body for burial.",
+            "A father could have taken a coffin to Charlottesville. The register records a place. We still need a receipt, a removal permit or a burial entry to establish who took him there."
+          ],
+          "src": "Dale M. Brumfield, Virginia State Penitentiary, excerpt in Style Weekly",
+          "url": "https://www.styleweekly.com/excerpt-a-new-book-about-the-state-penitentiary-explores-how-the-electric-chair-came-to-virginia/"
         },
         {
           "t": "end",
@@ -665,12 +695,22 @@
           "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_162028006056_0009-00412?pid=359748"
         },
         {
+          "t": "text",
+          "h": "A burial lead in Swoope",
+          "p": [
+            "A volunteer memorial for Harry A. Hart gives the date and city of the execution and places his grave at Mount Chapel Cemetery in Swoope, west of Staunton.",
+            "The memorial is a lead. A train arriving in Staunton and a burial in Swoope could fit the same journey. A church register or a contemporary funeral notice could settle the question."
+          ],
+          "src": "Find a Grave memorial 291361455, indexed by Ancestry",
+          "url": "https://www.ancestry.com/search/collections/60525/records/288771621"
+        },
+        {
           "t": "end",
           "eid": "anat-19220123-51015-01",
           "h": "What remains open",
           "p": [
             "What survives of the testimony in each trial? The court minutes and defense papers could help test the press account of the first jury’s division.",
-            "An undertaker’s register, a cemetery entry or a burial notice could establish who claimed Hart’s body and where he was buried."
+            "Do the Mount Chapel records show a burial in late January 1922? Who paid the undertaker, and who met the train?"
           ],
           "credit": "Research file for review · December 2026"
         }
@@ -693,7 +733,7 @@
             "The death certificate names M.C.V. as undertaker."
           ],
           "fate": "The death certificate names M.C.V. as undertaker.",
-          "lead": "Sam Pannell was eighteen. He worked on a farm. Two lines on his death certificate tell different parts of his story."
+          "lead": "Before a jury had heard his case, eighteen-year-old Sam Pannell asked a detective to see that his body came home."
         },
         {
           "t": "text",
@@ -716,13 +756,64 @@
           "url": "https://www.newspapers.com/article/the-news-leader-sam-pannell-crass-sout/60765507/"
         },
         {
+          "t": "text",
+          "h": "Two witnesses in Halifax",
+          "p": [
+            "On February 6 Judge Needham Turnbull appointed H. W. Tucker and William Leigh to defend Pannell. He pleaded not guilty. Two people testified. The woman who described the attack said the man wore a mask. She could not identify him.",
+            "Detective Edmund S. Glass described about three hours of questioning and read a confession. The defense argued that misleading statements had led Pannell to expect a benefit. Turnbull allowed the confession into evidence."
+          ],
+          "src": "The Danville Register, February 7, 1932, p. 1",
+          "url": "https://www.newspapers.com/image/1047960967/"
+        },
+        {
+          "t": "text",
+          "h": "Eight minutes",
+          "p": [
+            "Each side had twenty minutes to argue. The jury took eight minutes to convict Pannell of rape and choose death. Turnbull set the execution for March 18.",
+            "The correspondent estimated that a thousand people had gathered in Halifax and described the crowd as orderly. Within five minutes of the verdict, Glass and two deputies had Pannell on the road to Richmond for safekeeping."
+          ],
+          "src": "The Danville Register, February 7, 1932, p. 1",
+          "url": "https://www.newspapers.com/image/1047960967/"
+        },
+        {
+          "t": "quote",
+          "h": "A request before trial",
+          "before": "Near the end of the courthouse report the correspondent described a request Pannell had made of the detective who questioned him.",
+          "q": [
+            "He had before his trial requested Detective Glass to see that his body was sent from Richmond to his home for burial"
+          ],
+          "after": "The account gives us Pannell’s wishes. It leaves us to ask what Glass did with the request and whether word of it ever reached the penitentiary.",
+          "src": "The Danville Register, February 7, 1932, p. 1, excerpt",
+          "url": "https://www.newspapers.com/image/1047960967/"
+        },
+        {
+          "t": "text",
+          "h": "The letter to Governor Pollard",
+          "p": [
+            "A few days before he was to die, Pannell wrote Governor John Garland Pollard. According to the Danville Bee, he asked for time to prove his innocence. The paper gave no account of the evidence he had in mind. His letter has yet to surface.",
+            "Anonymous notes threatening to burn the Crews home also appeared. On March 24 Sheriff Tune told the paper he did not know who had written them."
+          ],
+          "src": "The Bee, March 24, 1932, p. 3",
+          "url": "https://www.newspapers.com/image/961851457/"
+        },
+        {
+          "t": "text",
+          "h": "The judge and the prosecutor",
+          "p": [
+            "The Richmond News Leader reported that the trial judge and the commonwealth’s attorney both recommended a stay. Too little time remained to finish an investigation.",
+            "The paper placed the conviction in Halifax Circuit Court and gave May 20 as the new execution date. It did not say what the officials were investigating."
+          ],
+          "src": "The Richmond News Leader, March 23, 1932, p. 16",
+          "url": "https://www.newspapers.com/image/759685640/"
+        },
+        {
           "t": "quote",
           "h": "Two clocks on May 20",
           "before": "The Richmond newspaper placed the attack in Halifax County. It said officials electrocuted Pannell at 7:45 that morning.",
           "q": [
             "He was pronounced dead five minutes later, Major Rice M. Youell, superintendent, said."
           ],
-          "after": "The death certificate gives 7:40 a.m. and names the Circuit Court of Pittsylvania County. The place of the attack and the sentencing court require separate checks.",
+          "after": "The death certificate gives 7:40 a.m. It names the Circuit Court of Pittsylvania County. The courtroom dispatch and the report of the stay both place the proceedings in Halifax.",
           "src": "The Richmond News Leader, May 20, 1932, p. 9",
           "url": "https://www.newspapers.com/image/759692592/"
         },
@@ -753,10 +844,12 @@
           "eid": "anat-19320520-51083-01",
           "h": "What remains open",
           "p": [
-            "The death warrant and the trial order should identify the sentencing court. A clemency file might preserve Pannell’s own words and the reasons for a delay.",
-            "Did the Board take custody? A college intake entry or a transfer receipt could tell us who received his body on or after May 21."
+            "What did Pannell hope to prove? The reprieve index in Governor Pollard’s papers may lead to his letter, the recommendations and the order. The paper’s account leaves his reasons out.",
+            "Who took custody on May 21? An entry in the college register or a receipt from the Board could tell us how far the body traveled."
           ],
-          "credit": "Research file for review · December 2026"
+          "credit": "Research file for review · December 2026",
+          "src": "Library of Virginia, Pollard papers, 23344a, series III, box 162",
+          "url": "https://arvasarchive.org/catalog/vi_vi04700_c03_c06"
         }
       ]
     },
@@ -774,9 +867,9 @@
           "stamp": false,
           "lines": [
             "1952-08-25 · Charlottesville City",
-            "Oakwood Cemetery, Charlottesville, appears on his death certificate."
+            "Buried August 26 at Oakwood Cemetery in Charlottesville."
           ],
-          "fate": "Oakwood Cemetery, Charlottesville, appears on his death certificate.",
+          "fate": "Buried August 26 at Oakwood Cemetery in Charlottesville.",
           "lead": "Virginia set at least three dates for Albert Jackson’s execution before it carried out the sentence."
         },
         {
@@ -841,11 +934,22 @@
           "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43006_162028006073_0091-00116?pid=1867885"
         },
         {
+          "t": "quote",
+          "h": "The next day at Oakwood",
+          "before": "The Charlottesville cemetery register gives the name as JACKSON, ALBERT. The heading over its last column reads “Date Buried.”",
+          "q": [
+            "1952-08-26"
+          ],
+          "after": "Oakwood, division E, block 013, row A, grave 12. The certificate gives August 25. The city records burial on August 26, the next day. The name, date and cemetery together make a strong identification.",
+          "src": "City of Charlottesville, cemetery register, plot 45822",
+          "url": "https://apps.charlottesville.gov/cemeterysearch/Map/?PlotID=45822"
+        },
+        {
           "t": "end",
           "eid": "anat-19520825-51540-01",
           "h": "What remains open",
           "p": [
-            "Can the Oakwood register locate the grave? A plot entry would corroborate the destination on the certificate.",
+            "Who arranged the burial? The city gives a grave location. A funeral account or the cemetery’s original order might identify the person who made the arrangements.",
             "The earlier case deserves its own record. Compare the 1948 judgment and parole file with the account of the earlier prosecution presented to the 1951 jury."
           ],
           "credit": "Research file for review · December 2026"
