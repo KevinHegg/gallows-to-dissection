@@ -328,3 +328,15 @@
 .court-share{font:400 .95rem var(--serif);color:var(--ink);padding:.55rem .8rem .9rem;display:flex;align-items:center;justify-content:space-between;min-height:46px;cursor:pointer;border:1px solid var(--rule);background:linear-gradient(to right,var(--blue) var(--share),var(--rule) var(--share)) left bottom/100% 6px no-repeat var(--card)}
 .court-share span{font:500 .83rem var(--mono)}
 .court-share:hover{border-color:var(--blue)}
+
+/* Keep the page in its original proportions while the caption wraps on phones. */
+.cert .death-scan {margin-top:.6rem;background:#f4f0e9;cursor:zoom-in}
+.cert .death-scan img {display:block;width:100%;height:auto;margin:auto}
+.cert .death-scan:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+.scan-caption {display:flex;align-items:baseline;gap:.35rem 1rem;flex-wrap:wrap;padding:.55rem 0;font-size:.84rem;line-height:1.35}
+.scan-caption span {flex:1 1 12rem;color:var(--ink-2)}
+.scan-caption a {white-space:nowrap;text-underline-offset:.18em;font-weight:600}
+.index-citation {display:block;font-size:.9rem;line-height:1.45;padding:.3rem 0}
+.index-citation small {display:block;color:var(--muted)}
+@media(max-width:440px){.scan-caption span{flex-basis:100%}.cert-head{flex-wrap:wrap;gap:.2rem .65rem}}
+.gallery figure{min-width:0}

@@ -5,7 +5,7 @@ Usage:
     python3 tools/build_data.py "path/to/COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board.xlsx"
 
 Download the comprehensive master Google Sheet as .xlsx, run this, then commit the changed files in data/.
-The master is the only place the data is edited. This script reads four of its tabs and writes:
+The build combines four tabs with the early returns in tools/death-registers.json and writes:
 
     from "Executions" and "Articles"
     data/site-data.js      everything the page loads (executions and articles)
@@ -37,6 +37,7 @@ import re
 import sys
 
 from openpyxl import load_workbook
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DOMAIN_BEFORE = '1929'
@@ -90,6 +91,7 @@ def clean(v):
     if isinstance(v, float) and v == int(v):
         return int(v)
     if isinstance(v, str):
+        v = public_text(v)
         # Research links in free text as well as in dedicated link columns.
         return re.sub(r'https?://(?:drive|docs)\.google\.com/[^\s)\]]+', '', v).strip()
     return v
@@ -112,13 +114,28 @@ def reading_code(value, who):
     return 'summary'
 
 
-def death_source(row):
-    """Only durable, record-specific Ancestry URLs from the master belong here."""
-    for field in ('Ancestry source', 'Death certificate URL'):
-        url = str(row.get(field) or '').strip()
-        if re.fullmatch(r'https://www\.ancestry(?:library)?\.com/(?:imageviewer/collections/\d+/images/[\w-]+(?:\?pid=\d+)?|search/collections/\d+/records/\d+)', url):
-            return url
-    return ''
+# Keep the master unchanged. Exports cite indexes in plain text and point to local scans.
+ANCESTRY_URL = re.compile(r'https?://(?:[\w-]+\.)*ancestry(?:library)?\.com/[^\s)\]]+', re.I)
+
+
+def public_citation(match):
+    url = match.group()
+    record = re.search(r'/collections/(\d+)/(images|records)/([\w-]+)', url)
+    if record:
+        collection, kind, number = record.groups()
+        return f'Ancestry collection {collection}, {kind[:-1]} {number}'
+    return 'Ancestry index'
+
+
+def public_text(value):
+    if isinstance(value, str):
+        return ANCESTRY_URL.sub(public_citation, value).replace('AncestryLibrary.com', 'Ancestry Library')
+    return value
+
+
+def scan_exists(key):
+    path = os.path.join(ROOT, 'img', 'certs', key + '.jpg')
+    return os.path.isfile(path) and os.path.getsize(path) > 0
 
 
 def slug(name):
@@ -154,21 +171,41 @@ def build_certificates(rows, ids):
         eid = str(r.get('Execution ID') or '').strip()
         if eid not in ids:
             print('  certificate', cid, 'points to an execution ID that is not in the Executions tab:', eid)
-        images = all(os.path.isfile(os.path.join(ROOT, 'img', 'certs', cid + suffix))
-                     for suffix in ('.jpg', '-line.jpg'))
         lines = []
         for line in str(r.get('Burial and undertaker lines (label | what is written | how)') or '').split('\n'):
             parts = [p.strip() for p in line.split('|')]
             if parts and parts[0]:
                 lines.append((parts + ['', ''])[:3])
         size = re.match(r'(\d+)\s*x\s*(\d+)', str(r.get('Line image size') or ''))
-        c = {'file': cid, 'images': int(images), 'eid': eid, 'name': str(r.get('Name on certificate') or '').strip(),
+        c = {'file': cid, 'eid': eid, 'name': str(r.get('Name on certificate') or '').strip(),
              'date': iso(r.get('Date of death on certificate')), 'kind': str(r.get('Kind') or '').strip().lower(),
              'w': [int(size.group(1)), int(size.group(2))] if size else [1300, 320],
              'form': str(r.get('Form') or '').strip(), 'lines': lines, 'note': str(r.get('Note') or '').strip()}
         if str(r.get('Show first') or '').strip().lower() in ('yes', 'y', 'true', '1'):
             c['key'] = True
         out.append(c)
+    with open(os.path.join(ROOT, 'tools', 'death-registers.json')) as source:
+        for entry in json.load(source):
+            if entry['eid'] in ids and not any(c['eid'] == entry['eid'] for c in out):
+                entry['w'] = []
+                out.append(entry)
+    for c in out:
+        key = c['file']
+        # Pannell, state file 10584. Compare the first digit of the day in fields 15 and 19.
+        if key == '1932-05-20-pannell' and ['Date', '5-31-32', 'handwritten'] in c['lines']:
+            c['lines'][c['lines'].index(['Date', '5-31-32', 'handwritten'])][1] = '5-21-32'
+            c['note'] = (c['note'] + ' The day in field 19 appears to be 21. An earlier transcription read 31. The filing date in field 15 is May 21.').strip()
+        c['images'] = int(scan_exists(key))
+        if c['images'] and scan_exists(key + '-p2'):
+            c['images'] += 1
+        c['detail'] = int(scan_exists(key + '-line'))
+        if not c['detail']:
+            c['w'] = []
+        # Reserve the space before lazy loading so the gallery does not fetch every scan.
+        c['sizes'] = []
+        for suffix in ('', '-p2')[:c['images']]:
+            with Image.open(os.path.join(ROOT, 'img', 'certs', key + suffix + '.jpg')) as scan:
+                c['sizes'].append(scan.size)
     out.sort(key=lambda c: c['date'])
     return out
 
@@ -484,7 +521,7 @@ def main(path):
             'family': str(r.get('Family claim / opposition') or ''),
             'board': str(r.get('Anatomical Board involvement') or ''),
             'basis': str(r.get('Evidence basis') or ''),
-            'dc': death_source(r),
+            'dc': '',  # populated from matched images below
             'notes': str(r.get('Research notes') or ''),
             'orig': str(r.get('Notes (original sheet)') or ''),
             'change': str(r.get('Change vs. original') or ''),
@@ -632,6 +669,11 @@ def main(path):
         e['n'] = counts.get(e['id'], 0)
 
     data = os.path.join(ROOT, 'data')
+    ids = {e['id'] for e in executions}
+    certs = build_certificates(read_tab(wb['Certificates']), ids) if 'Certificates' in wb.sheetnames else []
+    scans = {c['eid']: 'img/certs/' + c['file'] + '.jpg' for c in certs if c['images']}
+    for e in executions:
+        e['dc'] = scans.get(e['id'], '')
     old = read_previous(os.path.join(data, 'site-data.js'))
     with open(os.path.join(data, 'site-data.js'), 'w') as f:
         f.write('/* Generated by tools/build_data.py. Do not edit by hand. */\n')
@@ -645,14 +687,15 @@ def main(path):
             w = csv.DictWriter(f, fieldnames=list(recs[0].keys()))
             w.writeheader()
             w.writerows(recs)
-    ids = {e['id'] for e in executions}
     if 'Certificates' in wb.sheetnames:
-        certs = build_certificates(read_tab(wb['Certificates']), ids)
         write_js(os.path.join(data, 'certificates.js'), 'GTD_CERTS', certs,
                  'Death certificates shown on the site. Generated by tools/build_data.py from the "Certificates" tab '
-                 'of the comprehensive master. Do not edit by hand.')
+                 'of the comprehensive master and tools/death-registers.json. Do not edit by hand.')
         write_csv(os.path.join(data, 'certificates.csv'),
-                  [dict(c, lines='\n'.join(' | '.join(l) for l in c['lines']), w='x'.join(map(str, c['w']))) for c in certs])
+                  [dict(c, lines='\n'.join(' | '.join(l) for l in c['lines']), w='x'.join(map(str, c['w'])),
+                        sizes=' | '.join(f'{w}x{h}' for w, h in c['sizes']),
+                        scan='img/certs/' + c['file'] + '.jpg' if c['images'] else '',
+                        page2='img/certs/' + c['file'] + '-p2.jpg' if c['images'] == 2 else '') for c in certs])
         print('certificates', len(certs))
     if 'Appeals' in wb.sheetnames:
         appeals = build_appeals(read_tab(wb['Appeals']), ids)

@@ -70,7 +70,11 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.click('[data-certs="all"]')
     assert page.locator('#certs .cert').count() == page.evaluate('GTD_CERTS.length')
-    assert page.locator('#certs .cert-line').count() == page.evaluate('GTD.S.n_images')
+    assert page.locator('#certs .cert-line').count() == page.evaluate('GTD_CERTS.filter(c=>c.detail).length')
+    assert page.evaluate('GTD_CERTS.every(c=>c.images>0 && c.images===c.sizes.length)')
+    assert page.evaluate("GTD_CERTS.filter(c=>c.images===2).length") == 2
+    assert page.locator('a[href*="ancestry"]').count() == 0
+    page.click('[data-certs="key"]')
     page.click('#map-play')
     page.wait_for_function("document.querySelector('#map-year').textContent==='1880'")
     page.click('#map-play')
@@ -90,7 +94,7 @@ def check(browser, width):
           document.querySelectorAll('.strips .seen').length===sent.length;
       });
     }""")
-    # Test all records by stable execution ID. Full-size scans can be hosted at Ancestry.
+    # Test all records by stable execution ID. Each full page must appear inline with a local image and download.
     assert page.evaluate("""() => {
       const dlg=document.querySelector('#record'),body=document.querySelector('#rec-body');
       for(const e of GTD.ALL){
@@ -98,8 +102,17 @@ def check(browser, width):
         if(body.querySelectorAll('.art[data-aid]').length!==(GTD.artsBy[e.id]||[]).length ||
            body.querySelectorAll('.cert').length!==GTD_CERTS.filter(c=>c.eid===e.id).length ||
            body.querySelector('.cert[data-person]')?.dataset.person && body.querySelector('.cert').dataset.person!==e.id ||
-           body.querySelector('.cert-src')?.href!==(e.dc || undefined) ||
+           body.querySelector('a[href*="ancestry"]') ||
+           body.querySelector('.death-scan')?.getAttribute('href')!==(e.dc || undefined) ||
            body.textContent.includes('Notes from the original research sheet'))return false;
+        for(const c of GTD_CERTS.filter(c=>c.eid===e.id)){
+          const imgs=body.querySelectorAll('.death-scan img');
+          if(imgs.length!==c.images || body.querySelectorAll('.scan-caption a[download]').length!==c.images)return false;
+          for(let i=0;i<c.images;i++){
+            const path='img/certs/'+c.file+(i?'-p2':'')+'.jpg';
+            if(imgs[i].getAttribute('src')!==path || imgs[i].parentNode.getAttribute('href')!==path)return false;
+          }
+        }
         for (const a of (GTD.artsBy[e.id]||[])){
           const card=body.querySelector('[data-aid="'+a.id+'"]');
           if(!card || (a.clip && card.querySelector('img')?.getAttribute('src')!==a.clip))return false;
@@ -168,8 +181,14 @@ def check(browser, width):
     page.keyboard.press('Escape')
     person('19371231')
     page.click('#record .source-jumps button')
-    page.click('#record .cert [role=tab]:nth-child(2)')
     assert '1937-12-31-winzor.jpg' in page.get_attribute('#record .cert .clip','href')
+    page.click('#record .cert [role=tab]:nth-child(2)')
+    assert page.locator('#record .cert-line').is_visible()
+    page.keyboard.press('Escape')
+    person('19030116')
+    page.click('#record .source-jumps button:has-text("Death register")')
+    assert page.locator('#record .death-scan').count()==2
+    assert page.locator('#record .death-scan img').last.get_attribute('src').endswith('treadwell-p2.jpg')
     page.keyboard.press('Escape')
     person('18950424')
     page.click('#record .source-jumps button:has-text("Newspapers")')

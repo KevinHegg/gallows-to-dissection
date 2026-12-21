@@ -70,19 +70,23 @@
   candidates.set('anat-18950419-51069-01',['An eight-year-old Thornton Parker appears with Thornton and Susan Parker in Culpeper County, Salem district, in 1880 (ED 36, p. 394D, dwelling 467). No later document yet connects this household to the man executed in Frederick County.']);
   candidates.set('anat-19081030-51041-01',['Dale Brumfield describes Green’s father receiving the body. The Richmond register lists Charlottesville. Neither identifies the father by name or provides a receipt.',21,'Dale M. Brumfield · Virginia State Penitentiary']);
   const indexes={
-    "4": "https://www.ancestry.com/search/collections/7884/records/179243444",
-    "6": "https://www.ancestry.com/search/collections/6224/records/97905970",
-    "8": "https://www.ancestry.com/search/collections/6224/records/97541261",
-    "9": "https://www.ancestry.com/search/collections/2442/records/17880939",
-    "10": "https://www.ancestry.com/search/collections/62154/records/216363",
-    "11": "https://www.ancestry.com/search/collections/9279/records/28524207",
+    "4": "Ancestry collection 7884, record 179243444",
+    "6": "Ancestry collection 6224, record 97905970",
+    "8": "Ancestry collection 6224, record 97541261",
+    "9": "Ancestry collection 2442, record 17880939",
+    "10": "Ancestry collection 62154, record 216363",
+    "11": "Ancestry collection 9279, record 28524207",
     "12": "https://www.newspapers.com/image/985789434/",
-    "19": "https://www.ancestry.com/search/collections/9278/records/1387120",
+    "19": "Ancestry collection 9278, record 1387120",
     "21": "https://www.styleweekly.com/excerpt-a-new-book-about-the-state-penitentiary-explores-how-the-electric-chair-came-to-virginia/"
 };
+  function indexCitation(id,title) {
+    const source=indexes[id];
+    return source.startsWith('https://') ? external(source,title) :
+      GTD.el('span',{class:'index-citation'},[title,GTD.el('small',{text:source})]);
+  }
   const labels={
     'uncommonwealth.lva.virginia.gov':'Library of Virginia · Martinsville Seven',
-    'www.ancestry.com':'Ancestry · archival record',
     'apps.charlottesville.gov':'Charlottesville · burial register',
     'www.styleweekly.com':'Dale Brumfield · Virginia State Penitentiary',
     'law.justia.com':'Smyth v. Bunch, 202 Va. 126 (1960)','law.counselstack.com':'James Canter’s appeal · Canter v. Commonwealth (1918)',
@@ -124,10 +128,10 @@
       if(k.cert) links.append(button(k.cert,()=>go(root.querySelector('#rec-death'))));
       if(k.court) links.append(button('Appeal of James Canter',()=>go(root.querySelector('#rec-documents'))));
       for(const id of k.refs||[]) links.append(reference(root,id,e.id));
-      for(const [i,title] of k.links||[]) links.append(external(indexes[i],title));
+      for(const [i,title] of k.links||[]) links.append(indexCitation(i,title));
       section.append(links);
     }
-    if(hint) section.append(el('details',{},[el('summary',{text:'Unconfirmed identification or account'}),el('p',{text:hint[0]}),hint[1]?external(indexes[hint[1]],hint[2]):null]));
+    if(hint) section.append(el('details',{},[el('summary',{text:'Unconfirmed identification or account'}),el('p',{text:hint[0]}),hint[1]?indexCitation(hint[1],hint[2]):null]));
     root.append(section);
   }
 
@@ -176,7 +180,8 @@
         paragraphs(page.after);
         paragraphs(page.note);
         if(page.src) item.append(el('cite',{text:page.src}));
-        if(page.url) item.append(external(page.url,story.id==='parker' && page.url.includes('6919153')?'Later discussion in Hart v. Commonwealth':'Consult source'));
+        if(page.url && page.url.startsWith('img/certs/')) item.append(button('View the death record',()=>go(root.querySelector('#rec-death'))));
+        else if(page.url) item.append(external(page.url,story.id==='parker' && page.url.includes('6919153')?'Later discussion in Hart v. Commonwealth':'Consult source'));
         if(page.art) item.append(reference(root,page.art,e.id));
         list.append(item);
       }

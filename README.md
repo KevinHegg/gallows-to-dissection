@@ -21,11 +21,11 @@ are still being checked.
 | `data/site-data.js` | Every execution and article, generated from the master workbook. Do not edit by hand. |
 | `data/executions.csv`, `data/articles.csv` | The same data for download. |
 | `data/va-map.js` | Virginia counties and cities, already projected to SVG paths. |
-| `data/certificates.js`, `data/certificates.csv` | The death certificates shown on the site, with the reading of each burial line. Generated from the master. |
+| `data/certificates.js`, `data/certificates.csv` | Death records and local image paths from the master and the early returns in `tools/death-registers.json`. |
 | `clips/` | Newspaper clippings (PNG), shown inside a record when the article was published before 1929. |
 | `data/appeals.js`, `data/appeals.csv` | Appellate decisions matched to people in the records, from CourtListener. Generated from the master. |
 | `img/` | Photographs and newspaper engravings used in the story. |
-| `img/certs/` | Death certificates: the whole form (`<date>-<name>.jpg`) and a crop of the burial lines (`<date>-<name>-line.jpg`). |
+| `img/certs/` | Full returns, facing pages and burial details. |
 | `fonts/` | Libre Caslon Display, Source Serif 4, IBM Plex Mono (SIL Open Font License). |
 | `tools/build_data.py` | Rebuilds every data file from the comprehensive master workbook. |
 
@@ -67,7 +67,7 @@ master" is enough of an instruction for one.
 2. Run:
 
    ```
-   pip install openpyxl
+   pip install openpyxl Pillow
    python3 tools/build_data.py "path/to/COMPREHENSIVE MASTER - ... .xlsx"
    ```
 
@@ -207,8 +207,17 @@ When there is no clipping the transcription is shown alone with a note.
 The Certificates tab of the master has one row per certificate: its ID (the image file name in
 `img/certs/`, without `.jpg`), the execution ID, the kind (`sent`, `buried` or `stored`), and the reading of
 the burial and undertaker lines, one per line of text as `label | what is written | how`. "Show first" marks
-the six the Certificates section opens with. To add one, put `<id>.jpg` and `<id>-line.jpg` in `img/certs/`,
-add a row, and rebuild.
+the six the Certificates section opens with. Put the full page in `img/certs/<id>.jpg`. A facing page
+(`<id>-p2.jpg`) and a detail (`<id>-line.jpg`) are optional. Add a row and rebuild with openpyxl
+and Pillow installed. The build reads each scan's dimensions to reserve space while images load.
+
+Six earlier register entries are described in `tools/death-registers.json` using the execution IDs
+in the master. A matching Certificates row takes precedence. Each entry counts once, including
+the two Portsmouth returns on facing pages. The death return for Johnson gives January 18,
+1889. The execution date remains provisionally January 11.
+
+The public exports use local paths for scans. The build converts Ancestry URLs to text citations.
+Keep source URLs in the research master. Check each scan against the name and date before adding it.
 
 * `<div data-cert="1943-03-19-mooring"></div>` draws one certificate card anywhere in the story.
 * A record shows its certificate automatically when the execution ID matches.
@@ -364,7 +373,7 @@ and nothing is said about a person that the sources do not say. Pictures cut for
   "Forest Lawn"; Kevin's file name says Crest Lawn) need a human eye.
 * On James Mooring's certificate the mother's first name is hard to read. It is given as Roxana in his case
   file and in the master's research notes; a human eye should confirm it.
-* William Brown's certificate gives March 27, 1959 as the date of death; the dataset has April 24, 1959.
+* William Brown’s record now follows the certificate date of March 27, 1959. The original identifier is unchanged.
 * Certificates and the dataset disagree on some ages (John Winzor 22 against 25, Mency Harris 20 against 19,
   Grover Lucas 51 against 57) and spellings (Ferby/Furby, Winzor/Winsor, Bunch/Burch, McCray/McGray).
 * Chris Baker's arrest is dated December 1882 on the site, following the Library of Virginia. A Style Weekly

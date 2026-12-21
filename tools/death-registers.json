@@ -1,0 +1,32 @@
+[
+  {
+    "file":"1889-johnson","eid":"anat-18890111-51159-01","name":"J. Cephas Johnson","date":"1889-01-18","kind":"unknown","form":"Richmond County death register, line 6",
+    "lines":[["Informant","Sheriff",""],["Age","35",""]],
+    "note":"The return gives January 18. The Evening Star reported the execution on January 14, and a second account on January 18 places it on the preceding Friday. The register of executions therefore uses January 11 provisionally."
+  },
+  {
+    "file":"1891-11-10-custis","eid":"anat-18911110-51740-01","name":"Henry Custis","date":"1891-11-10","kind":"unknown","form":"Portsmouth death register",
+    "lines":[["Cause of death","Hanging",""],["Place of death","Norfolk Co Jail",""],["Age","48",""]],
+    "note":"The death register gives a different age from the execution list. The Alexandria Gazette is the source for the reported shipment to the University of Virginia."
+  },
+  {
+    "file":"1894-07-31-brown","eid":"anat-18940731-51710-01","name":"Madison Brown","date":"1894-07-31","kind":"unknown","form":"Norfolk County death register",
+    "lines":[["Cause of death","Legalized Hanging",""],["Age","20",""]],
+    "note":"This return has no burial field. The account of Brown’s father receiving the body comes from a separate source."
+  },
+  {
+    "file":"1895-08-23-harris","eid":"anat-18950825-51097-01","name":"Jas Harris","date":"1895-08-23","kind":"unknown","form":"King and Queen County death register",
+    "lines":[["Cause of death","Hung",""],["Age","21",""],["Informant","Sheriff",""]],
+    "note":"The sheriff’s return gives Friday, August 23. An earlier list dated the execution to Sunday, August 25."
+  },
+  {
+    "file":"1902-03-12-stanback","eid":"anat-19020312-51740-01","name":"Neal Stanback","date":"1902-03-12","kind":"buried","form":"Portsmouth death register, burial permit 174",
+    "lines":[["Cause of death","Neck broken by legal hanging",""],["Undertaker","Z Copeland",""],["Burial","Mt Olive",""]],
+    "note":"The entry continues on the facing page. The register gives Stanback’s age as twenty-one. An earlier list gives eighteen."
+  },
+  {
+    "file":"1903-01-16-treadwell","eid":"anat-19030116-51740-01","name":"William Tredwell","date":"1903-01-16","kind":"buried","form":"Portsmouth death register, burial permit 586",
+    "lines":[["Cause of death","Legal Hanging – Broken Neck",""],["Undertaker","Chas Howard",""],["Burial","Charlottesville Va.",""]],
+    "note":"The facing page names Charlottesville. The Portsmouth Star identifies the University of Virginia as the intended recipient. The register alone gives no institution."
+  }
+]

@@ -106,7 +106,7 @@
   S.n_all = ALL.length;
   S.early = count(ALL, function(e){ return e.year < 1880; });
   S.all_yes = count(ALL, isY);
-  S.n_images = count(CERTS, function(c){return c.images !== 0;});
+  S.n_images = CERTS.reduce(function(n,c){return n + c.images;},0);
   S.n_after = AFTER.length;
   S.n_exec = V.length;
   S.n_sent = count(V, isY);
@@ -954,40 +954,48 @@
     return card;
   }
   api.articleCard = articleCard;
-  /* One death certificate: the burial line in one tab, the whole form in the other, the reading below. */
+  /* The full return belongs with the person. Some forms also have a burial detail. */
   var CERT_KIND = { unknown:'Unclear', cremated:'Cremation', sent: 'Board or school', buried: 'Burial or removal', stored: '\u201cStored\u201d' };
   function certCard(c, opts) {
     opts = opts || {};
     var card = el('article', { class: 'cert k-' + c.kind, 'data-person': c.eid });
-    var src = byId[c.eid] && byId[c.eid].dc;
     card.appendChild(el('p', { class: 'cert-head' }, [el('time', { text: fmtDate(c.date) }), el('span', { class: 'cert-kind', text: CERT_KIND[c.kind] || '' })]));
     if (!opts.noName) { card.appendChild(el(opts.h || 'h3', { class: 'cert-name', text: c.name })); }
-    if (c.images !== 0) {
-    var full = 'img/certs/' + c.file + '.jpg';
-    card.appendChild(tabset([
-      { label: 'Burial line', build: function (p) {
-        var wide = c.w[0] / c.w[1] > 5;   /* the later forms put burial on one long row: let it scroll, not shrink */
-        var img = el('img', { class: 'cert-line' + (wide ? ' is-wide' : ''), src: 'img/certs/' + c.file + '-line.jpg', width: c.w[0], height: c.w[1], loading: 'lazy',
-          alt: 'The burial lines on the death certificate of ' + c.name + '. The reading is given below the image.' });
-        if (wide) {
-          p.appendChild(el('div', { class: 'scrollx', tabindex: '0', role: 'group', 'aria-label': 'Burial line. Scrolls sideways.' }, [img]));
-          p.appendChild(el('p', { class: 'art-note scroll-hint', text: 'Scroll sideways to read the whole line.' }));
-        } else { p.appendChild(img); }
-      } },
-      { label: 'Whole certificate', build: function (p) {
-        p.appendChild(el('a', { class: 'clip', href: full, target: '_blank', rel: 'noopener', title: 'Open the certificate full size' }, [
-          el('img', { src: full, loading: 'lazy', alt: 'Death certificate of ' + c.name + ', ' + fmtDate(c.date) + '. ' + c.form + '.' })
+    function showPages(panel) {
+      for (var i=1; i<=c.images; i++) {
+        var path='img/certs/'+c.file+(i===1?'':'-p'+i)+'.jpg';
+        var page=c.images>1 ? ' · Page '+i+' of '+c.images : '';
+        var title=c.form+' · '+c.name+', '+fmtDate(c.date)+page;
+        var size=c.sizes ? c.sizes[i-1] : [];
+        var img=el('img',{src:path,alt:title,width:size[0],height:size[1],loading:'lazy',decoding:'async'});
+        panel.appendChild(el('a',{class:'clip death-scan',href:path,target:'_blank',rel:'noopener',
+          title:'Open full size', 'aria-label':'Open full size · '+title},[img]));
+        panel.appendChild(el('div',{class:'scan-caption'},[
+          el('span',{text:c.form+page}),
+          el('a',{href:path,target:'_blank',rel:'noopener',text:'Full size ↗','aria-label':'Full size · '+title}),
+          el('a',{href:path,download:path.split('/').pop(),text:'Save JPG','aria-label':'Save JPG · '+title})
         ]));
-        p.appendChild(el('p', { class: 'art-note', text: c.form + '. Select the image to open it full size.' }));
-      } }
-    ], 'Views of the certificate'));
-    } else {
-      card.appendChild(el('p',{class:'art-note',text:c.form + ' · Transcription'}));
+      }
     }
-    if (src) {
-      card.appendChild(el('a',{class:'link-btn cert-src',href:src,target:'_blank',rel:'noopener',
-        text:(src.includes('/imageviewer/') ? 'View original image' : 'View index entry') +
-          (src.includes('ancestrylibrary') ? ' at Ancestry Library ↗' : ' at Ancestry ↗')}));
+    if (c.images && c.detail) {
+      var views=[
+        { label:'Whole certificate', build:showPages },
+        { label:'Burial line', build:function(p) {
+          var wide=c.w[0]/c.w[1]>5;
+          var img=el('img',{class:'cert-line'+(wide?' is-wide':''),src:'img/certs/'+c.file+'-line.jpg',
+            width:c.w[0],height:c.w[1],loading:'lazy',alt:'Burial entry for '+c.name+'. Transcription below.'});
+          if(wide) {
+            p.appendChild(el('div',{class:'scrollx',tabindex:'0',role:'group','aria-label':'Burial entry. Scroll sideways.'},[img]));
+            p.appendChild(el('p',{class:'art-note scroll-hint',text:'Scroll sideways to read the whole line.'}));
+          } else p.appendChild(img);
+        }}
+      ];
+      if (!opts.record) views.reverse();
+      card.appendChild(tabset(views,'Views of the certificate'));
+    } else if (c.images) {
+      showPages(card);
+    } else {
+      card.appendChild(el('p',{class:'art-note',text:c.form+' · Transcription'}));
     }
     var dl = el('dl', { class: 'cert-dl' });
     c.lines.forEach(function (l) {
@@ -1003,7 +1011,7 @@
   function dlRow(dl, label, value) {
     if (!value) { return; }
     var dd = el('dd');
-    if (/^https?:\/\//.test(value)) { dd.appendChild(el('a', { href: value, rel: 'noopener', target: '_blank', text: label === 'Death certificate' ? 'Image at Ancestry (library subscription needed)' : value })); }
+    if (/^https?:\/\//.test(value)) { dd.appendChild(el('a', { href: value, rel: 'noopener', target: '_blank', text: value })); }
     else { dd.textContent = value; }
     dl.appendChild(el('div', null, [el('dt', { text: label }), dd]));
   }
@@ -1033,7 +1041,7 @@
       };
       nav.appendChild(button);
     }
-    var deathLabel = certs.length && /city death record/i.test(certs[0].form) ? 'Death register' : 'Death certificate';
+    var deathLabel = certs.length && /death register/i.test(certs[0].form) ? 'Death register' : 'Death certificate';
     if (certs.length) jump('#rec-death',deathLabel);
     if (arts.length) jump('#rec-news','Newspapers · '+arts.length);
     if (aps.length) jump('#rec-court','Court · '+aps.length);
@@ -1061,7 +1069,6 @@
     dlRow(dl, 'The family', e.family);
     dlRow(dl, 'The Board', e.board);
     if (!certs.length && /death register/i.test(e.basis)) dlRow(dl,'Source',e.basis);
-    if (!certs.length && e.dc) dlRow(dl, 'Death certificate', e.dc);
     // Citations embedded in disposition summaries link to that person's article only.
     dl.querySelectorAll('dd').forEach(function(dd){
       if (dd.children.length || !/\bA\d{4}\b/.test(dd.textContent)) return;
@@ -1084,7 +1091,7 @@
     records.filing(recBody,e);
     if (certs.length) recBody.appendChild(el('h3',{id:'rec-death',text:deathLabel}));
     certs.forEach(function (c) {
-      recBody.appendChild(certCard(c, { noName: c.name === e.name, noRecord: true }));
+      recBody.appendChild(certCard(c, { record:true, noName: c.name === e.name, noRecord: true }));
     });
 
     if (aps.length) {

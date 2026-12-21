@@ -568,7 +568,7 @@
             "The physician recorded death at 7:35 in the morning. The city received the record the following day. Both lines for his parents’ names are blank."
           ],
           "src": "Richmond death register, no. 2126, October 30, 1908",
-          "url": "https://www.ancestry.com/imageviewer/collections/62152/images/i3799516-01895?pid=60171464"
+          "url": "img/certs/1908-10-30-green.jpg"
         },
         {
           "t": "quote",
@@ -579,7 +579,7 @@
           ],
           "after": "The burial or removal date is October 31. The overwritten words are hard to read. The city name alone cannot tell us whether a relative, a cemetery or a medical school received him.",
           "src": "Richmond death register, no. 2126, burial or removal field",
-          "url": "https://www.ancestry.com/imageviewer/collections/62152/images/i3799516-01895?pid=60171464"
+          "url": "img/certs/1908-10-30-green.jpg"
         },
         {
           "t": "text",
@@ -692,7 +692,7 @@
           ],
           "after": "The local newspaper supports reading the place as Staunton. Neither record names a cemetery.",
           "src": "Virginia death certificate 972, January 23, 1922",
-          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_162028006056_0009-00412?pid=359748"
+          "url": "img/certs/1922-01-23-hart.jpg"
         },
         {
           "t": "text",
@@ -701,8 +701,7 @@
             "A volunteer memorial for Harry A. Hart gives the date and city of the execution and places his grave at Mount Chapel Cemetery in Swoope, west of Staunton.",
             "The memorial is a lead. A train arriving in Staunton and a burial in Swoope could fit the same journey. A church register or a contemporary funeral notice could settle the question."
           ],
-          "src": "Find a Grave memorial 291361455, indexed by Ancestry",
-          "url": "https://www.ancestry.com/search/collections/60525/records/288771621"
+          "src": "Find a Grave memorial 291361455, Ancestry collection 60525, record 288771621"
         },
         {
           "t": "end",
@@ -743,7 +742,7 @@
             "The form gives 500 Spring Street as both the place of death and Pannell’s residence. In the space for length of stay, the clerk entered two months and twenty days."
           ],
           "src": "Virginia death certificate 10584, May 20, 1932",
-          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_172028008151_0094-00202?pid=696629"
+          "url": "img/certs/1932-05-20-pannell.jpg"
         },
         {
           "t": "text",
@@ -824,9 +823,9 @@
           "q": [
             "Anatomical"
           ],
-          "after": "The date beside it is May 21, the day after the execution. The undertaker line reads “M.C.V.” These entries connect the handling of his remains to the Medical College of Virginia.",
+          "after": "The date beside it appears to be May 21, the day after the execution. The undertaker line reads “M.C.V.” These entries connect the handling of his remains to the Medical College of Virginia.",
           "src": "Virginia death certificate 10584, May 20, 1932",
-          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_172028008151_0094-00202?pid=696629"
+          "url": "img/certs/1932-05-20-pannell.jpg"
         },
         {
           "t": "quote",
@@ -837,7 +836,7 @@
           ],
           "after": "A medical examination, an autopsy and a later anatomical dissection are distinct events. This certificate answers the autopsy question. It supplies no account of a dissection.",
           "src": "Virginia death certificate 10584, May 20, 1932",
-          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43004_172028008151_0094-00202?pid=696629"
+          "url": "img/certs/1932-05-20-pannell.jpg"
         },
         {
           "t": "text",
@@ -865,7 +864,7 @@
           "h": "What remains open",
           "p": [
             "What did Pannell hope to prove? The Bee paraphrased his request. The original letter and the evidence he had in mind remain missing.",
-            "Who took custody on May 21? An entry in the college register or a receipt from the Board could tell us how far the body traveled."
+            "Who took custody after the execution? An entry in the college register or a receipt from the Board could tell us how far the body traveled."
           ],
           "credit": "Research file for review · December 2026",
           "src": "Library of Virginia, Pollard papers, 23344a, series III, box 162",
@@ -951,7 +950,7 @@
           ],
           "after": "The adjoining field reads “Charlottesville, Va”. The certificate dates disposition to August 25, the day of execution.",
           "src": "Virginia death certificate 18771, August 25, 1952",
-          "url": "https://www.ancestry.com/imageviewer/collections/9278/images/43006_162028006073_0091-00116?pid=1867885"
+          "url": "img/certs/1952-08-25-jackson.jpg"
         },
         {
           "t": "quote",
@@ -1007,7 +1006,7 @@
     var a = url ? { url: url } : art && artById[art], p = el('p', { class: 'src' }, [text || '']);
     if (a && a.url) {
       p.appendChild(document.createTextNode(' '));
-      p.appendChild(el('a', { href: a.url, target: '_blank', rel: 'noopener', text: 'Open the page \u2192' }));
+      p.appendChild(el('a', { href: a.url, target: '_blank', rel: 'noopener', text: a.url.startsWith('img/certs/') ? 'View the death record ↗' : 'Open the page \u2192' }));
     }
     return p;
   }
