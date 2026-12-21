@@ -44,6 +44,30 @@ def check(browser, width):
     page.click('.res')
     page.locator('#record a[href="casefiles.html#pannell"]').wait_for(state="visible")
     page.keyboard.press('Escape')
+    page.click('#court-bars button:first-child')
+    assert page.input_value('#f-source')=='state' and page.input_value('#f-race')=='Black'
+    assert '44 records match' in page.inner_text('#result-count')
+    page.click('#f-reset')
+    page.fill('#q','Lizzie Miller')
+    assert page.locator('.res').count()==1
+    page.click('.res')
+    assert 'Lillian Pannell Moore' in page.inner_text('#rec-kin')
+    assert 'original letter has not been located' in page.inner_text('#rec-filing')
+    page.click('#rec-kin button')
+    assert page.locator('#rec-death').evaluate('n=>n===document.activeElement')
+    page.keyboard.press('Escape')
+    page.click('#source-matrix tbody tr:nth-child(5) td:last-child button')
+    assert page.input_value('#f-source')=='kin'
+    assert page.input_value('#q')==''
+    assert '59 records match' in page.inner_text('#result-count')
+    page.click('#source-matrix tbody tr:nth-child(2) td:first-of-type button')
+    assert page.input_value('#f-era')=='1865-1907'
+    assert '25 records match' in page.inner_text('#result-count')
+    page.click('#f-reset')
+    page.click('.files-grid [data-record="anat-18950419-51069-01"]')
+    assert page.locator('#rec-kin .kin-person').count()==0
+    assert page.locator('#rec-kin details').count()==1
+    page.keyboard.press('Escape')
     page.click('[data-certs="all"]')
     assert page.locator('#certs .cert').count() == page.evaluate('GTD_CERTS.length')
     assert page.locator('#certs .cert-line').count() == page.evaluate('GTD.S.n_images')
@@ -81,6 +105,11 @@ def check(browser, width):
           if(!card || (a.clip && card.querySelector('img')?.getAttribute('src')!==a.clip))return false;
           if(a.url && !Array.from(card.querySelectorAll('a')).some(link=>link.getAttribute('href')===a.url))return false;
         }
+        if(body.querySelectorAll('a[href*="courtlistener.com"]').length <
+            GTD_APPEALS.filter(a=>a.eid===e.id).length)return false;
+        if(e.notes.includes('arvasarchive.org/catalog/') && !body.querySelector('a[href*="arvasarchive.org/catalog/"]'))return false;
+        if(body.textContent.includes('[object Object]') || body.innerHTML.includes('google.com/'))return false;
+        for(const d of body.querySelectorAll('details'))d.open=true;
         if(innerWidth===320 && body.scrollWidth>body.clientWidth+1)return false;
       }
       dlg.close();return true;
@@ -116,7 +145,7 @@ def check(browser, width):
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
     assert '209 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',35),('cases',400),('board',225),('before',31)]:
+    for section,n in [('law',35),('cases',400),('board',227),('before',31)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':
@@ -158,25 +187,32 @@ def check(browser, width):
     assert page.locator('.wire-proof').count()==2
     page.locator('.wire-proof summary').nth(1).click()
     page.locator('.wire-proof [data-aid=A0034]').wait_for()
+    page.select_option('#wire-story','harris')
+    assert page.locator('.dispatches button').count()==3
+    page.locator('.dispatches button').last.click()
+    page.locator('.wire-proof summary').first.click()
+    page.locator('.wire-proof [role=tab]').filter(has_text='Full transcript').click()
+    assert 'fourteen minutes' in page.inner_text('.wire-proof .art-text')
+    assert 'By Telegraph to' not in page.inner_text('.wire-proof .art-text')
     page.select_option('#wire-story','hart')
     assert page.locator('.dispatches button').count()==6
     page.select_option('#wire-story','walker')
     page.click('.wire-rail button:last-of-type')
     assert page.locator('.wire-rail input').input_value()=='1'
     page.click('#wire .btn')
-    assert page.locator('.dispatches button').count()==65
+    assert page.locator('.dispatches button').count()==68
     assert page.evaluate("""() => [...document.querySelectorAll('.dispatches button')].every(b=>{
       b.click();return document.querySelector('.wire-detail a[href^="https://"]') &&
         b.getAttribute('aria-pressed')==='true' && !document.querySelector('#wire path[d*="NaN"]');
     })""")
     page.select_option('#wire-topic','board')
-    assert page.locator('.dispatches button').count()==20
+    assert page.locator('.dispatches button').count()==23
     page.select_option('#wire-kind','ap')
     assert 'Walker' in page.inner_text('.dispatches')
     page.select_option('#wire-era','early')
     assert not page.locator('.wire-layout').is_visible()
     page.click('.wire-stats button')
-    assert page.locator('.dispatches button').count()==65
+    assert page.locator('.dispatches button').count()==68
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     for file in FILES:
         page.goto(READER+'#'+file)

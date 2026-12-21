@@ -30,7 +30,7 @@
           'In 1894 Virginia made attempted rape a capital crime. Every person in the 1880–1948 register executed on an attempted rape charge was Black.',
           'In 1908 a new law let a family claim its dead. The family had to learn the date and pay to bring the body home.' ] },
         { t: 'stats', h: 'What it came to',
-          after: 'The files that follow are about one person each. They are built from the newspapers of the time. Each quotation is copied from the page, and the page can be opened and checked.' }
+          after: 'The essays that follow draw on newspapers, court opinions and death records.' }
       ]
     },
     {
@@ -60,7 +60,7 @@
           note: 'No sign that the bill became law has been found. The Board went on taking bodies from families for twelve more years.' },
         { t: 'end', h: 'What is not known', eid: 'anat-18950424-unknown-01',
           p: ['No source found so far says what was done with Morris Hopkins\u2019s body at the college, or where his remains lie.'],
-          credit: 'This file is built from the Richmond Dispatch, the Richmond Planet and the Staunton Vindicator, April to December 1895.' }
+          credit: 'This essay is built from the Richmond Dispatch, the Richmond Planet and the Staunton Vindicator, April to December 1895.' }
       ]
     },
     {
@@ -167,7 +167,7 @@
           src: 'Richmond Planet, July 11, 1896, page 4.', url: 'https://www.loc.gov/resource/sn84025841/1896-07-11/ed-1/?sp=4' },
         { t: 'end', h: 'What is not known', eid: 'anat-18960703-51147-01',
           p: ['The Planet puts the grave on the land of J. S. Cox, about three miles from Stovall station. Nothing has been done yet to find it.'],
-          credit: 'This file follows the account John Mitchell, Jr. printed in the Richmond Planet on July 11, 1896.' }
+          credit: 'This essay follows the account John Mitchell, Jr. printed in the Richmond Planet on July 11, 1896.' }
       ]
     },
     {
@@ -195,7 +195,7 @@
         { t: 'end', h: 'What is not known', eid: 'anat-18970106-51710-02',
           p: ['The Alexandria Gazette does not say whether the men found his grave.',
               'One search result, not yet read, has Williams\u2019s body going to the Board. The Norfolk Virginian, which printed the funeral, says his mother took it.'],
-          credit: 'This file is built from the Richmond Dispatch, the Norfolk Virginian and the Alexandria Gazette, October 1896 to January 1897.' }
+          credit: 'This essay is built from the Richmond Dispatch, the Norfolk Virginian and the Alexandria Gazette, October 1896 to January 1897.' }
       ]
     },
     {
@@ -214,7 +214,7 @@
         { t: 'quote', h: 'Before the hanging',
           before: 'Nearly three weeks before the day, the Planet wrote that a request would be made to the Anatomical Board for his body. Of the law that gave the Board its claim, it said:',
           q: ['\u201ca hideous enactment, and every feeling of nature is against it.\u201d'],
-          src: 'Richmond Planet, August 7, 1897, as quoted in ' + HEGG + '. The page has not been read for this file.' },
+          src: 'Richmond Planet, August 7, 1897, as quoted in ' + HEGG + '. The page has not been read for this essay.' },
         { t: 'doc', h: 'The secretary\u2019s answer', art: 'A0067',
           before: 'His mother and the Rev. S. C. Burrell went to see Dr. William P. Matthews, the secretary of the Board.',
           img: 'img/cases/fife-1897-08-28-usual-action.jpg', iw: 720, ih: 708,
@@ -275,7 +275,7 @@
           q: 'His Body Was Shipped to the University of Virginia for Medical Purposes.' },
         { t: 'end', h: 'What is not known', eid: 'anat-18970826-51760-01',
           p: ['The Planet\u2019s last word is that his remains were in Charlottesville. No source found so far says what became of them there, or where they lie.'],
-          credit: 'This file follows the Richmond Planet\u2019s account and ' + HEGG + '.' }
+          credit: 'This essay follows the Richmond Planet\u2019s account and ' + HEGG + '.' }
       ]
     },
     {
@@ -285,7 +285,7 @@
           lead: 'A mob killed him. The county would have had to bury him, so the Board claimed him. A medical class had begun dissecting him when his father sent for the body.' },
         { t: 'text', h: 'A lynching, not a hanging', p: [
           'Walter W. Watts was a white man. The Richmond Dispatch called him \u201cthe Roanoke man.\u201d A mob lynched him at Newport News in the first week of January 1900.',
-          'He was not executed by the state. This file is here because of how the Board came to have his body.' ],
+          'He was not executed by the state. This essay appears here because of how the Board came to have his body.' ],
           src: 'Richmond Dispatch, January 9, 1900, page 6. His race is as listed in Brundage\u2019s inventory of Virginia lynchings, in Kevin Hegg\u2019s list.' },
         { t: 'doc', h: 'Shipped to the college',
           before: 'When his father learned how he had died, he would not take the body.',
@@ -315,9 +315,9 @@
             'It was learned, however, that the body will, perhaps, be taken to Lynchburg this morning. The body was secured for the father by a friend in this city.' ],
           src: 'Richmond Dispatch, January 20, 1900, page 6.', url: 'https://www.loc.gov/resource/sn85038614/1900-01-20/ed-1/?sp=6' },
         { t: 'end', h: 'What is not known',
-          p: ['The Dispatch expected the body to go to Lynchburg the next morning. Later papers say it was sent there for burial; those reports have not been read against the page for this file.',
+          p: ['The Dispatch expected the body to go to Lynchburg the next morning. Later papers say it was sent there for burial; those reports have not been read against the page for this essay.',
               'Nothing read so far says how far the dissection had gone.'],
-          credit: 'This file is built from two reports in the Richmond Dispatch, January 9 and 20, 1900.' }
+          credit: 'This essay is built from two reports in the Richmond Dispatch, January 9 and 20, 1900.' }
       ]
     },
     {
@@ -327,7 +327,7 @@
           fate: 'The body went to the State Anatomical Board. The record does not name a school.',
           lead: 'This file is one sheet of paper: his death certificate. Where an undertaker would sign, there is a rubber stamp.' },
         { t: 'text', h: 'One sheet of paper', p: [
-          'The other files are built from newspapers. No newspaper report of James Mooring\u2019s trial or death has been read for this site. A search of the Library of Congress\u2019s newspapers for 1942 and 1943 found none.',
+          'No newspaper report of James Mooring\u2019s trial or death has been read for this site. A search of the Library of Congress\u2019s newspapers for 1942 and 1943 found none.',
           'What this site holds is his death certificate. The doctor who signed it dated it March 19, 1943, the day of the execution.',
           'The next pages show the form whole, and then three parts of it.' ] },
         { t: 'pic', img: 'img/certs/1943-03-19-mooring.jpg', iw: 1300, ih: 1124,
@@ -392,7 +392,7 @@
               'Whether his father or mother asked for his body, or was told where it had gone.',
               'What happened at his trial. The record used here gives the charge as murder and nothing more.',
               'Where his remains are.'],
-          credit: 'This file is built from the death certificates of James Mooring Jr. and Harry Farris, and from the site\u2019s data for 1940 to 1948.' }
+          credit: 'This essay is built from the death certificates of James Mooring Jr. and Harry Farris, and from the site\u2019s data for 1940 to 1948.' }
       ]
     },
     {
@@ -977,6 +977,8 @@
       ]
     }
   ];
+  window.GTD_ESSAYS = FILES;
+  if (!document.getElementById('track')) return;
   var PLANNED = [];
 
   /* ---------- small helpers ---------- */
@@ -1094,9 +1096,9 @@
       var kids = [el('h2', { text: pg.h })].concat(paras(pg.p));
       if (leads) { kids.push(el('p', { text: leads + (leads === 1 ? ' more report is' : ' more reports are') + ' listed for this case and not yet read.' })); }
       var links = el('div', { class: 'links' });
-      if (pg.eid) { links.appendChild(el('a', { href: 'index.html#r-' + pg.eid }, [el('span', { class: 'arrow', text: '\u2192 ' }), 'His entry in the execution register'])); }
-      if (FILES[fi + 1]) { links.appendChild(jump(FILES[fi + 1].id, 'Next file: ' + FILES[fi + 1].title)); }
-      links.appendChild(jump('contents', 'All files'));
+      if (pg.eid) { links.appendChild(el('a', { href: 'index.html#r-' + pg.eid }, [el('span', { class: 'arrow', text: '\u2192 ' }), 'Open the complete record'])); }
+      if (FILES[fi + 1]) { links.appendChild(jump(FILES[fi + 1].id, 'Next essay · ' + FILES[fi + 1].title)); }
+      links.appendChild(jump('contents', 'All essays'));
       kids.push(links);
       if (pg.credit) { kids.push(el('p', { class: 'src', style: 'margin-top:1rem', text: pg.credit })); }
       return { cls: 'end', kids: kids };
@@ -1125,16 +1127,16 @@
       list.appendChild(el('li', null, [b]));
     });
     var sheet = el('div', { class: 'sheet toc' }, [
-      el('span', { class: 'tab', text: 'Case files' }),
+      el('span', { class: 'tab', text: 'Illustrated essays' }),
       el('p', { class: 'kicker', text: 'From the Gallows to the Dissection Table' }),
-      el('h1', { text: 'Case files' }),
+      el('h1', { text: 'Illustrated essays' }),
       el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'Follow one person from the courtroom to the last record of what happened to the body. Read the newspapers alongside court opinions and death certificates.' }),
       list,
       PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
       el('p', { class: 'src', text: 'A first draft, December 2026. Research by Kevin Hegg.' })
     ]);
     track.appendChild(el('section', { class: 'pg', id: 'contents', 'aria-label': 'Contents' }, [sheet]));
-    pages.push({ file: null, label: 'Case files' });
+    pages.push({ file: null, label: 'Illustrated essays' });
   }());
 
   FILES.forEach(function (f, fi) {
@@ -1168,7 +1170,7 @@
     fill.style.width = (pages.length > 1 ? (i / (pages.length - 1)) * 100 : 0) + '%';
     var hash = p.file ? '#' + p.file.id + (p.n > 1 ? '/' + p.n : '') : '';
     try { history.replaceState(null, '', hash || location.pathname + location.search); } catch (err) { /* sandboxed frames may refuse */ }
-    document.title = (p.file ? p.label + ' \u00b7 ' : '') + 'Case files';
+    document.title = (p.file ? p.label + ' \u00b7 ' : '') + 'Illustrated essays';
     cue();
   }
   function go(i, instant) {

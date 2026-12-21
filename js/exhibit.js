@@ -39,7 +39,7 @@
   // Locations on the same projected Virginia outline. Small places use the
   // corresponding locality center. External papers use labeled margin points.
   const loc={
-    Richmond:[710,298],Charlottesville:[590,230],Staunton:[529,213],Norfolk:[845,385],
+    Bristol:[178,427],'Bristol, Tenn.':[178,431],Richmond:[710,298],Charlottesville:[590,230],Staunton:[529,213],Norfolk:[845,385],
     'Newport News':[814,356],Portsmouth:[834,392],Danville:[491,436],Roanoke:[429,337],
     Covington:[426,266],Fredericksburg:[702,191],Lynchburg:[514,320],Emporia:[702,417],
     'King George':[739,194],Alexandria:[745,117],Halifax:[543,409],Hanover:[703,267],
@@ -54,6 +54,9 @@
   // Each item represents one published segment. A blank origin is intentional. IDs separated by a space
   // are multiple index entries for one printing, never separate dispatches.
   const entries=[
+    ['0102','Bristol','Norfolk','wire','A telegram dated December 20 predicted that the Board would send Harris’s body to Charlottesville. The report appeared on page six the next morning.'],
+    ['0623','Bristol, Tenn.','Richmond','special','The Dispatch correspondent wrote from the Tennessee side of Bristol and reported shipment as complete. Both papers appeared on December 21.','0102'],
+    ['0103','Bristol','Norfolk','parallel','Three days later the twice-weekly edition retained the Bristol dateline and the prediction. The printed credit to the telegraph disappeared.','0102'],
     ['0708','King George','Richmond','wire'],['0714','Danville','Richmond','wire'],
     ['0721','Louisa','Richmond','wire'],['0723','Suffolk','Richmond','wire'],
     ['0724','Alexandria','Richmond','wire'],['0758','Milford','Richmond','wire'],
@@ -109,6 +112,7 @@
   const stories={
     walker:['One AP report, three papers','Howard Ross Walker · 1944','The Associated Press sent out one Richmond account of Walker’s execution. Editors in three cities used different headlines but repeated the same account of his family’s visit and the planned transfer of his body. Compare that prediction with his death certificate.','0564 0657 0658'],
     hopkins:['A family challenges the Board','Morris Hopkins · 1895','John Hopkins brought a wagon to take his son home. The Board refused him. Follow the newspaper debate between Richmond and Staunton, then see how the Richmond Planet put the family’s account alongside a white editor’s argument.','0033 0034 0035 0036 0037 0611 0628 0612'],
+    harris:['A telegram in two editions','Cicero Harris · 1901','Two accounts of the same execution differ on the disposition of Harris’s body. The Richmond Dispatch reported a completed shipment. Both Norfolk editions retained the future tense. Their shared wording gives us one account in two printings.','0102 0623 0103'],
     hart:['A crowd outside the courthouse','Harry Hart · 1920–22','On December 10 one Charlottesville front page combined a wire report, a later dispatch and a quotation from a Staunton paper. Their accounts of the jury and the threat of mob violence capture different moments.','0789 0790 0791 0524'],
     robinson:['One sentence, three headlines','Parker Robinson Jr. · 1904','Robinson was hanged in Lawrenceville. Three papers printed nearly identical sentences with a Richmond dateline. Only the Norfolk paper identified a telegram. Each line starts in Richmond because that is where the reports begin.','0639 0640 0641'],
     pannell:['A request to be buried at home','Sam Pannell · 1932','A Halifax courtroom dispatch preserved Pannell’s request. Two newspapers then covered the stay and his effort to prove his innocence. The execution notice left out what happened to his body. His death certificate supplies another part of the story.','0792 0793 0794 0787'],
@@ -129,7 +133,7 @@
     '0139':'A single AP report described two executions. An undertaker took both bodies. The reporter anticipated a transfer to the Board.'
   };
   const before=new Set('0689 0786 0789 0790 0791 0792 0793 0794 0776 0777'.split(' '));
-  const board=new Set('0033 0034 0035 0036 0037 0611 0628 0612 0139 0147 0148 0162 0761 0564 0657 0658 0824 0815 0797 0814'.split(' '));
+  const board=new Set('0102 0103 0623 0033 0034 0035 0036 0037 0611 0628 0612 0139 0147 0148 0162 0761 0564 0657 0658 0824 0815 0797 0814'.split(' '));
   const after=new Set('0033 0034 0035 0036 0037 0611 0628 0612 0524'.split(' '));
   const lifeStage=id=>({'0789':'Grand jury','0689':'Indictment & trial','0790':'Trial','0793':'Stay','0794':'Letter to the governor','0792':'Trial & sentence','0524':'Return home','0036':'Family testimony'})[id] ||
     (before.has(id)?'Sentence':after.has(id)?'Public debate':board.has(id)?'Execution & body':'Execution');

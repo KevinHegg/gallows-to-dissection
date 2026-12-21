@@ -1,0 +1,240 @@
+/* Editorial index. Stable IDs tie each relationship and document to its evidence.
+   Include historical kin only. Candidates are never drawn as relationships. */
+(function () {
+  'use strict';
+  const {executions,articles}=window.GTD_DATA;
+  const stories=new Map(window.GTD_ESSAYS.filter(f=>f.eid).map(f=>[f.eid,f]));
+  const news=new Map(articles.map(a=>[a.id,a]));
+  const family=new Map(), candidates=new Map(), archive=new Map();
+  const button=(text,click)=>{
+    const b=GTD.el('button',{type:'button',class:'link-btn',text});
+    b.onclick=click;
+    return b;
+  };
+  function go(node) {
+    if (!node) return;
+    node.tabIndex=-1;
+    node.focus({preventScroll:true});
+    node.scrollIntoView({block:'start'});
+  }
+  const external=(href,text)=>GTD.el('a',{href,text:text+' ↗',target:'_blank',rel:'noopener',class:'link-btn'});
+  const source=(a)=>a.paper+' · '+GTD.fmtDate(a.date)+(a.page?', p. '+a.page:'');
+  function reference(root,id,eid) {
+    const a=news.get(id);
+    if (!a) return;
+    if (a.eid===eid) return button(source(a),()=>go(root.querySelector('[data-aid="'+id+'"]')));
+    return a.url ? external(a.url,'Context · '+source(a)) : GTD.el('span',{text:'Context · '+source(a)});
+  }
+  // Each label is relative to the named person. No inference about parentage between other people.
+  const kin={
+    A0806:['Mother'], A0807:['Father','Mother'], A0009:['Brother|Peter Jarvis'],
+    A0809:['Father','Mother'], A0772:['Wife','Three children','Brother'], A0013:['Wife'],
+    A0116:['Father'], A0796:['Brother'], A0017:['Wife'], A0018:['Wife','Six children'], A0019:['Father'],
+    A0030:['Wife'], A0780:['Parents'], A0037:['Father|John Hopkins','Mother','Sister|Julia'],
+    A0051:['Wife'], A0061:['Mother','Cousin|Jennie Williams'], A0067:['Father','Mother'],
+    A0073:['Parents'], A0084:['Parents'], A0390:['Parents'], A0113:['Parents'],
+    A0115:['Wife|Harriet Evans'], A0122:['Wife','Three children'], A0131:['Mother|Laura Williams'],
+    A0134:['Brothers','Children'], A0423:['Son|Charlie'], A0154:['Brother'], A0799:['Sister'],
+    A0164:['Parents'], A0179:['Mother'], A0204:['Father','Uncle|Wallace Sullivan'],
+    A0636:['Grandfather|Richard Cosby'], A0751:['Sister'], A0777:['Father'],
+    A0630:['Wife','Infant child'], A0635:['Father','Wife'], A0639:['Mother'], A0668:['Father'],
+    A0814:['Wife'], A0670:['Wife','Children'], A0716:['Twin brother|Warner Taylor|A0712'],
+    A0712:['Twin brother|William Taylor|A0716'], A0710:['Wife'], A0721:['Wife|Judy Brock'],
+    A0726:['Wife'], A0733:['Brother'], A0742:['Sister']
+  };
+  for(const [aid,members] of Object.entries(kin)){
+    const a=news.get(aid);
+    if(!a || !a.eid) continue;
+    family.set(a.eid,{members,refs:aid==='A0037'?[aid,'A0036']:[aid],
+      note:a.chk==='excerpt'?'The relationship appears in an unchecked excerpt.':
+        aid==='A0067'?'The Richmond Planet also published a photograph of Fife and his father. See the documents below.':''});
+  }
+  const pannell='anat-19320520-51083-01', jackson='anat-19520825-51540-01', hart='anat-19220123-51015-01';
+  family.set(pannell,{members:['Father|Younger Pannell','Mother|Lizzie Miller','Sister|Lillian Pannell Moore'],
+    cert:'Virginia death certificate 10584',note:'The certificate names both parents. Lillian’s obituary identifies Sam as her brother. The Halifax marriage register spells the surname Pannill.',
+    links:[[10,'Marriage · Halifax, 1913'],[6,'Census · Halifax, 1930'],[11,'Lillian’s marriage · Campbell, 1964'],[12,'Obituary · The News & Advance, Dec. 19, 1997, B2']]});
+  family.set(jackson,{members:['Father|Albert Jackson','Mother|Edna G. Brown','Brother|William Earl Jackson'],
+    cert:'Virginia death certificate 18771',note:'The 1940 census lists Albert and William E. as sons of Edna G. Jackson. William’s death index entry names the same parents as Albert’s certificate.',
+    links:[[8,'Census · Charlottesville, 1930'],[9,'Census · Charlottesville, 1940'],[19,'William Earl Jackson · Virginia death index, 1980']]});
+  family.set(hart,{members:['Father|Hart (given name unclear)','Wife'],cert:'Virginia death certificate 972',refs:['A0789']});
+  family.set('anat-19430319-51710-01',{members:['Father|Bunch Mooring','Mother|Roxana Battle (given name uncertain)'],cert:'Virginia death certificate 5434'});
+  family.set('anat-19140327-51760-01',{members:['Father|Billie Boyd'],cert:'Virginia death certificate 6174'});
+  family.set('anat-19150611-51191-01',{members:['Brother|James Canter'],note:'Canter v. Commonwealth, 123 Va. 794, concerns James’s appeal.',court:true});
+  // The certificates identify a marriage even when the form omits the spouse’s name.
+  for(const [id,role] of [
+    ['anat-19150521-51083-01','Wife'],['anat-19250312-51087-01','Late spouse'],
+    ['anat-19371231-51107-01','Spouse'],['anat-19481029-51710-01','Spouse'],
+    ['anat-19610217-51700-01','Wife|Myrtle Bunch'],['anat-19610310-51770-01','Late spouse']
+  ]) family.set(id,{members:[role],cert:'Virginia death certificate'});
+  candidates.set(hart,['The 1910 census lists Harry A. Hart, age eleven, in David and Mary R. Hart’s household in Beverly Manor, Augusta County. The certificate leaves his mother unnamed. The identification remains uncertain.',4,'Census · Augusta, 1910']);
+  candidates.set('anat-18950419-51069-01',['An eight-year-old Thornton Parker appears with Thornton and Susan Parker in Culpeper County, Salem district, in 1880 (ED 36, p. 394D, dwelling 467). No later document yet connects this household to the man executed in Frederick County.']);
+  candidates.set('anat-19081030-51041-01',['Dale Brumfield describes Green’s father receiving the body. The Richmond register lists Charlottesville. Neither identifies the father by name or provides a receipt.',21,'Dale M. Brumfield · Virginia State Penitentiary']);
+  const indexes={
+    "4": "https://www.ancestry.com/search/collections/7884/records/179243444",
+    "6": "https://www.ancestry.com/search/collections/6224/records/97905970",
+    "8": "https://www.ancestry.com/search/collections/6224/records/97541261",
+    "9": "https://www.ancestry.com/search/collections/2442/records/17880939",
+    "10": "https://www.ancestry.com/search/collections/62154/records/216363",
+    "11": "https://www.ancestry.com/search/collections/9279/records/28524207",
+    "12": "https://www.newspapers.com/image/985789434/",
+    "19": "https://www.ancestry.com/search/collections/9278/records/1387120",
+    "21": "https://www.styleweekly.com/excerpt-a-new-book-about-the-state-penitentiary-explores-how-the-electric-chair-came-to-virginia/"
+};
+  const labels={
+    'uncommonwealth.lva.virginia.gov':'Library of Virginia · Martinsville Seven',
+    'www.ancestry.com':'Ancestry · archival record',
+    'apps.charlottesville.gov':'Charlottesville · burial register',
+    'www.styleweekly.com':'Dale Brumfield · Virginia State Penitentiary',
+    'law.justia.com':'Smyth v. Bunch, 202 Va. 126 (1960)','law.counselstack.com':'James Canter’s appeal · Canter v. Commonwealth (1918)',
+    'www.deathpenaltyusa.org':'Death Penalty USA · reference',
+    'apple-horse-29j8.squarespace.com':'Local historical society'
+  };
+  for (const e of executions){
+    const links=new Map();
+    for (const match of (e.notes||'').matchAll(/https?:\/\/[^\s)\]]+/g)){
+      const href=match[0].replace(/[.,;]+$/,'');
+      const host=new URL(href).hostname;
+      if (host==='arvasarchive.org'){
+        const citation=e.notes.slice(0,match.index).match(/Library of Virginia, 41558[^\n]*$/);
+        links.set(href,citation?citation[0].trim():'Library of Virginia · penitentiary file');
+      } else if (labels[host] && href!==e.dc) links.set(href,labels[host]);
+    }
+    if (links.size) archive.set(e.id,links);
+  }
+  function relatives(root,e) {
+    const el=GTD.el,k=family.get(e.id),hint=candidates.get(e.id);
+    if (!k && !hint) return;
+    const section=el('section',{class:'kin-block',id:'rec-kin'},[el('h3',{text:k?'Family relationships':'Family research'})]);
+    if(k){
+      const tree=el('div',{class:'kin-tree',role:'group','aria-label':'Relationships to '+e.name});
+      const groups=[[],[]];
+      for(const line of k.members){
+        const [role,name,other]=line.split('|');
+        let node=el('div',{class:'kin-person'},[el('span',{text:role})]);
+        if (other) node.append(button(name,()=>GTD.openRecord(news.get(other).eid)));
+        else if(name) node.append(el('b',{text:name}));
+        groups[/^(father|mother|parents|grandfather)$/i.test(role)?0:1].push(node);
+      }
+      if(groups[0].length) tree.append(el('div',{class:'kin-line'},groups[0]));
+      tree.append(el('strong',{text:e.name}));
+      if(groups[1].length) tree.append(el('div',{class:'kin-line'},groups[1]));
+      section.append(tree);
+      if(k.note) section.append(el('p',{text:k.note}));
+      const links=el('div',{class:'source-list'});
+      if(k.cert) links.append(button(k.cert,()=>go(root.querySelector('#rec-death'))));
+      if(k.court) links.append(button('Appeal of James Canter',()=>go(root.querySelector('#rec-documents'))));
+      for(const id of k.refs||[]) links.append(reference(root,id,e.id));
+      for(const [i,title] of k.links||[]) links.append(external(indexes[i],title));
+      section.append(links);
+    }
+    if(hint) section.append(el('details',{},[el('summary',{text:'Unconfirmed identification or account'}),el('p',{text:hint[0]}),hint[1]?external(indexes[hint[1]],hint[2]):null]));
+    root.append(section);
+  }
+
+  const reported={
+    [pannell]:['Request for a reprieve','The Bee reported that Pannell wrote to Governor John G. Pollard asking for time to establish his innocence. The Richmond News Leader reported that the judge and prosecutor recommended a stay. The original letter has not been located.', 'A0794','A0793'],
+    'anat-19040318-51161-01':['Application for an injunction','The Virginian-Pilot and the Free Lance reported that the courts refused to intervene. The Free Lance identifies Laura Williams as the intended recipient of her son’s body. The original application and order have not been located.','A0126','A0131']
+  };
+  const pollard=[
+    ['c01_c983','Electrocutions, 1930–32 · Box 118, folder 2'],
+    ['c01_c978','January–March 1932 · Box 117, folder 5'],
+    ['c01_c979','April–December 1932 · Box 117, folder 6'],
+    ['c03_c06','Reprieve index · Box 162'],
+    ['c03_c10','Clemency refused · Box 163']
+  ];
+  function documents(root,e){
+    const el=GTD.el,story=stories.get(e.id),files=archive.get(e.id);
+    if(!story && !files) return;
+    const box=el('section',{id:'rec-documents',class:'rec-docs'},[el('h3',{text:'Documents and archival references'})]);
+    if(files){
+      const links=el('div',{class:'source-list'});
+      for(const [url,title] of files) links.append(external(url,title));
+      box.append(links);
+      if(hasFile(e)) box.append(el('p',{class:'art-note',text:'The Library of Virginia catalog identifies the penitentiary file. Its contents require consultation at the archive.'}));
+    }
+    if(story) {
+      box.append(el('a',{class:'link-btn',href:'casefiles.html#'+story.id,text:'Read the illustrated essay'}));
+      const list=el('div',{class:'doc-list'});
+      for(const page of story.pages){
+        if(['cover','stats'].includes(page.t)) continue;
+        const title=page.h || (page.cap.startsWith('“Rev.')?'The minister at the college':page.cap.split('. ')[0]);
+        const item=el('details',{'data-passage':page.art},[el('summary',{text:page.t==='pic'?'Illustration · '+title:title})]);
+        function paragraphs(value,tag='p'){
+          if(!value)return;
+          for(const v of [].concat(value))item.append(el(v.hd?'strong':tag,{text:v.hd||v.sig||v}));
+        }
+        paragraphs(page.before);
+        if(page.img) {
+          const img=el('img',{src:page.img,alt:page.alt||title,loading:'lazy',decoding:'async'});
+          item.append(el('a',{href:page.img,target:'_blank',rel:'noopener'},[img]));
+        }
+        paragraphs(page.cap);
+        paragraphs(page.p);
+        if(page.lines) item.append(el('small',{text:story.id==='mooring'?'Certificate transcription':'Passage as printed in the newspaper'}));
+        paragraphs(page.lines,'blockquote');
+        paragraphs(page.q,'blockquote');
+        paragraphs(page.after);
+        paragraphs(page.note);
+        if(page.src) item.append(el('cite',{text:page.src}));
+        if(page.url) item.append(external(page.url,story.id==='parker' && page.url.includes('6919153')?'Later discussion in Hart v. Commonwealth':'Consult source'));
+        if(page.art) item.append(reference(root,page.art,e.id));
+        list.append(item);
+      }
+      box.append(list);
+    }
+    root.append(box);
+  }
+  function filing(root,e) {
+    const el=GTD.el,info=reported[e.id];
+    if(!info) return;
+    const [heading,text,...refs]=info;
+    const div=el('div',{class:'rec-docs',id:'rec-filing'},[el('h3',{text:heading}),el('p',{text}),el('div',{class:'source-list'},refs.map(id=>reference(root,id,e.id)))]);
+    if(e.id===pannell) div.append(el('details',{},[el('summary',{text:'Where the letter may survive'}),el('p',{text:'Governor Pollard’s papers, Library of Virginia, accession 23344a. These catalog descriptions identify folders to examine. None lists Pannell by name.'}),
+      el('div',{class:'source-list'},pollard.map(([id,title])=>external('https://arvasarchive.org/catalog/vi_vi04700_'+id,title)))]));
+    root.append(div);
+  }
+  function hasFile(e){return (e.notes||'').includes('arvasarchive.org/catalog/vi_vi00990_');}
+  const evidence={
+    press:['Newspapers',e=>(GTD.artsBy[e.id]||[]).some(a=>(!a.chk||a.chk==='excerpt') && a.id!=='A0784' && !/^\[Note in original sheet/.test(a.text))],
+    court:['Court entries',e=>window.GTD_APPEALS.some(a=>a.eid===e.id)],
+    file:['Prison files',hasFile],
+    death:['Death records',e=>!!e.dc||window.GTD_CERTS.some(c=>c.eid===e.id)],
+    kin:['Family ties',e=>family.has(e.id)],
+    open:['Unresolved',e=>GTD.cat(e)==='unknown']
+  };
+  function coverage(refresh) {
+    const el=GTD.el, table=document.getElementById('source-matrix'),select=document.getElementById('f-source');
+    const periods=[['1865-1907','1865–1907'],['1908-1948','1908–48'],['1949-1962','1949–62'],['','All']];
+    const groups=periods.map(([val])=>{
+      const [start,end]=val.split('-');
+      return GTD.ALL.filter(e=>!val || e.year>=+start && e.year<=+end);
+    });
+    const head=el('tr',{},[el('th',{scope:'col',text:'Records'}),...periods.map(([,title],i)=>el('th',{scope:'col'},[title,el('small',{text:'n = '+groups[i].length})]))]);
+    table.append(el('thead',{},[head]));
+    const body=el('tbody');
+    for(const [key,[title,match]] of Object.entries(evidence)){
+      select.append(el('option',{value:key,text:title}));
+      const row=el('tr',{},[el('th',{scope:'row',text:title})]);
+      groups.forEach((list,i)=>{
+        const count=list.filter(match).length;
+        const b=el('button',{type:'button',text:count,'aria-label':title+', '+periods[i][1]+', '+count+' of '+list.length,disabled:!count});
+        b.style.setProperty('--share',100*count/list.length+'%');
+        b.onclick=()=>{
+          document.getElementById('filters').reset();
+          select.value=key;
+          document.getElementById('f-era').value=periods[i][0];
+          refresh();
+          go(document.getElementById('result-count'));
+        };
+        row.append(el('td',{},[b]));
+      });
+      body.append(row);
+    }
+    table.append(body);
+  }
+  window.GTD_RECORDS={coverage,documents,relatives,filing,
+    hasKin:e=>family.has(e.id)||candidates.has(e.id),hasFiling:e=>!!reported[e.id],
+    hasDocs:e=>stories.has(e.id)||archive.has(e.id),
+    searchable:e=>family.has(e.id)?family.get(e.id).members.join(' ').replace(/\|/g,' '):'',
+    match:(key,e)=>!key||evidence[key][1](e)};
+})();

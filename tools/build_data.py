@@ -378,6 +378,18 @@ def build_report(old, executions, articles):
     return '\n'.join(out) + '\n'
 
 
+def add_readings(articles):
+    # Preserve subsequent master edits. Apply only against the specific scan and old passage.
+    with open(os.path.join(ROOT, 'tools', 'transcripts.json'), encoding='utf-8') as inp:
+        readings = json.load(inp)
+    for a in articles:
+        r = readings.get(a['id'])
+        if (r and not a['withheld'] and a['clip'] == r['clip'] and
+                a['text'] == r['previous'] and not a['chk']):
+            a.update(text=r['text'], extract=0)
+            a['notes'] += ' Complete article transcribed from the scan with AI assistance. Line breaks normalized.'
+
+
 def main(path):
     wb = load_workbook(path, data_only=True)
     ex_rows = read_tab(wb['Executions'])
@@ -593,6 +605,7 @@ def main(path):
             # the finder's own words about a page that has not been read (never the article's text)
             'sum': str(r.get("Finder's summary") or '').strip(),
         })
+    add_readings(articles)
     if no_genre:
         note('value to check', '%d articles have no Genre (Reporting or Editorial), so they appear under neither: %s%s'
              % (len(no_genre), ', '.join(no_genre[:12]), ' ...' if len(no_genre) > 12 else ''))
