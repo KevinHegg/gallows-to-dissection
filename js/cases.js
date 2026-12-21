@@ -430,9 +430,10 @@
           "p": [
             "The Rockingham Register traced Parker from Winchester to Berryville and on to Front Royal. Each move, the paper reported, came amid fears that a mob would lynch him.",
             "On Thursday, fifty-two men of the Harrisonburg Guards boarded the 4:25 train. They knew only that they were to meet Colonel Baker at Woodstock. The trial was set for Friday.",
-            "The Register laid out the choice facing the jury if it convicted Parker. It could send him to the penitentiary for five to eighteen years or sentence him to death."
+            "The Register gave the minimum prison term as five years. The act approved January 15, 1894, gave jurors a choice between three to eighteen years in prison and death."
           ],
-          "src": "The Rockingham Register, March 15, 1895, p. 3 · The Guards Called Out"
+          "src": "The Rockingham Register, March 15, 1895, p. 3 · The Guards Called Out · Acts of Assembly, 1893–94, ch. 32, § 1, discussed in Hart v. Commonwealth, 131 Va. 726, 740–41",
+          "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
         },
         {
           "t": "quote",
@@ -595,21 +596,41 @@
           "t": "text",
           "h": "The road into Staunton",
           "p": [
-            "A seventeen-year-old was walking toward work when she was attacked. Her sister heard her cries from the porch. The location of that porch mattered on appeal.",
+            "On December 8, 1920, a seventeen-year-old was walking to work when she was attacked. Her sister heard her cries from the porch. The location of that porch mattered on appeal.",
             "Hart’s lawyers questioned whether the prosecution had proved that the attack took place in Augusta County. The court used the road, the house and the distance the cries carried to put the attack outside the Staunton city line."
           ],
-          "src": "Hart v. Commonwealth, 131 Va. 726, November 17, 1921",
+          "src": "Hart v. Commonwealth, 131 Va. 726, November 17, 1921 · The Roanoke Times, December 9, 1920, p. 9",
           "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
+        },
+        {
+          "t": "text",
+          "h": "The skirt in the road",
+          "p": [
+            "The Roanoke Times reported that the young woman could not identify Hart when police first brought him before her. An officer took a black skirt found in the road to Hart’s home. His wife reportedly recognized the stains left by whitewashing the house.",
+            "Officials told the paper that Hart admitted the facts. The appellate court later cited evidence that Hart had admitted intent at his first trial. The two accounts describe different occasions."
+          ],
+          "src": "The Roanoke Times, December 9, 1920, p. 9 · Hart v. Commonwealth, 131 Va. 726, 751",
+          "url": "https://www.newspapers.com/image/913121912/"
+        },
+        {
+          "t": "text",
+          "h": "Ten for death, two for prison",
+          "p": [
+            "On December 10, Judge Henry Holt discharged the first jury. An account from the Staunton News-Leader reprinted in Charlottesville reported that ten jurors wanted death and two held out for eighteen years, the longest prison term the law allowed.",
+            "The paper described the vote as what was understood at the time. It also reported that crowds had dispersed by two in the morning. National Guardsmen took up positions around the courthouse and jail."
+          ],
+          "src": "The Daily Progress, December 10, 1920, p. 1, including excerpts from the Staunton News-Leader",
+          "url": "https://www.newspapers.com/image/1071433199/"
         },
         {
           "t": "text",
           "h": "The second jury",
           "p": [
-            "The same court-appointed lawyers represented Hart in both trials. The first jury disagreed. The second convicted him of attempted rape and chose death.",
+            "On Saturday, December 11, three days after the reported attack, the second jury took twenty minutes to convict Hart of attempted rape and choose death. The same court-appointed lawyers had defended him at both trials.",
             "The appeals court treated the first jury’s disagreement as evidence that the lawyers had defended Hart ably. It found no request for a continuance and no reason in the record to conclude that the defense lacked time."
           ],
-          "src": "Hart v. Commonwealth, 131 Va. 726, November 17, 1921",
-          "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
+          "src": "The Daily Progress, December 13, 1920, p. 1 · Hart v. Commonwealth, 131 Va. 726, November 17, 1921",
+          "url": "https://www.newspapers.com/image/1071433353/"
         },
         {
           "t": "text",
@@ -648,7 +669,7 @@
           "eid": "anat-19220123-51015-01",
           "h": "What remains open",
           "p": [
-            "What did the second jury hear that the first did not? The trial record could help explain the different results.",
+            "What survives of the testimony in each trial? The court minutes and defense papers could help test the press account of the first jury’s division.",
             "An undertaker’s register, a cemetery entry or a burial notice could establish who claimed Hart’s body and where he was buried."
           ],
           "credit": "Research file for review · December 2026"
@@ -772,8 +793,8 @@
           "t": "text",
           "h": "What the jury learned about 1948",
           "p": [
-            "The defense called the penitentiary psychiatrist who examined Jackson in April 1948, after a ten-year felony sentence. Jackson had left military service. The psychiatrist could not predict how he would adjust.",
-            "The parole board released him on August 28, 1950. In the later capital trial, the defense put the earlier examination and the parole decision before jurors as reasons to spare his life."
+            "On February 17, 1948, a court sentenced Jackson to ten years for a felony. Dr. Brick, the prison psychiatrist, examined him on April 3. The examination tells us little about what treatment, if any, followed.",
+            "The parole board released him on August 28, 1950, just over two and a half years after sentencing. In the later capital trial, the defense put the earlier examination and the parole decision before jurors as reasons to spare his life."
           ],
           "src": "Jackson v. Commonwealth, 193 Va. 664, April 21, 1952",
           "url": "https://www.courtlistener.com/opinion/1319182/opinion/"
