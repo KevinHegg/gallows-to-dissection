@@ -540,3 +540,10 @@ of custody, dispatch, release or burial can clear a corresponding flag here.
 A plan alone leaves the flag in place. Reported dispatch does not establish
 institutional receipt or dissection. Regenerate the downloadable audit with
 `node tools/audit_evidence.cjs` and verify it with `node tools/audit_evidence.cjs --check`.
+
+The ten off-frame captures were matched against later Virginia Chronicle images
+in the research worksheet. Six repeated other citations. Their original IDs open
+the same clipping as the corresponding primary ID and do not add a second item
+to the Evidence inventory. Four concern deaths outside judicial execution. The
+earlier images remain in the repository. Crops correct the aspect ratio of the
+saved page where needed. No missing text has been reconstructed from summaries.

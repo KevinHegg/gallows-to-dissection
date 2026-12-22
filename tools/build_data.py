@@ -707,6 +707,16 @@ def attach_case_review(articles, executions):
                                            'reading','reading_note','locator','topic','text')})
         a.update(clip=item['images'][0], clip_more=' '.join(item['images'][1:]), chk='', extract=0,
                  withheld=0, sum='', notes='', finding='')
+        if item.get('type'):
+            a['type'] = item['type']
+        for alias in item.get('duplicates', []):
+            other = by_id[alias]
+            if other['eid'] or other['date'] != a['date'] or other['page'] != a['page'] or other['locator'] not in a['locator']:
+                raise ValueError('Reconcile alternate capture: ' + alias)
+            # Keep earlier bookmarks and citations usable without attributing a second report to a person.
+            other.update({key:a[key] for key in ('paper','archive','by','reading','reading_note','locator','topic',
+                                                  'text','clip','clip_more','chk','extract','withheld','sum','notes')})
+            other.update(type='Alternate capture', index_note='Same printing as ' + aid)
     counts = dict.fromkeys(people, 0)
     for a in articles:
         for uid in (a['eid'] + ' ' + a['related_eids']).split():

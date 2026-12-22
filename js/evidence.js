@@ -87,7 +87,7 @@
   const row=(title,detail,actions,more='')=>({title,detail,actions,search:[title,detail,more].join(' ').toLowerCase()});
   const people=list=>[...new Set(list)].map(id=>byId.get(id)?.e).filter(Boolean);
   const newspaper=(list,lead=false)=>list.map(g=>{
-    const a=g.find(x=>x.reading==='checked')||g[0];
+    const a=g.find(x=>x.reading==='checked'&&x.type!=='Alternate capture')||g.find(x=>x.type!=='Alternate capture')||g[0];
     const names=people(g.flatMap(a=>ids(a).filter(id=>direct(a,id))));
     const what=lead?'Unverified capture':!a.clip?'Text only':!g.some(readable)?'Image only':a.reading==='checked'?'Image and transcript':'Image and text';
     const title=[a.paper,a.date,a.page?'p. '+a.page:''].filter(Boolean).join(' · ');
@@ -100,7 +100,7 @@
   const photos=[['1893','Sixth Club','1892'],['1898–99','Eighth Club','1898'],['1899–1900','Sixth Club','1899'],['1909','Third Club','1908']];
   const laws=[['1884','Chapter 48 · Distribution of bodies','acts-1884-chapter-48'],['1948','Chapter 19 · Transfer of the Board’s duties','code-1948-chapter-19']];
   const categories=[
-    ['press','Newspaper clippings','On site',newspaper(clips),clips.filter(g=>g.some(readable)).length+' have accompanying text, including excerpts. The remaining scans have source notes. Search by name, phrase, date or article ID.'],
+    ['press','Newspaper clippings','On site',newspaper(clips),'Each clipping has accompanying text. Some transcripts cover only part of an article. Search by name, phrase, date or article ID.'],
     ['vital','Death records','On site',deaths.map(c=>row(byId.get(c.eid).e.name+' · '+c.date,c.form,()=>[
       ...Array.from({length:c.images},(_,i)=>link(c.images>1?'Page '+(i+1):'View scan','img/certs/'+c.file+(i?'-p'+(i+1):'')+'.jpg')),
       button('Record and transcription','record',c.eid)],c.name+' '+c.lines.flat().join(' '))),'Certificates and register entries occupy '+deaths.reduce((n,c)=>n+c.images,0)+' pages. Dates here follow the documents.'],
@@ -183,11 +183,11 @@
     attach(b,label,rows,'These checks flag gaps in the linked sources. Open a record to compare the documents and the register’s classification.');
     by('ev-filters').append(b);
   }
-  const reports=articles.filter(a=>a.clip.startsWith('clips/audit-')).sort((a,b)=>a.date.localeCompare(b.date));
+  const reports=articles.filter(a=>a.type!=='Alternate capture'&&a.clip.startsWith('clips/audit-')).sort((a,b)=>a.date.localeCompare(b.date));
   for(const a of reports){
     const li=el('li');
     const names=ids(a).map(id=>byId.get(id).e.name).join(' and ');
-    li.append(button(names,'newspaper',a.id),el('span','', ' · '+a.paper+', '+a.date+(a.reading==='passage'?' (partial)':'')));
+    li.append(button(names||a.topic,'newspaper',a.id),el('span','', ' · '+a.paper+', '+a.date+(a.reading==='passage'?' (partial)':'')));
     by('disposition-list').append(li);
   }
   const compare=by('ev-rates');
