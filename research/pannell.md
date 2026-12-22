@@ -41,4 +41,6 @@ The March 24 dispatch also mentions anonymous threats. The account supplies no b
 - **John Garland Pollard personal papers, Mss. 70 P76.** [William & Mary Special Collections finding aid](https://scrcguides.libraries.wm.edu/repositories/2/resources/9119). This is an additional collection-level lead only, not a demonstrated location of the letter.
 - **Halifax Circuit Court.** The [historical inventory of Halifax County courthouse records](https://www.oldhalifax.com/county/GenealogyCourthouse.htm) lists common law order books through 1939, criminal dockets, and circuit court process books beginning in 1931. Seek the trial order, indictment, sentencing order, and any surviving case papers; the local inventory is not an item-level confirmation of Pannell's case.
 
+On December 22, 2026, the University at Albany acknowledged receipt of a targeted digitization inquiry for the Streib Pannell folder. No reproduction fees were authorized. Its research room is closed for winter intersession, with reference inquiries scheduled to be reviewed starting the week of January 4, 2027.
+
 The original letter, court filings, and a record of receipt by MCV remain unlocated. These are finding-aid leads, not evidence that any particular document has survived.
