@@ -171,7 +171,7 @@
   captures.textContent=leads.length+' unverified page captures';
   attach(captures,'Unverified page captures',newspaper(leads,true),'These images accompany leads. A match to the cited passage has yet to be established. They are excluded from the bars and the audit’s direct source counts.');
   const filters=[
-    ['All records',r=>true],['No direct source linked',r=>r.missing],['Check classification',r=>r.weak],
+    ['All records',r=>true],['Custody and source review',r=>w.GTD_DATA.case_review?.[r.e.id]?.cohort],['No direct source linked',r=>r.missing],['Check classification',r=>r.weak],
     ['Conflicting accounts',r=>r.e.status==='Conflicting'],['Dates differ',r=>r.flags.includes('Execution dates differ')],
     ['Storage',r=>r.storage],['Uncertain or unknown',r=>['Maybe','Unknown'].includes(r.e.status)]
   ];
@@ -179,6 +179,7 @@
     const rows=audit.filter(test).map(r=>row(r.e.name+' · '+r.e.date,
       [r.e.county,r.e.status==='Yes'?'Board or school':r.e.status==='No'?'Other disposition':r.e.status,r.note,...r.flags].filter(Boolean).join(' · '),
       ()=>[button('Inspect record','record',r.e.id)],r.e.id+' '+r.e.basis));
+    if(!rows.length) continue;
     const b=el('button','ev-action',label+' · '+rows.length);
     attach(b,label,rows,'These checks flag gaps in the linked sources. Open a record to compare the documents and the register’s classification.');
     by('ev-filters').append(b);

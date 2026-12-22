@@ -698,7 +698,7 @@ def attach_case_review(articles, executions):
             a = dict.fromkeys(articles[0], '')
             a.update(id=aid, type='Report of the execution', genre='Reporting', url='index.html#news-' + aid)
             articles.append(a)
-        elif not a or (a['eid'], a['date'], a['clip']) != (item['eid'], item['date'], item['previous']):
+        elif not a or (a['eid'], a['date'], a['clip']) != (item.get('previousEid', item['eid']), item['date'], item['previous']):
             raise ValueError('Reconcile newspaper citation: ' + aid)
         for path in item['images']:
             if not path.startswith('clips/') or not os.path.isfile(os.path.join(ROOT, path)):
