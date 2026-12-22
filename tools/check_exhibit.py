@@ -38,9 +38,9 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
-    assert page.locator('#ev-bars b').all_text_contents()==['773','249','236','66','4','2']
+    assert page.locator('#ev-bars b').all_text_contents()==['779','249','236','66','4','2']
     assert page.locator('#ev-text').count()==0
-    assert page.locator('#disposition-list button').count()==69
+    assert page.locator('#disposition-list button').count()==75
     page.click('#disposition-review summary')
     page.click('#disposition-list [data-newspaper="A0831"]')
     report=page.locator('.press-reader[open]')
@@ -133,7 +133,7 @@ def check(browser, width):
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
         GTD.A.filter(a=>a.reading==='passage').length===44 &&
-        GTD.A.filter(a=>a.reading==='checked').length===345 &&
+        GTD.A.filter(a=>a.reading==='checked').length===351 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -347,11 +347,11 @@ def check(browser, width):
         assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
         page.keyboard.press('Escape')
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['564','entries','41','towns','·','258','paths']
+    assert page.inner_text('#pn-totals').split()==['569','entries','41','towns','·','262','paths']
     assert page.locator('#pn-case option').count()==286
     assert page.locator('#pn-map g[role=button]').count()==41
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==564
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==569
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -372,7 +372,7 @@ def check(browser, width):
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
     assert '297 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',522),('board',275),('before',53)]:
+    for section,n in [('law',42),('cases',527),('board',280),('before',53)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':
