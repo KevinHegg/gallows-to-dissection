@@ -1111,6 +1111,17 @@
   /* ---------- press ---------- */
   (function () {
     var list = $('presslist'), more = $('press-more'); if (!list) { return; }
+    const review = A.filter(a => DATA.press_review?.[a.id]).sort((a,b) => a.date.localeCompare(b.date));
+    const full = review.filter(a => a.reading === 'checked').length;
+    const partial = review.filter(a => a.reading === 'passage').length;
+    $('reading-count').textContent = full + ' full transcripts · ' + partial + ' excerpts · ' + review.filter(isLead).length + ' research leads';
+    for (const a of review) {
+      const label = isLead(a) ? 'Research lead' : a.reading === 'checked' ? 'Full transcript' : 'Excerpt';
+      $('review-list').appendChild(el('li', null, [
+        el('button', { type:'button', class:'source-button', 'data-newspaper':a.id, text:a.topic }),
+        el('span', { class:'art-meta', text:a.paper + ' · ' + fmtDate(a.date) + ' · ' + label })
+      ]));
+    }
     var FIRST = 5, kind = 'editorial', showAll = false;
     var isEd = function (a) { return a.genre === 'Editorial' && !isLead(a); };
     var read = function (a) { return !isLead(a); };
@@ -1118,7 +1129,8 @@
       leads: function (a) { return isLead(a) && !a.eid; },
       editorial: isEd,
       law: function (a) { return read(a) && !isEd(a) && (a.type === 'Editorial / law and policy' || a.type === 'Editorial or comment on this case'); },
-      other: function (a) { return read(a) && !isEd(a) && a.type === 'Other body (not an execution)'; },
+      other: function (a) { return read(a) && !isEd(a) && (a.type === 'Other body (not an execution)' ||
+        (!a.eid && DATA.press_review?.[a.id] && /execution/i.test(a.type) && !/Lynching/.test(a.type))); },
       lynching: function (a) { return read(a) && !isEd(a) && a.type === 'Lynching victim (not a legal execution)'; }
     };
     each('[data-press]', function (b) {

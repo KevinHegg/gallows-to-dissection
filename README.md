@@ -264,6 +264,15 @@ AI-assisted readings made from the images, including incomplete passages. None i
 independent historical verification. The reader labels partial readings and research leads separately.
 A saved page capture alone does not establish that an article has been transcribed.
 
+The review at `index.html#newspaper-review` covers 38 Virginia newspaper leads dated
+1930–1961. The build matches `tools/lead-readings.json` by article ID, newspaper,
+date, execution ID and original page capture. It preserves the earlier captures in
+`press_review` and records the source image number when a second scan was used.
+There are 21 full readings, 12 excerpts and five unresolved leads. A0543 shows only
+a headline fragment. The excerpts include individual bills in legislative roundups.
+Readers should check uncertain readings against the images, especially when the
+only available copy is a small page capture.
+
 Of 296 entries lacking a local image, 194 matched 200 of Hegg’s saved clippings
 and five matched additional pages in his files. All 199 entries now have public images and readings.
 ChatGPT compared all 175 OCR drafts with their scans. The public files contain all 175 readings, including 26 partial texts. Original spelling and punctuation

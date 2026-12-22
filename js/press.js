@@ -122,6 +122,10 @@ window.GTDPress = (function () {
         el('img',{src,loading:'lazy',alt:label+' from '+a.paper+', '+fmtDate(a.date)+'. Open the image for full size.'})
       ]));
     });
+    const original = GTD_DATA.press_review?.[a.id];
+    if (original && original !== a.clip) {
+      p.appendChild(el('a', {href:original, target:'_blank', rel:'noopener', class:'link-btn', text:'View the earlier page capture'}));
+    }
   }
   /* One newspaper article: the clipping in one tab and the transcription in the other. */
   /* Editorial = opinion (the paper's own, or a reader's letter). Reporting = an account of something that happened. */
@@ -136,6 +140,11 @@ window.GTDPress = (function () {
     var card = el('article', { class: 'art', 'data-aid': a.id });
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
+    const original = GTD_DATA.press_review?.[a.id];
+    if (original) {
+      topic = '';
+      card.appendChild(el('p',{class:'art-note',text:a.topic}));
+    }
     if (a.id==='A0581') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0264',text:'View the clipping and transcript'}));
     if (a.reading_note) card.appendChild(el('p',{class:'art-note',text:a.reading_note}));
     if (a.id==='A0117') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0118',text:'Read the December 23 report'}));
@@ -153,6 +162,7 @@ window.GTDPress = (function () {
     else if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
+    if (original && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.replaceAll(' | ', ' · ')}));
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
     if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
@@ -164,12 +174,12 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? 'Transcript' : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (original ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };
     if (a.clip) {
-      var imageView = { label: isLead(a) ? 'Page capture' : 'Original image', build: function (p) { clipInto(p, a); } };
+      var imageView = { label: isLead(a) ? (original && original !== a.clip ? 'Headline fragment' : 'Page capture') : 'Original image', build: function (p) { clipInto(p, a); } };
       card.appendChild(tabset([imageView, textView], 'Newspaper source ' + a.id));
       if (a.reading === 'checked' && a.notes && a.id !== 'A0784' && !/^Claude/.test(a.by)) {
         card.appendChild(el('details', {class:'art-note'}, [
@@ -185,6 +195,16 @@ window.GTDPress = (function () {
     var links = el('div', { class: 'art-links' });
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
+    const related = {
+      A0556:'A0248', A0565:'A0658', A0588:'A0589', A0589:'A0588', A0590:'A0588 A0589',
+      A0593:'A0594 A0595', A0594:'A0593 A0595', A0595:'A0593 A0594',
+      A0598:'A0599', A0599:'A0598', A0602:'A0603', A0603:'A0602'
+    };
+    for (const id of (related[a.id] || '').split(' ').filter(Boolean)) {
+      const item = works.get(id);
+      links.appendChild(el('button', {type:'button',class:'link-btn','data-newspaper':id,
+        text:'Compare ' + item.paper.replace(/ \(.*/, '') + ', ' + fmtDate(item.date)}));
+    }
     if (links.childNodes.length) { card.appendChild(links); }
     return card;
   }

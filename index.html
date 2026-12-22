@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/exhibit.css?v=map-steps">
 <noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
-<link rel="stylesheet" href="css/press.css?v=readings3">
+<link rel="stylesheet" href="css/press.css?v=readings38">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -1092,8 +1092,14 @@
   <p class="eyebrow">The press</p>
   <h2>The press and the reach of the Anatomical Board</h2>
   <p>Newspapers reported on the bodies of people who died in prisons, hospitals and almshouses, as well as those killed by lynch mobs. Editorials and readers’ letters debated the Board’s authority.</p>
-  <p>The project presents <span data-stat="n_articles">712</span> newspaper entries, including <span data-stat="n_reporting">480</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. Reports of executions appear in the <a href="#records">individual records</a>.</p>
-  <p>The records also list <span data-stat="n_index">94</span> citation-only entries from Kevin Hegg’s newspaper index and <span data-stat="n_leads">299</span> research leads. To find these citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
+  <p>The project presents <span data-stat="n_articles">745</span> newspaper entries, including <span data-stat="n_reporting">513</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. Reports of executions appear in the <a href="#records">individual records</a>.</p>
+  <p>The records also list <span data-stat="n_index">94</span> citation-only entries from Kevin Hegg’s newspaper index and <span data-stat="n_leads">266</span> research leads. To find these citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
+  <details id="newspaper-review">
+    <summary>Newspaper sources, 1930–1961</summary>
+    <p id="reading-count"></p>
+    <p>Select a title to compare the clipping with its transcription. Some titles describe the subject of a passage. Brackets mark gaps and uncertain readings.</p>
+    <ol id="review-list"></ol>
+  </details>
   <div class="tl-filter" role="group" aria-label="Kind of article">
     <button type="button" class="chip is-on" data-press="editorial">Editorials and letters</button>
     <button type="button" class="chip" data-press="law">Reports on the law and the Board</button>
@@ -1156,7 +1162,7 @@
   <details class="fold">
       <summary><span class="fold-title">Muse</span><span class="fold-hint">Virginia Chronicle and Newspapers.com</span></summary>
     <div class="fold-body">
-      <p>Muse contributed to <span data-stat="ai_art_muse">166</span> newspaper entries, including <span data-stat="ai_art_muse_vc">136</span> in Virginia Chronicle. It also located reports of executions absent from the Espy file.</p>
+      <p>Muse contributed to <span data-stat="ai_art_muse">199</span> newspaper entries, including <span data-stat="ai_art_muse_vc">167</span> in Virginia Chronicle. It also located reports of executions absent from the Espy file.</p>
       <p>Muse also catalogued clippings Hegg had saved on Newspapers.com. The <i>Times-Dispatch</i> corroborates the 1903 hanging of Samuel Watters. The report that officials refused to release Morris Cremeans’s body to his son in 1906 remains unchecked.</p>
       <p>Muse&rsquo;s transcriptions are labeled &ldquo;AI transcription, unchecked&rdquo; until a person has compared them with the page.</p>
     </div>
@@ -1165,7 +1171,7 @@
   <details class="fold">
     <summary><span class="fold-title">ChatGPT</span><span class="fold-hint">A longer list of executions, checked against the papers</span></summary>
     <div class="fold-body">
-      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition narratives and the maps. The newspaper index credits ChatGPT with work on <span data-stat="ai_art_chatgpt">417</span> entries, including a comparison of 175 machine transcriptions with Hegg’s newspaper scans. All 175 readings appear here, including 26 partial transcriptions.</p>
+      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition narratives and the maps. The newspaper index credits ChatGPT with work on <span data-stat="ai_art_chatgpt">450</span> entries, including a comparison of 175 machine transcriptions with Hegg’s newspaper scans. All 175 readings appear here, including 26 partial transcriptions.</p>
       <p>Newspaper accounts identified transfers to medical schools in three additional cases. They reported that William Henry Custis went to the University of Virginia in 1891, John Clements to a Richmond medical college in 1904 and Sim Bagby to the Medical College of Virginia in 1906.</p>
       <p>Five reports were checked against Library of Congress pages with a second model. AI transcriptions still require human verification.</p>
     </div>
@@ -1288,15 +1294,15 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js?v=through1962"></script>
+<script src="data/site-data.js?v=readings38"></script>
 <script src="data/certificates.js"></script>
 <script src="data/appeals.js"></script>
-<script src="js/press.js?v=through1962"></script>
+<script src="js/press.js?v=readings38"></script>
 <script src="js/cases.js?v=readings3"></script>
 <script src="js/records.js?v=readings3"></script>
-<script src="js/app.js?v=through1962"></script>
+<script src="js/app.js?v=readings38"></script>
 <script src="js/map.js?v=map-steps"></script>
-<script src="js/coverage.js?v=through1962"></script>
+<script src="js/coverage.js?v=readings38"></script>
 <script src="js/exhibit.js?v=year-steps"></script>
 </body>
 </html>

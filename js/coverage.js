@@ -15,7 +15,7 @@
   // Approximate town positions in the projection of data/va-map.js. County seats
   // and independent cities are distinct. Washington means the District of Columbia.
   Object.assign(xy,{Washington:[753,103],Baltimore:[807,39],'Port Tobacco':[771,151],
-    Abingdon:[201,416],Accomac:[913,270],'Big Stone Gap':[111,390],Blackstone:[646,365],
+    Stanardsville:[594,194],'Clifton Forge':[441,255],Abingdon:[201,416],Accomac:[913,270],'Big Stone Gap':[111,390],Blackstone:[646,365],
     'Charlotte Court House':[571,376],Culpeper:[655,162],Fincastle:[443,310],Gloucester:[814,318],
     Irvington:[826,278],Lebanon:[185,384],Luray:[588,142],Madison:[620,178],
     'South Boston':[541,422],Strasburg:[602,98],Woodstock:[583,115]});
@@ -30,7 +30,7 @@
   const ids=s=>new Set(s.split(' ').map(id=>'A'+id));
   // Supplemental subjects from excerpts and readings of later, untranscribed pages.
   // A broad policy debate includes no invented trial endpoint.
-  const policy=ids('0041 0042 0046 0047 0048 0194 0198 0199 0200 0201 0203 0234 0252 0256 0257 0258 0259 0260 0261 0262 0263 0264 0265 0266 0270 0271 0272 0312 0316 0386 0563 0569 0570 0606 0653');
+  const policy=ids('0041 0042 0046 0047 0048 0194 0198 0199 0200 0201 0203 0234 0252 0256 0257 0258 0259 0260 0261 0262 0263 0264 0265 0266 0270 0271 0272 0312 0316 0386 0563 0568 0569 0570 0572 0573 0574 0576 0584 0585 0606 0653');
   const later=ids('0060 0177 0196 0235 0236 0237 0238 0239 0240 0241 0242 0243 0244 0246 0247 0248 0249 0253 0254 0548 0564 0651 0652 0657 0658 0824 0825');
   const rows=[];
   for(const a of G.A){

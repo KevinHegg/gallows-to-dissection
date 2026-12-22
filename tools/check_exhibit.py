@@ -26,8 +26,10 @@ def check(browser, width):
         GTD.E.length + GTD.S.early + GTD.S.n_after === GTD.ALL.length &&
         GTD.ALL.every(e=>e.year<=1962) &&
         GTD.A.every(a=>a.date.slice(0,4)<='1962' && !a.withheld) &&
-        GTD.A.filter(a=>a.date>='1929' && a.text && a.clip).length===94 &&
-        GTD.A.filter(a=>a.date>='1929' && !a.text && a.clip).every(a=>GTDPress.isLead(a)) &&
+        Object.keys(GTD_DATA.press_review).length===38 &&
+        GTD.A.filter(a=>GTD_DATA.press_review[a.id] && a.text && a.clip).length===33 &&
+        GTD.A.filter(a=>GTD_DATA.press_review[a.id] && GTDPress.isLead(a) && !a.text).length===5 &&
+        GTD.A.filter(a=>a.date>='1930' && !a.text && a.clip).every(a=>GTDPress.isLead(a)) &&
         GTD_CERTS.every(c=>ids.has(c.eid)) && GTD_APPEALS.every(a=>ids.has(a.eid)) &&
         !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|virginiachronicle[.]com|loc[.]gov|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
         !/(drive|docs)\.google\.com/.test(JSON.stringify([GTD_DATA,GTD_CERTS,GTD_APPEALS])) &&
@@ -36,6 +38,18 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
+    assert page.locator('#review-list button').count()==38
+    page.click('#newspaper-review summary')
+    for aid,tab,words in [('A0545','Full transcript','purchased from the University'),
+                          ('A0565','Excerpt','Howard R. Walker'),
+                          ('A0543','Research lead','headline')]:
+        page.click(f'#review-list [data-newspaper="{aid}"]')
+        reader=page.locator('.press-reader[open]')
+        reader.locator('a.clip img').first.evaluate('img=>img.decode()')
+        reader.get_by_role('tab',name=tab,exact=True).click()
+        assert words in reader.locator('.tabpanel:not([hidden])').inner_text()
+        page.keyboard.press('Escape')
+    page.click('#newspaper-review summary')
     early = page.locator('#chart-era .hb').first
     assert early.locator('.hb-val').all_text_contents() == [
         '17% to a medical school · 2 of 12', '0% to a medical school · 0 of 2']
@@ -62,8 +76,8 @@ def check(browser, width):
     }""")
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
-        GTD.A.filter(a=>a.reading==='passage').length===29 &&
-        GTD.A.filter(a=>a.reading==='checked').length===175 &&
+        GTD.A.filter(a=>a.reading==='passage').length===41 &&
+        GTD.A.filter(a=>a.reading==='checked').length===196 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -268,11 +282,11 @@ def check(browser, width):
         assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
         page.keyboard.press('Escape')
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['477','entries','36','towns','·','226','paths']
+    assert page.inner_text('#pn-totals').split()==['486','entries','38','towns','·','228','paths']
     assert page.locator('#pn-case option').count()==250
-    assert page.locator('#pn-map g[role=button]').count()==36
+    assert page.locator('#pn-map g[role=button]').count()==38
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==477
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==486
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -291,9 +305,9 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.locator('#pn-holder #pn-map').wait_for()
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '248 entries' in page.inner_text('#pn-totals')
+    assert '252 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',35),('cases',442),('board',234),('before',32)]:
+    for section,n in [('law',42),('cases',444),('board',243),('before',32)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':
@@ -301,8 +315,8 @@ def check(browser, width):
             assert not page.locator('#pn-map path[stroke]').count()
     page.click('#pn-clear')
     page.select_option('#pn-case','anat-19440526-51840-01')
-    assert '3 entries' in page.inner_text('#pn-totals')
-    assert page.locator('#pn-items details').count()==3
+    assert '4 entries' in page.inner_text('#pn-totals')
+    assert page.locator('#pn-items details').count()==4
     page.locator('#pn-items summary').first.click()
     page.locator('#pn-items .art').first.wait_for()
     page.locator('#pn-items button').filter(has_text="See this report").first.click()
