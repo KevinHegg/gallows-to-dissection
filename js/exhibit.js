@@ -5,11 +5,14 @@
   const G=window.GTD, M=window.GTD_MAP, el=G.el, svg=G.svgEl;
   const years=document.getElementById('years'), annual=document.getElementById('annual');
   const yearSlider=document.getElementById('year-slider'), label=document.getElementById('year-label');
+  const previousYear=document.getElementById('year-prev'), nextYear=document.getElementById('year-next');
   const firstYear=+yearSlider.min, lastYear=+yearSlider.max, columns=lastYear-firstYear+1;
   yearSlider.parentElement.style.setProperty('--half-column',50/columns+'%');
   const yearButtons=[];
   function showYear(year){
     yearSlider.value=year;
+    previousYear.disabled=year===firstYear;
+    nextYear.disabled=year===lastYear;
     label.textContent=year;
     label.style.setProperty('--position',100*(year-firstYear+.5)/columns+'%');
     const rows=G.ALL.filter(e=>e.year===year);
@@ -39,6 +42,8 @@
   }
   years.setAttribute('role','group');years.setAttribute('aria-label','Executions by year. Use left and right arrows to change year.');
   yearSlider.oninput=()=>showYear(yearSlider.valueAsNumber);
+  previousYear.onclick=()=>showYear(yearSlider.valueAsNumber-1);
+  nextYear.onclick=()=>showYear(yearSlider.valueAsNumber+1);
   showYear(yearSlider.valueAsNumber);
 
   // Locations on the same projected Virginia outline. Small places use the

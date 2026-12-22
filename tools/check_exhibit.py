@@ -104,15 +104,28 @@ def check(browser, width):
     assert 'Clipping saved by Kevin Hegg' in page.inner_text('#record [data-aid=A0612]')
     page.keyboard.press('Escape')
     page.click('#ai details:first-of-type summary')
+    assert page.locator('.chapters small').all_text_contents() == ['Part 1', 'Part 2', 'Part 3']
+    assert page.locator('.takings .tk-n').all_text_contents() == ['Part 1', 'Part 2', 'Part 3']
     assert page.locator('#years i').count() == page.evaluate('GTD.ALL.length')
     slider = page.get_by_role('slider', name='Execution year', exact=True)
+    previous_year = page.get_by_role('button', name='Previous year', exact=True)
+    next_year = page.get_by_role('button', name='Next year', exact=True)
+    for control in (previous_year, next_year):
+        bounds = control.bounding_box()
+        assert bounds['width'] >= 44 and bounds['height'] >= 44
     assert slider.input_value() == '1932'
     slider.press('Home')
+    assert previous_year.is_disabled() and next_year.is_enabled()
     assert '1865 · No recorded executions' in page.inner_text('#annual')
     slider.press('End')
+    assert next_year.is_disabled() and previous_year.is_enabled()
     assert page.inner_text('#year-label') == '1962'
     assert page.locator('#years [aria-pressed=true]').get_attribute('value') == '1962'
     slider.fill('1901')
+    next_year.click()
+    assert slider.input_value() == '1902' and page.locator('#annual button').count() == 11
+    previous_year.click()
+    assert slider.input_value() == '1901' and page.inner_text('#annual').startswith('1901')
     slider.press('ArrowRight')
     assert page.inner_text('#year-label') == '1902'
     assert page.locator('#annual button').count() == 11

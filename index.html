@@ -9,7 +9,7 @@
 <meta name="description" content="Execution, race and the State Anatomical Board in Virginia. Six cases, a register of executions from 1865 to 1962, and the evidence families left behind.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/exhibit.css?v=year-slider">
+<link rel="stylesheet" href="css/exhibit.css?v=year-steps">
 <noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
 <link rel="stylesheet" href="css/press.css?v=readings3">
 </head>
@@ -53,7 +53,7 @@
       <h1>From the gallows to the dissection table</h1>
       <p class="deck">In 1895 Morris Hopkins asked to be buried beside his sister Julia. His father came to Richmond with a wagon. The State Anatomical Board claimed the body.</p>
       <p class="byline"><a href="#r-anat-18950424-unknown-01" data-record="anat-18950424-unknown-01">Morris Hopkins and his family →</a></p>
-      <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>I</small> The life</a><a href="#numbers"><small>II</small> The body</a><a href="#dignity"><small>III</small> The dignity</a></nav>
+      <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>Part 1</small> The life</a><a href="#numbers"><small>Part 2</small> The body</a><a href="#dignity"><small>Part 3</small> The dignity</a></nav>
       <div class="shortcuts"><a href="#files">Six cases</a><a href="#map">Execution map</a><a href="#circulation">Press network</a><a href="#records">Search records</a></div>
       <details class="more">
         <summary>Capital punishment and medical education in Virginia</summary>
@@ -96,12 +96,20 @@
     <p class="eyebrow">The register · 1865–1962</p>
     <h2>Executions by year</h2>
     <p>The register contains <span data-stat="n_all">477</span> executions. The earliest we have documented took place in 1866. The gaps in the first years after the Civil War deserve particular attention.</p>
-    <div class="year-slider">
-      <span id="year-label" aria-hidden="true"></span>
-      <input id="year-slider" type="range" min="1865" max="1962" step="1" value="1932" aria-label="Execution year" aria-controls="years annual">
+    <div class="year-chart">
+      <button type="button" id="year-prev" class="year-step" aria-label="Previous year" aria-controls="year-slider annual">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <div class="year-slider">
+        <span id="year-label" aria-hidden="true"></span>
+        <input id="year-slider" type="range" min="1865" max="1962" step="1" value="1932" aria-label="Execution year" aria-controls="years annual">
+      </div>
+      <button type="button" id="year-next" class="year-step" aria-label="Next year" aria-controls="year-slider annual">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+      <div id="years"></div>
     </div>
-    <div id="years"></div>
-    <p class="chart-note">Drag the slider or select a year on the chart to read the names. The shaded years, 1880–1948, are the period used for the comparison below. The Board began in 1884. Its powers passed to the state health commissioner in July 1948.</p>
+    <p class="chart-note">Drag the slider to see the names. Tap the arrows to move one year at a time. The shaded years, 1880–1948, are the period used for the comparison below. The Board began in 1884. Its powers passed to the state health commissioner in July 1948.</p>
     <div id="annual" aria-live="polite"></div>
   </div>
 </section>
@@ -113,32 +121,32 @@
 </section>
 
 <section class="prose wide" id="pattern">
-  <p class="eyebrow">I. The life · 1880–1948</p>
+  <p class="eyebrow">Part 1 · The life · 1880–1948</p>
   <h2>Race, punishment and medical education</h2>
   <p>After the hanging a reporter went to see Morris Hopkins’s mother. The <button type="button" class="inline-btn" data-newspaper="A0036 A0037"><i>Richmond Planet</i> of May 4, 1895</button> closed its account by condemning a law that “demands not only the life of the criminal, but the body as well.”</p>
   <p>The photographs in Virginia’s medical school archives extend the <i>Planet</i>’s inquiry to the treatment of the dead in the dissecting room.</p>
   <ol class="takings">
     <li>
-      <p class="tk-n">I</p>
+      <p class="tk-n">Part 1</p>
       <h3>The life</h3>
       <p>Virginia executed <span data-stat="n_exec">396</span> people in these years. <span data-stat="black_share">84</span> percent were Black. Of the <span data-stat="rape_total">93</span> people whose charges included rape or attempted rape, <span data-stat="rape_black">92</span> were Black.</p>
       <p class="tk-links"><a class="link-btn" href="#card-units">Who was executed</a></p>
     </li>
     <li>
-      <p class="tk-n">II</p>
+      <p class="tk-n">Part 2</p>
       <h3>The body</h3>
   <p>Among those whose disposition is known, records link <span data-stat="black_pct">61</span> percent of Black people and <span data-stat="white_pct">20</span> percent of white people to the Board or a medical school.</p>
       <p class="tk-links"><a class="link-btn" href="#numbers">Who was sent</a> <a class="link-btn" href="#paper">The certificates</a></p>
     </li>
     <li>
-      <p class="tk-n">III</p>
+      <p class="tk-n">Part 3</p>
       <h3>The dignity</h3>
   <p>In Charlottesville and Richmond, medical students posed with bodies in the dissecting room. Captions preserve the students’ names while leaving the dead unidentified.</p>
       <p class="tk-links"><a class="link-btn" href="#dignity">The photographs</a></p>
     </li>
   </ol>
 
-  <h3 class="part"><span>I. The life</span> Who Virginia executed</h3>
+  <h3 class="part"><span>Part 1 · The life</span> Who Virginia executed</h3>
 
   <div class="charts">
     <figure class="chart-card chart-wide" id="card-units">
@@ -232,7 +240,7 @@
 </section>
 
 <section class="prose wide" id="numbers">
-  <p class="eyebrow">II. The body</p>
+  <p class="eyebrow">Part 2 · The body</p>
   <h2>Who took custody of the body?</h2>
   <p>Of the <span data-stat="n_exec">396</span> people executed in 1880–1948, <span data-stat="n_sent">178</span> have records linking their bodies to the Board or a medical school. For <span data-stat="n_buried">154</span> others the record indicates another disposition, including burial, removal or release. We leave the <span data-stat="n_unknown">64</span> uncertain or conflicting cases out of both percentages.</p>
   <p>Among Black people the figure is <span data-stat="black_sent">167</span> of <span data-stat="black_known">274</span>. Among white people it is <span data-stat="white_sent">11</span> of <span data-stat="white_known">55</span>. The records rarely tell us what happened after a school took custody.</p>
@@ -310,7 +318,7 @@
 </section>
 
 <section class="prose wide" id="paper">
-  <p class="eyebrow">II. The body &middot; the paper trail</p>
+  <p class="eyebrow">Part 2 · The body &middot; the paper trail</p>
   <h2>The burial line on Virginia death certificates</h2>
   <p>Virginia began statewide death registration in June 1912. Clerks sometimes entered the Anatomical Board as the destination or the undertaker. Crossed-out entries preserve evidence of a change in plans.</p>
 
@@ -344,7 +352,7 @@
 </section>
 
 <section class="prose wide" id="dignity">
-  <p class="eyebrow">III. The dignity</p>
+  <p class="eyebrow">Part 3 · The dignity</p>
   <h2>Dissecting clubs and the dignity of the dead</h2>
   <p>The numbers on the coffin lids identify dissecting clubs at the University of Virginia. According to the <a href="https://encyclopediavirginia.org/entries/anatomical-theatre/">account of the 1896–97 catalogue</a>, each club comprised about eight students. Five clubs could work in the laboratory at once.</p>
   <p>In the <a href="#photo-1899">1899–1900 photograph</a>, the students recorded their names on a coffin lid. They posed an unidentified person upright with a cigarette in the mouth.</p>
@@ -1283,6 +1291,6 @@
 <script src="js/app.js?v=era1884"></script>
 <script src="js/map.js?v=era1884"></script>
 <script src="js/coverage.js?v=readings3"></script>
-<script src="js/exhibit.js?v=year-slider"></script>
+<script src="js/exhibit.js?v=year-steps"></script>
 </body>
 </html>

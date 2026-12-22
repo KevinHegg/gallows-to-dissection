@@ -10,7 +10,10 @@
 .chapters,.shortcuts{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem 1.1rem}
 .chapters{margin:1.6rem 0 1rem;border-block:1px solid #53625f;padding:.8rem 0;justify-content:space-between;font-size:clamp(1rem,1.65vw,1.35rem)}
 .chapters small,.files-grid small,.shortcuts,#annual b,.wire-controls,.wire-key,.dispatches small{font:500 .75rem/1.45 var(--mono)}
+.chapters a{display:block;min-height:44px;line-height:1.35}
+.chapters small,.takings .tk-n{display:block;font:500 .8rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0 0 .22rem}
 .chapters small{color:var(--red-dark)}
+.takings li{display:block}
 .shortcuts{margin-bottom:1.2rem;color:var(--on-slate-muted)}
 .files-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1.3rem 1.8rem;margin:2rem auto 1rem}
 .files-grid a{border-top:1px solid var(--ink);padding:.85rem .4rem .6rem 0;text-decoration:none}
@@ -22,7 +25,14 @@
 .files-grid a:last-child{background:var(--paper-2);padding-left:1rem;padding-right:1rem}
 .century{margin:3rem 0 0;border-top:1px solid var(--rule);padding-top:2rem}
 .century p{max-width:var(--measure)}
-.year-slider{position:relative;margin-top:1.3rem;padding-top:1.3rem}
+.year-chart{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;column-gap:16px;margin:1.3rem 0 2.4rem;align-items:end}
+.year-step{display:grid;place-items:center;width:44px;height:44px;border:1px solid #938c80;background:var(--card);color:var(--red);border-radius:50%;padding:0;cursor:pointer;touch-action:manipulation}
+.year-step svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.year-step:disabled{opacity:.4;cursor:default}
+@media(hover:hover){.year-step:enabled:hover{border-color:var(--red);background:var(--paper-2)}}
+.year-step:enabled:active{color:var(--card);background:var(--red)}
+.year-slider{position:relative;padding-top:1.3rem}
+@media(max-width:36rem){.year-chart{margin-inline:-15px;column-gap:12px}}
 #year-label{position:absolute;top:0;left:clamp(2ch,var(--position),100% - 2ch);transform:translateX(-50%);color:var(--red);font:500 1rem/1.25 var(--mono);pointer-events:none}
 .year-slider::before{content:"";position:absolute;left:0;right:0;bottom:21px;height:2px;background:#938c80}
 /* The thumb travels between the centers of the two outermost columns. */
@@ -35,7 +45,7 @@
   #year-slider:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--ink)}
   #year-slider:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px var(--ink)}
 }
-#years{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0 0 2.4rem;align-items:stretch}
+#years{grid-column:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch}
 #years button{position:relative;min-width:0;border:0;border-bottom:1px solid var(--ink);padding:5px 0;display:flex;flex-direction:column;justify-content:end;align-items:center;background:transparent;color:inherit;cursor:pointer}
 #years button.period{background:var(--paper-2)}
 #years i{display:block;width:72%;height:7px;margin-top:2px;background:#455c5e}
@@ -47,6 +57,10 @@
 #years span{position:absolute;bottom:-1.5rem;font:.75rem var(--mono)}
 #years button:first-child span{left:0}
 #years button:last-child span{right:0}
+@media(max-width:36rem){
+  #years i{width:clamp(1px,100% - 1px,72%)}
+  #years button:first-child span,#years button:last-child span{left:50%;right:auto;transform:translateX(-50%)}
+}
 #annual{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;padding:.7rem 0;min-height:5rem}
 #annual b{flex-basis:100%;color:var(--red)}
 #annual button{cursor:pointer;font:1rem var(--serif);border:0;border-bottom:1px solid #958e7d;padding:.2rem 0;background:transparent}
@@ -70,7 +84,7 @@
 .m-label{paint-order:stroke;stroke:var(--slate);stroke-width:3px}
 @media(min-width:64rem){.map-stage{position:sticky;top:4rem}.map-grid{grid-template-columns:minmax(0,1fr) 21rem}.map-caption{min-height:6em}.ledger{min-height:12rem}}
 @media(max-width:55rem){.map-slider{flex-basis:100%;order:-1}.map-controls{justify-content:space-between}.map-grid .map-stage{margin-bottom:.5rem}}
-@media(max-width:36rem){.map-controls .btn{font-size:.64rem;letter-spacing:0;padding:.7rem .35rem}.mapband-in{padding-top:2rem}.map-caption{min-height:5.6em}.map-intro{font-size:1rem}.files-grid{gap:.9rem}.chapters{column-gap:.6rem}.chapters small{font-size:.64rem}.hero .deck{margin-bottom:.6rem}.hero-photo figcaption{font-size:.8rem}#years i{height:5px}#years span{font-size:.64rem}.tile b{font-size:1.95rem}}
+@media(max-width:36rem){.map-controls .btn{font-size:.64rem;letter-spacing:0;padding:.7rem .35rem}.mapband-in{padding-top:2rem}.map-caption{min-height:5.6em}.map-intro{font-size:1rem}.files-grid{gap:.9rem}.chapters{column-gap:.6rem}.hero .deck{margin-bottom:.6rem}.hero-photo figcaption{font-size:.8rem}#years i{height:5px}#years span{font-size:.64rem}.tile b{font-size:1.95rem}}
 #annual{clear:both}
 /* The newspaper network */
 #wire [hidden]{display:none}
