@@ -241,15 +241,16 @@
     "paper": "Norfolk Virginian-Pilot",
     "eid": "",
     "capture": "clips/1948-02-10-board-vc-nvp.png",
-    "status": "passage",
-    "topic": "Bird bill on delivery of unclaimed bodies",
+    "status": "checked",
+    "topic": "Radio Stations’ Bill Wins Round in State Senate",
     "page": "3",
-    "note": "One paragraph in a longer account of legislative business.",
+    "note": "The fourth paragraph describes the Bird bill on unclaimed bodies. The second image enlarges that paragraph.",
     "images": [
-      "clips/press-a0574-1.jpg"
+      "clips/press-a0574-1.jpg",
+      "clips/press-a0574-2.jpg"
     ],
     "scan": "851893644",
-    "text": "Another bill reported was the Bird Senate bill making the act for delivery of unclaimed bodies to the Anatomical Board apply to counties as well as cities."
+    "text": "Radio Stations’ Bill Wins Round In State Senate\n\nRichmond, Feb. 9.—(AP)—The Senate General Laws Committee today reported favorably the House bill relieving radio stations of liability for defamatory statements made by candidates for political office or in their behalf.\n\nThe committee acted after Delegate G. Edmund Massie of Richmond, said that under rules of the Federal Communications Commission the stations did not have the right to censor the addresses and therefore should not be held liable.\n\nThe committee also reported the Senate bill to raise from $5 to $15 a day the amount which can be paid to directors of REA cooperatives. The bill also takes the limit of $6,000 off salaries which may be paid to management. Judge Lester Hooker, of the State Corporation Commission, said the management salaries could well be left to directors, who are subscribers and consumers in the cooperatives.\n\nAnother bill reported was the Bird Senate bill making the act for delivery of unclaimed bodies to the Anatomical Board apply to counties as well as cities.\n\nSeveral measures were referred to subcommittees, including the Bailey House bill amending the “Fair Trades Act.” Attorneys explained that the bill merely removes some language which has been attacked in other States as vague and substitutes some language which has been tested in the courts of other States. Similar acts, it was stated, are on the books of a number of States.\n\nAlso referred to a subcommittee were three Senate bills by Senators Caudill, Kendig and Hagood, all physicians. The bills would provide for hospital interns to pass the medical examination after three years; require the State Board of Health to notify the Board of Medical Examiners whenever it revokes the license of a hospital; and require annual registration of all practitioners of the healing arts, with a $2 registration fee."
   },
   "A0576": {
     "date": "1948-02-24",
@@ -332,12 +333,12 @@
     "status": "passage",
     "topic": "Senate proceedings · Fenwick proposal on hospital custody",
     "page": "12",
-    "note": "Paragraph from the Senate report. The House proceedings begin in a separate column.",
+    "note": "Two paragraphs from the continuation on page 12. The preceding roll call concerned a different Fenwick measure on out-of-state driving convictions. The report describes the proposal on unclaimed bodies as newly introduced.",
     "images": [
       "clips/press-a0585-1.jpg"
     ],
     "scan": "760790896",
-    "text": "A number of other new bills were introduced including one by Senator Charles Fenwick, of Arlington to permit the State hospital board to retain custody of unclaimed bodies for post mortem examination purposes; another by Senator S. Floyd Landreth providing that a plea of guilty in a lower court may be admitted in evidence in certain appeal trials, and another by Landreth relating to the disposition of certain minor records by clerks in estate cases after five years after closure of the estates."
+    "text": "A number of other new bills were introduced including one by Senator Charles Fenwick, of Arlington to permit the State hospital board to retain custody of unclaimed bodies for post mortem examination purposes; another by Senator S. Floyd Landreth providing that a plea of guilty in a lower court may be admitted in evidence in certain appeal trials, and another by Landreth relating to the disposition of certain minor records by clerks in estate cases after five years after closure of the estates.\n\nAfter disposing of the Fenwick bill the Senate sailed through a lengthy calendar without further obstruction, passing 10 more of its own bills on third reading. A number of Senate and House bills also were advanced in line for passage tomorrow."
   },
   "A0586": {
     "date": "1950-06-23",

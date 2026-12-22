@@ -111,6 +111,22 @@
     "title": "The Times (Richmond, Va.)",
     "locator": "Library of Congress sn85034438/1902-12-23/ed-1/?sp=3 | Virginia Chronicle T19021223.1.3"
   },
+  "A0785": {
+    "date": "1908-10-31",
+    "paper": "Daily Press (Newport News, Va.)",
+    "eid": "anat-19081030-51041-01",
+    "clip": "clips/1908-10-31-green-sn83045830-p8.png",
+    "chk": "excerpt",
+    "scan": "189476109",
+    "status": "checked",
+    "topic": "Electrocution in Penitentiary Friday",
+    "images": [
+      "clips/recovered-a0785-1.jpg",
+      "clips/recovered-a0785-2.jpg"
+    ],
+    "text": "ELECTROCUTION IN PENITENTIARY FRIDAY\n\nAttempted Rapist Is Put to Death by Electricity—No Details Allowed to Be Given Out.\n\nWinston Green, a negro youth, was put to death in the state penitentiary this morning at 7:30 o’clock. In September last he attempted to assault a young white girl in the county of Chesterfield, only being prevented by the screams of his intended victim from accomplishing his purpose.\n\nThe boy was arrested within a few hours after the crime was attempted, and though he strenuously denied his guilt, he finally made a complete and full confession.\n\nA special term of the circuit court of Chesterfield county was held within two weeks after the crime, and the boy was sentenced to die in the electric chair. He was sentenced Sept. 20.\n\nNegro Confessed.\n\nGreen not only made a complete confession, but he was positively identified by his victim and two other young negro stepped out into the road and demanded that she alight, seizing the horse and stopping the vehicle.\n\nThe condemned youth was taken to the prison some fifteen or twenty days ago and was placed in solitary confinement. He was attended in his last days by two colored ministers. They were with him this morning.\n\nNo Details Given Out.\n\nUnder the law no details of the electrocution are given out for publication. The man entered the death chamber at 7:29 and in a few minutes was dead, had been removed from the death chair and placed on a board. The body will be turned over to the father of the deceased for burial. The infliction of the death penalty was a complete success, passing off even more smoothly than the first test of the machine on a human being some weeks ago.\n\nMajor Morgan was in charge of the arrangements, and from the reading of the death warrant to the final act in connection with the killing of the man there was not the least delay or impediment. It could not have been more satisfactory after years of practice than it was today.\n\nMajor Morgan is allowed by law to have only the officers, the surgeons and the newspaper men and the jury.\n\nThe law is being enforced as to the number of persons admitted and in every respect the statutes are being complied with by the officers.\n\nThomas Joseph Manns, a colored man of the county of Pittsylvania, is now in the detention chamber and will be electrocuted Nov. 6. He is to die for the murder of John Adams, of that county, some months ago.",
+    "note": "The abrupt change in wording after “two other” appears in the print. The newly recovered ending says the prison intended to release Green’s body to his father for burial. The sentencing date conflicts with the September 26 dispatch in A0786."
+  },
   "H0221": {
     "date": "1898-05-19",
     "paper": "Daily Press",
@@ -159,6 +175,23 @@
     "text": "TAKEN TO ROANOKE.\n\nCharles Hairston Taken to Jail Escorted by Military.\n\nMARTINSVILLE, VA., May 16—Special.—The military companies from Roanoke and Lynchburg left over the Norfolk and Western Railway at 10:30 A. M. with the prisoner, Charles Hairston, who was found guilty in the County Court yesterday and sentenced to be hung on the 20th day of June for the criminal assault on Miss Gauldin.\n\nHe will be incarcerated in the Roanoke jail till the 19th of June, at which time the military will bring him back, preparatory to the execution of the sentence on the 20th.",
     "note": "",
     "type": "Report before the execution"
+  },
+  "H0232": {
+    "date": "1900-06-21",
+    "paper": "The Times (Richmond, Va.)",
+    "eid": "anat-19000621-unknown-01",
+    "clip": "",
+    "chk": "index",
+    "scan": "79901871",
+    "status": "checked",
+    "topic": "Chas. Hairston Was Executed",
+    "images": [
+      "clips/recovered-h0232-1.jpg",
+      "clips/recovered-h0232-2.jpg"
+    ],
+    "text": "CHAS. HAIRSTON WAS EXECUTED\n\nHung at Martinsville for Attempted Criminal Assault—Military Escort From Roanoke.\n\nMARTINSVILLE, VA., June 20—Special.\n\n“All my troubles are over, and I am going home to glory,” were the last words of Charles Hairston, who paid the penalty of his crime with his life at noon to-day. On the scaffold the condemned man made a statement, warning others against crime, and repeated his remarks twice. After delivering this warning, Hairston said he was ready to die and the trap was sprung.\n\nThough the negro’s neck was broken by the fall, he was not pronounced dead until twelve minutes after the trap was sprung.\n\nThe execution took place in the jail and under a cover.\n\nHairston reached Martinsville at 10:10 o’clock this morning, accompanied by the Roanoke military company. The party was met at the depot by the Martinsville company and escorted to the jail, where he was attended by a minister.\n\nThere was no demonstration of any kind. The condemned man appeared in no wise disturbed and seemed perfectly composed.\n\nSheriff Davis at once made final arrangements for the execution.\n\nThe crime for which Charles Hairston was executed was an attempted assault on the eighteen-year-old daughter of Robert Gauldin, a farmer of Henry county. The young woman was passing along the public road with her little brother, and Hairston attempted to drag her into the woods and threatened to shoot her with a pistol. She wrenched the weapon from his hand and the negro ran.\n\nTroops were sent from Roanoke and Lynchburg to guard Hairston during the trial, and the Martinsville troops kept the mob away from him when he was arrested by surrounding the jail.\n\nHairston was kept in the Roanoke jail pending his execution.",
+    "note": "",
+    "type": "Report of the execution"
   },
   "H0236": {
     "date": "1900-03-22",
