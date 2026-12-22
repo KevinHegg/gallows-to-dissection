@@ -48,6 +48,7 @@
     if(before) flags.push('Direct newspaper coverage precedes execution');
     if(e.basis==='None') flags.push('No disposition source listed');
     if(weak) flags.push('Check basis for classified disposition');
+    if(review?.reclassified) flags.push('Prior classification withheld pending evidence');
     if(!classified) flags.push({Unknown:'Disposition unknown',Maybe:'Disposition uncertain',Conflicting:'Conflicting accounts of disposition'}[e.status]);
     if(storage) flags.push('Storage recorded, subsequent use unknown');
     if(mismatch||review?.dateConflict||['anat-18960710-51195-01','anat-19040917-unknown-01'].includes(e.id)) flags.push('Execution dates differ');
@@ -171,7 +172,7 @@
   captures.textContent=leads.length+' unverified page captures';
   attach(captures,'Unverified page captures',newspaper(leads,true),'These images accompany leads. A match to the cited passage has yet to be established. They are excluded from the bars and the audit’s direct source counts.');
   const filters=[
-    ['All records',r=>true],['All unresolved dispositions',r=>!r.classified],['Custody and source review',r=>w.GTD_DATA.case_review?.[r.e.id]?.cohort],['No direct source linked',r=>r.missing],['Check classification',r=>r.weak],
+    ['All records',r=>true],['All unresolved dispositions',r=>!r.classified],['Custody and source review',r=>w.GTD_DATA.case_review?.[r.e.id]?.cohort],['No direct source linked',r=>r.missing],['Previously classified; now unresolved',r=>w.GTD_DATA.case_review?.[r.e.id]?.reclassified],['Check classification',r=>r.weak],
     ['Conflicting accounts',r=>r.e.status==='Conflicting'],['Dates differ',r=>r.flags.includes('Execution dates differ')],
     ['Storage',r=>r.storage],['Uncertain or unknown',r=>['Maybe','Unknown'].includes(r.e.status)]
   ];
@@ -208,11 +209,14 @@
   }
   const compare=by('ev-rates');
   for(const race of ['Black','White']){
-    const all=audit.filter(r=>r.classified&&r.e.race===race&&r.e.year>=1880&&r.e.year<=1948);
+    const rows=audit.filter(r=>r.e.race===race&&r.e.year>=1880&&r.e.year<=1948);
+    const status=r=>w.GTD_DATA.case_review?.[r.e.id]?.previousStatus||r.e.status;
+    const before=rows.filter(r=>['Yes','No'].includes(status(r)));
+    const current=rows.filter(r=>r.classified);
     const tr=el('tr'),th=el('th','',race);
     th.scope='row';tr.append(th);
-    for(const sample of [all,all.filter(r=>!r.weak)]){
-      const n=sample.filter(r=>r.e.status==='Yes').length;
+    for(const [sample,code] of [[before,status],[current,r=>r.e.status]]){
+      const n=sample.filter(r=>code(r)==='Yes').length;
       tr.append(el('td','',n+' of '+sample.length+' ('+(100*n/sample.length).toFixed(1)+'%)'));
     }
     compare.append(tr);

@@ -755,6 +755,32 @@ def attach_case_review(articles, executions):
     return review['people']
 
 
+def apply_disposition_review(executions, case_review):
+    """Keep unsupported inherited categories out of classified charts; retain prior values and leads."""
+    with open(os.path.join(ROOT, 'tools', 'disposition-review.json'), encoding='utf-8') as f:
+        dispositions = json.load(f)
+    people = {e['id']: e for e in executions}
+    for uid, detail in dispositions.items():
+        person = people[uid]
+        if person['status'] not in (detail['previousStatus'], detail['status']):
+            raise ValueError('Reconcile disposition status before applying audit: ' + uid)
+        if 'date' in detail:
+            if person['date'] not in (detail['previousDate'], detail['date']):
+                raise ValueError('Reconcile execution date before applying audit: ' + uid)
+            person['date'] = detail['date']
+            person['year'] = int(detail['date'][:4])
+        person.update({k: detail[k] for k in ('status', 'body', 'outcome', 'basis')})
+        person.update(school='', dest='')
+        note = detail['note']
+        if note not in person['notes']:
+            person['notes'] = '\n'.join(filter(None, (person['notes'], note)))
+        person['change'] = note
+        case_review[uid].update(supported=False, note=note, body=detail['body'],
+                                outcome=detail['outcome'], previousStatus=detail['previousStatus'],
+                                reclassified=True)
+
+
+
 def main(path):
     wb = load_workbook(path, data_only=True)
     ex_rows = read_tab(wb['Executions'])
@@ -1052,6 +1078,7 @@ def main(path):
     attach_press_recovery(articles)
     attach_source_scans(articles, executions)
     case_review = attach_case_review(articles, executions)
+    apply_disposition_review(executions, case_review)
     unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))
     if unread:
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '

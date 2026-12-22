@@ -1,0 +1,54 @@
+{
+  "anat-18960710-51195-01": {
+    "previousStatus": "Yes",
+    "status": "Unknown",
+    "date": "1896-07-16",
+    "previousDate": "1896-07-10",
+    "body": "No disposition appears in the two contemporary accounts.",
+    "outcome": "Disposition unknown",
+    "basis": "None",
+    "note": "A0661 and A0662 place the execution on July 16, rather than the original register’s July 10. Neither identifies custody or a medical recipient. The former Board classification is not supported by the linked evidence; the date correction is provisional pending the Wise County court record."
+  },
+  "anat-19000621-unknown-01": {
+    "previousStatus": "No",
+    "status": "Maybe",
+    "date": "1900-06-20",
+    "previousDate": "1900-06-21",
+    "body": "H0072 reports a planned burial by the sheriff. No completed burial is documented.",
+    "outcome": "Burial planned; completion unverified",
+    "basis": "Newspaper",
+    "note": "The June 21 issues report the June 20 execution (H0229, H0232). A planned sheriff’s burial (H0072) is not evidence of a completed burial. The original No classification is retained in this audit, but excluded from classified-disposition counts."
+  },
+  "anat-19001228-51590-01": {
+    "previousStatus": "No",
+    "status": "Maybe",
+    "body": "A0837 describes the casket supplied by Griffin’s mother and the family’s plans to take him to Brucetown for burial.",
+    "outcome": "Family burial planned; completion unverified",
+    "basis": "Newspaper",
+    "note": "A0837 documents family plans, not completed interment. A0852 describes a request for intervention. The former No classification is excluded from classified-disposition counts until family custody or burial is established."
+  },
+  "anat-19050324-51191-01": {
+    "previousStatus": "Yes",
+    "status": "Unknown",
+    "body": "The original register suggests shipment to Richmond; the surviving newspaper accounts do not identify a recipient.",
+    "outcome": "Disposition unknown; Richmond shipment is an unverified lead",
+    "basis": "Original sheet note only",
+    "note": "A0747, A0829 and A0851 describe the execution without documenting a shipment or medical recipient. The original Richmond lead is preserved; a Board transfer is not counted."
+  },
+  "anat-19051122-51036-01": {
+    "previousStatus": "Yes",
+    "status": "Maybe",
+    "body": "A0418 and A0850 describe a plan to send the body to the University of Virginia, without confirming departure or receipt.",
+    "outcome": "Medical-school transfer planned; delivery unverified",
+    "basis": "Newspaper",
+    "note": "The dispatches describe a prospective UVA transfer, not completed custody. They also disagree on the execution date, so November 22 remains provisional. The former Yes classification is excluded from the transfer totals."
+  },
+  "anat-19070322-51139-01": {
+    "previousStatus": "No",
+    "status": "Maybe",
+    "body": "A0843 describes Good’s funeral arrangements. An inherited burial reference names the Seventh-Day Adventist Church Cemetery, Stanley, Virginia; an independent interment record has not been obtained.",
+    "outcome": "Burial arranged; cemetery identification unverified",
+    "basis": "Burial reference",
+    "note": "The Evening Star (A0843) prints Good’s statement about arranging his funeral. It does not establish completed burial or name the cemetery. Retain the cemetery lead but exclude the former No classification from confirmed-disposition counts."
+  }
+}

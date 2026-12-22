@@ -13,7 +13,7 @@ const records=audit.map(r=>{
   return {
     id:e.id,name:e.name,execution_date:e.date,locality:e.county,record:base+'index.html#r-'+e.id,
     register_status:e.status,register_outcome:e.outcome,stated_basis:e.basis,
-    check_classification:+r.weak,no_direct_source:+r.missing,
+    check_classification:+r.weak,prior_classification_withheld:+!!GTD_DATA.case_review?.[e.id]?.reclassified,prior_reviewed_status:GTD_DATA.case_review?.[e.id]?.previousStatus||'',no_direct_source:+r.missing,
     date_difference:+r.flags.includes('Execution dates differ'),pre_execution_press_only:+r.before,
     death_record:death?.form,death_date:death?.date,death_record_category:death?.kind,
     death_images:death?join(Array.from({length:death.images},(_,i)=>base+'img/certs/'+death.file+(i?'-p'+(i+1):'')+'.jpg')):'',
@@ -45,11 +45,14 @@ assert.equal(clips.flat().length+texts.flat().length,GTD_DATA.articles.filter(el
 assert(clips.every(g=>g.every(a=>a.clip)));
 assert(texts.every(g=>g.every(a=>!a.clip)));
 assert.equal(byId.get('anat-19381125-51181-01').items.filter(a=>['A0249','A0556'].includes(a.id)).length,2);
-assert(byId.get('anat-18960710-51195-01').weak);
+assert(!byId.get('anat-18960710-51195-01').classified);
 assert(byId.get('anat-18890111-51159-01').mismatch);
-assert.equal(audit.filter(r=>r.weak).length,6,'Update comparison text');
-assert.equal(audit.filter(r=>r.weak&&r.e.status==='Yes').length,3,'Update names panel');
-assert.equal(audit.filter(r=>r.e.year>=1880&&r.e.year<=1948&&r.classified).length,332);
+assert.equal(audit.filter(r=>r.weak).length,0);
+const withheld=audit.filter(r=>GTD_DATA.case_review?.[r.e.id]?.reclassified);
+assert.equal(withheld.length,6);
+assert(withheld.every(r=>!r.classified));
+assert.equal(withheld.filter(r=>GTD_DATA.case_review[r.e.id].previousStatus==='Yes').length,3);
+assert.equal(audit.filter(r=>r.e.year>=1880&&r.e.year<=1948&&r.classified).length,326);
 assert(audit.filter(r=>r.weak).every(r=>r.e.year>=1880&&r.e.year<=1948));
 const csv=[Object.keys(records[0]),...records.map(r=>Object.values(r))].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
 const file=path.join(__dirname,'../data/evidence-audit.csv');
