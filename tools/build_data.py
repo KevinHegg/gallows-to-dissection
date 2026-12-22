@@ -744,7 +744,7 @@ def attach_case_review(articles, executions):
         if detail['body']:
             person.update(body=detail['body'], outcome=detail['outcome'], change=detail['note'])
         if detail['supported']:
-            person['basis'] = 'Newspaper'
+            person['basis'] = detail.get('basis', 'Newspaper')
     return review['people']
 
 

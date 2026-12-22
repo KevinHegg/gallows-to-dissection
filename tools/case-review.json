@@ -1511,6 +1511,63 @@
       "locator": "Newspapers.com image 911632951",
       "topic": "READY TO MEET GOD.",
       "text": "READY TO MEET GOD.\n\nRobert Booker, Colored, Hanged at Farmville for Murder of Another Negro.\n\nFarmville, Va., May 18—(Special)—Robert Booker, colored, was hanged here today for the murder of Charles Brown, also colored. The hanging occurred shortly after sunrise this morning without unusual incident. After scripture reading and prayer by a colored preacher, he was asked if he had anything to say. He replied that all he had to say had been already published and that he was ready to go to his God. His body was shipped to one of the medical colleges at Richmond."
+    },
+    "A0388": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/recovered-388.jpg"
+      ],
+      "paper": "Daily Progress (Charlottesville, Va.)",
+      "date": "1901-12-21",
+      "page": "1",
+      "eid": "anat-19011220-51520-01",
+      "related_eids": "",
+      "archive": "Newspapers.com",
+      "by": "AI transcription compared with the scan.",
+      "reading": "checked",
+      "reading_note": "The paper reports receipt by the University Medical Department, not merely an intended shipment. No college receipt or evidence of subsequent dissection was located.",
+      "locator": "Newspapers.com image 1069796465",
+      "topic": "BODY SHIPPED HERE.",
+      "text": "BODY SHIPPED HERE.\n\nNegro Murderer’s Remains Received by Medical Department.\n\nThe University Medical Department today received the body of Cicero Harris, a negro who was hanged yesterday morning in the Virginia courthouse yard, Bristol. The body was shipped to this city by order of the State Anatomical Board.\n\nCicero Harris killed Samuel Ware, also colored, on Sept. 28 last. Harris was sentenced to be hanged Oct. 15. The supreme court sustained the lower court and sentenced him to die Nov. 22. Governor Tyler respited Harris to Dec. 20."
+    },
+    "A0504": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/recovered-504.jpg"
+      ],
+      "paper": "Danville Register and Bee (Danville, Va.)",
+      "date": "1914-03-20",
+      "page": "3",
+      "eid": "anat-19140319-51830-01",
+      "related_eids": "",
+      "archive": "Newspapers.com",
+      "by": "AI transcription compared with the scan.",
+      "reading": "checked",
+      "reading_note": "The March 18 dateline conflicts with the March 19 date in Lee’s death certificate and penitentiary file. The paper says the relatives refused an offer; their motives and circumstances are not established.",
+      "locator": "Newspapers.com image 1048294822",
+      "topic": "Anatomical Board Takes Executed Murderer’s Body",
+      "text": "Anatomical Board Takes Executed Murderer’s Body\n\nRichmond, Va., March 18—Marion Lee, the negro who was convicted by the courts for murder, paid the death penalty here today. When the man was pronounced dead by the attending physician, his relatives were notified to come and take charge of the remains. The relatives refused the offer, making no efforts to have the body buried, upon which the local authorities sent the body to the anatomical board."
+    },
+    "A0459": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/recovered-459.jpg"
+      ],
+      "paper": "Ledger-Star (Norfolk, Va.)",
+      "date": "1908-04-09",
+      "page": "1",
+      "eid": "anat-19080410-51710-01",
+      "related_eids": "",
+      "archive": "Newspapers.com",
+      "by": "AI transcription compared with the scan.",
+      "reading": "passage",
+      "reading_note": "Complete subsection from a longer pre-execution article, not a full transcription. Prints J. F. Bright’s telegram authorizing delivery to the family. The report only supposes the governor intervened; neither delivery to family nor transport to Louisville is established. Norfolk permit 19497 instead names Elmwood Cemetery.",
+      "locator": "Newspapers.com image 952501629",
+      "topic": "Send Body Home.",
+      "text": "Send Body Home.\n\nContrary to expectations, the body of Thurman will be sent to his home in Louisville. It was at first thought it would be turned over to the Anatomical Board, in Richmond, but through some influence it has been decided to dispose of it otherwise; and the following telegram was received by Sheriff Lawler shortly before noon today:\n\n“Richmond, Va., April 9, 1908.\n“Deliver the body of Leo Thurman to his family.\n“(Signed.) J. F. BRIGHT,\n“Secretary Anatomical Board.”\n\nWhile Sergeant Lawler does not know why the original plans were changed in regard to the disposition of Thurman’s body, it is supposed that Thurman’s brother asked Governor Swanson to have the body delivered to the family, and that the Governor made the request of the Anatomical Board.\n\nAs far as Thurman is concerned, he was under the impression that his body would be buried here in Norfolk, and was satisfied. Now that it is proposed to deliver it to his family, he expresses a doubt that his brother will be able to stand the expense of the transportation."
     }
   },
   "people": {
@@ -2008,6 +2065,29 @@
       "body": "Norfolk permit 15588 names an agent of the Anatomical Board as undertaker. The Portsmouth Star reports that the Board directed shipment to the University College of Medicine in Richmond. The newspaper leaves McIntosh’s body in the jail yard awaiting the agent.",
       "outcome": "Shipment ordered, receipt unverified",
       "dateConflict": false
+    },
+    "anat-19011220-51520-01": {
+      "supported": true,
+      "note": "Receipt reported in the contemporary Charlottesville press; the medical school’s own receipt has not been located.",
+      "body": "The Daily Progress (Charlottesville), December 21, 1901, p. 1, reports receipt by the University Medical Department following shipment ordered by the State Anatomical Board. The Augusta County Argus, December 24, 1901, p. 2, also reports shipment.",
+      "outcome": "Receipt by University of Virginia reported",
+      "dateConflict": false
+    },
+    "anat-19140319-51830-01": {
+      "supported": true,
+      "note": "The newspaper’s March 18 dateline differs from the March 19 death certificate and prison file; retain March 19. No recipient college is named.",
+      "body": "The death certificate names the Anatomical Board. The Danville Register and Bee, March 20, 1914, p. 3, reports that local authorities sent Lee’s body to the Board after relatives declined to take charge.",
+      "outcome": "Board custody reported",
+      "dateConflict": true,
+      "basis": "Newspaper + death certificate"
+    },
+    "anat-19080410-51710-01": {
+      "supported": true,
+      "note": "The telegram documents authorization, not delivery. The newspaper speculates about the governor’s involvement. The permit names Elmwood Cemetery; no cemetery receipt was examined.",
+      "body": "The Ledger-Star, April 9, 1908, p. 1, prints a telegram from Anatomical Board secretary J. F. Bright authorizing delivery to Thurman’s family. Norfolk permit 19497 records Elmwood Cemetery, Norfolk. Earlier reporting anticipates shipment home to Louisville, but completed transport is not established.",
+      "outcome": "Board waived its claim",
+      "dateConflict": false,
+      "basis": "Newspaper + death certificate"
     }
   },
   "matched": {

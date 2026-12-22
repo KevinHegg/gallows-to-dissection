@@ -26,3 +26,11 @@ The following are catalog references. No folder contents have been examined for 
 5. **Department of Corrections, accession 53859.** The [Library’s accessions list, page 8](https://old.lva.virginia.gov/news/collections/Q42223.pdf#page=8) identifies a one-volume execution register for 1909–1951. Ask whether the register includes the time and any annotations for May 20. The listing does not describe the fields.
 
 The March 24 dispatch also mentions anonymous threats. The account supplies no basis for attributing them to Pannell, his family or his advocates. Keep those reports separate from the evidence of the letter.
+
+## Additional collection leads (December 22, 2026)
+
+- [Victor L. Streib Papers, APAP-330, series 1, box 4, folder 43](https://archives.albany.edu/static/pdf/apap330.pdf#page=67), M. E. Grenander Department of Special Collections and Archives, University at Albany. The finding aid identifies a Sam Pannell file among executed juveniles, but no contents have been examined; older files may consist only of an Espy card. Request copies of the whole folder, including both sides of cards, correspondence, court papers, press clippings, and source citations if present. The separate [Mary Snodgrass file, series 1, box 4, folder 149](https://archives.albany.edu/static/pdf/apap330.pdf#page=37) is another lead for the disposition review.
+- [M. Watt Espy Papers, APAP-301](https://archives.albany.edu/description/catalog/apap301), same repository. Seek the underlying documents and source citations associated with Samuel or Sam Pannell rather than treating the compiled execution list as an independent source.
+- [Sanger Historical Files, accession 82/Jan/1](https://scholarscompass.vcu.edu/san/), VCU Health Sciences Library. Ask about Medical College of Virginia correspondence, receipts and disposition records for May 20–21, 1932. The digitized subset covers an earlier period, and the description does not establish that an anatomical receipt register survives.
+
+The original letter, court filings, and a record of receipt by MCV remain unlocated. These are finding-aid leads, not evidence that any particular document has survived.
