@@ -42,6 +42,11 @@ def check(browser, width):
     assert page.locator('#ev-text').count()==0
     page.click('#source-scans summary')
     assert page.locator('#scan-list button').count()==31
+    for aid, pdf in [('A0273','loc-1911-07-18-p3.pdf'), ('A0274','loc-1911-07-20-p12.pdf')]:
+        page.click(f'#scan-list [data-newspaper="{aid}"]')
+        assert page.locator('.press-reader[open] a[href$=".pdf"]').get_attribute('href') == 'clips/'+pdf
+        assert (ROOT / 'clips' / pdf).is_file()
+        page.keyboard.press('Escape')
     page.click('#scan-list [data-newspaper="A0798"]')
     clark = page.locator('.press-reader[open]')
     clark.get_by_role('tab', name='Full transcript').click()

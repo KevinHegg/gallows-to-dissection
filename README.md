@@ -404,6 +404,8 @@ What was read and what was not:
 * Read from Virginia Chronicle scans of The Times Dispatch, July 18, 1911, p. 3 and
   July 20, 1911, p. 12 (A0273 and A0274). The Library of Congress page API confirmed
   reel 0017503187A, frames 0361 and 0390. A0473 and A0478 refer to the same pages.
+  The reader also links to the unmodified full-page PDFs from Chronicling America.
+  The Library of Congress reel is in batch_vi_blue_ver01, sn85038615.
 * Second-hand: the 1939 well under the Egyptian Building (Koste, citing the Richmond Times-Dispatch of
   March 8, 1939, which is not in a free archive) and Chris Baker's quicklime and five-dollar skeletons
   (Schmitz, citing the college Bulletin of 1940 and The Scarab of 1954).

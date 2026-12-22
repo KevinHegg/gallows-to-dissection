@@ -223,7 +223,7 @@ window.GTDPress = (function () {
     else if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
-    if ((reviewed) && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.replaceAll(' | ', ' · ')}));
+    if (reviewed && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.replaceAll(' | ', ' · ')}));
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
     if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
@@ -254,6 +254,10 @@ window.GTDPress = (function () {
       card.appendChild(solo);
     }
     var links = el('div', { class: 'art-links' });
+    if (['A0273','A0473','A0274','A0478'].includes(a.id)) {
+      links.appendChild(el('a', {href:'clips/loc-'+a.date+'-p'+a.page+'.pdf',
+        target:'_blank',rel:'noopener',class:'link-btn',text:'Library of Congress · full page (PDF)'}));
+    }
     var vc = /Virginia Chronicle ([a-zA-Z]+\d{8}\.\d+\.\d+)/.exec(a.locator || '');
     if (vc) {
       var pages = [vc[1]], start = { A0572:1, A0585:1, A0580:4 }[a.id];
