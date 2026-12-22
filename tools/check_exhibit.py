@@ -31,13 +31,29 @@ def check(browser, width):
         GTD.A.filter(a=>GTD_DATA.press_review[a.id] && GTDPress.isLead(a) && !a.text).length===0 &&
         GTD.A.filter(a=>a.date>='1930' && !a.text && a.clip).every(a=>GTDPress.isLead(a)) &&
         GTD_CERTS.every(c=>ids.has(c.eid)) && GTD_APPEALS.every(a=>ids.has(a.eid)) &&
-        !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|virginiachronicle[.]com|loc[.]gov|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
+        !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|loc[.]gov|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
         !/(drive|docs)\.google\.com/.test(JSON.stringify([GTD_DATA,GTD_CERTS,GTD_APPEALS])) &&
         [...document.querySelectorAll('[data-record]')].every(b=>ids.has(b.dataset.record)) &&
         [...document.querySelectorAll('[data-stat]')].every(b=>b.dataset.stat in GTD.S) &&
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
+    assert page.locator('#ev-bars b').all_text_contents()==['691','249','236','66','32','4','2']
+    page.click('#ev-press')
+    page.fill('#ev-query','A0556')
+    page.click('#ev-list [data-newspaper="A0556"]')
+    assert page.locator('.press-reader[open] img').count()==3
+    assert page.locator('.press-reader[open] a[href*="virginiachronicle"]').count()==1
+    page.keyboard.press('Escape')
+    page.click('#ev-close')
+    page.click('#evidence-audit summary')
+    page.click('#ev-filters button:has-text("Check classification")')
+    page.fill('#ev-query','Snodgrass')
+    page.click('#ev-list [data-record]')
+    assert 'July 16' in page.locator('#record .ev-caution').first.inner_text()
+    page.keyboard.press('Escape')
+    page.click('#ev-close')
+    page.click('#evidence-audit summary')
     assert page.locator('#recovery-list button').count()==34
     page.click('#press-recoveries summary')
     page.click('#recovery-list [data-newspaper="H0265"]')

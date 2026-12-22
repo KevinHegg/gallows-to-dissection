@@ -492,3 +492,25 @@ and wrote this site. Muse searched Virginia Chronicle. The `#ai` section of the 
 
 Newspapers: Chronicling America (Library of Congress), Virginia Chronicle (Library of Virginia),
 Newspapers.com. Executions: the Espy file. Map boundaries: U.S. Census Bureau via us-atlas.
+
+### Evidence inventory and register audit
+
+The landing page at `#evidence` counts distinct items within each collection.
+Shared newspaper images count once, as do the two scans A0187 and A0695.
+Text-only duplicates use paper, date, page and text. Separate printings count
+separately. Bare notes and unverified captures are outside the inventory.
+The execution table counts people, including named participants in joint reports.
+The two Pingley reports also establish the execution of Otis Cypress. Their
+custody statements apply only to Pingley.
+
+After building the site data, run `node tools/audit_evidence.cjs` and then
+`node tools/audit_evidence.cjs --check`. Both use the same rules as the chart
+in `js/evidence.js`. The CSV includes one row per execution with public source
+links. The tests guard the figures printed in the narrative.
+
+The review flags documentary gaps, provisional court associations, pre-execution
+press coverage, storage, date differences and conflicting accounts. A flag calls
+for examination of the record. Absence of a flag does not certify a claim.
+The comparison under `#ev-comparison` sets aside classifications whose stated
+basis is missing, limited to notes or a burial reference, or unsupported by
+the expected linked material. It leaves the original register unchanged.

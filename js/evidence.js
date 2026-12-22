@@ -1,0 +1,198 @@
+/* Shared inventory and record-level audit. The build and the browser run the same checks. */
+(function (w) {
+  'use strict';
+  const {executions, articles}=w.GTD_DATA, deaths=w.GTD_CERTS, appeals=w.GTD_APPEALS;
+  const groups=(list,key)=>{
+    const m=new Map();
+    for(const x of list){
+      const k=key(x);
+      if(!m.has(k)) m.set(k,[]);
+      m.get(k).push(x);
+    }
+    return [...m.values()];
+  };
+  const files=e=>[...new Set((e.notes||'').match(/https:\/\/arvasarchive\.org\/catalog\/vi_vi00990_[a-z0-9_]+/ig)||[])];
+  const context=new Set(['A0784','H0187','H0189','H0199']);
+  const direct=a=>!context.has(a.id)&&!/connection unverified/i.test(a.type);
+  const readable=a=>a.text&&!a.withheld&&!/^\[Note in original sheet|^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text);
+  const eligible=a=>(!a.chk||a.chk==='excerpt')&&(a.clip||readable(a));
+  // The Roanoke Times item survives in two scans of the same printing.
+  const key=a=>['A0187','A0695'].includes(a.id)?'Wilson19101130':a.clip||[a.paper,a.date,a.page,a.text].join('|');
+  const press=groups(articles.filter(eligible),key);
+  const clips=press.filter(g=>g[0].clip), texts=press.filter(g=>!g[0].clip);
+  const courts=groups(appeals,a=>a.cluster), catalog=groups(executions.flatMap(e=>files(e).map(url=>({e,url}))),x=>x.url);
+  const ids=a=>[a.eid,...(a.related_eids||'').split(/\s+/)].filter(Boolean);
+  const linked=new Map(executions.map(e=>[e.id,[]]));
+  for(const a of articles) for(const id of ids(a)) linked.get(id)?.push(a);
+  const provisional=a=>/order was not read/.test(a.basis);
+  const cautions={
+    'anat-18960710-51195-01':'Neither attached report describes custody. Both place the hanging on July 16, while the register uses July 10. The Board classification lacks a cited source.',
+    'anat-19050324-51191-01':'An earlier note mentions shipment to Richmond. The attached account establishes neither shipment nor a medical recipient.',
+    'anat-19051122-51036-01':'The entry anticipates delivery to the university. The clipping is still a lead. Receipt remains unverified.',
+    'anat-18890111-51159-01':'The death return gives January 18. The January 14 and 18 reports support January 11 provisionally.',
+    'anat-19030116-51740-01':'The burial permit names Charlottesville. The Portsmouth Star reports shipment to the university. Neither documents receipt.',
+    'anat-19381125-51069-01':'The press describes temporary Board custody. The death certificate names Strasburg. These accounts describe different stages.'
+  };
+  const audit=executions.map(e=>{
+    const all=linked.get(e.id), items=all.filter(a=>eligible(a)&&direct(a)), scans=items.filter(a=>a.clip);
+    const death=deaths.find(c=>c.eid===e.id), court=appeals.filter(a=>a.eid===e.id), urls=files(e);
+    const classified=['Yes','No'].includes(e.status);
+    const before=items.length>0&&items.every(a=>a.type==='Report before the execution'||(a.date&&a.date<e.date));
+    const missing=!death&&!items.length&&!court.some(a=>!provisional(a));
+    const weak=classified&&(['None','Original sheet note only','Burial reference'].includes(e.basis)||
+      (/Newspaper/i.test(e.basis)&&!death&&(!items.length||before||!items.some(readable)))||
+      (/death (certificate|register)/i.test(e.basis)&&!death));
+    const mismatch=!!death&&death.date!==e.date;
+    const storage=death?.kind==='stored';
+    const flags=[];
+    if(missing) flags.push('No linked death record, direct newspaper item or nonprovisional court entry');
+    if(!death&&!scans.length) flags.push('No death or direct newspaper image');
+    if(before) flags.push('Direct newspaper coverage precedes execution');
+    if(e.basis==='None') flags.push('No disposition source listed');
+    if(weak) flags.push('Check basis for classified disposition');
+    if(!classified) flags.push({Unknown:'Disposition unknown',Maybe:'Disposition uncertain',Conflicting:'Conflicting accounts of disposition'}[e.status]);
+    if(storage) flags.push('Storage recorded, subsequent use unknown');
+    if(mismatch||e.id==='anat-18960710-51195-01') flags.push('Execution dates differ');
+    if(death?.kind==='buried'&&e.status==='Yes') flags.push('Compare burial entry with reported shipment');
+    if(court.some(provisional)) flags.push('Provisional court match');
+    if(all.some(a=>!direct(a))) flags.push('Contextual article excluded from direct evidence');
+    const note=cautions[e.id]||(storage?'The death record indicates storage. It does not document subsequent anatomical use.':
+      weak?(e.basis==='Original sheet note only'?'The disposition rests on a note in the original register.':
+        e.basis==='Burial reference'?'Only a burial reference supports the classification.':'Check the source for this classification. The attached material does not establish the disposition on its own.'):'');
+    return {e,items,scans,death,court,urls,missing,weak,before,mismatch,storage,flags,note,classified,all};
+  });
+  const byId=new Map(audit.map(r=>[r.e.id,r]));
+  w.GTD_EVIDENCE={audit,byId,clips,texts,courts,catalog,provisional,key,eligible,direct,readable};
+  if(!w.document) return;
+  const host=document.getElementById('ev-bars');
+  if(!host) return;
+  const el=(tag,cls,text)=>{
+    const n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(text!=null) n.textContent=text;
+    return n;
+  };
+  const by=id=>document.getElementById(id);
+  const link=(title,href)=>{
+    const a=el('a','ev-action',title);
+    a.href=href;
+    if(!href.startsWith('#')){a.target='_blank';a.rel='noopener';}
+    return a;
+  };
+  const button=(title,type,id)=>{
+    const b=el('button','ev-action',title);
+    b.type='button';
+    b.dataset[type]=id;
+    return b;
+  };
+  const record=e=>button(e.name,'record',e.id);
+  const row=(title,detail,actions,more='')=>({title,detail,actions,search:[title,detail,more].join(' ').toLowerCase()});
+  const people=list=>[...new Set(list)].map(id=>byId.get(id)?.e).filter(Boolean);
+  const newspaper=(list,lead=false)=>list.map(g=>{
+    const a=g.find(x=>x.reading==='checked')||g[0];
+    const names=people(g.filter(direct).flatMap(ids));
+    const what=lead?'Unverified capture':!a.clip?'Text only':!g.some(readable)?'Image only':a.reading==='checked'?'Image and transcript':'Image and text';
+    const title=[a.paper,a.date,a.page?'p. '+a.page:''].filter(Boolean).join(' · ');
+    const detail=[g.map(x=>x.id).join(' / '),what,a.topic||a.head,names.map(e=>e.name).join(', ')].filter(Boolean).join(' · ');
+    return row(title,detail,()=>[button(lead?'Inspect capture':a.clip?'Open clipping':'Read text','newspaper',a.id),
+      ...names.map(record)],g.map(x=>[x.text,x.locator,x.sum].join(' ')).join(' '));
+  });
+  const seen=new Set(clips.flatMap(g=>g.map(a=>a.clip)));
+  const leads=groups(articles.filter(a=>a.clip&&!eligible(a)&&!seen.has(a.clip)),key);
+  const photos=[['1893','Sixth Club','1892'],['1898–99','Eighth Club','1898'],['1899–1900','Sixth Club','1899'],['1909','Third Club','1908']];
+  const laws=[['1884','Chapter 48 · Distribution of bodies','acts-1884-chapter-48'],['1948','Chapter 19 · Transfer of the Board’s duties','code-1948-chapter-19']];
+  const categories=[
+    ['press','Newspaper clippings','On site',newspaper(clips),clips.filter(g=>g.some(readable)).length+' have accompanying text, including excerpts. The remaining scans have source notes. Search by name, phrase, date or article ID.'],
+    ['vital','Death records','On site',deaths.map(c=>row(byId.get(c.eid).e.name+' · '+c.date,c.form,()=>[
+      ...Array.from({length:c.images},(_,i)=>link(c.images>1?'Page '+(i+1):'View scan','img/certs/'+c.file+(i?'-p'+(i+1):'')+'.jpg')),
+      button('Record and transcription','record',c.eid)],c.name+' '+c.lines.flat().join(' '))),'Certificates and register entries occupy '+deaths.reduce((n,c)=>n+c.images,0)+' pages. Dates here follow the documents.'],
+    ['files','Prison file descriptions','Library of Virginia',catalog.map(g=>row(g.map(x=>x.e.name).join(', '),g[0].e.date+' · '+g[0].url.split('/').pop(),()=>[link('Catalog entry',g[0].url),...g.map(x=>record(x.e))])),'Finding aids describe the folders. A catalog entry does not establish what a particular document says.'],
+    ['court','Court entries','CourtListener',courts.map(g=>row(g[0].case+' · '+g[0].cite,[g[0].court,g[0].date.slice(0,4),g.some(provisional)?'Provisional identification':g[0].kind].join(' · '),()=>[link('CourtListener','https://www.courtlistener.com/opinion/'+g[0].cluster+'/opinion/'),...people(g.map(a=>a.eid)).map(record)],g.map(a=>byId.get(a.eid).e.name).join(' '))),'Each opinion or order counts once, even when several people appear. Provisional matches rely on names and dates.'],
+    ['text','Newspaper text only','On site',newspaper(texts),'Transcribed passages without an accompanying scan. Search the text or an article ID.'],
+    ['photos','Dissection photographs','On site',photos.map(([year,name,id])=>row(year+' · '+name,'Group photograph with remains obscured',()=>[link('View with caption','#photo-'+id)])),'These photographs document teaching practices. The people on the tables remain unidentified.'],
+    ['laws','Printed laws','On site',laws.map(([year,name,file])=>row(year,name,()=>[link('Read the page','img/'+file+'.jpg'),link('Legislative history','#law')])),'Scanned pages reproduced in the legislative history.']
+  ];
+  const controls=[], panel=by('ev-panel'), query=by('ev-query'), list=by('ev-list'), count=by('ev-count');
+  let current, items=[], page=0;
+  function render(){
+    const s=query.value.trim().toLowerCase(), hits=s?items.filter(x=>x.search.includes(s)):items;
+    const first=page*6, next=first+6;
+    count.textContent=hits.length?(first+1)+'–'+Math.min(next,hits.length)+' of '+hits.length:'No matches';
+    by('ev-prev').disabled=!page;
+    by('ev-next').disabled=next>=hits.length;
+    list.replaceChildren();
+    for(const x of hits.slice(first,next)){
+      const li=el('li'),actions=el('div','ev-actions');
+      actions.append(...x.actions());
+      li.append(el('strong','',x.title),el('small','',x.detail),actions);
+      list.append(li);
+    }
+  }
+  query.oninput=()=>{page=0;render();};
+  for(const d of [-1,1]) by(d<0?'ev-prev':'ev-next').onclick=()=>{page+=d;render();};
+  function close(){
+    panel.hidden=true;
+    if(current){current.setAttribute('aria-expanded','false');current.focus();}
+    current=null;
+  }
+  by('ev-close').onclick=close;
+  panel.addEventListener('keydown',ev=>{if(ev.key==='Escape') close();});
+  function attach(b,label,rows,intro){
+    b.type='button';
+    b.setAttribute('aria-controls','ev-panel');
+    b.setAttribute('aria-expanded','false');
+    controls.push(b);
+    b.onclick=()=>{
+      if(current===b) return close();
+      controls.forEach(x=>x.setAttribute('aria-expanded',String(x===b)));
+      current=b;
+      items=rows;
+      page=0;
+      query.value='';
+      by('ev-title').textContent=label+' · '+rows.length;
+      by('ev-detail').textContent=intro;
+      panel.hidden=false;
+      render();
+      by('ev-title').focus({preventScroll:true});
+      panel.scrollIntoView({block:'start'});
+    };
+  }
+  const max=Math.max(...categories.map(c=>c[3].length));
+  for(const [id,label,where,rows,note] of categories){
+    const b=el('button','ev-bar'), title=el('span','ev-label',label), track=el('span','ev-track');
+    b.id='ev-'+id;
+    title.append(el('small','',where));
+    if(where!=='On site') b.classList.add('ev-away');
+    track.style.setProperty('--portion',rows.length/max*100+'%');
+    b.append(title,track,el('b','',rows.length),el('span','ev-mark'));
+    attach(b,label,rows,note);
+    host.append(b);
+  }
+  const captures=by('ev-leads');
+  captures.textContent=leads.length+' unverified page captures';
+  attach(captures,'Unverified page captures',newspaper(leads,true),'These images accompany leads. A match to the cited passage has yet to be established. They are excluded from the bars and the audit’s direct source counts.');
+  const filters=[
+    ['All records',r=>true],['No direct source linked',r=>r.missing],['Check classification',r=>r.weak],
+    ['Conflicting accounts',r=>r.e.status==='Conflicting'],['Dates differ',r=>r.flags.includes('Execution dates differ')],
+    ['Storage',r=>r.storage],['Uncertain or unknown',r=>['Maybe','Unknown'].includes(r.e.status)]
+  ];
+  for(const [label,test] of filters){
+    const rows=audit.filter(test).map(r=>row(r.e.name+' · '+r.e.date,
+      [r.e.county,r.e.status==='Yes'?'Board or school':r.e.status==='No'?'Other disposition':r.e.status,r.note,...r.flags].filter(Boolean).join(' · '),
+      ()=>[button('Inspect record','record',r.e.id)],r.e.id+' '+r.e.basis));
+    const b=el('button','ev-action',label+' · '+rows.length);
+    attach(b,label,rows,'These checks flag gaps in the linked sources. Open a record to compare the documents and the register’s classification.');
+    by('ev-filters').append(b);
+  }
+  const compare=by('ev-rates');
+  for(const race of ['Black','White']){
+    const all=audit.filter(r=>r.classified&&r.e.race===race&&r.e.year>=1880&&r.e.year<=1948);
+    const tr=el('tr'),th=el('th','',race);
+    th.scope='row';tr.append(th);
+    for(const sample of [all,all.filter(r=>!r.weak)]){
+      const n=sample.filter(r=>r.e.status==='Yes').length;
+      tr.append(el('td','',n+' of '+sample.length+' ('+(100*n/sample.length).toFixed(1)+'%)'));
+    }
+    compare.append(tr);
+  }
+})(window);

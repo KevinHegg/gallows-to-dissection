@@ -931,6 +931,10 @@ def main(path):
     if no_finder:
         note('value to check', '%d articles have nothing under "Found by", so the AI section cannot credit them.' % no_finder)
 
+    # These two reports name both men. Their custody language concerns Pingley alone.
+    for a in articles:
+        if a['id'] in ('A0249','A0556') and a['eid']=='anat-19381125-51069-01':
+            a['related_eids']=' '.join(dict.fromkeys(a['related_eids'].split()+['anat-19381125-51181-01']))
     counts = {}
     for a in articles:
         for linked in (a['eid'] + ' ' + a['related_eids']).split():

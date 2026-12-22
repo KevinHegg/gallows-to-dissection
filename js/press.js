@@ -216,6 +216,7 @@ window.GTDPress = (function () {
     }
     var m = el('p', { class: 'art-meta', text: fmtDate(a.date) + (a.page ? (a.page.includes(',') ? ', pages ' : ', page ') + a.page : '') + ' \u00b7 ' + kindLabel(a) });
     if (a.id==='A0102'||a.id==='A0103') card.appendChild(el('p',{class:'art-note',text:'The Norfolk daily of December 21 credits a telegram from Bristol. The twice-weekly edition of December 24 repeats the account without that credit. Both describe a planned shipment.'}));
+    if (a.id==="A0249" || a.id==="A0556") card.appendChild(el("p",{class:"art-note",text:"The report names both Otis Cypress and George Pingley. The reference to Board custody concerns Pingley."}));
     if (a.id==='A0784') card.appendChild(el('p',{class:'art-note',text:'Context only. This report names Younger and George Pannell and Frank Waller. It does not name Sam Pannell.'}));
     if (a.reading==='ocr') m.appendChild(el('span',{class:'badge',text:'Uncorrected OCR'}));
     else if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }

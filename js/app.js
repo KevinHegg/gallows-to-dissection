@@ -924,7 +924,10 @@
     if (nav.childNodes.length) recBody.appendChild(nav);
     if (api.storyLink) api.storyLink(e.id,nav);
     var st = el('div', { class: 'rec-status' });
-    if (c === 'sent') {
+    if (window.GTD_EVIDENCE.byId.get(e.id).weak) {
+      st.appendChild(el('span',{class:'rec-label unknown',text:'Classification needs review'}));
+      st.appendChild(el('p',{text:'Register category · '+(e.status==='Yes'?'Board or medical school':'Other disposition')}));
+    } else if (c === 'sent') {
       st.appendChild(el('span',{class:'stamp',text:era(e) === 0 ? 'Medical school' : 'Board or medical school'}));
       st.appendChild(el('p',{text:e.outcome === RELEASED ? 'The Board took custody and later released the body to the family.' : e.school}));
     } else if (c === 'buried') {
@@ -935,6 +938,9 @@
       st.appendChild(el('p', { text: e.status === 'Conflicting' ? 'The sources disagree about what happened to the body.' : e.status === 'Maybe' ? 'The record is suggestive but not conclusive.' : 'No source has yet been found that says what happened to the body.' }));
     }
     recBody.appendChild(st);
+    const review=window.GTD_EVIDENCE.byId.get(e.id);
+    if(review.note) recBody.appendChild(el('p',{class:'ev-caution',text:review.note}));
+    if(review.missing) recBody.appendChild(el('p',{class:'ev-caution',text:'This entry lacks a linked death record, direct newspaper image or passage, or court entry beyond a provisional match.'}));
 
     var dl = el('dl', { class: 'rec-dl' });
     dlRow(dl, 'What the sources say about the body', e.body);

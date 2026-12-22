@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/exhibit.css?v=map-steps">
 <noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
 <link rel="stylesheet" href="css/press.css?v=recovered1">
+<link rel="stylesheet" href="css/evidence.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -22,6 +23,7 @@
        section being read, which opens two rows: the parts (data-group), then the sections of the part chosen.
        data-label is the longer name used in the two-row menu. data-menu-only links appear only there. -->
   <nav class="nav" aria-label="Sections">
+    <a href="#evidence" data-group="Life" data-menu-only>Evidence</a>
     <a href="#files" data-group="Life">Cases</a>
     <a href="#pattern" data-group="Life" data-label="Who was executed">The life</a>
     <a href="#map" data-group="Life" data-label="The map">Map</a>
@@ -54,13 +56,13 @@
       <p class="deck">In 1895 Morris Hopkins asked to be buried beside his sister Julia. His father came to Richmond with a wagon. The State Anatomical Board claimed the body.</p>
       <p class="byline"><a href="#r-anat-18950424-unknown-01" data-record="anat-18950424-unknown-01">Morris Hopkins and his family →</a></p>
       <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>Part 1</small> The life</a><a href="#numbers"><small>Part 2</small> The body</a><a href="#dignity"><small>Part 3</small> The dignity</a></nav>
-      <div class="shortcuts"><a href="#files">Six cases</a><a href="#map">Execution map</a><a href="#circulation">Press network</a><a href="#records">Search records</a></div>
+      <div class="shortcuts"><a href="#evidence">Evidence</a><a href="#files">Six cases</a><a href="#map">Execution map</a><a href="#circulation">Press network</a><a href="#records">Search records</a></div>
       <details class="more">
         <summary>Capital punishment and medical education in Virginia</summary>
   <p>In 1884 Virginia gave a board of anatomy professors authority to claim the bodies of people executed in the state. A 1908 law allowed families to claim their dead at their own expense. The prison, the courts and the medical schools left different accounts of how that authority operated.</p>
 
       </details>
-      <p class="byline">Research by Kevin Hegg. A work in progress, last built <span data-stat="built">December 21, 2026</span>.</p>
+      <p class="byline">Research by Kevin Hegg. A work in progress, last built <span data-stat="built">December 22, 2026</span>.</p>
     </div>
     <figure class="hero-photo" id="photo-1899">
       <img src="img/cadaver-society-1899-1900.jpg" width="1600" height="1259" alt="White medical students in aprons pose outdoors around a dissecting table beside a coffin lid chalked with their names. A Black man sits on the ground in front of them holding a saw. The body on the table, a skeleton and body parts have been blanked out of the photograph, leaving white silhouettes.">
@@ -78,6 +80,43 @@
 </header>
 
 <main id="main">
+
+<section class="prose wide" id="evidence" aria-labelledby="ev-heading">
+  <p class="eyebrow">The sources · 1865–1962</p>
+  <h2 id="ev-heading">Evidence</h2>
+  <p>Select a bar to search the sources and open an item. A newspaper clipping may name several people. A death record may span two pages. Each counts once.</p>
+  <div class="ev-grid">
+    <div id="ev-bars" role="group" aria-label="Sources by kind and location"></div>
+    <aside class="ev-example">
+      <h3>Who held George Pingley’s body?</h3>
+      <p>Prison officials turned his body and a note over to the Board to await a family claim, according to the <button type="button" class="inline-btn" data-newspaper="A0556"><i>Greene County Record</i></button>. The <button type="button" class="inline-btn" data-newspaper="A0248"><i>Page News and Courier</i></button> reported his burial in Shenandoah County. His <a href="img/certs/1938-11-25-pingley.jpg" target="_blank" rel="noopener">death certificate</a> names Strasburg.</p>
+      <p>Temporary custody and burial describe different stages. The register counts Pingley among those the Board received.</p>
+      <a href="#r-anat-19381125-51069-01" data-record="anat-19381125-51069-01">Compare the sources in his record →</a>
+    </aside>
+  </div>
+  <details class="ev-method">
+    <summary>How the sources are counted</summary>
+    <p>The inventory covers the newspaper and death record collections, the photographs and printed laws shown here, and two external indexes. It groups reused clippings by image, identical text-only passages by issue and page, and court entries by opinion or order. Separate printings count separately, even when editors copied the same dispatch. Transcripts include excerpts. The counts measure access to evidence, not independent corroboration.</p>
+    <p>Library of Virginia links identify folders. CourtListener includes provisional matches. Research notes, bare citations and <button type="button" class="inline-btn" id="ev-leads">unverified page captures</button> are excluded. The <a href="#source-matrix">table by period</a> counts people instead.</p>
+  </details>
+  <details class="ev-method" id="evidence-audit">
+    <summary>Check the evidence for all 477 executions</summary>
+    <p>The audit checks links between records and sources. A direct source here means a death record, a newspaper image or passage tied to the person, or a court entry beyond a provisional name-and-date match. A source can establish a trial date and say nothing about burial.</p>
+    <p>“Check classification” flags an assigned disposition based only on an earlier note or burial reference, one without a listed basis, or one missing the expected source. It also flags newspaper evidence confined to pre-execution reports or scans without readable transcriptions. These checks cannot settle conflicting accounts. Categories overlap.</p>
+    <div id="ev-filters"></div>
+    <p><a href="data/evidence-audit.csv" download>Download the 477-record audit (CSV)</a> · <a href="#ev-comparison">Compare percentages with flagged cases excluded</a></p>
+  </details>
+  <div id="ev-panel" role="region" aria-labelledby="ev-title" hidden>
+    <div class="ev-tools"><h3 id="ev-title" tabindex="-1"></h3><button type="button" id="ev-close">Close</button></div>
+    <p id="ev-detail"></p>
+    <label for="ev-query">Search this list</label>
+    <input id="ev-query" type="search" autocomplete="off" placeholder="Name, date or keyword">
+    <div class="ev-tools"><span id="ev-count" role="status"></span><button type="button" id="ev-prev">Previous</button><button type="button" id="ev-next">Next</button></div>
+    <ul id="ev-list"></ul>
+  </div>
+  <noscript><p>Enable JavaScript to browse sources or <a href="data/evidence-audit.csv">read the record audit</a>.</p></noscript>
+</section>
+
 
 <section class="prose wide" id="files">
   <p class="eyebrow">Five men named in a pardon petition</p>
@@ -116,7 +155,7 @@
 <section class="band tiles" aria-label="Key figures for 1880 through 1948">
   <div class="tile"><b data-stat="n_exec">396</b><span>people executed in Virginia, 1880–1948</span></div>
   <div class="tile"><b><span data-stat="black_share">84</span>%</b><span>were Black. Black Virginians made up about 42 percent of the population in 1880 and 22 percent in 1950.</span></div>
-  <div class="tile tile-red"><b data-stat="n_sent">178</b><span>records link a body to the Board or a medical school</span></div>
+  <div class="tile tile-red"><b data-stat="n_sent">178</b><span>records classified under the Board or a medical school</span></div>
   <div class="tile"><b><span data-stat="black_pct">61</span>% <i>vs.</i> <span data-stat="white_pct">20</span>%</b><span>of Black and white people respectively, among those with a classified disposition</span></div>
 </section>
 
@@ -135,7 +174,7 @@
     <li>
       <p class="tk-n">Part 2</p>
       <h3>The body</h3>
-  <p>Among those whose disposition is known, records link <span data-stat="black_pct">61</span> percent of Black people and <span data-stat="white_pct">20</span> percent of white people to the Board or a medical school.</p>
+  <p>Among those with a classified disposition, the register links <span data-stat="black_pct">61</span> percent of Black people and <span data-stat="white_pct">20</span> percent of white people to the Board or a medical school.</p>
       <p class="tk-links"><a class="link-btn" href="#numbers">Who was sent</a> <a class="link-btn" href="#paper">The certificates</a></p>
     </li>
     <li>
@@ -196,7 +235,7 @@
   <div class="mapband-in">
     <p class="eyebrow">Virginia · 1880–1948</p>
     <h2 id="map-h">Trial localities and medical schools</h2>
-    <p class="map-intro">A line connects the trial locality to the medical school named in the record. After 1908 most executions took place at the penitentiary in Richmond. The lines do not reconstruct transport routes.</p>
+    <p class="map-intro">A line connects the trial locality to the medical school named in the record. After 1908 most executions took place at the penitentiary in Richmond. The lines represent the register’s classifications. They do not establish a route or confirm receipt. See the <a href="#ev-comparison">source audit</a> for gaps and the <a href="#executions-by-year">annual chart</a> for the full period through 1962.</p>
     <div class="map-legend"><span><i class="dot dot-sent"></i><span data-transfer-label>Board or school</span></span><span><i class="dot dot-buried"></i>Other disposition</span><span><i class="dot dot-unknown"></i>Unknown or disputed</span></div>
     <div class="map-grid">
       <div class="map-stage">
@@ -248,12 +287,18 @@
 <section class="prose wide" id="numbers">
   <p class="eyebrow">Part 2 · The body</p>
   <h2>Who took custody of the body?</h2>
-  <p>Of the <span data-stat="n_exec">396</span> people executed in 1880–1948, <span data-stat="n_sent">178</span> have records linking their bodies to the Board or a medical school. For <span data-stat="n_buried">154</span> others the record indicates another disposition, including burial, removal or release. We leave the <span data-stat="n_unknown">64</span> uncertain or conflicting cases out of both percentages.</p>
+  <p>Of the <span data-stat="n_exec">396</span> people executed in 1880–1948, <span data-stat="n_sent">178</span> are classified under the Board or a medical school. For <span data-stat="n_buried">154</span> others the record indicates another disposition, including burial, removal or release. We leave the <span data-stat="n_unknown">64</span> uncertain or conflicting cases out of both percentages.</p>
   <p>Among Black people the figure is <span data-stat="black_sent">167</span> of <span data-stat="black_known">274</span>. Among white people it is <span data-stat="white_sent">11</span> of <span data-stat="white_known">55</span>. The records rarely tell us what happened after a school took custody.</p>
+  <details class="ev-method" id="ev-comparison" open>
+    <summary>How gaps in the evidence affect the comparison</summary>
+    <p>Of the 332 classified cases, 31 warrant another look at the sources. Twelve of those fall in the Board or school category. The racial disparity persists when we set all 31 aside. Three people whose race the register leaves unknown are outside both rows.</p>
+    <table aria-label="Share classified under the Board or a medical school, 1880–1948"><thead><tr><th scope="col">Race</th><th scope="col">All classified</th><th scope="col">Excluding flagged cases</th></tr></thead><tbody id="ev-rates"></tbody></table>
+    <p><button type="button" class="inline-btn" data-record="anat-18960710-51195-01">Mary Snodgrass</button> illustrates the problem. Two papers reported her execution. Neither described the disposition of her body, although the register places her in the Board category. The <a href="#evidence-audit">source audit</a> identifies the flagged records. The charts retain the register’s classifications.</p>
+  </details>
   <details class="more"><summary>Why Thornton Parker’s disposition remains uncertain</summary><p>A newspaper anticipated a transfer to Charlottesville. No receipt has emerged. The register therefore classifies <a href="#r-anat-18950419-51069-01" data-record="anat-18950419-51069-01">Parker’s disposition</a> as uncertain.</p></details>
   <div class="charts">
     <figure class="chart-card chart-wide" id="card-flow">
-      <h3><span data-stat="n_sent">178</span> of <span data-stat="n_exec">396</span> records link a body to the Board or a school. <span data-stat="sent_black">167</span> of them were Black</h3>
+      <h3><span data-stat="n_sent">178</span> of <span data-stat="n_exec">396</span> records fall in the Board or school category. <span data-stat="sent_black">167</span> of them were Black</h3>
       <p class="chart-sub">Everyone executed, 1880&ndash;<span data-stat="cutoff">1948</span>, followed from top to bottom: race, the charge, what happened to the body, and where it went. The width of a band is the number of people. Select a band to read its count.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-flow"></div>
@@ -844,7 +889,7 @@
       <details>
         <summary><time>After 1948</time><span class="tag">Afterward</span><h3>&ldquo;Storage&rdquo;</h3></summary>
         <div class="tl-body">
-          <p>Virginia executed <span data-stat="n_after">29</span> more people before the record ends in 1962. None is recorded as sent to a medical school. But the name outlived the Board. The certificates of Ulysses Jones (1951) and Alonzo Russell (1955) still give the Anatomical Board, with the word &ldquo;stored.&rdquo; By 1958 the whole entry is made with rubber stamps, in capitals: STORED. STATE ANATOMICAL DIVISION. RICHMOND, VIRGINIA. On William Brown&rsquo;s certificate in 1959 the stamp sits on the line for the name of a cemetery. His residence is given as unknown. His wife, if he had one: unknown.</p>
+          <p>Virginia executed <span data-stat="n_after">29</span> more people before the record ends in 1962. None is recorded as sent to a medical school. But the name outlived the Board. The certificates of Ullysses C. Jones (1951) and Alonzo Russell (1955) still give the Anatomical Board, with the word &ldquo;stored.&rdquo; By 1958 the whole entry is made with rubber stamps, in capitals: STORED. STATE ANATOMICAL DIVISION. RICHMOND, VIRGINIA. On William Brown&rsquo;s certificate in 1959 the stamp sits on the line for the name of a cemetery. His residence is given as unknown. His wife, if he had one: unknown.</p>
           <div data-cert="1959-03-27-brown"></div>
           <p>In April 1994 workers building a medical sciences building on the Medical College of Virginia campus uncovered a nineteenth-century well filled with human bones, the discarded remains of the dissecting room. Researchers counted more than fifty people, most of African descent, nine of them children. The remains came home to Richmond in 2019.</p>
           <button type="button" class="link-btn" data-record="anat-19590424-51033-01">Open the record for William Brown</button>
@@ -951,9 +996,9 @@
   <div class="names-in">
     <p class="eyebrow">The names</p>
     <h2 id="names-h"><span data-stat="all_yes">180</span> people</h2>
-    <p class="names-intro">The records link each of these people to the Board or a medical school. Two entries after 1948 refer to storage. Select a name to read the evidence.</p>
+    <p class="names-intro">The register places these people in the Board or medical school category. The <a href="#ev-comparison">source audit</a> flags twelve of these classifications for review. Select a name to compare the evidence.</p>
     <ol class="namewall" id="namewall"></ol>
-    <p class="names-note">An open circle marks a body that the Board took and later released to the family. The last group lists men whose certificates say &ldquo;stored&rdquo; by the Anatomical Board after it was abolished.</p>
+    <p class="names-note">An open circle marks a body that the Board took and later released to the family. The two men listed here after 1948 had certificates that still named the former Board. Three later records of storage name the State Anatomical Division and remain uncertain.</p>
   </div>
 </section>
 
@@ -965,9 +1010,9 @@
     <h3>How the evidence changes over time</h3>
     <p>In 1908 Virginia began holding executions at the penitentiary. Statewide death registration followed in 1912. The Board’s authority passed to the health commissioner in 1948.</p>
     <table id="source-matrix" aria-label="People by source and period of execution"></table>
-    <figcaption>Select a count to list the people. Bars show the share of each period. A person may appear in several rows. The last row includes conflicting and uncertain dispositions.</figcaption>
+    <figcaption>The <a href="#evidence">Evidence chart</a> counts sources. This table counts people. Select a count to list the people. Bars show the share of each period. A person may appear in several rows. The last row includes conflicting and uncertain dispositions.</figcaption>
     <details><summary>What the counts include</summary>
-      <p>Newspapers include reports and passages read for this project, excluding search leads. Court entries include provisional matches. Prison files link to the Library of Virginia catalog. Death records include county and city registers. Each person counts once, even when an entry spans two pages. Family ties count relationships identified in sources, including unnamed relatives. Possible household matches appear separately.</p>
+      <p>Newspapers include images and passages tied directly to each person, including joint reports. Unverified leads and contextual matches are excluded. Court entries include provisional matches. Prison files link to the Library of Virginia catalog. Death records include county and city registers. Each person counts once, even when an entry spans two pages. Family ties count relationships identified in sources, including unnamed relatives. Possible household matches appear separately.</p>
       <p>These counts reflect research to date. Gaps may reflect preservation, access or incomplete indexing. A report of a claim does not establish a transfer or dissection.</p>
     </details>
   </figure>
@@ -1092,7 +1137,7 @@
   <p class="eyebrow">The press</p>
   <h2>The press and the reach of the Anatomical Board</h2>
   <p>Newspapers reported on the bodies of people who died in prisons, hospitals and almshouses, as well as those killed by lynch mobs. Editorials and readers’ letters debated the Board’s authority.</p>
-  <p>The project presents <span data-stat="n_articles">774</span> newspaper entries, including <span data-stat="n_reporting">542</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. Reports of executions appear in the <a href="#records">individual records</a>.</p>
+  <p>The project presents <span data-stat="n_articles">774</span> newspaper entries, including <span data-stat="n_reporting">542</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. These entries include repeated associations and source notes. <a href="#evidence">Evidence</a> groups shared clippings and separates text-only passages. Reports of executions appear in the <a href="#records">individual records</a>.</p>
   <p>The records also list <span data-stat="n_index">70</span> citation-only entries from Kevin Hegg’s newspaper index and <span data-stat="n_leads">261</span> research leads. To find these citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
   <details id="press-recoveries">
     <summary>Newly transcribed newspaper sources</summary>
@@ -1300,13 +1345,14 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js?v=vc244"></script>
+<script src="data/site-data.js?v=ev1"></script>
 <script src="data/certificates.js"></script>
 <script src="data/appeals.js"></script>
-<script src="js/press.js?v=vc244"></script>
+<script src="js/press.js?v=ev1"></script>
 <script src="js/cases.js?v=readings3"></script>
-<script src="js/records.js?v=readings3"></script>
-<script src="js/app.js?v=recovered1"></script>
+<script src="js/evidence.js?v=1"></script>
+<script src="js/records.js?v=ev1"></script>
+<script src="js/app.js?v=ev1"></script>
 <script src="js/map.js?v=map-steps"></script>
 <script src="js/coverage.js?v=recovery1"></script>
 <script src="js/exhibit.js?v=year-steps"></script>
