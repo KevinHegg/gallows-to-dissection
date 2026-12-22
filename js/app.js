@@ -989,7 +989,7 @@
     arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
     if (citations.length) {
       recBody.appendChild(el('h3', { id:'rec-index', text:'Newspaper citations (' + citations.length + ')' }));
-      recBody.appendChild(el('p', {class:'art-note', text:'From Kevin Hegg’s newspaper index for “Uneven Justice.” These entries give bibliographic details and research notes. Some later clippings are held in the research files.'}));
+      recBody.appendChild(el('p', {class:'art-note', text:'From Kevin Hegg’s newspaper index for “Uneven Justice.” These entries give bibliographic details and research notes.'}));
       citations.forEach(a => recBody.appendChild(articleCard(a)));
     }
     if (leads.length) {

@@ -131,6 +131,7 @@
   var cur = END, playing = false, speed = 1, raf = 0, lastTs = 0, holdUntil = 0, nextM = MILESTONES.length;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var yearEl = $('map-year'), capEl = $('map-caption'), range = $('map-range'), playBtn = $('map-play'), speedBtn = $('map-speed');
+  var prevYear = $('map-prev'), nextYear = $('map-next');
   var restCaption = capEl ? capEl.innerHTML : '';
   var tally = { sent: $('tally-sent'), buried: $('tally-buried'), unknown: $('tally-unknown') };
   var ledger = $('map-ledger');
@@ -210,6 +211,8 @@
     }
     yearEl.textContent = Math.max(START, Math.min(Math.floor(cur), END - 1));
     range.value = yearEl.textContent;
+    prevYear.disabled = +range.value <= +range.min;
+    nextYear.disabled = +range.value >= +range.max;
     if (playing) {
       var text = captionAt(cur);
       if (capEl.textContent !== text) { capEl.textContent = text; }
@@ -250,23 +253,25 @@
     if (cur >= END) { cur = START; render(false); }
     setPlaying(true);
   });
-  range.addEventListener('input', function () {
+  function selectYear(year) {
+    range.value = year;
     setPlaying(false);
     hideTip();
-    if(lit)lit.classList.remove('is-lit');
+    if (lit) { lit.classList.remove('is-lit'); lit = null; }
     if (+range.value >= +range.max) { cur = END; capEl.innerHTML = restCaption; }
     else { cur = +range.value + 0.999; capEl.textContent = 'Through ' + range.value + ' · ' + captionAt(cur); }
     render(false);
     playBtn.querySelector('.lbl').textContent = cur >= END ? 'Play the timeline' : 'Resume';
-  });
+  }
+  range.addEventListener('input', function () { selectYear(+range.value); });
+  prevYear.addEventListener('click', function () { selectYear(+range.value - 1); });
+  nextYear.addEventListener('click', function () { selectYear(+range.value + 1); });
   speedBtn.addEventListener('click', function () {
     speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
     speedBtn.textContent = 'Speed ' + SPEED_LABEL[speed]; speedBtn.setAttribute('aria-label', 'Playback speed ' + speed + ' times');
   });
   $('map-all').addEventListener('click', function () {
-    setPlaying(false); cur = END; capEl.innerHTML = restCaption; render(false);
-    playBtn.querySelector('.lbl').textContent = 'Play the timeline';
-    if (lit) { lit.classList.remove('is-lit'); lit = null; }
+    selectYear(+range.max);
   });
 
   /* ---------- zoom for small screens ---------- */

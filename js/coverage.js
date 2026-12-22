@@ -37,7 +37,7 @@
     const e=G.byId[a.eid], law=policy.has(a.id);
     if(a.reading==='ocr' || !e&&!law || a.chk&&a.chk!=='excerpt')continue;
     const to=city(a), c=e&&byFips.get(e.fips);
-    if(!(to in xy)||(!law&&!c)||!a.date||(!a.locator&&!a.clip)||/^\[Note in original sheet/.test(a.text)||a.id==='A0784'){
+    if(!(to in xy)||(!law&&!c)||!a.date||(!a.locator&&!a.clip)||/^\[Note in original sheet/.test(a.text)||['A0784','H0187','H0189','H0199'].includes(a.id)){
       continue;
     }
     const board=law||later.has(a.id)||/anatom|medical|dissect|college|universit|\bMCV\b|\bUVA\b|cadaver/i.test(a.text);

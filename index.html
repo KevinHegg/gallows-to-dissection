@@ -9,7 +9,7 @@
 <meta name="description" content="Execution, race and the State Anatomical Board in Virginia. Six cases, a register of executions from 1865 to 1962, and the evidence families left behind.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/exhibit.css?v=year-steps">
+<link rel="stylesheet" href="css/exhibit.css?v=map-steps">
 <noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
 <link rel="stylesheet" href="css/press.css?v=readings3">
 </head>
@@ -210,9 +210,15 @@
 
         <div class="map-controls">
           <button type="button" class="btn btn-play" id="map-play" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Play the timeline</span></button>
-          <label class="map-slider"><span class="vh">Year</span>
-            <input type="range" id="map-range" min="1880" max="1948" step="1" value="1948">
-          </label>
+          <div class="map-slider">
+            <button type="button" id="map-prev" class="year-step" aria-label="Previous year on execution map" aria-controls="map-range map-svg map-ledger">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
+            <input type="range" id="map-range" min="1880" max="1948" step="1" value="1948" aria-label="Execution map year" aria-controls="map-svg map-ledger">
+            <button type="button" id="map-next" class="year-step" aria-label="Next year on execution map" aria-controls="map-range map-svg map-ledger">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
           <button type="button" class="btn btn-ghost" id="map-speed" aria-label="Playback speed">Speed 1&times;</button>
           <button type="button" class="btn btn-ghost" id="map-all">Show all</button>
           <button type="button" class="btn btn-ghost" id="map-zoom" aria-pressed="false">Zoom in</button>
@@ -1086,8 +1092,8 @@
   <p class="eyebrow">The press</p>
   <h2>The press and the reach of the Anatomical Board</h2>
   <p>Newspapers reported on the bodies of people who died in prisons, hospitals and almshouses, as well as those killed by lynch mobs. Editorials and readers’ letters debated the Board’s authority.</p>
-  <p>The project presents <span data-stat="n_articles">687</span> newspaper entries, including <span data-stat="n_reporting">480</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. Reports of executions appear in the <a href="#records">individual records</a>.</p>
-  <p>The records also list <span data-stat="n_index">119</span> citation-only entries from Kevin Hegg’s newspaper index and <span data-stat="n_leads">300</span> research leads. To find these citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
+  <p>The project presents <span data-stat="n_articles">712</span> newspaper entries, including <span data-stat="n_reporting">480</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. Reports of executions appear in the <a href="#records">individual records</a>.</p>
+  <p>The records also list <span data-stat="n_index">94</span> citation-only entries from Kevin Hegg’s newspaper index and <span data-stat="n_leads">299</span> research leads. To find these citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
   <div class="tl-filter" role="group" aria-label="Kind of article">
     <button type="button" class="chip is-on" data-press="editorial">Editorials and letters</button>
     <button type="button" class="chip" data-press="law">Reports on the law and the Board</button>
@@ -1159,7 +1165,7 @@
   <details class="fold">
     <summary><span class="fold-title">ChatGPT</span><span class="fold-hint">A longer list of executions, checked against the papers</span></summary>
     <div class="fold-body">
-      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition narratives and the maps. The newspaper index credits ChatGPT with work on <span data-stat="ai_art_chatgpt">391</span> entries, including a comparison of 175 machine transcriptions with Hegg’s newspaper scans. Of those, 147 appear here and 28 remain in the private research files.</p>
+      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition narratives and the maps. The newspaper index credits ChatGPT with work on <span data-stat="ai_art_chatgpt">417</span> entries, including a comparison of 175 machine transcriptions with Hegg’s newspaper scans. All 175 readings appear here, including 26 partial transcriptions.</p>
       <p>Newspaper accounts identified transfers to medical schools in three additional cases. They reported that William Henry Custis went to the University of Virginia in 1891, John Clements to a Richmond medical college in 1904 and Sim Bagby to the Medical College of Virginia in 1906.</p>
       <p>Five reports were checked against Library of Congress pages with a second model. AI transcriptions still require human verification.</p>
     </div>
@@ -1184,7 +1190,7 @@
   <details class="fold">
     <summary><span class="fold-title">Reading an individual record</span><span class="fold-hint">Transcripts, legal sources and family relationships</span></summary>
     <div class="fold-body">
-      <p>For the 175 machine transcriptions reviewed against the scans, ChatGPT retained the newspapers’ spelling and punctuation. Editorial brackets mark uncertain readings, illegible text and breaks in the clipping. Some brackets are part of the original printing. The label “Full transcript” identifies an article transcribed through its visible end. An excerpt preserves only a passage. Historical reporting often repeated allegations, and a reprint may provide no independent corroboration. Select “Original image” and the adjacent tab to compare a clipping with its text. Where the scan is missing, the record gives the available text or citation. For articles published from 1929 onward, the site provides citations and research notes.</p>
+      <p>For the 175 machine transcriptions reviewed against the scans, ChatGPT retained the newspapers’ spelling and punctuation. Editorial brackets mark uncertain readings, illegible text and breaks in the clipping. Some brackets are part of the original printing. The label “Full transcript” identifies an article transcribed through its visible end. An excerpt preserves only a passage. Historical reporting often repeated allegations, and a reprint may provide no independent corroboration. Select “Original image” and the adjacent tab to compare a clipping with its text. Where the scan is missing, the record gives the available text or citation. A research lead identifies an account that still needs verification. The saved page may show several columns or only part of the report.</p>
       <p>Appellate opinions may summarize motions and testimony. Newspaper accounts of filings and catalog descriptions identify further sources. A finding aid alone cannot establish the contents of a folder.</p>
       <p>Family diagrams identify relationships to the person executed. A role without a name preserves the wording of a source that identifies a relative only by relationship. The diagrams are partial. Unconfirmed identifications appear outside them.</p>
     </div>
@@ -1225,7 +1231,7 @@
         <li>Newspapers sometimes reported what was expected to happen to a body rather than what did. Henry Smith&rsquo;s case in 1908 shows how wrong that could be.</li>
         <li>Charges reflect the language of the records. The racial composition of juries and the threat of mob violence bear directly on the interpretation of trial evidence and verdicts.</li>
         <li>An AI review compares a transcript with the image. It does not establish the accuracy of the newspaper’s account. Check quotations against the original image.</li>
-        <li>For articles published in 1929 or later the site gives the citation and finding but not the text, because they may still be in copyright.</li>
+        <li>The register and newspaper collection run through 1962. The execution map covers 1880–1948, the period used for the comparison of dispositions.</li>
         <li>After October 1908 the map shows the county where a person was tried, not where the person died.</li>
       </ul>
     </div>
@@ -1282,15 +1288,15 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js?v=era1884"></script>
+<script src="data/site-data.js?v=through1962"></script>
 <script src="data/certificates.js"></script>
 <script src="data/appeals.js"></script>
-<script src="js/press.js?v=readings3"></script>
+<script src="js/press.js?v=through1962"></script>
 <script src="js/cases.js?v=readings3"></script>
 <script src="js/records.js?v=readings3"></script>
-<script src="js/app.js?v=era1884"></script>
-<script src="js/map.js?v=era1884"></script>
-<script src="js/coverage.js?v=readings3"></script>
+<script src="js/app.js?v=through1962"></script>
+<script src="js/map.js?v=map-steps"></script>
+<script src="js/coverage.js?v=through1962"></script>
 <script src="js/exhibit.js?v=year-steps"></script>
 </body>
 </html>

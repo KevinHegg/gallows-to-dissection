@@ -23,11 +23,10 @@ The build combines four tabs with tools/hegg-index.csv and the early returns in 
 Other tabs (About, Summary, Follow-up, Appeal leads, Photograph holdings) are for people and are not read.
 
 What is deliberately left out of the public files:
-  * transcriptions of articles published in 1929 or later (possibly still in copyright);
-    the citation and link stay
+  * newspaper items and executions after the end of the study period
   * links to private Google Drive files
 Clip images in clips/ are attached to an article when a file with the matching name exists
-and the article was published before 1929.
+and the issue falls within the study period.
 """
 import csv
 import datetime
@@ -40,7 +39,7 @@ from openpyxl import load_workbook
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PUBLIC_DOMAIN_BEFORE = '1929'
+LAST_YEAR = 1962  # The Board comparison and animated map have a separate endpoint.
 BOARD_FROM = '1884-01-28'
 
 # Map placement only: rows whose FIPS is missing or obsolete, matched on the county text.
@@ -441,6 +440,8 @@ def include_hegg_index(articles, executions):
         for row in csv.DictReader(src):
             key = row['index_id']
             ids = row['record_ids'].split()
+            if int(row['date'][:4]) > LAST_YEAR:
+                continue
             if not key or key in seen or not ids or len(ids) != len(set(ids)):
                 raise ValueError('Check index ID or person links for ' + key)
             if [people.get(p) for p in ids] != row['people'].split(' | '):
@@ -466,7 +467,7 @@ def include_hegg_index(articles, executions):
             a = dict.fromkeys(articles[0], '')
             a.update(id=aid, eid=ids[0], paper=first['paper'], date=first['date'], page=pages,
                      type='Newspaper citation', chk='index', sum=first['subject'], extract=0,
-                     by='Kevin Hegg (Virginia Executions for Rape Crimes)', withheld=int(first['date'] >= '1929'))
+                     by='Kevin Hegg (Virginia Executions for Rape Crimes)', withheld=0)
             articles.append(a)
         else:
             a = original[aid]
@@ -486,6 +487,15 @@ def include_hegg_index(articles, executions):
                  index_note=' '.join(r['note'] for r in rows if r['note']))
 
 
+def annotate_clipping(a):
+    if a['id'] in ('A0235', 'A0238'):
+        a['reading_note'] = 'The saved image ends before the sentence about the bodies. The excerpt includes text beyond this clipping.'
+    if a['id'] in ('A0787', 'A0792', 'A0793', 'A0794') and a['text'] and a['clip']:
+        a['reading'] = 'checked'
+    if a['id'] in ('A0818', 'A0819') and a['text'] and not a['clip']:
+        a['reading_note'] = 'Excerpt from the page. No local image is available.'
+
+
 def attach_index_readings(articles):
     """Apply transcriptions only after the edition, person and article match."""
     with open(os.path.join(ROOT, 'tools', 'index-readings.json'), encoding='utf-8') as src:
@@ -495,16 +505,13 @@ def attach_index_readings(articles):
         if a['id'] == 'A0117':
             a['reading_note'] = ('The file labeled December 22 shows the December 23 issue. '
                                  'A separate December 22 report has yet to be verified.')
+        annotate_clipping(a)
         d = readings.pop(a['id'], None)
         if not d:
             continue
         if not a['hegg_ids'] or (d['date'], d['eid']) != (a['date'], a['eid']):
             raise ValueError('Recheck indexed clipping ' + a['id'])
         a.update(reading=d['status'], reading_note=d['note'], page=d['page'])
-        if a['date'][:4] >= PUBLIC_DOMAIN_BEFORE:
-            if d['status'] != 'private' or d['text'] or d['images'] or a['clip'] or a['text']:
-                raise ValueError('Restricted newspaper content ' + a['id'])
-            continue
         if d['status'] not in ('ocr', 'checked', 'passage') or not d['images'] or not d['text'].strip():
             raise ValueError('Incomplete reading ' + a['id'])
         for path in d['images']:
@@ -624,6 +631,9 @@ def main(path):
         if not re.fullmatch(r'\d{4}(-\d{2}){0,2}', date):
             note('row skipped', '%s: the execution date "%s" is not a date. Use 1895-04-24.' % (who, date))
             continue
+        if int(date[:4]) > LAST_YEAR:
+            note('outside study period', who + ' ' + date)
+            continue
         fips = str(r.get('FIPS') or '')
         fips = fips[:-2] if fips.endswith('.0') else fips
         county = str(r.get('County / city') or '').strip()
@@ -733,12 +743,14 @@ def main(path):
             continue
         seen_aids.add(aid)
         who = 'Article %s (%s, %s)' % (aid, paper, date)
-        public = date[:4] < PUBLIC_DOMAIN_BEFORE if date[:4].isdigit() else False
+        if not date[:4].isdigit() or int(date[:4]) > LAST_YEAR:
+            note('outside study period', who)
+            continue
         clipname = str(r.get('Clip file') or '')
         clip = slug(clipname) if clipname else ''
-        if clip and public and clip not in have_clips:
+        if clip and clip not in have_clips:
             (missing_leads if reading_code(r.get('Reading'), who) not in ('', 'excerpt') else missing_clips).append('%s: %s' % (aid, clip))
-        clip = ('clips/' + clip) if (clip in have_clips and public) else ''
+        clip = ('clips/' + clip) if clip in have_clips else ''
         text = str(r.get('Transcription') or '')
         other = str(r.get('Other copies') or '')
         other = re.sub(r'\s*\(clip: https://drive\.google\.com[^)]*\)', '', other)
@@ -785,8 +797,8 @@ def main(path):
             'page': r.get('Page') or '',
             'archive': str(r.get('Archive') or ''),
             'url': url if url.startswith('http') else '',
-            'text': text if public else '',
-            'withheld': 0 if public else 1,
+            'text': text,
+            'withheld': 0,
             'clip': clip,
             'other': other,
             'finding': str(r.get('Article finding (Muse)') or ''),

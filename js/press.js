@@ -136,6 +136,7 @@ window.GTDPress = (function () {
     var card = el('article', { class: 'art', 'data-aid': a.id });
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
+    if (a.id==='A0581') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0264',text:'View the clipping and transcript'}));
     if (a.reading_note) card.appendChild(el('p',{class:'art-note',text:a.reading_note}));
     if (a.id==='A0117') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0118',text:'Read the December 23 report'}));
     if (a.chk === 'index' && !a.clip && !a.text) {
@@ -163,15 +164,21 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? 'Transcript' : isLead(a) ? 'Lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? 'Transcript' : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };
     if (a.clip) {
-      var imageView = { label: 'Original image', build: function (p) { clipInto(p, a); } };
+      var imageView = { label: isLead(a) ? 'Page capture' : 'Original image', build: function (p) { clipInto(p, a); } };
       card.appendChild(tabset([imageView, textView], 'Newspaper source ' + a.id));
+      if (a.reading === 'checked' && a.notes && a.id !== 'A0784' && !/^Claude/.test(a.by)) {
+        card.appendChild(el('details', {class:'art-note'}, [
+          el('summary', {text:'Research note'}), el('p',{text:cleanNote(a.notes)})
+        ]));
+      }
     } else {
       var solo = el('div', { class: 'tabpanel solo' });
+      if (a.text && excerpt(a)) solo.appendChild(el('b',{class:'art-meta',text:'Excerpt'}));
       transcriptionInto(solo, a);
       card.appendChild(solo);
     }

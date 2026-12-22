@@ -22,7 +22,7 @@ are still being checked.
 | `data/executions.csv`, `data/articles.csv` | The same data for download. |
 | `data/va-map.js` | Virginia counties and cities, already projected to SVG paths. |
 | `data/certificates.js`, `data/certificates.csv` | Death records and local image paths from the master and the early returns in `tools/death-registers.json`. |
-| `clips/` | Newspaper clippings (PNG), shown inside a record when the article was published before 1929. |
+| `clips/` | Newspaper clippings and page captures (PNG and JPEG) shown in the source reader. |
 | `data/appeals.js`, `data/appeals.csv` | Appellate decisions matched to people in the records, from CourtListener. Generated from the master. |
 | `img/` | Photographs and newspaper engravings used in the story. |
 | `img/certs/` | Full returns, facing pages and burial details. |
@@ -82,8 +82,7 @@ master" is enough of an instruction for one.
    pattern changes. The timeline entries and the Marable section are written by hand.
 5. Commit `data/` (and `clips/` or `img/certs/` if you added images) and push.
 
-Do not commit the downloaded workbook: it contains the full text of articles published after 1928, which the
-build leaves out of the public files.
+Keep the downloaded workbook out of the repository. It contains private links and other research material.
 
 ### What the build accepts in new rows
 
@@ -145,7 +144,7 @@ every run of spaces or punctuation turned into a hyphen: `1895-05-04 Hopkins sn8
 
 ### What the build leaves out on purpose
 
-* The text of articles published in 1929 or later, which may still be in copyright. The citation and research note stay.
+* Executions and newspapers dated after 1962. The 1880–1948 comparison period applies only to the historical analysis and execution map.
 * Links to private Google Drive files.
 
 ### Small fixes made in the build, not in the sheet
@@ -262,14 +261,12 @@ The first scan goes in `clip` and additional scans in `clip_more`. The reader sh
 images together. The `ocr` label identifies uncorrected machine output, which is excluded
 from the geographic coverage map. The `checked` and `passage` labels identify
 AI-assisted readings made from the images, including incomplete passages. None implies
-independent historical verification. The `private` label records a holding only.
-Do not put restricted images or text in this repository.
+independent historical verification. The reader labels partial readings and research leads separately.
+A saved page capture alone does not establish that an article has been transcribed.
 
 Of 296 entries lacking a local image, 194 matched 200 of Hegg’s saved clippings
-and five matched additional pages in his files. Among those 199 entries, 171 now have
-public images and readings. The remaining 28 have research copies dated 1929 or later.
-ChatGPT compared all 175 OCR drafts with their scans. The public files contain 147 of
-those readings. The 28 later readings remain private. Original spelling and punctuation
+and five matched additional pages in his files. All 199 entries now have public images and readings.
+ChatGPT compared all 175 OCR drafts with their scans. The public files contain all 175 readings, including 26 partial texts. Original spelling and punctuation
 are retained, with line wraps normalized. Editorial brackets flag uncertain restorations,
 illegible print, missing text or page divisions. The source may itself contain brackets.
 A passage may contain all the available print if the clipping ends before the article does.

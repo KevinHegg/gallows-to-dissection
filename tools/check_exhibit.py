@@ -24,7 +24,10 @@ def check(browser, width):
       return ids.size === GTD.ALL.length &&
         GTD.E.every(e=>e.year>=1880 && e.year<=1948) &&
         GTD.E.length + GTD.S.early + GTD.S.n_after === GTD.ALL.length &&
-        GTD.A.every(a=>a.date<'1929' || (!a.text && !a.clip)) &&
+        GTD.ALL.every(e=>e.year<=1962) &&
+        GTD.A.every(a=>a.date.slice(0,4)<='1962' && !a.withheld) &&
+        GTD.A.filter(a=>a.date>='1929' && a.text && a.clip).length===94 &&
+        GTD.A.filter(a=>a.date>='1929' && !a.text && a.clip).every(a=>GTDPress.isLead(a)) &&
         GTD_CERTS.every(c=>ids.has(c.eid)) && GTD_APPEALS.every(a=>ids.has(a.eid)) &&
         !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|virginiachronicle[.]com|loc[.]gov|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
         !/(drive|docs)\.google\.com/.test(JSON.stringify([GTD_DATA,GTD_CERTS,GTD_APPEALS])) &&
@@ -58,9 +61,9 @@ def check(browser, width):
         GTD.A.filter(a=>a.chk==='index').every(a=>!a.text&&!a.clip);
     }""")
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
-        GTD.A.filter(a=>a.reading==='private').length===28 &&
-        GTD.A.filter(a=>a.reading==='passage').length===17 &&
-        GTD.A.filter(a=>a.reading==='checked').length===155 &&
+        GTD.A.filter(a=>a.reading==='private').length===0 &&
+        GTD.A.filter(a=>a.reading==='passage').length===29 &&
+        GTD.A.filter(a=>a.reading==='checked').length===175 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -73,8 +76,7 @@ def check(browser, width):
     assert 'Page 5' in page.inner_text('#record [data-aid=H0092] .art-text')
     assert page.evaluate('''() => GTD.A.filter(a=>a.reading).every(a=>{
       const card=GTD.articleCard(a);
-      if(a.reading==='private') return !a.text && !a.clip && !a.clip_more && a.date>='1929';
-      return a.date<'1929' && a.text && a.clip &&
+      return a.text && a.clip &&
         [...card.querySelectorAll('a.clip img')].map(i=>i.getAttribute('src')).join(' ') === [a.clip,a.clip_more].filter(Boolean).join(' ');
     })''')
     assert 'page 5' in page.inner_text('#record [data-aid=H0092]')
@@ -143,6 +145,17 @@ def check(browser, width):
     page.wait_for_function("document.fonts.status === 'loaded'")
     page.click('.res')
     page.locator('#record a[href="casefiles.html#pannell"]').wait_for(state="visible")
+    page.click('#record .source-jumps button:has-text("Newspapers")')
+    assert 'does not name Sam Pannell' in page.inner_text('#record [data-aid=A0784]')
+    for aid in ('A0784','A0792','A0793','A0794','A0787'):
+        card = page.locator('#record [data-aid='+aid+']')
+        card.scroll_into_view_if_needed()
+        card.get_by_role('tab', name='Original image').click()
+        assert card.locator('img').evaluate("async img=>{await img.decode();return img.naturalWidth>0}")
+        card.get_by_role('tab', name='Transcript').click()
+        assert card.locator('.art-text').text_content() == page.evaluate('id=>GTD.A.find(a=>a.id===id).text',aid)
+        assert card.locator('.art-text').is_visible()
+        assert not card.locator('img').is_visible()
     page.keyboard.press('Escape')
     page.click('#court-bars button:first-child')
     assert page.input_value('#f-source')=='state' and page.input_value('#f-race')=='Black'
@@ -175,10 +188,31 @@ def check(browser, width):
     assert page.evaluate("GTD_CERTS.filter(c=>c.images===2).length") == 2
     assert page.locator('a[href*="ancestry"]').count() == 0
     page.click('[data-certs="key"]')
+    prev_map, next_map = page.locator('#map-prev'), page.locator('#map-next')
+    year = page.locator('#map-range')
+    assert next_map.is_disabled() and year.input_value() == '1948'
+    for button in (prev_map, next_map):
+        bounds = button.bounding_box()
+        assert bounds['height']>=44 and bounds['width']>=44
+        assert bounds['y'] == year.bounding_box()['y']
+    prev_map.click()
+    assert year.input_value() == '1947' and page.inner_text('#map-year') == '1947'
+    next_map.click()
+    assert next_map.is_disabled() and year.input_value() == '1948'
     page.click('#map-play')
     page.wait_for_function("document.querySelector('#map-year').textContent==='1880'")
-    page.click('#map-play')
+    assert prev_map.is_disabled()
+    next_map.click()
+    assert page.get_attribute('#map-play','aria-pressed') == 'false'
+    assert year.input_value() == '1881'
+    year.fill('1883')
+    next_map.click()
+    assert page.inner_text('#map-caption').startswith('Through 1884')
+    assert page.locator('#map [data-transfer-label]').first.inner_text().lower() == 'board or school'
+    prev_map.click()
+    assert page.locator('#map [data-transfer-label]').first.inner_text().lower() == 'medical school'
     page.click('#map-all')
+    assert next_map.is_disabled() and year.input_value() == '1948'
     assert page.evaluate("""() => {
       const slider=document.getElementById('map-range');
       return [1880,1883,1884,1895,1908,1912,1932,1948,1900,1948].every(y=>{
