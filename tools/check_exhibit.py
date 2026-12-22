@@ -38,6 +38,15 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
+    assert page.locator('#recovery-list button').count()==30
+    page.click('#press-recoveries summary')
+    page.click('#recovery-list [data-newspaper="H0265"]')
+    reading=page.locator('.press-reader[open]')
+    assert reading.locator('a.clip img').count()==5
+    reading.get_by_role('tab',name='Full transcript',exact=True).click()
+    assert 'shipped to Richmond to the State anatomical board' in reading.locator('.art-text').inner_text()
+    page.keyboard.press('Escape')
+    page.click('#press-recoveries summary')
     assert page.locator('#review-list button').count()==38
     page.click('#newspaper-review summary')
     for aid,tab,words in [('A0545','Full transcript','purchased from the University'),
@@ -85,7 +94,7 @@ def check(browser, width):
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
         GTD.A.filter(a=>a.reading==='passage').length===38 &&
-        GTD.A.filter(a=>a.reading==='checked').length===228 &&
+        GTD.A.filter(a=>a.reading==='checked').length===229 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -115,7 +124,7 @@ def check(browser, width):
     marable = page.locator('.press-reader[open] [data-aid=A0335]')
     assert marable.locator('a.clip img').count() == 10
     marable.get_by_role('tab', name='Full transcript').click()
-    marable.get_by_text('Find a section').click()
+    marable.get_by_role('tabpanel').get_by_text('Find a section').click()
     marable.get_by_role('button', name='6 · McGuire’s order').click()
     assert page.evaluate('document.activeElement.textContent') == 'THE ORDER TO DELIVER.'
     assert marable.locator('.art-text').text_content().endswith('Editor Mitchell and Mr. Selden.')
@@ -299,11 +308,11 @@ def check(browser, width):
         assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
         page.keyboard.press('Escape')
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['506','entries','38','towns','·','233','paths']
+    assert page.inner_text('#pn-totals').split()==['507','entries','38','towns','·','233','paths']
     assert page.locator('#pn-case option').count()==256
     assert page.locator('#pn-map g[role=button]').count()==38
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==506
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==507
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -322,9 +331,9 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.locator('#pn-holder #pn-map').wait_for()
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '265 entries' in page.inner_text('#pn-totals')
+    assert '266 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',464),('board',244),('before',46)]:
+    for section,n in [('law',42),('cases',465),('board',244),('before',47)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':

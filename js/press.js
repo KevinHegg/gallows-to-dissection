@@ -168,6 +168,8 @@ window.GTDPress = (function () {
     if (a.id==='A0335') marableJumps(p,targets);
     const labels = {
       A0335:['Photographs and declaration', ...marableSections.map(([n,,label])=>'Column '+n+' · '+label)],
+      A0572:['Page 6 · Education','Labor and public health','Highways and registration','State police and welfare'],
+      H0265:['Page 1 · Execution','Page 1 · Shipment to Richmond','Page 1 · Under guard','Page 1 · Trial','Page 3 · Conclusion'],
       A0573:['Complete report · printed page 17','Detail · Other Bills'],
       A0574:['Complete report','Detail · Bird bill'],
       A0576:['Heading','First column','Second column','Third column · Bird-Caudill-Hagood bill'],H0092:['Page 1','Page 5'],H0257:['Page 1 · Headline and photograph','Page 1 · Report','Page 3 · Photograph','Page 3 · Continuation','Page 3 · Conclusion and related reports']};
@@ -198,7 +200,7 @@ window.GTDPress = (function () {
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
     const original = GTD_DATA.press_review?.[a.id];
-    if (original) {
+    if (original || a.clip.startsWith('clips/recovered-') || a.id==='A0391') {
       topic = '';
       card.appendChild(el('p',{class:'art-note',text:a.topic}));
     }
@@ -254,7 +256,9 @@ window.GTDPress = (function () {
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
     const related = {
       A0335:'H0236', H0236:'A0335', H0243:'H0244', H0244:'H0243',
-      H0289:'H0292 H0291', H0291:'H0292 H0289', H0292:'H0289 H0291',
+      H0233:'H0231 H0229 H0232', H0231:'H0233 H0229 H0232', H0229:'H0233 H0231 H0232', H0232:'H0233 H0231 H0229',
+      H0280:'H0281', H0281:'H0280',
+      H0289:'H0292 H0290 H0291', H0290:'H0292 H0289 H0291', H0291:'H0292 H0289 H0290', H0292:'H0289 H0290 H0291',
       A0785:'A0786', A0786:'A0785', A0573:'A0574 A0576', A0574:'A0573 A0576',
       A0556:'A0249 A0250 A0242 A0248', A0565:'A0657 A0658', A0588:'A0589', A0589:'A0588', A0590:'A0588 A0589',
       A0593:'A0594 A0595', A0594:'A0593 A0595', A0595:'A0593 A0594',

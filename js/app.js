@@ -1111,18 +1111,24 @@
   /* ---------- press ---------- */
   (function () {
     var list = $('presslist'), more = $('press-more'); if (!list) { return; }
-    const review = A.filter(a => DATA.press_review?.[a.id]).sort((a,b) => a.date.localeCompare(b.date));
-    const full = review.filter(a => a.reading === 'checked').length;
-    const partial = review.filter(a => a.reading === 'passage').length;
-    $('reading-count').textContent = full + ' full transcripts · ' + partial + ' excerpts · ' + review.filter(isLead).length + ' research leads';
-    for (const a of review) {
-      const label = isLead(a) ? 'Research lead' : a.reading === 'passage' ? 'Excerpt' :
-        a.id === 'A0565' ? 'Full transcript with supplied readings' : 'Full transcript';
-      $('review-list').appendChild(el('li', null, [
-        el('button', { type:'button', class:'source-button', 'data-newspaper':a.id, text:a.topic }),
-        el('span', { class:'art-meta', text:a.paper + ' · ' + fmtDate(a.date) + ' · ' + label })
-      ]));
+    function sourceList(target, count, items) {
+      if (!$(target)) return;
+      const full = items.filter(a => a.reading === 'checked').length;
+      const partial = items.filter(a => a.reading === 'passage').length;
+      const leads = items.filter(isLead).length;
+      $(count).textContent = full + ' full transcripts · ' + partial + (partial === 1 ? ' excerpt' : ' excerpts') +
+        (leads ? ' · ' + leads + ' research leads' : '');
+      for (const a of items.sort((a,b) => a.date.localeCompare(b.date))) {
+        const label = isLead(a) ? 'Research lead' : a.reading === 'passage' ? 'Excerpt' :
+          a.id === 'A0565' ? 'Full transcript with supplied readings' : 'Full transcript';
+        $(target).appendChild(el('li', null, [
+          el('button', { type:'button', class:'source-button', 'data-newspaper':a.id, text:a.topic }),
+          el('span', { class:'art-meta', text:a.paper + ' · ' + fmtDate(a.date) + ' · ' + label })
+        ]));
+      }
     }
+    sourceList('review-list', 'reading-count', A.filter(a => DATA.press_review?.[a.id]));
+    sourceList('recovery-list', 'recovery-count', A.filter(a => a.clip.startsWith('clips/recovered-') || a.id === 'A0391'));
     var FIRST = 5, kind = 'editorial', showAll = false;
     var isEd = function (a) { return a.genre === 'Editorial' && !isLead(a); };
     var read = function (a) { return !isLead(a); };

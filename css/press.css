@@ -20,10 +20,10 @@ body:has(.press-reader[open]){overflow:hidden}
 .art[data-aid] .art-text{white-space:pre-line;overflow-wrap:anywhere}
 .art .clip + .art-meta{margin-top:1.2rem}
 
-#newspaper-review{margin:1.5rem 0;padding:1rem 0;border-block:1px solid var(--rule);scroll-margin-top:5rem}
-#newspaper-review summary{cursor:pointer;font-size:1.22rem;font-weight:bold}
-#reading-count{color:var(--red);font-weight:bold}
-#review-list{padding-left:1.6rem;max-width:var(--measure);overflow-wrap:anywhere}
-#review-list li{padding:.5rem 0 .85rem;border-top:1px solid var(--rule)}
-#review-list .source-button{display:block;text-align:left;line-height:1.4}
-#review-list .art-meta{display:block;line-height:1.5}
+:is(#newspaper-review,#press-recoveries){margin:1.5rem 0;padding:1rem 0;border-block:1px solid var(--rule);scroll-margin-top:5rem}
+:is(#newspaper-review,#press-recoveries) summary{cursor:pointer;font-size:1.22rem;font-weight:bold}
+:is(#reading-count,#recovery-count){color:var(--red);font-weight:bold}
+:is(#review-list,#recovery-list){padding-left:1.6rem;max-width:var(--measure);overflow-wrap:anywhere}
+:is(#review-list,#recovery-list) li{padding:.5rem 0 .85rem;border-top:1px solid var(--rule)}
+:is(#review-list,#recovery-list) .source-button{display:block;text-align:left;line-height:1.4}
+:is(#review-list,#recovery-list) .art-meta{display:block;line-height:1.5}
