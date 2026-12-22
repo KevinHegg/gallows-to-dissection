@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/evidence.css?v=1">
 <link rel="stylesheet" href="css/register-overview.css?v=audit3-20261222">
 <link rel="stylesheet" href="css/case-file.css?v=1">
+<link rel="stylesheet" href="css/comparisons.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -251,7 +252,7 @@
 
     <figure class="chart-card" id="card-rape">
       <h3>In 1894 Virginia made attempted rape punishable by death</h3>
-      <p class="chart-sub">Rape-related records by five-year period. Squares indicate attempted-rape coding; circles indicate other rape-related coding. These are not counts of verified convictions.</p>
+      <p class="chart-sub">Squares mark records coded as attempted rape. Circles mark other rape-related records. The register includes allegations as well as convictions.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-rape"></div>
       <p class="chart-note" id="note-rape"></p>
@@ -352,22 +353,33 @@
     </figure>
 
     <figure class="chart-card" id="card-race">
-      <h3>Whose bodies did the Board and the schools claim?</h3>
-      <p class="chart-sub">Share linked to a medical school or the Board among people with a known disposition</p>
-      <div class="chart" id="chart-race"></div>
+      <h3>How much does missing evidence change the comparison?</h3>
+      <p class="chart-sub">The bars show the share linked to the Board or a medical school, 1880–1948. Three people whose race is unrecorded fall outside both groups.</p>
+      <label class="scope"><input type="checkbox" id="race-scope" aria-controls="chart-race"> Include unresolved dispositions in each total</label>
+      <div class="chart" id="chart-race" aria-live="polite"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-race"></div></details>
     </figure>
 
     <figure class="chart-card" id="card-era">
       <h3>Racial disparities persisted after the change in family claims</h3>
-      <p class="chart-sub">Share transferred to a medical school or the Board among people with a known disposition</p>
+      <p class="chart-sub">Share linked to the Board or a medical school among classified cases</p>
       <div class="chart" id="chart-era"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-era"></div></details>
     </figure>
 
+    <figure class="chart-card chart-wide" id="family-claims">
+      <h3>When families asked for the body</h3>
+      <p class="chart-sub">Five cases illustrate how officials exercised their authority. Select a name to read the case file or a statement to examine the newspaper account. The last column gives the outcome each paper reported.</p>
+      <div class="claim-grid" aria-hidden="true"><span>Case file</span><span>Family claim</span><span>Official action</span><span>Reported outcome</span></div>
+      <div class="claim-grid claim-row"><button type="button" data-record="anat-18950424-unknown-01"><small>1895</small>Morris Hopkins</button><button type="button" data-newspaper="A0037"><small>Family claim</small>John Hopkins came with a wagon to bury his son beside his other children.</button><button type="button" data-newspaper="A0037"><small>Official action</small>A medical college representative demanded the body.</button><button type="button" data-newspaper="A0033"><small>Refusal</small>The Board’s secretary refused the request.</button></div>
+      <div class="claim-grid claim-row"><button type="button" data-record="anat-18960703-51147-01"><small>1896</small>Solomon Marable</button><button type="button" data-newspaper="A0051"><small>Family claim</small>Friends intervened on behalf of Marable’s widow.</button><button type="button" data-newspaper="A0050"><small>Official action</small>Officials sent the body to Richmond.</button><button type="button" data-newspaper="A0052"><small>Burial</small>The Dispatch reported burial in North Carolina.</button></div>
+      <div class="claim-grid claim-row"><button type="button" data-record="anat-18970106-51710-02"><small>1897</small>Charles Williams</button><button type="button" data-newspaper="A0057"><small>Family claim</small>Williams’s mother wrote to the Norfolk city sergeant.</button><button type="button" data-newspaper="A0058"><small>Official action</small>The Board’s chairman authorized release.</button><button type="button" data-newspaper="A0061"><small>Family custody</small>His mother took his body to Mount Bethel Baptist Church.</button></div>
+      <div class="claim-grid claim-row"><button type="button" data-record="anat-18970826-51760-01"><small>1897</small>Joseph Fife</button><button type="button" data-newspaper="A0618"><small>Family claim</small>Fife’s family sought his body before the execution.</button><button type="button" data-newspaper="A0067"><small>Official action</small>The Board’s secretary assigned it to the University of Virginia.</button><button type="button" data-newspaper="A0068"><small>Assignment</small>The Planet reported that his mother never received his body.</button></div>
+      <div class="claim-grid claim-row"><button type="button" data-record="anat-19040318-51161-01"><small>1904</small>Henry Williams</button><button type="button" data-newspaper="A0131"><small>Family claim</small>A petition sought to have the body delivered to his mother, Laura Williams.</button><button type="button" data-newspaper="A0126"><small>Official action</small>Virginia’s highest court upheld the refusal to intervene.</button><button type="button" data-newspaper="A0130"><small>Receipt</small>The Rockingham Register reported receipt at the University of Virginia.</button></div>
+    </figure>
     <figure class="chart-card chart-wide" id="card-time">
       <h3>In every period most of the people executed were Black</h3>
-      <p class="chart-sub">People executed in each five-year period, by race and by what happened to the body. Both panels use the same scale. Gray marks include conflicting accounts. Richmond burial records help fill gaps before statewide death registration.</p>
+      <p class="chart-sub">The first bars cover 1880–83. Subsequent bars cover five years each. Both panels use the same scale. Gray marks include conflicting accounts. Richmond burial records help fill gaps before statewide death registration.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-time"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-time"></div></details>
@@ -1053,7 +1065,7 @@
   <h2>Case files and primary sources</h2>
   <p>Search <span data-stat="n_all">477</span> people by name, relative, locality, charge or year. Each case file brings together the surviving evidence, research notes and, where available, an illustrated narrative.</p>
   <h3 class="part"><span>All years · 1865–1962</span> Execution register by decade</h3>
-  <div class="source-figure" id="full-register-chart"><div id="full-register-bars"></div><p class="chart-note">All published execution records, including years before 1880 and after 1948. This complements the Board-era comparison; bars group records by disposition coding, not by proof of dissection.</p><details class="tableview"><summary>View as a table</summary><div id="full-register-table"></div></details></div>
+  <div class="source-figure" id="full-register-chart"><div id="full-register-bars"></div><p class="chart-note">Select a bar to see every case file for that period. Each bar counts people. The colors show how the register classifies the disposition of their bodies.</p><details class="tableview"><summary>View as a table</summary><div id="full-register-table"></div></details></div>
 
   <figure class="source-figure">
     <h3>How the evidence changes over time</h3>
@@ -1097,6 +1109,7 @@
         <option value="1910-1919">1910s</option>
         <option value="1920-1929">1920s</option>
         <option value="1930-1939">1930s</option>
+        <option value="1940-1949">1940s</option><option value="1950-1959">1950s</option><option value="1960-1962">1960–1962</option>
         <option value="1940-1948">1940&ndash;1948</option>
         <option value="1949-1962">After the Board, 1949&ndash;1962</option>
       </select></label>
@@ -1402,7 +1415,7 @@
 <script src="js/cases.js?v=files1"></script>
 <script src="js/evidence.js?v=audit3-20261222"></script>
 <script src="js/records.js?v=files1"></script>
-<script src="js/app.js?v=files1"></script>
+<script src="js/app.js?v=charts2"></script>
 <script src="js/map.js?v=map-steps"></script>
 <script src="js/coverage.js?v=round36b"></script>
 <script src="js/exhibit.js?v=year-steps"></script>

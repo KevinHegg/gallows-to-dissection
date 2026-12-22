@@ -35,7 +35,7 @@
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var RELEASED = 'Board took custody, later released to family';
   var CATS = ['sent', 'buried', 'unknown'];
-  var LABEL = { sent: 'Board or school', buried: 'Other disposition', unknown: 'Unknown' };
+  var LABEL = { sent: 'Board or school', buried: 'Other disposition', unknown: 'Unresolved' };
   var BIN0 = 1879, BIN = 5;   /* five-year periods that start in 1884 and 1894, the years the law changed */
 
   /* ---------- helpers ---------- */
@@ -264,8 +264,8 @@
     }
     row.appendChild(track);
     var v = el('p', { class: 'hb-val' });
-    v.appendChild(el('b', { text: kn ? p + '%' : 'No known cases' }));
-    if (kn) { v.appendChild(document.createTextNode(' to ' + recipient + ' \u00b7 ' + sent + ' of ' + kn)); }
+    v.appendChild(el('b', { text: kn ? p + '%' : 'No classified cases' }));
+    if (kn) { v.appendChild(document.createTextNode(' linked to ' + recipient + ' \u00b7 ' + sent + ' of ' + kn)); }
     row.appendChild(v);
     return row;
   }
@@ -281,7 +281,7 @@
       var c = tallyOf(r.list), n = r.list.length;
       var row = el('div', { class: 'sr-row' + (n ? '' : ' is-zero') });
       row.appendChild(el('div', { class: 'sr-label', text: r.label }));
-      var track = el('div', { class: 'sr-track', role: 'img', 'aria-label': r.label + ': ' + n + '. Board or school ' + c.sent + ', buried ' + c.buried + ', unknown ' + c.unknown });
+      var track = el('div', { class: 'sr-track', role: 'img', 'aria-label': r.label + ': ' + n + '. Board or school ' + c.sent + ', other disposition ' + c.buried + ', unknown ' + c.unknown });
       CATS.forEach(function (k) {
         if (!c[k]) { return; }
         var seg = el('div', { class: 'sr-seg s-' + k, style: 'width:calc(' + (84 * c[k] / max).toFixed(2) + '% - 2px)' });
@@ -305,7 +305,7 @@
   }
   function binStart(y) { return BIN0 + BIN * Math.floor((y - BIN0) / BIN); }
   function binList() { var out = []; for (var y = BIN0; y <= CUTOFF_YEAR; y += BIN) { out.push(y); } return out; }
-  function binLabel(y) { return y + '\u2013' + Math.min(y + BIN - 1, CUTOFF_YEAR); }
+  function binLabel(y) { return Math.max(1880,y) + '\u2013' + Math.min(y + BIN - 1, CUTOFF_YEAR); }
   function onResize(box, draw) {
     var last = box.clientWidth;
     window.addEventListener('resize', function () { if (Math.abs(box.clientWidth - last) > 20) { last = box.clientWidth; draw(); } });
@@ -359,7 +359,7 @@
       return 'Not recorded';
     }
     var SHORT = { 'Race not recorded': '', 'University of Virginia': 'Univ. of Va.', 'Richmond colleges': 'Richmond', 'A college, not named': '',
-      'The Board, no school named': 'The Board', 'Other disposition': 'Other', 'The county': '', 'Not recorded': 'Unknown', sent: 'Board or school', buried: 'Other', unknown: 'Unknown' };
+      'The Board, no school named': 'The Board', 'Other disposition': 'Other', 'The county': '', 'Not recorded': 'Unknown', sent: 'Board or school', buried: 'Other', unknown: 'Unresolved' };
     var stages = [
       { name: 'Race', of: raceOf, order: ['Black', 'White', 'Race not recorded'] },
       { name: 'Charge', of: chargeGroup, order: ['Rape', 'Attempted rape', 'Other', 'Murder'] },
@@ -560,7 +560,7 @@
     bins.forEach(function (b) {
       cols[b] = el('div', { class: 'col' + (b === 1894 ? ' is-law' : '') });
       wrap.appendChild(cols[b]);
-      labs.push(el('span', { text: '\u2019' + String(b).slice(2) }));
+      labs.push(el('span', { text: '\u2019' + String(Math.max(1880,b)).slice(2) }));
     });
     list.forEach(function (e) {
       var m = el('i', { class: 'um c-' + cat(e) + (/attempt/i.test(e.crime) ? ' is-sq' : ''), 'data-record': e.id });
@@ -571,8 +571,8 @@
     box.appendChild(el('div', { class: 'col-lab' }, labs));
     var others = list.filter(function (e) { return !isB(e); });
     $('note-rape').textContent = S.rape_black + ' of the ' + S.rape_total + ' were Black' +
-      (others.length ? '. The exception: ' + others.map(function (e) { return e.name + ' (' + (e.race && e.race !== 'unknown' ? e.race.toLowerCase() : 'race not recorded') + ', ' + e.year + ', ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ') + ')'; }).join('; ') : '') +
-      '. Each column is a five-year period, labeled by its first year.';
+      (others.length ? '. The remaining records include ' + others.map(function (e) { return e.name + ' (' + (e.race && e.race !== 'unknown' ? e.race.toLowerCase() : 'race not recorded') + ', ' + e.year + ', ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ') + ')'; }).join('; ') : '') +
+      '. The first column covers 1880–83. The rest cover five years each.';
     $('table-rape').appendChild(table(['Years', 'Rape-related (other)', 'Attempted rape code', 'Of these, linked to the Board or a school'], bins.map(function (b) {
       var inb = list.filter(function (e) { return binStart(e.year) === b; });
       var a = count(inb, function (e) { return /attempt/i.test(e.crime); });
@@ -583,15 +583,30 @@
   /* ---------- chart: share by race ---------- */
   (function () {
     var box = $('chart-race'); if (!box) { return; }
-    box.appendChild(shareLegend());
-    var wrap = el('div', { class: 'hb' });
-    wrap.appendChild(shareRow('Black', S.black_sent, S.black_known));
-    wrap.appendChild(shareRow('White', S.white_sent, S.white_known));
-    box.appendChild(wrap);
-    $('table-race').appendChild(table(['Race', 'Executed', 'Board or school', 'Other disposition', 'Unknown', '% sent, of known'], [
-      ['Black', S.black_total, S.black_sent, S.black_known - S.black_sent, S.black_total - S.black_known, S.black_pct + '%'],
-      ['White', S.white_total, S.white_sent, S.white_known - S.white_sent, S.white_total - S.white_known, S.white_pct + '%']
-    ]));
+    const scope=$('race-scope');
+    const races=[['Black', S.black_total, S.black_sent, S.black_known],['White', S.white_total, S.white_sent, S.white_known]];
+    function draw(){
+      const all=scope.checked;
+      const legend=shareLegend(), wrap=el('div',{class:'hb'});
+      if(all)legend.append(el('span',{},[el('i',{class:'key key-unknown'}),'Unresolved']));
+      for(const [race,total,sent,known] of races){
+        const unresolved=total-known, other=known-sent, base=all?total:known;
+        const row=el('div',{class:'hb-row'},[el('div',{class:'hb-label',text:race})]);
+        const track=el('div',{class:'hb-track',role:'img','aria-label':race+' · '+sent+' Board or school, '+other+' other disposition, '+unresolved+' unresolved'+(all?' included':' excluded')});
+        for(const [key,n] of [['sent',sent],['buried',other],['unknown',all?unresolved:0]]){
+          if(!n)continue;
+          const part=el('div',{class:'hb-seg s-'+key,style:'flex:'+n+' 1 0'});
+          bindTip(part,'<b>'+race+'</b>'+LABEL[key]+' · '+n+' of '+base);
+          track.append(part);
+        }
+        row.append(track,el('p',{class:'hb-val'},[el('b',{text:pct(sent,base)+'%'}),' · '+sent+' of '+base+' linked to the Board or a school. '+unresolved+' unresolved '+(all?'included.':'excluded.')]));
+        wrap.append(row);
+      }
+      box.replaceChildren(legend,wrap);
+    }
+    scope.addEventListener('change',draw);
+    draw();
+    $('table-race').appendChild(table(['Race','Executed','Board or school','Other disposition','Unresolved','% of classified','% of all'],races.map(([name,total,sent,known])=>[name,total,sent,known-sent,total-known,pct(sent,known)+'%',pct(sent,total)+'%'])));
   })();
 
   /* ---------- chart: legal regime ---------- */
@@ -676,7 +691,7 @@
         });
         if (!narrow || i % 2 === 1) {
           var lt = svgEl('text', { x: x + bw / 2, y: H - B + 14, 'text-anchor': 'middle' });
-          lt.textContent = '\u2019' + String(b.y).slice(2); svg.appendChild(lt);
+          lt.textContent = '\u2019' + String(Math.max(1880,b.y)).slice(2); svg.appendChild(lt);
         }
         var hit = svgEl('rect', { class: 'hit', x: L + i * pw, y: T, width: pw, height: H - T - B });
         bindTip(hit, '<b>' + name + ', ' + binLabel(b.y) + '</b>' + (b.y + BIN <= 1884 ? 'Medical school' : LABEL.sent) + ': ' + b.sent + '<br>Other disposition: ' + b.buried + '<br>Unknown: ' + b.unknown);
@@ -696,7 +711,7 @@
       });
     }
     draw(); onResize(box, draw);
-    $('table-time').appendChild(table(['Years', 'Black: sent', 'Black: buried', 'Black: unknown', 'White: sent', 'White: buried', 'White: unknown'], years.map(function (y, i) {
+    $('table-time').appendChild(table(['Years', 'Black: Board or school', 'Black: other disposition', 'Black: unknown', 'White: Board or school', 'White: other disposition', 'White: unknown'], years.map(function (y, i) {
       var b = sets[0][1][i], w = sets[1][1][i];
       return [binLabel(y), b.sent, b.buried, b.unknown, w.sent, w.buried, w.unknown];
     })));
@@ -1468,7 +1483,15 @@
       el('span',{class:'key'},[el('i',{class:'sw c-unknown'}),' Unknown or disputed'])]));
     bins.forEach(function(b){
       var track=el('div',{class:'full-register-track','aria-hidden':'true'},CATS.map(function(k){return el('span',{class:'c-'+k,style:'width:'+100*b.counts[k]/maximum+'%'});}));
-      box.appendChild(el('div',{class:'full-register-row','aria-label':b.label+': '+b.total+' records; '+b.counts.sent+' Board or school; '+b.counts.buried+' other disposition; '+b.counts.unknown+' unknown'},[el('span',{text:b.label}),track,el('span',{class:'full-register-total',text:String(b.total)})]));
+      const row=el('button',{type:'button',class:'full-register-row','aria-label':'View case files for '+b.label+': '+b.total+' records; '+b.counts.sent+' Board or school; '+b.counts.buried+' other disposition; '+b.counts.unknown+' unknown'},[el('span',{text:b.label}),track,el('span',{class:'full-register-total',text:String(b.total)})]);
+      row.onclick=()=>{
+        $('filters').reset();
+        fEra.value=b.label.replace('–','-');
+        applyFilters();
+        fEra.focus({preventScroll:true});
+        $('filters').scrollIntoView({block:'start'});
+      };
+      box.append(row);
     });
     target.appendChild(table(['Period','Executed','Board or school','Other disposition','Unknown / disputed'],bins.map(function(b){return [b.label,b.total,b.counts.sent,b.counts.buried,b.counts.unknown];})));
   })();
