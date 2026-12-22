@@ -4,24 +4,28 @@
     "paper": "Eastern Shore News (Onancock, Va.)",
     "eid": "",
     "capture": "clips/1930-04-18-revives-vc-esn-p11.png",
-    "status": "lead",
-    "topic": "Reported revival before dissection",
+    "status": "checked",
+    "topic": "Knife Revives “Stiff”",
     "page": "11",
-    "note": "The saved portion of page 11 shows advertisements and local news. The indexed notice is outside the visible area.",
-    "images": []
+    "note": "A brief set in Mexico City. The report offers no corroboration and concerns no Virginia execution.",
+    "images": [
+      "clips/press-a0542-1.jpg"
+    ],
+    "text": "KNIFE REVIVES “STIFF”\n\nMexico City.—A lifeless body, picked up on the street, was given to a medical clinic for dissection. When students jabbed a knife into the chest the “corpse” gave a lusty yell and Fidel Zamudio came to life."
   },
   "A0543": {
     "date": "1930-04-30",
     "paper": "Progress-Index (Petersburg, Va.)",
     "eid": "",
     "capture": "clips/1930-04-30-convictbody-vc-pri-p1.png",
-    "status": "lead",
+    "status": "checked",
     "topic": "Convict’s Body Is Given To School",
     "page": "1",
-    "note": "The capture cuts off the story after the first few lines. The headline is visible, but neither the identity of the man nor the circumstances of death can be established from this fragment.",
+    "note": "The paper reported the transfer of Sam Hayes’s body to the Medical College of Virginia and invited relatives to contact the superintendent. Hayes died in a hospital after an attack of appendicitis. He is outside the execution count.",
     "images": [
-      "clips/press-a0543-1.png"
-    ]
+      "clips/press-a0543-1.jpg"
+    ],
+    "text": "Convict’s Body Is Given To School\n\nA letter from Major Rice M. Youell, superintendent of the state penitentiary today notified Clerk of Courts Robert G. Bass that the body of Sam Hayes, colored, who was serving a ten-year term for murder, and who died at Harrisonburg, April 25 last, had been turned over to the anatomical department for the Medical College of Virginia.\n\nRelatives of the man who desire to claim the body should communicate with Major Youell.\n\nHayes was convicted in Hustings Court here November 21, 1924, on a charge of murder and was sentenced to ten years in prison. He died in the Rockingham Memorial Hospital at Harrisonburg following an attack of appendicitis."
   },
   "A0545": {
     "date": "1932-12-24",
@@ -404,11 +408,15 @@
     "paper": "Radford News Journal (Radford, Va.)",
     "eid": "",
     "capture": "clips/1953-08-19-unclaimed-vc-rnj-p2.png",
-    "status": "lead",
-    "topic": "Dissection debate in Israel",
+    "status": "checked",
+    "topic": "Dissection Of Unclaimed Bodies In Israel Opposed",
     "page": "2",
-    "note": "The visible part of page 2 does not show the indexed item. The August 11 and August 14 dispatches are separate publications.",
-    "images": []
+    "note": "An Associated Press account of a bill before the Israeli parliament. The article documents the debate as it appeared in a Virginia paper.",
+    "images": [
+      "clips/press-a0590-1.jpg"
+    ],
+    "text": "Dissection Of Unclaimed Bodies In Israel Opposed\n\nJERUSALEM, Israel (AP) — A parliamentary bill granting the Hebrew University-Hadassah Medical School the right to dissect unclaimed bodies was vehemently opposed on religious grounds by Rabbi Ben-Jacob of the religious—orthodox “Agudath Israel Party.”\n\nMaintaining that any dissection is a desecration, he said: “No reason can override Talmudic Law which permits the dissection of a human body only as a means of detecting a murderer or to safeguard children from hereditary disease.”\n\nJ. Serlin, Minister of Health and a leader of the “General Zionist Party,” who introduced the bill in the Israel Parliament, Knesset, and who had the majority of the House behind him, declared, however, that insufficient anatomic instruction by prohibiting dissection might impede the full medical training of students now at the Hebrew University.",
+    "type": "Editorial / law and policy"
   },
   "A0591": {
     "date": "1953-09-04",
