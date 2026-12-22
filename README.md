@@ -101,7 +101,7 @@ For a new row in **Executions**, only a name, an execution date and "Sent to Ana
 | County / city, FIPS | The county name alone is enough when it is spelled as in other rows or on the map, such as `Henrico` or `Roanoke City` |
 | Race | `Black`, `White`, or blank. `black`, `B`, `Negro` and `colored` are read as Black. Anything else is kept and reported |
 | Sent to Anatomical Board | `Yes`, `No`, `Unknown`, `Maybe`, `Conflicting`. `Sent`, `Buried` and `No data` are understood. Anything else counts as Unknown and is reported |
-| Medical school / destination | `University of Virginia`, `Medical College of Virginia`, `University College of Medicine`, or blank for the Board with no school named. `UVA`, `MCV` and `UCM` are understood |
+| Medical school / destination | `University of Virginia`, `Medical College of Virginia`, `University College of Medicine`, or blank for an unnamed medical school before January 28, 1884, or the Board with no school named from that date. `UVA`, `MCV` and `UCM` are understood |
 | Original sheet status | Leave blank for a person who was not in Kevin's first sheet |
 
 For a new row in **Articles**, a newspaper and an issue date are needed.
@@ -172,8 +172,10 @@ listed at the end of the names. Change the one number to move the cut-off.
 Every mark on the site uses the same three categories, taken from the master sheet's
 "Sent to Anatomical Board" column:
 
-* **Sent to the Board** (red): `Yes`. A source says the body was delivered to the State Anatomical Board,
-  its agent or a medical school, even if it was later released.
+* **Board or medical school** (red). Before January 28, 1884, `Yes` means a transfer directly to a
+  medical school or its agent. The 1883 transfers of Isaac Evans and Reuben King are in this group.
+  From the date of the act the category also includes the State Anatomical Board and its agents,
+  even if a body was later released.
 * **Buried by family or county** (blue): `No`.
 * **Unknown** (open gray): `Unknown`, `Maybe` or `Conflicting`.
 

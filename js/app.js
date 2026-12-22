@@ -76,6 +76,7 @@
   function tallyOf(list) { var c = { sent: 0, buried: 0, unknown: 0 }; list.forEach(function (e) { c[cat(e)]++; }); return c; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function statusWord(e) {
+    if (e.status === 'Yes' && era(e) === 0) { return 'Medical school'; }
     if (e.status === 'Yes') { return e.outcome === RELEASED ? 'To the Board, released' : 'Board or school'; }
     if (e.status === 'No') { return 'Other disposition'; }
     if (e.status === 'Conflicting') { return 'Sources conflict'; }
@@ -245,15 +246,16 @@
   });
 
   /* A 100% bar: the share linked to the Board or a school against the share buried. */
-  function shareRow(label, sent, kn, long) {
+  function shareRow(label, sent, kn, long, beforeAct) {
+    var recipient = beforeAct ? 'a medical school' : 'the Board or a school';
     var p = pct(sent, kn);
     var row = el('div', { class: 'hb-row' + (long ? ' long' : '') });
     row.appendChild(el('div', { class: 'hb-label', text: label }));
-    var track = el('div', { class: 'hb-track', role: 'img', 'aria-label': label + ': ' + p + ' percent linked to the Board or a school, ' + sent + ' of ' + kn + ' known' });
+    var track = el('div', { class: 'hb-track', role: 'img', 'aria-label': label + ': ' + p + ' percent linked to ' + recipient + ', ' + sent + ' of ' + kn + ' known' });
     if (kn) {
       var a = el('div', { class: 'hb-seg s-sent', style: 'flex:' + Math.max(sent, 0.0001) + ' 1 0' });
       var b = el('div', { class: 'hb-seg s-buried', style: 'flex:' + Math.max(kn - sent, 0.0001) + ' 1 0' });
-      bindTip(a, '<b>' + label + '</b>Board or school: ' + sent + ' of ' + kn + ' (' + p + '%)');
+      bindTip(a, '<b>' + label + '</b>' + (beforeAct ? 'Medical school' : LABEL.sent) + ': ' + sent + ' of ' + kn + ' (' + p + '%)');
       bindTip(b, '<b>' + label + '</b>Other disposition: ' + (kn - sent) + ' of ' + kn + ' (' + (100 - p) + '%)');
       if (sent) { track.appendChild(a); }
       if (kn - sent) { track.appendChild(b); }
@@ -263,13 +265,13 @@
     row.appendChild(track);
     var v = el('p', { class: 'hb-val' });
     v.appendChild(el('b', { text: kn ? p + '%' : 'No known cases' }));
-    if (kn) { v.appendChild(document.createTextNode(' to the Board \u00b7 ' + sent + ' of ' + kn)); }
+    if (kn) { v.appendChild(document.createTextNode(' to ' + recipient + ' \u00b7 ' + sent + ' of ' + kn)); }
     row.appendChild(v);
     return row;
   }
-  function shareLegend() {
+  function shareLegend(sentLabel) {
     return el('div', { class: 'legend' }, [
-      el('span', null, [el('i', { class: 'key key-sent' }), 'Board or school']),
+      el('span', null, [el('i', { class: 'key key-sent' }), sentLabel || LABEL.sent]),
       el('span', null, [el('i', { class: 'key key-buried' }), 'Other disposition'])
     ]);
   }
@@ -596,11 +598,11 @@
   (function () {
     var box = $('chart-era'); if (!box) { return; }
     var eras = [
-      [0, '1880 to January 1884', 'Before the act. Colleges bargain with the condemned.'],
-      [1, '1884 to October 1908', 'The Board may take any executed body. Families have no claim.'],
-      [2, 'October 1908 to ' + CUTOFF_YEAR, 'Families may claim a body at their own cost. Otherwise it goes to the Board.']
+      [0, '1880 to January 27, 1884', 'Before the Board existed, medical schools negotiated directly with condemned men.'],
+      [1, 'January 28, 1884 to September 1908', 'The new law gave the Board priority over families.'],
+      [2, 'October 1908 to ' + CUTOFF_YEAR, 'Families could claim a body at their own expense.']
     ];
-    box.appendChild(shareLegend());
+    box.appendChild(shareLegend('Transfer'));
     var rows = [];
     eras.forEach(function (d) {
       box.appendChild(el('div', { class: 'hb-group' }, [d[1], el('small', { text: d[2] })]));
@@ -609,12 +611,12 @@
         var t = count(V, function (e) { return era(e) === d[0] && r[1](e) && isY(e); });
         var k = count(V, function (e) { return era(e) === d[0] && r[1](e) && known(e); });
         var all = count(V, function (e) { return era(e) === d[0] && r[1](e); });
-        wrap.appendChild(shareRow(r[0], t, k));
-        rows.push([d[1] + ', ' + r[0], all, t, k - t, all - k, k ? pct(t, k) + '%' : '\u2013']);
+        wrap.appendChild(shareRow(r[0], t, k, false, d[0] === 0));
+        rows.push([d[1] + ', ' + r[0], all, d[0] === 0 ? 'Medical school' : LABEL.sent, t, k - t, all - k, k ? pct(t, k) + '%' : '\u2013']);
       });
       box.appendChild(wrap);
     });
-    $('table-era').appendChild(table(['Period and race', 'Executed', 'Board or school', 'Other disposition', 'Unknown', '% sent, of known'], rows));
+    $('table-era').appendChild(table(['Period and race', 'Executed', 'Recipient', 'Transfers', 'Other disposition', 'Unknown', '% sent, of known'], rows));
   })();
 
   /* ---------- chart: charge, Black people only ---------- */
@@ -677,7 +679,7 @@
           lt.textContent = '\u2019' + String(b.y).slice(2); svg.appendChild(lt);
         }
         var hit = svgEl('rect', { class: 'hit', x: L + i * pw, y: T, width: pw, height: H - T - B });
-        bindTip(hit, '<b>' + name + ', ' + binLabel(b.y) + '</b>Board or school: ' + b.sent + '<br>Other disposition: ' + b.buried + '<br>Unknown: ' + b.unknown);
+        bindTip(hit, '<b>' + name + ', ' + binLabel(b.y) + '</b>' + (b.y + BIN <= 1884 ? 'Medical school' : LABEL.sent) + ': ' + b.sent + '<br>Other disposition: ' + b.buried + '<br>Unknown: ' + b.unknown);
         svg.appendChild(hit);
       });
       holder.appendChild(svg);
@@ -923,7 +925,7 @@
     if (api.storyLink) api.storyLink(e.id,nav);
     var st = el('div', { class: 'rec-status' });
     if (c === 'sent') {
-      st.appendChild(el('span',{class:'stamp',text:'Board or medical school'}));
+      st.appendChild(el('span',{class:'stamp',text:era(e) === 0 ? 'Medical school' : 'Board or medical school'}));
       st.appendChild(el('p',{text:e.outcome === RELEASED ? 'The Board took custody and later released the body to the family.' : e.school}));
     } else if (c === 'buried') {
       st.appendChild(el('span',{class:'rec-label buried',text:'Other disposition'}));
@@ -937,7 +939,7 @@
     var dl = el('dl', { class: 'rec-dl' });
     dlRow(dl, 'What the sources say about the body', e.body);
     dlRow(dl, 'The family', e.family);
-    dlRow(dl, 'The Board', e.board);
+    dlRow(dl, era(e) === 0 ? (c === 'sent' ? 'Transfer to the medical school' : 'Historical context') : 'The Board', e.board);
     if (!certs.length && /death register/i.test(e.basis)) dlRow(dl,'Source',e.basis);
     // Citations embedded in disposition summaries link to that person's article only.
     dl.querySelectorAll('dd').forEach(function(dd){
@@ -1055,7 +1057,7 @@
     list.textContent = '';
     $('result-count').textContent = filtered.length === ALL.length
       ? 'All ' + ALL.length + ' records, oldest first.'
-      : plural(filtered.length, 'record') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + ' linked to the Board or a school.';
+      : plural(filtered.length, 'record') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + (filtered.length && filtered.every(function (e) { return era(e) === 0; }) ? ' linked to a medical school.' : ' linked to the Board or a school.');
     if (!filtered.length) { list.appendChild(el('li', { class: 'empty', text: 'No records match. Clear a filter or try a shorter search.' })); }
     filtered.slice(page * PAGE, page * PAGE + PAGE).forEach(function (e) {
       var b = el('button', { type: 'button', class: 'res', 'data-record': e.id, 'data-list': 'filtered' }, [

@@ -14,9 +14,10 @@
   var SPEEDS = [1, 2, 4, 0.5], SPEED_LABEL = { 0.5: '\u00bd\u00d7', 1: '1\u00d7', 2: '2\u00d7', 4: '4\u00d7' };
   var HOLD_MS = 3700;                  /* pause when the law changes */
   /* [year as a decimal, caption, pause here?] */
+  var BOARD_FROM = 1884 + 27 / 366; // January 28, 1884
   var MILESTONES = [
     [1880.0, 'Before the act, the colleges buy from grave robbers and bargain with condemned men for their bodies.', false],
-    [1884.07, 'January 1884. The anatomy act gives the Board the bodies of the executed. A family has no claim.', true],
+    [BOARD_FROM, 'January 28, 1884. The anatomy act gives the Board the bodies of the executed. A family has no claim.', true],
     [1894.04, 'January 1894. Attempted rape becomes a capital crime. Every person executed for it will be Black.', true],
     [1895.31, 'April 1895. Morris Hopkins\u2019s father drives to Richmond with a wagon and is turned away.', true],
     [1896.5, 'July 1896. John Mitchell Jr. takes Solomon Marable\u2019s body back from the dissecting room.', true],
@@ -178,6 +179,7 @@
     var p = countyPath[it.e.fips];
     if (p) { if (lit && lit !== p) { lit.classList.remove('is-lit'); } p.classList.add('is-lit'); lit = p; }
   }
+  var transferLabels = document.querySelectorAll('#map [data-transfer-label]');
   var lastCount = -1;
   function render(animate) {
     var c = { sent: 0, buried: 0, unknown: 0 }, recent = [], hub = { uva: 0, richmond: 0, unassigned: 0 };
@@ -191,6 +193,10 @@
         if (it.line) { it.line.classList.toggle('is-hidden', !vis); }
         if (vis && animate) { pulse(it); }
       }
+    });
+    var label = cur < BOARD_FROM ? 'Medical school' : 'Board or school';
+    transferLabels.forEach(function (node) {
+      if (node.textContent !== label) node.textContent = label;
     });
     if (lastCount !== recent.length) {
     lastCount = recent.length;

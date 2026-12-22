@@ -41,6 +41,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DOMAIN_BEFORE = '1929'
+BOARD_FROM = '1884-01-28'
 
 # Map placement only: rows whose FIPS is missing or obsolete, matched on the county text.
 PLACE_FIPS = {
@@ -357,7 +358,7 @@ def read_previous(path):
 def headline(execs):
     v = [e for e in execs if 1880 <= e['year'] <= CUTOFF_YEAR]
     return [('executions 1880 through %d' % CUTOFF_YEAR, len(v)),
-            ('sent to the Board', sum(e['status'] == 'Yes' for e in v)),
+            ('Board or medical school', sum(e['status'] == 'Yes' for e in v)),
             ('other disposition', sum(e['status'] == 'No' for e in v)),
             ('unknown', sum(e['status'] not in ('Yes', 'No') for e in v)),
             ('all records, every year', len(execs))]
@@ -424,6 +425,10 @@ def add_readings(articles):
         if (r and not a['withheld'] and a['clip'] == r['clip'] and
                 a['text'] == r['previous'] and not a['chk']):
             a.update(text=r['text'], extract=0)
+            if a['id'] == 'A0038':
+                a['by'] += ' | ChatGPT (clipping and transcription)'
+                a['notes'] = ('Page 2, column 2. The State quotes the Lynchburg Advance in the second paragraph. '
+                              'Cropped from the saved Virginia Chronicle page capture and corrected for horizontal compression.')
             a['notes'] += ' Complete article transcribed from the scan with AI assistance. Line breaks normalized.'
 
 
@@ -640,8 +645,6 @@ def main(path):
         seen_ids.add(eid)
         status = norm_status(r.get('Sent to Anatomical Board'), who)
         school = str(r.get('Medical school / destination') or '').strip()
-        if status == 'Yes' and not school:
-            school = 'State Anatomical Board (school not named)'
         method = str(r.get('Method') or '').strip()
         if not method:
             method = 'Electrocution' if date >= CHAIR_FROM else 'Hanging'
@@ -684,6 +687,15 @@ def main(path):
         if rec['status'] == 'Yes' and rec['outcome'] == 'Board transfer anticipated • unconfirmed':
             rec['status'] = 'Maybe'
             note('classification', who + ': master Yes counted as uncertain. The only report predicts a transfer.')
+        # The legacy Yes flag includes direct transfers to medical schools.
+        if rec['status'] == 'Yes':
+            if date < BOARD_FROM:
+                if 'board' in rec['school'].lower():
+                    raise ValueError('Board destination before the 1884 act: ' + eid)
+                rec['school'] = rec['school'] or 'Medical college (not named)'
+                rec['outcome'] = 'Sent to a medical school'
+            elif not rec['school']:
+                rec['school'] = 'State Anatomical Board (school not named)'
         rec['dest'] = school_key(rec['school']) if rec['status'] == 'Yes' else ''
         if rec['dest'] in SCHOOL_NAME and len(rec['school']) <= 8:   # an abbreviation such as MCV or UVA
             rec['school'] = SCHOOL_NAME[rec['dest']]

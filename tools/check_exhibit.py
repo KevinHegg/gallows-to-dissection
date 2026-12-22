@@ -33,6 +33,19 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
+    early = page.locator('#chart-era .hb').first
+    assert early.locator('.hb-val').all_text_contents() == [
+        '17% to a medical school · 2 of 12', '0% to a medical school · 0 of 2']
+    assert all('a medical school' in a for a in early.locator('.hb-track').evaluate_all("els=>els.map(el=>el.getAttribute('aria-label'))"))
+    assert page.evaluate("""() => {
+      const early = GTD.ALL.filter(e=>e.status==='Yes' && e.date<'1884-01-28');
+      return early.length===2 && early.every(e=>e.dest==='mcv' && e.outcome==='Sent to a medical school');
+    }""")
+    for suffix in ('01','02'):
+        page.evaluate("id=>GTD.openRecord(id)",'anat-18830928-51143-'+suffix)
+        assert page.inner_text('#record .rec-status .stamp').lower()=='medical school'
+        assert 'Medical College of Virginia' in page.inner_text('#record .rec-status')
+        page.keyboard.press('Escape')
     # Every index row belongs to exactly one citation. Shared items count once per record.
     assert page.evaluate("""() => {
       const works = GTD.A.filter(a=>a.hegg_ids), index = works.flatMap(a=>a.hegg_ids.split(' '));
@@ -65,6 +78,14 @@ def check(browser, width):
         [...card.querySelectorAll('a.clip img')].map(i=>i.getAttribute('src')).join(' ') === [a.clip,a.clip_more].filter(Boolean).join(' ');
     })''')
     assert 'page 5' in page.inner_text('#record [data-aid=H0092]')
+    page.keyboard.press('Escape')
+    page.evaluate("GTDPress.show('A0038')")
+    editorial = page.locator('.press-reader[open] [data-aid=A0038]')
+    assert 'unchecked' not in editorial.inner_text()
+    editorial.get_by_role('tab', name='Full transcript').click()
+    text = editorial.locator('.art-text').text_content()
+    assert text.startswith('The Lynchburg Advance in recalling') and text.endswith('such cruelty.')
+    assert len(text.split('\n\n')) == 4 and 'in favor of humanity.' in text
     page.keyboard.press('Escape')
     page.evaluate("GTDPress.show('A0068')")
     page.locator('.press-reader[open] [role=tab]').last.click()
@@ -132,8 +153,9 @@ def check(browser, width):
     page.click('#map-all')
     assert page.evaluate("""() => {
       const slider=document.getElementById('map-range');
-      return [1880,1895,1908,1912,1932,1948,1900,1948].every(y=>{
+      return [1880,1883,1884,1895,1908,1912,1932,1948,1900,1948].every(y=>{
         slider.value=y; slider.dispatchEvent(new Event('input'));
+        if (![...document.querySelectorAll('#map [data-transfer-label]')].every(n=>n.textContent===(y<1884?'Medical school':'Board or school'))) return false;
         const shown=GTD.E.filter(e=>e.year<=y);
         const sent=shown.filter(e=>GTD.cat(e)==='sent');
         const bars=Array.from(document.querySelectorAll('.hub-row b'),b=>+b.textContent);
