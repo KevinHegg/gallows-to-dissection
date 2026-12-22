@@ -1429,4 +1429,25 @@
       }));
     } catch (err) { /* not in that viewer */ }
   });
+  /* Full historical register: a separate denominator from the Board-era comparisons. */
+  (function () {
+    var box = $('full-register-bars'), target = $('full-register-table');
+    if (!box || !target) return;
+    var bins = [];
+    for (var y=1860;y<=1960;y+=10) {
+      var items=ALL.filter(function(e){return e.year>=y && e.year<y+10;});
+      var label=Math.max(y,1865)+'–'+Math.min(y+9,1962);
+      bins.push({label:label,counts:tallyOf(items),total:items.length});
+    }
+    var maximum=Math.max.apply(null,bins.map(function(b){return b.total;}))||1;
+    box.appendChild(el('div',{class:'legend','data-legend':'outcome'},[
+      el('span',{class:'key'},[el('i',{class:'sw c-sent'}),' Board or school']),
+      el('span',{class:'key'},[el('i',{class:'sw c-buried'}),' Other disposition']),
+      el('span',{class:'key'},[el('i',{class:'sw c-unknown'}),' Unknown or disputed'])]));
+    bins.forEach(function(b){
+      var track=el('div',{class:'full-register-track','aria-hidden':'true'},CATS.map(function(k){return el('span',{class:'c-'+k,style:'width:'+100*b.counts[k]/maximum+'%'});}));
+      box.appendChild(el('div',{class:'full-register-row','aria-label':b.label+': '+b.total+' records; '+b.counts.sent+' Board or school; '+b.counts.buried+' other disposition; '+b.counts.unknown+' unknown'},[el('span',{text:b.label}),track,el('span',{class:'full-register-total',text:String(b.total)})]));
+    });
+    target.appendChild(table(['Period','Executed','Board or school','Other disposition','Unknown / disputed'],bins.map(function(b){return [b.label,b.total,b.counts.sent,b.counts.buried,b.counts.unknown];})));
+  })();
 })();

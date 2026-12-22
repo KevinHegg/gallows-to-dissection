@@ -13,6 +13,7 @@
 <noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
 <link rel="stylesheet" href="css/press.css?v=scans1">
 <link rel="stylesheet" href="css/evidence.css?v=1">
+<link rel="stylesheet" href="css/register-overview.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -84,7 +85,9 @@
 <section class="prose wide" id="evidence" aria-labelledby="ev-heading">
   <p class="eyebrow">The sources · 1865–1962</p>
   <h2 id="ev-heading">Evidence</h2>
-  <p>Select a bar to search the sources and open an item. A newspaper clipping may name several people. A death record may span two pages. Each counts once.</p>
+  <p>Select a bar to search the sources and open an item. A newspaper clipping may name several people; a death record may span two pages. Each counts once.</p>
+  <p><a class="link-btn" href="sources.html">Browse all archival files</a> <a class="link-btn" href="data/research-register.csv" download>Download the research register (CSV)</a></p>
+  <p class="chart-note">Kevin Hegg’s original register contributed <span data-stat="ai_rows0">361</span> retained records. AI-assisted research added <span data-stat="ai_added">116</span>, bringing the published register to <span data-stat="n_all">477</span>. <a href="#ai">See the before-and-after comparison and research credits.</a></p>
   <div class="ev-grid">
     <div id="ev-bars" role="group" aria-label="Sources by kind and location"></div>
     <aside class="ev-example">
@@ -1048,6 +1051,9 @@
   <p class="eyebrow">The records</p>
   <h2>Execution records and their sources</h2>
   <p>Search <span data-stat="n_all">477</span> people by name, relative, locality, charge or year. Each record brings together the sources identified for that person.</p>
+  <h3 class="part"><span>All years · 1865–1962</span> Execution register by decade</h3>
+  <div class="source-figure" id="full-register-chart"><div id="full-register-bars"></div><p class="chart-note">All published execution records, including years before 1880 and after 1948. This complements the Board-era comparison; bars group records by disposition coding, not by proof of dissection.</p><details class="tableview"><summary>View as a table</summary><div id="full-register-table"></div></details></div>
+
   <figure class="source-figure">
     <h3>How the evidence changes over time</h3>
     <p>In 1908 Virginia began holding executions at the penitentiary. Statewide death registration followed in 1912. The Board’s authority passed to the health commissioner in 1948.</p>
@@ -1108,7 +1114,7 @@
   <ol class="results" id="results"></ol>
   <div class="pager" id="pager"></div>
 
-  <p class="downloads"><a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/hegg-index.csv" download>Hegg’s newspaper index (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
+  <p class="downloads"><a href="data/research-register.csv" download>research register (simplified CSV)</a> &middot; <a href="sources.html">archival file inventory and downloads</a> &middot; <a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/hegg-index.csv" download>Hegg’s newspaper index (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
 </section>
 
 <section class="mapband" id="circulation" aria-labelledby="press-title">
@@ -1208,7 +1214,7 @@
   <p class="eyebrow">How AI was used</p>
   <h2>Newspaper research and the execution register</h2>
   <p>Kevin Hegg drew on Virginia newspapers for his chapter “Uneven Justice” in <i>Lynching in Virginia</i> (2024). His index of executions for rape and attempted rape contains <strong>341 newspaper entries</strong>, including <strong>207 distinct Newspapers.com clippings</strong>. His separate study of the State Anatomical Board drew on some of the same reports.</p>
-  <p>Hegg compiled the execution register from the Espy file, death certificates and newspaper accounts. In 2026 he used Claude, Muse and ChatGPT to expand the register, locate additional sources and transcribe material he had already collected.</p>
+  <p>Hegg compiled the original register from the Espy file, death certificates and newspapers. In 2026, Claude, Muse and ChatGPT helped locate additional executions and primary sources, transcribe clippings, reconcile records, build the website, and develop the visualizations. Hegg directed the inquiry and retains responsibility for historical interpretation.</p>
 
   <div class="ba-wrap">
     <table class="ba">
@@ -1221,7 +1227,7 @@
       </tbody>
     </table>
   </div>
-  <p class="chart-note">The register spans 1865–1962. The middle column shows the net change in each category.</p>
+  <p class="chart-note">The register spans 1865–1962. The 361 starting rows are surviving original records, not every row in the earlier working spreadsheet. The disposition change is net: <span data-stat="ai_newdisp">75</span> newly classified and <span data-stat="ai_lost">12</span> previously classified records now unresolved. These figures measure research progress, not independent verification.</p>
 
   <details class="fold">
     <summary><span class="fold-title">Kevin Hegg’s newspaper research</span><span class="fold-hint">How the collections overlap</span></summary>
@@ -1264,7 +1270,7 @@
   <details class="fold">
     <summary><span class="fold-title">ChatGPT</span><span class="fold-hint">A longer list of executions, checked against the papers</span></summary>
     <div class="fold-body">
-      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition narratives and the maps. The newspaper index credits ChatGPT with work on <span data-stat="ai_art_chatgpt">450</span> entries, including a comparison of 175 machine transcriptions with Hegg’s newspaper scans. All 175 readings appear here, including 26 partial transcriptions.</p>
+      <p>ChatGPT compared published lists against newspaper reports, read death records and prepared the five petition narratives and the maps. The newspaper index credits ChatGPT with work on <span data-stat="ai_art_chatgpt">450</span> entries, including a comparison of 175 machine transcriptions with Hegg’s newspaper scans. Those readings include partial transcriptions; the record identifies the reading status and links to available images.</p>
       <p>Newspaper accounts identified transfers to medical schools in three additional cases. They reported that William Henry Custis went to the University of Virginia in 1891, John Clements to a Richmond medical college in 1904 and Sim Bagby to the Medical College of Virginia in 1906.</p>
       <p>Five reports were checked against Library of Congress pages with a second model. AI transcriptions still require human verification.</p>
     </div>
@@ -1285,7 +1291,7 @@
 <section class="prose" id="sources">
   <p class="eyebrow">Sources and method</p>
   <h2>Sources, classification and limits</h2>
-  <p>The register combines the Espy file with newspaper accounts, court proceedings, prison files, municipal registers and state death certificates. Evidence of a sentence, custody of a body and burial often survives in different collections.</p>
+  <p>The register combines the Espy file with newspapers, court proceedings, prison files, municipal registers and state death certificates. Evidence of conviction, custody and burial often survives in different collections. <a href="sources.html">Browse archival files and download research data</a>.</p>
   <details class="fold">
     <summary><span class="fold-title">Reading an individual record</span><span class="fold-hint">Transcripts, legal sources and family relationships</span></summary>
     <div class="fold-body">
@@ -1394,7 +1400,7 @@
 <script src="js/cases.js?v=readings3"></script>
 <script src="js/evidence.js?v=audit-20261222"></script>
 <script src="js/records.js?v=round36b"></script>
-<script src="js/app.js?v=audit-20261222"></script>
+<script src="js/app.js?v=audit2-20261222"></script>
 <script src="js/map.js?v=map-steps"></script>
 <script src="js/coverage.js?v=round36b"></script>
 <script src="js/exhibit.js?v=year-steps"></script>
