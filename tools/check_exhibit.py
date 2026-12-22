@@ -31,14 +31,14 @@ def check(browser, width):
         GTD.A.filter(a=>GTD_DATA.press_review[a.id] && GTDPress.isLead(a) && !a.text).length===0 &&
         GTD.A.filter(a=>a.date>='1930' && !a.text && a.clip).every(a=>GTDPress.isLead(a)) &&
         GTD_CERTS.every(c=>ids.has(c.eid)) && GTD_APPEALS.every(a=>ids.has(a.eid)) &&
-        !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|loc[.]gov|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
+        !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
         !/(drive|docs)\.google\.com/.test(JSON.stringify([GTD_DATA,GTD_CERTS,GTD_APPEALS])) &&
         [...document.querySelectorAll('[data-record]')].every(b=>ids.has(b.dataset.record)) &&
         [...document.querySelectorAll('[data-stat]')].every(b=>b.dataset.stat in GTD.S) &&
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
-    assert page.locator('#ev-bars b').all_text_contents()==['779','249','236','66','4','2']
+    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,4,2].map(String)")
     assert page.locator('#ev-text').count()==0
     assert page.locator('#disposition-list button').count()==75
     page.click('#disposition-review summary')

@@ -97,7 +97,7 @@
   <details class="ev-method">
     <summary>How the sources are counted</summary>
     <p>The inventory covers the newspaper and death record collections, the photographs and printed laws shown here, and two external indexes. It groups reused clippings by image and court entries by opinion or order. Separate printings count separately, even when editors copied the same dispatch. Transcripts include excerpts. The counts measure access to evidence, not independent corroboration.</p>
-    <p>Library of Virginia links identify folders. CourtListener includes provisional matches. Research notes, bare citations and <button type="button" class="inline-btn" id="ev-leads">unverified page captures</button> are excluded. The <a href="#source-matrix">table by period</a> counts people instead.</p>
+    <p>Library of Virginia links identify folders. CourtListener includes provisional matches; the court CSV records which cluster URLs were rechecked against current API metadata. Research notes, bare citations and <button type="button" class="inline-btn" id="ev-leads">unverified page captures</button> are excluded. The <a href="#source-matrix">table by period</a> counts people instead.</p>
   </details>
   <details class="ev-method" id="current-research">
     <summary>December 22, 2026 · Death records, new newspaper evidence and archival leads</summary>
@@ -208,7 +208,7 @@
     <li>
       <p class="tk-n">Part 1</p>
       <h3>The life</h3>
-      <p>Virginia executed <span data-stat="n_exec">396</span> people in these years. <span data-stat="black_share">84</span> percent were Black. Of the <span data-stat="rape_total">93</span> people whose charges included rape or attempted rape, <span data-stat="rape_black">92</span> were Black.</p>
+      <p>Virginia executed <span data-stat="n_exec">396</span> people in these years. <span data-stat="black_share">84</span> percent were Black. Of the <span data-stat="rape_total">93</span> people whose records are coded as rape-related, <span data-stat="rape_black">92</span> were Black.</p>
       <p class="tk-links"><a class="link-btn" href="#card-units">Who was executed</a></p>
     </li>
     <li>
@@ -237,8 +237,8 @@
     </figure>
 
     <figure class="chart-card" id="card-charges">
-      <h3>Executions by charge and race</h3>
-      <p class="chart-sub">Both panels use the same scale. Charges follow the surviving records.</p>
+      <h3>Executions by recorded offense and race</h3>
+      <p class="chart-sub">Both panels use the same scale. Offense codes reflect surviving records, including allegations and unverified charges.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-charges"></div>
       <p class="chart-note" id="note-charges"></p>
@@ -247,7 +247,7 @@
 
     <figure class="chart-card" id="card-rape">
       <h3>In 1894 Virginia made attempted rape punishable by death</h3>
-      <p class="chart-sub">Executions by five-year period. Squares indicate attempted rape and circles indicate rape.</p>
+      <p class="chart-sub">Rape-related records by five-year period. Squares indicate attempted-rape coding; circles indicate other rape-related coding. These are not counts of verified convictions.</p>
       <div class="legend" data-legend="outcome"></div>
       <div class="chart" id="chart-rape"></div>
       <p class="chart-note" id="note-rape"></p>
@@ -260,7 +260,7 @@
     <div id="court-bars"></div>
     <figcaption>Each bar shows the share of people executed from 1865 through 1962 for whom the project located a Virginia appellate opinion in their own case. Select a bar to see the records. The comparison excludes federal proceedings and appeals by co-defendants. It cannot measure how often defendants sought review.</figcaption>
   </figure>
-  <p class="chart-note">Between 1880 and 1948, <a href="#r-anat-19150611-51191-01">Luther Canter</a> is the one white man whose charge includes rape. It also includes murder. The full register adds <a href="#r-anat-18681009-51740-01">John Perkins</a> in 1868, listed for rape, and <a href="#r-anat-19510202-51083-01">George Hailey</a> in 1951, listed for rape and murder. A combined entry alone cannot tell us which conviction carried the death sentence.</p>
+  <p class="chart-note">Between 1880 and 1948, <a href="#r-anat-19150611-51191-01">Luther Canter</a> is the one white man in the 1880–1948 rape-related category; his capital conviction was for murder. The full register adds <a href="#r-anat-18681009-51740-01">John Perkins</a> in 1868, listed for rape, and <a href="#r-anat-19510202-51083-01">George Hailey</a> in 1951, listed for rape and murder. A combined entry alone cannot tell us which conviction carried the death sentence.</p>
   <details class="fold">
     <summary><span class="fold-title">The Board claimed the victims of lynch mobs too</span><span class="fold-hint">Newport News and Emporia, 1900</span></summary>
     <div class="fold-body">
@@ -404,7 +404,7 @@
     <summary><span class="fold-title">How to read these charts</span><span class="fold-hint">What changed in 1908, and what the numbers cannot show</span></summary>
     <div class="fold-body">
       <p>Read the two race charts together. Before 1908 the Board decided, and it waived its claim for white men like <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button> and <button type="button" class="inline-btn" data-record="anat-19050210-51540-01">Samuel McCue</button> while holding to it for <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button> and <button type="button" class="inline-btn" data-record="anat-18970826-51760-01">Joseph Fife</button>. After 1908, families often had to learn the date and find the money to bring a body home from Richmond. The disparity persisted.</p>
-      <p>These figures will change as the <span data-stat="n_unknown">64</span> unknown cases are resolved. The register draws racial classifications from the Espy file and contemporary records. &ldquo;Rape charge&rdquo; means any conviction for rape or attempted rape, alone or with another crime. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
+      <p>These figures will change as the <span data-stat="n_unknown">64</span> unknown cases are resolved. The register draws racial classifications from the Espy file and contemporary records. “Rape-related” includes recorded rape or attempted-rape allegations, indictments, convictions, and combined murder/rape codes. It does not establish a rape conviction or the basis for a death sentence. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
     </div>
   </details>
 </section>
@@ -1096,7 +1096,7 @@
     <label><span>Charge</span>
       <select id="f-charge">
         <option value="">Any</option>
-        <option value="rape">Rape or attempted rape</option>
+        <option value="rape">Rape-related coding</option>
         <option value="other">All other charges</option>
       </select></label>
     <label class="f-check"><input type="checkbox" id="f-articles"> <span>Has an indexed newspaper item</span></label>
@@ -1387,14 +1387,14 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js?v=records-20261222"></script>
+<script src="data/site-data.js?v=audit-20261222"></script>
 <script src="data/certificates.js"></script>
-<script src="data/appeals.js"></script>
-<script src="js/press.js?v=round36b"></script>
+<script src="data/appeals.js?v=audit-20261222"></script>
+<script src="js/press.js?v=audit-20261222"></script>
 <script src="js/cases.js?v=readings3"></script>
-<script src="js/evidence.js?v=round36b"></script>
+<script src="js/evidence.js?v=audit-20261222"></script>
 <script src="js/records.js?v=round36b"></script>
-<script src="js/app.js?v=round36b"></script>
+<script src="js/app.js?v=audit-20261222"></script>
 <script src="js/map.js?v=map-steps"></script>
 <script src="js/coverage.js?v=round36b"></script>
 <script src="js/exhibit.js?v=year-steps"></script>

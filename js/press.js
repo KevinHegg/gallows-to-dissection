@@ -260,7 +260,7 @@ window.GTDPress = (function () {
         target:'_blank',rel:'noopener',class:'link-btn',text:'Library of Congress · full page (PDF)'}));
     }
     const loc = /Library of Congress (sn[0-9]+\/[0-9-]+\/ed-[0-9]+\/\?sp=[0-9]+)/.exec(a.locator || '');
-    if (loc && a.clip.startsWith('clips/audit-')) {
+    if (loc) {
       links.appendChild(el('a',{href:'https://www.loc.gov/resource/'+loc[1],
         target:'_blank',rel:'noopener',class:'link-btn',text:'Library of Congress · full page'}));
     }

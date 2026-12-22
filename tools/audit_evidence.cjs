@@ -20,7 +20,7 @@ const records=audit.map(r=>{
     distinct_press_items:unique(items.map(key)).length,distinct_press_clips:unique(scans.map(key)).length,
     direct_press_ids:join(items.map(a=>a.id)),newspapers:join(items.map(a=>base+'index.html#news-'+a.id)),
     other_press_ids:join(r.all.filter(a=>!items.includes(a)).map(a=>a.id)),
-    court_entries:join(court.map(a=>'https://www.courtlistener.com/opinion/'+a.cluster+'/opinion/')),
+    court_entries:join(court.map(a=>a.url||'https://www.courtlistener.com/opinion/'+a.cluster+'/opinion/')),
     provisional_court_ids:join(court.filter(provisional).map(a=>a.cluster)),
     prison_catalog:join(urls),checks:join(r.flags),comment:r.note
   };

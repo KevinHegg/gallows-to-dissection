@@ -458,8 +458,8 @@
       note.appendChild(el('span', { class: 'flow-key' }, [el('b', { text: st.name + ', left to right: ' }),
         st.present.map(function (c) { return fullName(st, c) + ' ' + st.nodes[c].n; }).join(' \u00b7 ')]));
     });
-    note.appendChild(el('span', { class: 'flow-key' }, ['Of the ' + rapeAll.length + ' people executed for rape or attempted rape, ' + rapeBlack +
-      ' were Black. \u201cMurder\u201d includes robbery and murder; \u201crape\u201d includes rape and murder; \u201cother\u201d is robbery, arson and train wrecking.']));
+    note.appendChild(el('span', { class: 'flow-key' }, ['Of the ' + rapeAll.length + ' executions coded as rape-related, ' + rapeBlack +
+      ' were Black. \u201cMurder\u201d includes robbery and murder; \u201crape\u201d includes rape-related murder allegations; classifications are not verified convictions; \u201cother\u201d is robbery, arson and train wrecking.']));
     var trows = [];
     stages[0].order.forEach(function (r0) {
       stages[1].order.forEach(function (c1) {
@@ -573,7 +573,7 @@
     $('note-rape').textContent = S.rape_black + ' of the ' + S.rape_total + ' were Black' +
       (others.length ? '. The exception: ' + others.map(function (e) { return e.name + ' (' + (e.race && e.race !== 'unknown' ? e.race.toLowerCase() : 'race not recorded') + ', ' + e.year + ', ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ') + ')'; }).join('; ') : '') +
       '. Each column is a five-year period, labeled by its first year.';
-    $('table-rape').appendChild(table(['Years', 'Rape', 'Attempted rape', 'Of these, linked to the Board or a school'], bins.map(function (b) {
+    $('table-rape').appendChild(table(['Years', 'Rape-related (other)', 'Attempted rape code', 'Of these, linked to the Board or a school'], bins.map(function (b) {
       var inb = list.filter(function (e) { return binStart(e.year) === b; });
       var a = count(inb, function (e) { return /attempt/i.test(e.crime); });
       return [binLabel(b), inb.length - a, a, count(inb, isY)];
@@ -625,7 +625,7 @@
     box.appendChild(shareLegend());
     var wrap = el('div', { class: 'hb' });
     var rows = [];
-    [['Rape or attempted rape', function (e) { return e.rape; }], ['All other charges', function (e) { return !e.rape; }]].forEach(function (r) {
+    [['Rape-related coding', function (e) { return e.rape; }], ['Other recorded offenses', function (e) { return !e.rape; }]].forEach(function (r) {
       var t = count(V, function (e) { return isB(e) && r[1](e) && isY(e); });
       var k = count(V, function (e) { return isB(e) && r[1](e) && known(e); });
       var all = count(V, function (e) { return isB(e) && r[1](e); });
@@ -982,7 +982,7 @@
             (a.kind ? ' \u00b7 ' + (a.kind === 'Own appeal' ? 'Appeal' : a.kind) : '') }),
           a.basis ? el('p', { class: 'art-note', text: /order was not read/.test(a.basis) ? 'Provisional match by name and date. The order has not been examined.' : 'Identification · ' + a.basis }) : null,
           a.note ? el('p', { class: 'art-note', text: a.note }) : null,
-          el('div', { class: 'art-links' }, [el('a', { class: 'link-btn', href: 'https://www.courtlistener.com/opinion/' + a.cluster + '/opinion/', rel: 'noopener', target: '_blank', text: 'View at CourtListener' })])
+          el('div', { class: 'art-links' }, [el('a', { class: 'link-btn', href: a.url || 'https://www.courtlistener.com/opinion/' + a.cluster + '/opinion/', rel: 'noopener', target: '_blank', text: 'View at CourtListener' })])
         ]));
       });
     }
