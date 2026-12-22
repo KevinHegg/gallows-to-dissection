@@ -75,7 +75,7 @@ window.GTDPress = (function () {
   function unchecked(a) { return !a.reading && !restored(a) && /^(Muse|ChatGPT)/.test(a.by) && a.text && !a.withheld && !/^\[Note in original sheet/.test(a.text); }
   function transcriptionInto(p, a) {
     if (a.reading==='ocr') p.appendChild(el('p',{class:'art-note',text:'Uncorrected machine transcription. Words may be missing or drawn from adjacent columns. Check names and quotations against the image.'}));
-    if (['checked','passage'].includes(a.reading)) p.appendChild(el('p',{class:'art-note',text:'Transcribed from the image with AI assistance. Line breaks have been normalized.'}));
+    if (['checked','passage'].includes(a.reading)) p.appendChild(el('p',{class:'art-note',text:'AI-assisted transcription from the clipping. Editorial brackets mark uncertain or illegible text, cut edges and page divisions. Line breaks have been normalized.'}));
     if (isLead(a)) {
       p.appendChild(el('p', { class: 'art-note', text: LEAD_NOTE[a.chk] || LEAD_NOTE.summary }));
       if (a.sum) { p.appendChild(el('p', { class: 'art-sum', text: a.sum })); }
@@ -113,7 +113,7 @@ window.GTDPress = (function () {
   }
   function clipInto(p, a) {
     const images = [a.clip, ...(a.clip_more || '').split(' ').filter(Boolean)];
-    const labels = {H0092:['Page 1','Page 5'],H0257:['Page 1 · Headline and photograph','Page 1 · Report','Page 3 · Photograph','Page 3 · Continuation']};
+    const labels = {H0092:['Page 1','Page 5'],H0257:['Page 1 · Headline and photograph','Page 1 · Report','Page 3 · Photograph','Page 3 · Continuation','Page 3 · Conclusion and related reports']};
     images.forEach((src,i)=>{
       if (!/^clips\/[a-z0-9._-]+$/i.test(src)) throw new Error('Invalid local clipping '+a.id);
       const label = labels[a.id]?.[i] || (images.length>1 ? 'Clipping '+(i+1)+' of '+images.length : 'Clipping');

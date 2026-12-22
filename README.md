@@ -266,6 +266,12 @@ Do not put restricted images or text in this repository.
 Of 296 entries lacking a local image, 194 matched 200 of Hegg’s saved clippings
 and five matched additional pages in his files. Among those 199 entries, 171 now have
 public images and readings. The remaining 28 have research copies dated 1929 or later.
+ChatGPT compared all 175 OCR drafts with their scans. The public files contain 147 of
+those readings. The 28 later readings remain private. Original spelling and punctuation
+are retained, with line wraps normalized. Editorial brackets flag uncertain restorations,
+illegible print, missing text or page divisions. The source may itself contain brackets.
+A passage may contain all the available print if the clipping ends before the article does.
+H0257 includes the final column of Woodson’s report and three adjacent dispatches.
 The December 23, 1902 Kimbrough report replaces a prior excerpt and is outside the 296.
 The copy labeled December 22 shows the December 23 page, so A0117 remains unresolved.
 
