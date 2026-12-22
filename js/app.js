@@ -1116,7 +1116,8 @@
     const partial = review.filter(a => a.reading === 'passage').length;
     $('reading-count').textContent = full + ' full transcripts · ' + partial + ' excerpts · ' + review.filter(isLead).length + ' research leads';
     for (const a of review) {
-      const label = isLead(a) ? 'Research lead' : a.reading === 'checked' ? 'Full transcript' : 'Excerpt';
+      const label = isLead(a) ? 'Research lead' : a.reading === 'passage' ? 'Excerpt' :
+        a.id === 'A0565' ? 'Full transcript with supplied readings' : 'Full transcript';
       $('review-list').appendChild(el('li', null, [
         el('button', { type:'button', class:'source-button', 'data-newspaper':a.id, text:a.topic }),
         el('span', { class:'art-meta', text:a.paper + ' · ' + fmtDate(a.date) + ' · ' + label })

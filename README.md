@@ -268,8 +268,10 @@ The review at `index.html#newspaper-review` covers 38 Virginia newspaper leads d
 1930–1961. The build matches `tools/lead-readings.json` by article ID, newspaper,
 date, execution ID and original page capture. It preserves the earlier captures in
 `press_review` and records the source image number when a second scan was used.
-There are 21 full readings, 12 excerpts and five unresolved leads. A0543 shows only
-a headline fragment. The excerpts include individual bills in legislative roundups.
+There are 23 full readings, 10 excerpts and five unresolved leads. A0543 shows only
+a headline fragment. A0576 includes the full House report. For A0556 and A0565, the reader
+links parallel newspaper accounts that helped interpret blurred print. Brackets
+in A0565 include words supplied from parallel editions.
 Readers should check uncertain readings against the images, especially when the
 only available copy is a small page capture.
 

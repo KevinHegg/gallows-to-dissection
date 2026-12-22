@@ -41,13 +41,19 @@ def check(browser, width):
     assert page.locator('#review-list button').count()==38
     page.click('#newspaper-review summary')
     for aid,tab,words in [('A0545','Full transcript','purchased from the University'),
-                          ('A0565','Excerpt','Howard R. Walker'),
+                          ('A0556','Excerpt','[Surry]'),
+                          ('A0565','Full transcript','[Burr P. Harrison]'),
+                          ('A0576','Full transcript','The House passed'),
                           ('A0543','Research lead','headline')]:
         page.click(f'#review-list [data-newspaper="{aid}"]')
         reader=page.locator('.press-reader[open]')
         reader.locator('a.clip img').first.evaluate('img=>img.decode()')
         reader.get_by_role('tab',name=tab,exact=True).click()
         assert words in reader.locator('.tabpanel:not([hidden])').inner_text()
+        if aid=='A0576':
+            assert reader.locator('a.clip img').count()==4
+            reader.get_by_role('button',name='Go to the bill on unclaimed bodies').click()
+            assert 'anatomical board' in reader.locator('mark:focus').inner_text()
         page.keyboard.press('Escape')
     page.click('#newspaper-review summary')
     early = page.locator('#chart-era .hb').first
@@ -76,8 +82,8 @@ def check(browser, width):
     }""")
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
-        GTD.A.filter(a=>a.reading==='passage').length===41 &&
-        GTD.A.filter(a=>a.reading==='checked').length===196 &&
+        GTD.A.filter(a=>a.reading==='passage').length===39 &&
+        GTD.A.filter(a=>a.reading==='checked').length===198 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')

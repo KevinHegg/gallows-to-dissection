@@ -103,7 +103,18 @@ window.GTDPress = (function () {
     } else if (/^\[Note in original sheet/.test(a.text)) {
       p.appendChild(el('p', { class: 'art-note', text: 'Researcher\u2019s note: ' + a.text.replace(/^\[[^\]]*\]\s*/, '') }));
     } else if (a.text && !/^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text)) {
-      p.appendChild(el('p', { class: 'art-text', text: a.text }));
+      const report = el('p', { class: 'art-text', text: a.text });
+      if (a.id === 'A0576') {
+        const bill = a.text.match(/^The Bird-Caudill-Hagood .+$/m);
+        if (bill) {
+          const target = el('mark', {text:bill[0], tabindex:-1});
+          report.replaceChildren(a.text.slice(0,bill.index), target, a.text.slice(bill.index + bill[0].length));
+          const jump = el('button', {type:'button', class:'link-btn', text:'Go to the bill on unclaimed bodies'});
+          jump.onclick = () => { target.focus(); target.scrollIntoView({block:'center'}); };
+          p.appendChild(jump);
+        }
+      }
+      p.appendChild(report);
       if (a.notes && /^Claude/.test(a.by)) { p.appendChild(el('p', { class: 'art-note', text: cleanNote(a.notes) })); }
     } else if (a.notes) {
       p.appendChild(el('p', { class: 'art-note', text: cleanNote(a.notes) }));
@@ -113,7 +124,7 @@ window.GTDPress = (function () {
   }
   function clipInto(p, a) {
     const images = [a.clip, ...(a.clip_more || '').split(' ').filter(Boolean)];
-    const labels = {H0092:['Page 1','Page 5'],H0257:['Page 1 · Headline and photograph','Page 1 · Report','Page 3 · Photograph','Page 3 · Continuation','Page 3 · Conclusion and related reports']};
+    const labels = {A0576:['Heading','First column','Second column','Third column · Bird-Caudill-Hagood bill'],H0092:['Page 1','Page 5'],H0257:['Page 1 · Headline and photograph','Page 1 · Report','Page 3 · Photograph','Page 3 · Continuation','Page 3 · Conclusion and related reports']};
     images.forEach((src,i)=>{
       if (!/^clips\/[a-z0-9._-]+$/i.test(src)) throw new Error('Invalid local clipping '+a.id);
       const label = labels[a.id]?.[i] || (images.length>1 ? 'Clipping '+(i+1)+' of '+images.length : 'Clipping');
@@ -196,9 +207,9 @@ window.GTDPress = (function () {
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
     const related = {
-      A0556:'A0248', A0565:'A0658', A0588:'A0589', A0589:'A0588', A0590:'A0588 A0589',
+      A0556:'A0249 A0250 A0242 A0248', A0565:'A0657 A0658', A0588:'A0589', A0589:'A0588', A0590:'A0588 A0589',
       A0593:'A0594 A0595', A0594:'A0593 A0595', A0595:'A0593 A0594',
-      A0598:'A0599', A0599:'A0598', A0602:'A0603', A0603:'A0602'
+      A0576:'A0573 A0574', A0598:'A0599', A0599:'A0598', A0602:'A0603', A0603:'A0602'
     };
     for (const id of (related[a.id] || '').split(' ').filter(Boolean)) {
       const item = works.get(id);
