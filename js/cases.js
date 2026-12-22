@@ -433,7 +433,7 @@
             "The Register gave the minimum prison term as five years. The act approved January 15, 1894, gave jurors a choice between three to eighteen years in prison and death."
           ],
           "src": "The Rockingham Register, March 15, 1895, p. 3 · The Guards Called Out · Acts of Assembly, 1893–94, ch. 32, § 1, discussed in Hart v. Commonwealth, 131 Va. 726, 740–41",
-          "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
+          "url": "https://www.courtlistener.com/opinion/6919153/hart-v-commonwealth/"
         },
         {
           "t": "quote",
@@ -629,7 +629,7 @@
             "Hart’s lawyers questioned whether the prosecution had proved that the attack took place in Augusta County. The court used the road, the house and the distance the cries carried to put the attack outside the Staunton city line."
           ],
           "src": "Hart v. Commonwealth, 131 Va. 726, November 17, 1921 · The Roanoke Times, December 9, 1920, p. 9",
-          "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
+          "url": "https://www.courtlistener.com/opinion/6919153/hart-v-commonwealth/"
         },
         {
           "t": "text",
@@ -669,7 +669,7 @@
             "That reasoning made the danger of mob violence part of the justification for the penalty. It does not establish who stood outside the courthouse during Hart’s trials."
           ],
           "src": "Hart v. Commonwealth, 131 Va. 726, November 17, 1921",
-          "url": "https://www.courtlistener.com/opinion/6919153/opinion/"
+          "url": "https://www.courtlistener.com/opinion/6919153/hart-v-commonwealth/"
         },
         {
           "t": "quote",
@@ -898,7 +898,7 @@
             "On July 5, 1951, a jury of nine white men, two white women and one Black man chose death. The following day the judge set September 14 as the execution date. An appeal delayed it."
           ],
           "src": "Jackson v. Commonwealth, 193 Va. 664, April 21, 1952 · Jury and sentence dates from The Daily Progress, August 25, 1952, p. 1",
-          "url": "https://www.courtlistener.com/opinion/1319182/opinion/"
+          "url": "https://www.courtlistener.com/opinion/1319182/jackson-v-commonwealth/"
         },
         {
           "t": "text",
@@ -908,7 +908,7 @@
             "The parole board released him on August 28, 1950, just over two and a half years after sentencing. In the later capital trial, the defense put the earlier examination and the parole decision before jurors as reasons to spare his life."
           ],
           "src": "Jackson v. Commonwealth, 193 Va. 664, April 21, 1952",
-          "url": "https://www.courtlistener.com/opinion/1319182/opinion/"
+          "url": "https://www.courtlistener.com/opinion/1319182/jackson-v-commonwealth/"
         },
         {
           "t": "text",
@@ -918,7 +918,7 @@
             "The judges treated the analogy as an argument about punishment and rejected the defense’s reading of it as a comparison of Jackson to a caged animal. They upheld the conviction on April 21, 1952."
           ],
           "src": "Jackson v. Commonwealth, 193 Va. 664, April 21, 1952",
-          "url": "https://www.courtlistener.com/opinion/1319182/opinion/"
+          "url": "https://www.courtlistener.com/opinion/1319182/jackson-v-commonwealth/"
         },
         {
           "t": "text",
@@ -1026,7 +1026,7 @@
       kids.push(el('h1', { text: e ? (file.preferTitle ? file.title : e.name) : pg.title }));
       if (e) {
         kids.push(el('p', { class: 'meta', text: 'Executed ' + fmtDate(e.date) + ' \u00b7 ' + e.method }));
-        kids.push(el('p', { class: 'meta', text: [[e.race, (e.sex || '').toLowerCase()].join(' ').trim(), e.county, 'Convicted of ' + (pg.charge || e.crime || '').toLowerCase()].filter(Boolean).join(' \u00b7 ') }));
+        kids.push(el('p', { class: 'meta', text: [[e.race, (e.sex || '').toLowerCase()].join(' ').trim(), e.county, (pg.charge ? 'Conviction · ' + pg.charge : 'Recorded offense · ' + (e.crime || '').toLowerCase())].filter(Boolean).join(' \u00b7 ') }));
         if (pg.stamp !== false && e.status === 'Yes') { kids.push(el('span', { class: 'stamp', text: 'State Anatomical Board' })); }
         if (e.status === 'Yes' || pg.fate) {
           kids.push(el('p', { class: 'fate', style: pg.stamp !== false && e.status === 'Yes' ? null : 'margin-top:1rem', text: pg.fate || 'The body was sent to ' + (/^University|^Medical/.test(e.school) ? 'the ' : '') + e.school + '.' }));
@@ -1161,6 +1161,10 @@
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function show(i) {
+    const caseLink=document.getElementById('canonical-case'), person=pages[i]?.file?.eid;
+    caseLink.hidden=!person;
+    if(person)caseLink.href='index.html#r-'+person;
+    else caseLink.removeAttribute('href');
     cur = i;
     var p = pages[i];
     title.textContent = p.label;

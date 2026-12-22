@@ -889,16 +889,17 @@
     recBody.textContent = '';
     var c = cat(e);
     var place = e.county ? (e.date >= '1908-10-13' && e.method === 'Electrocution' ? 'Tried in ' + e.county + '; executed at the penitentiary, Richmond' : e.county) : 'County not recorded';
-    recBody.appendChild(el('p', { class: 'rec-kicker', text: 'Executed ' + fmtDate(e.date) + (e.method ? ' \u00b7 ' + e.method : '') }));
+    recBody.appendChild(el('p', { class: 'rec-kicker', text: 'Case file · Executed ' + fmtDate(e.date) + (e.method ? ' \u00b7 ' + e.method : '') }));
     recBody.appendChild(el('h2', { id: 'rec-name', text: e.name }));
     var facts = [];
     var who = [e.race && e.race !== 'unknown' ? e.race : '', e.sex ? e.sex.toLowerCase() : ''].filter(Boolean).join(' ');
     if (who) { facts.push(who.charAt(0).toUpperCase() + who.slice(1) + (e.age ? ', age ' + e.age : '')); }
     else if (e.age) { facts.push('Age ' + e.age); }
     facts.push(place);
-    if (e.crime) { facts.push('Recorded charge · ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ')); }
+    if (e.crime) { facts.push('Offense listed in the register · ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ')); }
     recBody.appendChild(el('p', { class: 'rec-facts', text: facts.join(' \u00b7 ') }));
 
+    records.narrative(recBody,e);
     var arts = (artsBy[e.id] || []).slice().sort(function (a,b) {return a.date.localeCompare(b.date);});
     var citations = arts.filter(a => a.chk === 'index');
     var leads = arts.filter(a => isLead(a) && a.chk !== 'index'); arts = arts.filter(function (a) { return !isLead(a); });
@@ -921,21 +922,24 @@
     if (records.hasKin(e)) jump('#rec-kin','Family');
     if (records.hasDocs(e)) jump('#rec-documents','Archives');
     if (leads.length) jump('#rec-leads','Leads · '+leads.length);
+    jump('#rec-custody','Disposition');
+    jump('#rec-research','Research notes');
     if (nav.childNodes.length) recBody.appendChild(nav);
     if (api.storyLink) api.storyLink(e.id,nav);
+    recBody.append(el('h3',{id:'rec-custody',text:'Custody and disposition'}));
     var st = el('div', { class: 'rec-status' });
     if (window.GTD_EVIDENCE.byId.get(e.id).weak) {
       st.appendChild(el('span',{class:'rec-label unknown',text:'Classification needs review'}));
       st.appendChild(el('p',{text:'Register category · '+(e.status==='Yes'?'Board or medical school':'Other disposition')}));
     } else if (c === 'sent') {
       st.appendChild(el('span',{class:'stamp',text:era(e) === 0 ? 'Medical school' : 'Board or medical school'}));
-      st.appendChild(el('p',{text:e.outcome === RELEASED ? 'The Board took custody and later released the body to the family.' : e.school}));
+      st.appendChild(el('p',{text:e.outcome === RELEASED ? 'The Board took custody and later released the body to the family.' : e.school || e.outcome}));
     } else if (c === 'buried') {
       st.appendChild(el('span',{class:'rec-label buried',text:'Other disposition'}));
       st.appendChild(el('p',{text:e.outcome || 'See the record below.'}));
     } else {
       st.appendChild(el('span', { class: 'rec-label unknown', text: statusWord(e) }));
-      st.appendChild(el('p', { text: e.status === 'Conflicting' ? 'The sources disagree about what happened to the body.' : e.status === 'Maybe' ? 'The record is suggestive but not conclusive.' : 'No source has yet been found that says what happened to the body.' }));
+      st.appendChild(el('p', { text: e.outcome || 'The surviving sources leave the disposition unresolved.' }));
     }
     recBody.appendChild(st);
     const review=window.GTD_EVIDENCE.byId.get(e.id);
@@ -948,9 +952,10 @@
     dlRow(dl, era(e) === 0 ? (c === 'sent' ? 'Transfer to the medical school' : 'Historical context') : 'The Board', e.board);
     if (!certs.length && /death register/i.test(e.basis)) dlRow(dl,'Source',e.basis);
     // Citations embedded in disposition summaries link to that person's article only.
-    dl.querySelectorAll('dd').forEach(function(dd){
-      if (dd.children.length || !/\bA\d{4}\b/.test(dd.textContent)) return;
-      var parts=dd.textContent.split(/(\bA\d{4}\b)/g);
+    recBody.appendChild(dl);
+    recBody.querySelectorAll('.rec-dl dd,.ev-caution').forEach(function(dd){
+      if (dd.children.length || !/\b[AH]\d{4}\b/.test(dd.textContent)) return;
+      var parts=dd.textContent.split(/(\b[AH]\d{4}\b)/g);
       dd.replaceChildren();
       parts.forEach(function(part){
         const item=(artsBy[e.id]||[]).find(a=>a.id===part);
@@ -963,7 +968,7 @@
         dd.append(b);
       });
     });
-    if (dl.childNodes.length) { recBody.appendChild(dl); }
+    if (!dl.childNodes.length) dl.remove();
 
     records.relatives(recBody,e);
     records.filing(recBody,e);
@@ -1003,6 +1008,16 @@
       recBody.appendChild(el('p', { class: 'art-note', text: 'The project has yet to verify these citations against the printed pages.' }));
       leads.forEach(function (a) { recBody.appendChild(articleCard(a)); });
     }
+    const original=e.was && e.was!=='(not in original sheet)';
+    const prior={Yes:'Board or medical school',No:'other disposition',Unknown:'unknown',Maybe:'uncertain',Conflicting:'conflicting accounts'};
+    const notes=el('section',{class:'case-notes',id:'rec-research'},[
+      el('h3',{text:'Research notes'}),
+      el('p',{text:original?'Kevin Hegg’s original register listed this person. Earlier disposition code: '+(prior[e.was]||e.was)+'.':'Researchers added this person during the AI-assisted review.'}),
+      el('p',{text:'The offense label can reflect an allegation. Check the proceedings and reports for the charge, verdict and sentence.'})
+    ]);
+    if(review.flags.length)notes.append(el('ul',{},review.flags.map(text=>el('li',{text}))));
+    notes.append(el('a',{href:'#r-'+e.id,text:'Permanent link to this case',class:'case-url'}),el('small',{text:e.id}));
+    recBody.append(notes);
   }
   function setHash(id) {
     try { history.replaceState(null, '', id ? '#r-' + id : location.pathname + location.search); } catch (err) { /* sandboxed frames may refuse */ }
@@ -1022,6 +1037,7 @@
   }
   api.openRecord = openRecord;
   if (dlg) {
+    $('rec-top').onclick=()=>{recBody.scrollTop=0;recBody.focus({preventScroll:true});};
     $('rec-close').addEventListener('click', function () { if (dlg.close) { dlg.close(); } else { dlg.removeAttribute('open'); } });
     $('rec-prev').addEventListener('click', function () { if (curIdx > 0) { openRecord(curList[curIdx - 1].id, curList); } });
     $('rec-next').addEventListener('click', function () { if (curIdx < curList.length - 1) { openRecord(curList[curIdx + 1].id, curList); } });
@@ -1068,7 +1084,7 @@
     filtered.slice(page * PAGE, page * PAGE + PAGE).forEach(function (e) {
       var b = el('button', { type: 'button', class: 'res', 'data-record': e.id, 'data-list': 'filtered' }, [
         el('span', { class: 'res-date', text: fmtDate(e.date, true) }),
-        el('span', { class: 'res-name', text: e.name }),
+        el('span', { class: 'res-name' },[e.name,records.hasStory(e)?el('small',{class:'has-story',text:'Illustrated narrative'}):null]),
         el('span', { class: 'res-meta', text: [e.county, e.race && e.race !== 'unknown' ? e.race : '', e.crime].filter(Boolean).join(' \u00b7 ') }),
         el('span', { class: 'res-side' }, [
           el('span', { class: 'st st-' + cat(e), text: statusWord(e) }),
@@ -1091,6 +1107,11 @@
   }
   if (q) {
     records.coverage(applyFilters);
+    fSource.append(el('option',{value:'story',text:'Illustrated narratives'}));
+    $('story-filter').onclick=()=>{
+      $('filters').reset();fSource.value='story';applyFilters();
+      fSource.focus({preventScroll:true});$('filters').scrollIntoView({block:'start'});
+    };
     fSource.append(el('option',{value:'hegg',text:'Hegg’s newspaper index'}));
     fSource.append(el('option',{value:'state',text:'Virginia opinions'}));
     ['Black','White'].forEach(function(race){
@@ -1317,6 +1338,7 @@
     if (!b) { return; }
     if (b.tagName === 'A') { if(ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); }
     var which = b.getAttribute('data-list');
+    if(b.closest('.files-grid')){openRecord(b.dataset.record,Array.from(document.querySelectorAll('.files-grid [data-record]'),a=>byId[a.dataset.record]));return;}
     openRecord(b.getAttribute('data-record'), which === 'sent' ? sentList : which === 'filtered' ? filtered : ALL);
   });
   each('[data-record]', function (b) { if (!byId[b.getAttribute('data-record')]) { b.hidden = true; } });

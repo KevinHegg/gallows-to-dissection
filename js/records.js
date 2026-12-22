@@ -147,8 +147,8 @@
     ['c03_c10','Clemency refused · Box 163']
   ];
   function documents(root,e){
-    const el=GTD.el,story=stories.get(e.id),files=archive.get(e.id);
-    if(!story && !files) return;
+    const el=GTD.el,files=archive.get(e.id);
+    if(!files) return;
     const box=el('section',{id:'rec-documents',class:'rec-docs'},[el('h3',{text:'Documents and archival references'})]);
     if(files){
       const links=el('div',{class:'source-list'});
@@ -156,19 +156,35 @@
       box.append(links);
       if(hasFile(e)) box.append(el('p',{class:'art-note',text:'The Library of Virginia catalog identifies the penitentiary file. Its contents require consultation at the archive.'}));
     }
-    if(story) {
-      box.append(el('a',{class:'link-btn',href:'casefiles.html#'+story.id,text:'Read the illustrated essay'}));
-      const list=el('div',{class:'doc-list'});
-      for(const page of story.pages){
-        if(['cover','stats'].includes(page.t)) continue;
-        const title=page.h || (page.cap.startsWith('“Rev.')?'The minister at the college':page.cap.split('. ')[0]);
-        const item=el('details',{'data-passage':page.art},[el('summary',{text:page.t==='pic'?'Illustration · '+title:title})]);
+    root.append(box);
+  }
+  // The narrative and page reader use the same editorial text and source IDs.
+  function narrative(root,e){
+    const story=stories.get(e.id), el=GTD.el;
+    if(!story) return;
+    const box=el('section',{class:'rec-story',id:'rec-story','aria-label':'Illustrated narrative'});
+    const fold=el('details',{class:'story-fold'},[el('summary',{text:'Read the story'})]);
+    box.append(el('p',{class:'story-lead',text:story.pages[0].lead}),fold,
+      el('a',{class:'story-reader',href:'casefiles.html#'+story.id,text:'Read page by page'}));
+    root.append(box);
+    fold.addEventListener('toggle',()=>{
+      if(!fold.open||fold.querySelector('.story-pages'))return;
+      const list=el('div',{class:'story-pages'});
+      for(const page of story.pages.slice(1)){
+        const title=page.h || 'Illustration';
+        const item=el('section',{'data-passage':page.art,class:'story-passage'});
+        if(page.h)item.append(el('h4',{text:title}));
         function paragraphs(value,tag='p'){
           if(!value)return;
           for(const v of [].concat(value))item.append(el(v.hd?'strong':tag,{text:v.hd||v.sig||v}));
         }
         paragraphs(page.before);
-        const newspaper=page.img && page.lines && !page.img.startsWith('img/certs/');
+        if(page.t==='stats'){
+          const sample=executions.filter(r=>r.year>=page.from && r.year<=page.to);
+          const sent=sample.filter(r=>r.status==='Yes');
+          paragraphs('Of the '+sample.length+' people executed in '+page.from+'–'+page.to+', the register links '+sent.length+' to the Board or a school. Of these, '+sent.filter(r=>r.race==='Black').length+' were Black and '+sent.filter(r=>r.race==='White').length+' were white.');
+        }
+        const newspaper=page.img && page.lines && story.id!=='mooring';
         if(newspaper){
           const scan=el('a',{href:page.img,target:'_blank',rel:'noopener'},[
             el('img',{src:page.img,alt:page.alt||title,loading:'lazy',decoding:'async'})]);
@@ -188,12 +204,16 @@
         if(page.src) item.append(el('cite',{text:page.src}));
         if(page.url && page.url.startsWith('img/certs/')) item.append(button('View the death record',()=>go(root.querySelector('#rec-death'))));
         else if(page.url && /^https:\/\/(?:www\.courtlistener\.com|arvasarchive\.org|apps\.charlottesville\.gov)\//.test(page.url)) item.append(external(page.url,story.id==='parker' && page.url.includes('6919153')?'Later discussion in Hart v. Commonwealth':'Consult source'));
-        if(page.art) item.append(reference(root,page.art,e.id));
+        if(page.art && news.has(page.art)){
+          const a=news.get(page.art);
+          item.append(button((a.clip?'View clipping · ':'Read source · ')+source(a),()=>GTDPress.show(a.id)));
+        }
+        if(page.credit) item.append(el('cite',{text:page.credit}));
         list.append(item);
       }
-      box.append(list);
-    }
-    root.append(box);
+      list.append(button('Return to the case summary',()=>go(root.querySelector('#rec-name'))));
+      fold.append(list);
+    });
   }
   function filing(root,e) {
     const el=GTD.el,info=reported[e.id];
@@ -243,9 +263,9 @@
     }
     table.append(body);
   }
-  window.GTD_RECORDS={coverage,documents,relatives,filing,
+  window.GTD_RECORDS={coverage,documents,narrative,relatives,filing,hasStory:e=>stories.has(e.id),
     hasKin:e=>family.has(e.id)||candidates.has(e.id),hasFiling:e=>!!reported[e.id],
-    hasDocs:e=>stories.has(e.id)||archive.has(e.id),
+    hasDocs:e=>archive.has(e.id),
     searchable:e=>family.has(e.id)?family.get(e.id).members.join(' ').replace(/\|/g,' '):'',
-    match:(key,e)=>!key||evidence[key][1](e)};
+    match:(key,e)=>key==='story'?stories.has(e.id):!key||evidence[key][1](e)};
 })();

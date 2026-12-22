@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/press.css?v=scans1">
 <link rel="stylesheet" href="css/evidence.css?v=1">
 <link rel="stylesheet" href="css/register-overview.css?v=audit3-20261222">
+<link rel="stylesheet" href="css/case-file.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -173,7 +174,7 @@
     <a href="#r-anat-19520825-51540-01" data-record="anat-19520825-51540-01"><small>1952 · Charlottesville</small><h3>Albert Jackson Jr.</h3><p>Virginia set at least three execution dates. A city register records where he lies at Oakwood.</p></a>
     <a href="#r-anat-18960703-51147-01" data-record="anat-18960703-51147-01"><small>Related case · 1896</small><h3>Solomon Marable</h3><p>John Mitchell Jr., editor of the <i>Richmond Planet</i>, intervened on behalf of Marable’s widow.</p></a>
   </div>
-  <p class="chart-note"><a href="#records">Search the register</a> · <a href="#marable">Solomon Marable and the <i>Planet</i></a> · <a href="casefiles.html">Illustrated essays</a></p>
+  <p class="chart-note"><a href="#records">Search the register</a> · <a href="#marable">Solomon Marable and the <i>Planet</i></a> · <button class="inline-btn" type="button" id="story-filter">All illustrated case files</button> · <a href="casefiles.html">Page reader and background essays</a></p>
   <div class="century" id="executions-by-year">
     <p class="eyebrow">The register · 1865–1962</p>
     <h2>Executions by year</h2>
@@ -1049,8 +1050,8 @@
 
 <section class="prose wide" id="records">
   <p class="eyebrow">The records</p>
-  <h2>Execution records and their sources</h2>
-  <p>Search <span data-stat="n_all">477</span> people by name, relative, locality, charge or year. Each record brings together the sources identified for that person.</p>
+  <h2>Case files and primary sources</h2>
+  <p>Search <span data-stat="n_all">477</span> people by name, relative, locality, charge or year. Each case file brings together the surviving evidence, research notes and, where available, an illustrated narrative.</p>
   <h3 class="part"><span>All years · 1865–1962</span> Execution register by decade</h3>
   <div class="source-figure" id="full-register-chart"><div id="full-register-bars"></div><p class="chart-note">All published execution records, including years before 1880 and after 1948. This complements the Board-era comparison; bars group records by disposition coding, not by proof of dissection.</p><details class="tableview"><summary>View as a table</summary><div id="full-register-table"></div></details></div>
 
@@ -1387,6 +1388,7 @@
     <button type="button" class="btn btn-quiet" id="rec-prev" aria-label="Previous record">&larr;</button>
     <button type="button" class="btn btn-quiet" id="rec-next" aria-label="Next record">&rarr;</button>
     <span class="rec-pos" id="rec-pos"></span>
+    <button type="button" class="btn btn-quiet" id="rec-top" aria-label="Top of case file">Top</button>
     <button type="button" class="btn btn-quiet rec-close" id="rec-close">Close</button>
   </div>
   <div class="rec-body" id="rec-body" tabindex="-1"></div>
@@ -1397,10 +1399,10 @@
 <script src="data/certificates.js"></script>
 <script src="data/appeals.js?v=court66-20261222"></script>
 <script src="js/press.js?v=audit3-20261222"></script>
-<script src="js/cases.js?v=readings3"></script>
+<script src="js/cases.js?v=files1"></script>
 <script src="js/evidence.js?v=audit3-20261222"></script>
-<script src="js/records.js?v=round36b"></script>
-<script src="js/app.js?v=audit3-20261222"></script>
+<script src="js/records.js?v=files1"></script>
+<script src="js/app.js?v=files1"></script>
 <script src="js/map.js?v=map-steps"></script>
 <script src="js/coverage.js?v=round36b"></script>
 <script src="js/exhibit.js?v=year-steps"></script>
