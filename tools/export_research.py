@@ -68,6 +68,12 @@ def main():
         files={str(f.relative_to(ROOT)):f.stat().st_size for d in ('clips','img') for f in (ROOT/d).rglob('*') if f.is_file() and f.suffix.lower() in ('.jpg','.jpeg','.png','.pdf')}
     files={k:v for k,v in files.items() if Path(k).suffix.lower() in ('.jpg','.jpeg','.png','.pdf')}
     assert not (set(paths)|set(cert_paths))-set(files), sorted((set(paths)|set(cert_paths))-set(files))
+    capture_review=json.loads((ROOT/'tools'/'capture-review.json').read_text()) if (ROOT/'tools'/'capture-review.json').exists() else []
+    if capture_review:
+        capture_export=[dict(x, **{'Open public file':BASE+x['Public file']}) for x in capture_review]
+        csv_out('capture-reconciliation.csv',capture_export)
+        assert all(x['Public file'] in files for x in capture_review)
+    extra={x['Public file']:x for x in capture_review if x['Public file'].startswith('clips/drive-audit/') and not x['Reconciliation result'].startswith('Exact duplicate')}
     assets=[]
     for path,size in sorted(files.items()):
         articles=paths.get(path,[]); old=alternate.get(path,[]); cert=cert_paths.get(path)
@@ -82,6 +88,8 @@ def main():
         elif cert:
             kind='Death record';status='Detail image' if path.endswith('-line.jpg') else 'Linked death-record scan'
             eids=[cert['eid']]; dates=[cert['date']];metadata=[cert['form']]
+        elif path in extra:
+            x=extra[path]; kind='Newspaper file';status=x['Reconciliation result'];metadata=['Saved label (unverified): '+x['Saved capture label'], x['Verification note']]
         elif path.startswith('clips/'):
             kind='Newspaper file';status='Supplementary capture – no active article link'
         elif path.startswith('img/research/'):

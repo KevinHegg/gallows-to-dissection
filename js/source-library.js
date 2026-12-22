@@ -31,7 +31,7 @@
     $('source-page').textContent='Page '+(page+1)+' of '+pages;prev.disabled=page===0;next.disabled=page>=pages-1;
   }
   function options(select, values){for(const v of [...new Set(values)].sort()){const n=node('option',v);n.value=v;select.append(n);}}
-  fetch('data/source-assets.json').then(r=>{if(!r.ok)throw Error('Inventory not available');return r.json();}).then(rows=>{
+  fetch('data/source-assets.json?v=audit3-20261222').then(r=>{if(!r.ok)throw Error('Inventory not available');return r.json();}).then(rows=>{
     all=rows.map(r=>({...r,search:Object.values(r).join(' ').toLowerCase()}));
     options(type,all.map(r=>r.Type));options(status,all.map(r=>r['Access status']));
     [q,type,status].forEach(el=>el.addEventListener(el===q?'input':'change',()=>render(true)));

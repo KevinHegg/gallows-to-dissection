@@ -1,0 +1,570 @@
+[
+  {
+    "Saved capture label": "1932-01-31 Pannell NewspapersClip60765507 p1.png",
+    "Reconciliation result": "Comparable article already published",
+    "Public file": "clips/1932-01-31-a0784-60765507.jpg",
+    "Comparison candidate (not necessarily same article)": "clips/1932-01-31-a0784-60765507.jpg",
+    "Verification note": "Visual and text comparison: public file contains the same article or more complete article text; the older capture remains in the private archive.",
+    "Original SHA-256": "6b04ca333cf8b5ade44b3ee8cfdf65ac49a78d0a1c8d1e9e15a7e4064ed7bb6f"
+  },
+  {
+    "Saved capture label": "1961-02-19 Bunch Newspapers232718504 p35.png",
+    "Reconciliation result": "Comparable article already published",
+    "Public file": "clips/1961-02-19-a0779-87910548.jpg",
+    "Comparison candidate (not necessarily same article)": "clips/1961-02-19-a0779-87910548.jpg",
+    "Verification note": "Visual and text comparison: public file contains the same article or more complete article text; the older capture remains in the private archive.",
+    "Original SHA-256": "ef3934f2eb0ccc0d56a433d6e259ad8c9dc58cfff74141971451b87420addd82"
+  },
+  {
+    "Saved capture label": "1904-02-11 Kennedy VC-SDN p1 detail.png",
+    "Reconciliation result": "Supplementary article detail",
+    "Public file": "clips/drive-audit/05-1904-02-11-kennedy-vc-sdn-p1-detail.png",
+    "Comparison candidate (not necessarily same article)": "clips/1904-02-11-kennedy-vc-sdn-p1.png",
+    "Verification note": "Visual and text comparison supports the same article. The retained capture is a more readable detail; not an additional independent source.",
+    "Original SHA-256": "7ed48d829d47393546fc6e207b46a1c62f1754774a45eda7c77b43b2015deb0c"
+  },
+  {
+    "Saved capture label": "1907-06-15 Hardy sn95079490 p1.png",
+    "Reconciliation result": "Supplementary issue capture",
+    "Public file": "clips/drive-audit/06-1907-06-15-hardy-sn95079490-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1907-06-15-hardy-sn95079490-p1-detail.png",
+    "Verification note": "Related issue/title capture, not additional independent evidence.",
+    "Original SHA-256": "c1c967a901cd432f0c0c7195a164ae76e7f933c280dcaa42af65cec52fe51583"
+  },
+  {
+    "Saved capture label": "1917-06-20 Cosby and Jones preview sn83008142 p1.png",
+    "Reconciliation result": "Comparable article already published",
+    "Public file": "clips/1917-06-20-cosby-and-jones-sn83008142-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1917-06-20-cosby-and-jones-sn83008142-p1.png",
+    "Verification note": "Visual and text comparison: public file contains the same article or more complete article text; the older capture remains in the private archive.",
+    "Original SHA-256": "0ec9dda5175a8ff0cbd9f6f98d5c99b0120c2542b146a022d36dc72a772a675a"
+  },
+  {
+    "Saved capture label": "1925-12-03 Smith preview sn83045389 p6.png",
+    "Reconciliation result": "Comparable article already published",
+    "Public file": "clips/1925-12-03-smith-sn83045389-p6.png",
+    "Comparison candidate (not necessarily same article)": "clips/1925-12-03-smith-sn83045389-p6.png",
+    "Verification note": "Visual and text comparison: public file contains the same article or more complete article text; the older capture remains in the private archive.",
+    "Original SHA-256": "d0d97ca1cc00612f07eb0401ed2f48082eb5506821ba368526dfaf3313cad497"
+  },
+  {
+    "Saved capture label": "1905-12-21 AnatomyAct VC-BBU p1 2.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/09-1905-12-21-anatomyact-vc-bbu-p1-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1905-12-21-anatomyact-vc-bbu-p1.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "64e609d7cccde5b24f11760b10ad95db4f3a9fdbe0e1ca05e23dda6977b80fcc"
+  },
+  {
+    "Saved capture label": "1908-02-06 SarahBooth VC-CHG p2.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/10-1908-02-06-sarahbooth-vc-chg-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1908-02-06-booth-vc-chg-p2.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "697b980335a2fb478dcd2cbd98394443f045537221e13dcfd92ae5832edfe2eb"
+  },
+  {
+    "Saved capture label": "1908-02-07 SarahBooth VC-TCE p6.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/11-1908-02-07-sarahbooth-vc-tce-p6.png",
+    "Comparison candidate (not necessarily same article)": "clips/1908-02-07-booth-vc-tce-p6.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "86a160ebcbc4afb89044a43aff5bc70ae32c7fae34b8f02899a7166d15251ae0"
+  },
+  {
+    "Saved capture label": "1899-03-23 NCanatomylaw VC-TNL p6.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/12-1899-03-23-ncanatomylaw-vc-tnl-p6.png",
+    "Comparison candidate (not necessarily same article)": "clips/1899-03-23-anatomylaw-vc-tnl-p6.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "1b6a8d65cbe2322049b15eaa6f1d5a9c47d945a836d6fd4b3116530cc6a9bcb8"
+  },
+  {
+    "Saved capture label": "1884-12-05 AnatomyActeditorial VC-VRGNNWDSTK p1.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/13-1884-12-05-anatomyacteditorial-vc-vrgnnwdstk-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1884-12-05-anatomyact-vc-vrgnnwdstk-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "d48b9eff4c585dca880d64be55466596422bf0fb7e874ac7fad7f423af3f9f59"
+  },
+  {
+    "Saved capture label": "1908-01-31 Savedcorpse VC-TEJ p5.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/14-1908-01-31-savedcorpse-vc-tej-p5.png",
+    "Comparison candidate (not necessarily same article)": "clips/1908-01-31-dissection-vc-tej-p5.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "558d778102544165b38fd42920dceda62c1be5fc80acb44666e7e63dde61dab7"
+  },
+  {
+    "Saved capture label": "1903-04-28 Waters VC-TTWVP p3.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/15-1903-04-28-waters-vc-ttwvp-p3.png",
+    "Comparison candidate (not necessarily same article)": "clips/1903-04-28-waters-vc-ttwvp.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "3ff1ddcd56131195762bea60fbac646745553854138b6a371dcc87d11dea67be"
+  },
+  {
+    "Saved capture label": "1911-10-03 Beattiestatute VC-RIV p2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/16-1911-10-03-beattiestatute-vc-riv-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1911-10-03-beattie-sn90052005-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "e5b402773cbb260253025c77dca71c64e2573fce56e217ab6876c63f3b9130c1"
+  },
+  {
+    "Saved capture label": "1903-10-10 Bacon VC-RP p1.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/17-1903-10-10-bacon-vc-rp-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1903-10-10-bacon-sn84025841-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "2204dcc53ca5feea0f8d3f6f1697e48ea6ff518378a3a858b6f9144770821858"
+  },
+  {
+    "Saved capture label": "1891-09-29 Cadaversupply VC-FL p4.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/18-1891-09-29-cadaversupply-vc-fl-p4.png",
+    "Comparison candidate (not necessarily same article)": "clips/1891-09-29-unclaimed-vc-fl-p4.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "caa7684d00f6ece772e4e5198f429ca955fcf48e4fe6d0e0b469bc4816004fc8"
+  },
+  {
+    "Saved capture label": "1903-04-25 Waters VC-VP p3.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/19-1903-04-25-waters-vc-vp-p3.png",
+    "Comparison candidate (not necessarily same article)": "clips/1903-04-25-watters-sn85038615-p6.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "80ebb840bee36b2de6218ccb1b513e301e6207bb7e2b0a652fc96eb68eba0fc0"
+  },
+  {
+    "Saved capture label": "1898-12-17 Lovitt VC-TNL p3 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/20-1898-12-17-lovitt-vc-tnl-p3-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1898-12-17-lovitt-vc-tnl-p3.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "7bd87f0d542c4a8a276fc4e08bf218969466424dc00d88705a99d93736a9692c"
+  },
+  {
+    "Saved capture label": "1902-12-23 Kimbrough VC-RD p5.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/21-1902-12-23-kimbrough-vc-rd-p5.png",
+    "Comparison candidate (not necessarily same article)": "clips/1902-12-23-kimbrough-sn85038614-p5.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "24314a6a542c525a191369a4abbacbac138bd0518580611de458cfa8ab428036"
+  },
+  {
+    "Saved capture label": "1915-06-10 Jones VC-TEJ p4 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/22-1915-06-10-jones-vc-tej-p4-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1915-06-10-jones-vc-tej-p4.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "5dee88dd14b9bafc6eb1d7912ef955b95ed807672e900077cc2bb24025f3403d"
+  },
+  {
+    "Saved capture label": "1914-03-19 Lee VC-TEJ p14 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/23-1914-03-19-lee-vc-tej-p14-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1914-03-19-lee-vc-tej-p14.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "5470710a8a99dc3d2a25139a455227632657e8f3c0a771dd18f14ce92d9e60a0"
+  },
+  {
+    "Saved capture label": "1912-02-03 1912legislation VC-STDN p3.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/24-1912-02-03-1912legislation-vc-stdn-p3.png",
+    "Comparison candidate (not necessarily same article)": "clips/1912-02-03-unclaimed-vc-stdn-p3.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "1efed7e858befff0f48f2889f86f7bb22292a383e2115069657c8c8122c07837"
+  },
+  {
+    "Saved capture label": "1884-01-15 AnatomyAct VC-SS p2 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/25-1884-01-15-anatomyact-vc-ss-p2-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1884-01-15-anatomyact-vc-ss-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "01f5af76f4dc19678f72293007436f1370eef7d5fa10d27c37fa708370071fcb"
+  },
+  {
+    "Saved capture label": "1883-12-17 AnatomyAct VC-STATE p4 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/26-1883-12-17-anatomyact-vc-state-p4-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1883-12-17-anatomyact-vc-state-p4.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "fb1db12bd3bfa33a9e77466cbcac2b269b4263cc391e538d81d963dc6a47f918"
+  },
+  {
+    "Saved capture label": "1883-12-18 AnatomyAct VC-AG p2 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/27-1883-12-18-anatomyact-vc-ag-p2-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1883-12-18-anatomyact-vc-ag-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "16265f593c9481cba7858f93a0e2d4e5c38d0f4038028ba4c0c294b48b1c0c68"
+  },
+  {
+    "Saved capture label": "1884-01-07 AnatomyAct VC-AG p2 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/28-1884-01-07-anatomyact-vc-ag-p2-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1884-01-07-anatomyact-vc-ag-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "749ebca91a96715d3812f71e1cd98b9acfc7c7f7cd51845e0aa80f939a39949c"
+  },
+  {
+    "Saved capture label": "1884-01-15 AnatomyAct VC-AG p2 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/29-1884-01-15-anatomyact-vc-ag-p2-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1884-01-15-anatomyact-vc-ag-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "8dbb621d7ff0ad270877e126cbd64454519dea5ff961be936ccb07a56fabbcf9"
+  },
+  {
+    "Saved capture label": "1884-01-05 AnatomyAct VC-AG p2 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/30-1884-01-05-anatomyact-vc-ag-p2-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1884-01-05-anatomyact-vc-ag-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "2a8d8083035374ceb954789de0fa97243b896c9c929517c5053a11d2dc506ea0"
+  },
+  {
+    "Saved capture label": "1884-01-05 AnatomyAct VC-TNL p1 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/31-1884-01-05-anatomyact-vc-tnl-p1-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1884-01-05-anatomyact-vc-tnl-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "7bdd49ae0f2b02ff441a2e1d654e3a589c4b4280eea5a5c8c18143729c522c68"
+  },
+  {
+    "Saved capture label": "1937-11-19 Citymorgue VC-RNL p4.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/32-1937-11-19-citymorgue-vc-rnl-p4.png",
+    "Comparison candidate (not necessarily same article)": "clips/1937-11-19-unclaimed-vc-rnl-p4.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "82354a27108a16e8d0b02f6dfa7273deb19907dbd46201125692bbe278c15f1d"
+  },
+  {
+    "Saved capture label": "1951-07-20 Prisoners VC-NVP p6 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/33-1951-07-20-prisoners-vc-nvp-p6-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1951-07-20-prisoners-vc-nvp-p6.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "4cec728207f89dd71353771f44b2bd2687d99ffe8ec8fe41b6840f3aa7891697"
+  },
+  {
+    "Saved capture label": "1912-01-31 Legislature VC-NEL p1 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/34-1912-01-31-legislature-vc-nel-p1-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1912-01-31-legislature-vc-nel-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "60239ecc4e651ca528c1bd6f67b9cc47f9d13f35fa1e5e113808bea7b31b62ce"
+  },
+  {
+    "Saved capture label": "1961-11-09 AnatomicalDivision VC-RNL p15 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/35-1961-11-09-anatomicaldivision-vc-rnl-p15-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1961-11-09-mcguirehall-newspapers761214740-p15.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "f64afe3ee96c9c912acd09b41c488d09909e8fbff12309eeba16426374c7c666"
+  },
+  {
+    "Saved capture label": "1908-02-14 BoardDistribution VC-AG p2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/36-1908-02-14-boarddistribution-vc-ag-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1908-02-14-midgets-sn85025007-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "c9b3892f7beda49d987c4874d0746f2c60df0858b5db8ab2a44bbb0d3a44bb62"
+  },
+  {
+    "Saved capture label": "1883-12-17 AnatomyAct VC-STATE p4 2.png",
+    "Reconciliation result": "Exact duplicate of another saved capture",
+    "Public file": "clips/drive-audit/26-1883-12-17-anatomyact-vc-state-p4-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1883-12-17-anatomyact-vc-state-p4.png",
+    "Verification note": "Byte-identical original, same public file.",
+    "Original SHA-256": "fb1db12bd3bfa33a9e77466cbcac2b269b4263cc391e538d81d963dc6a47f918"
+  },
+  {
+    "Saved capture label": "1884-06-06 AnatomyAct VC-VRGNNWDSTK p1 2.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/38-1884-06-06-anatomyact-vc-vrgnnwdstk-p1-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1884-06-06-anatomyact-vc-vrgnnwdstk-p1.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "ffcbc2e2736e140213059c69ce270f7e49b338e85234867c00700fe124dc9233"
+  },
+  {
+    "Saved capture label": "1884-12-05 AnatomyAct VC-VRGNNWDSTK p1 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/39-1884-12-05-anatomyact-vc-vrgnnwdstk-p1-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1884-12-05-anatomyact-vc-vrgnnwdstk-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "c2a0af4a6ebae53b4a37ddd2cce3476a3ab9aa1fddb840f5de49a032689e6aa6"
+  },
+  {
+    "Saved capture label": "1883-12-18 AnatomyAct VC-AG p2 2.png",
+    "Reconciliation result": "Exact duplicate of another saved capture",
+    "Public file": "clips/drive-audit/27-1883-12-18-anatomyact-vc-ag-p2-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1883-12-18-anatomyact-vc-ag-p2.png",
+    "Verification note": "Byte-identical original, same public file.",
+    "Original SHA-256": "16265f593c9481cba7858f93a0e2d4e5c38d0f4038028ba4c0c294b48b1c0c68"
+  },
+  {
+    "Saved capture label": "1901-03-14 Paupers VC-WVA p4 2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/41-1901-03-14-paupers-vc-wva-p4-2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1901-03-14-paupers-vc-wva-p4.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation. Potentially stale viewer capture; verify the recorded date against the archive.",
+    "Original SHA-256": "9c9dc780e33d4fd77d379bfb7baebcfc654e3ed4215903d730af57ba8d06c4ee"
+  },
+  {
+    "Saved capture label": "1934-08-16 Hopewell VC-HN p1.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/42-1934-08-16-hopewell-vc-hn-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1934-08-16-ordinance-vc-hn-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "4c5df262155f403403fd3191a9a62ad5882365da4a5d0419b677b49b822d5572"
+  },
+  {
+    "Saved capture label": "1899-03-23 AnatomyLaw VC-VP p7.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/43-1899-03-23-anatomylaw-vc-vp-p7.png",
+    "Comparison candidate (not necessarily same article)": "clips/1899-03-23-ncanatomylaw-vc-vp-p7.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "ab389821fc96a1c3136a159d9f272338f48bacdc38ec274fe4e8dda4cf70181b"
+  },
+  {
+    "Saved capture label": "1961-11-09 AnatomicalDivision VC-RNL p15.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/44-1961-11-09-anatomicaldivision-vc-rnl-p15.png",
+    "Comparison candidate (not necessarily same article)": "clips/1961-11-09-mcguirehall-newspapers761214740-p15.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "db41727839f7dd19f4fd7a43e4e5a6131cdb51fc831a0510bf93a269d5c5bfdb"
+  },
+  {
+    "Saved capture label": "1906-05-19 Booker VC-TD p5.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/45-1906-05-19-booker-vc-td-p5.png",
+    "Comparison candidate (not necessarily same article)": "clips/1906-05-19-booker-sn85038615-p5.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "afa2d2ba1ffc96445723d313026596733ff8b303aca32c4264f966c131034ec3"
+  },
+  {
+    "Saved capture label": "1896-07-11 Marable VC-RP p4.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/46-1896-07-11-marable-vc-rp-p4.png",
+    "Comparison candidate (not necessarily same article)": "clips/1896-07-11-marable-sn84025841-p4.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "f34ae1fd211b6174e077020330fa2d1b3db76e27a1e8f7615197c16d149a5b4c"
+  },
+  {
+    "Saved capture label": "1897-09-04 Fife VC-RP p4.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/47-1897-09-04-fife-vc-rp-p4.png",
+    "Comparison candidate (not necessarily same article)": "clips/1897-09-04-fife-sn84025841-p4.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "dc5cbbcf83df047bf2fe43c68c6d888d85da020cb3f629c79a0da122ba43e9ce"
+  },
+  {
+    "Saved capture label": "1897-08-28 Fife VC-RP p1.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/48-1897-08-28-fife-vc-rp-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1897-08-28-fife-sn84025841-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "7e7c9e97228544b7bb7dbcd2be9dcf00c056b42fcac52ec727d8f0a140aaa677"
+  },
+  {
+    "Saved capture label": "1900-12-14 Woodson VC-T.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/49-1900-12-14-woodson-vc-t.png",
+    "Comparison candidate (not necessarily same article)": "clips/1900-12-14-woodson-sn85034438-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "029842a975efd756260fc4c2fe589d1faea99d506dd621ade0542598899abeea"
+  },
+  {
+    "Saved capture label": "1904-03-26 Williams VC-FL.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/50-1904-03-26-williams-vc-fl.png",
+    "Comparison candidate (not necessarily same article)": "clips/1904-03-26-williams-sn87060165-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation. Potentially stale viewer capture; verify the recorded date against the archive.",
+    "Original SHA-256": "13e75eae53a5c0dc596925a5260a5a4d51e1d66ecdb149b8d3c595908da33ad2"
+  },
+  {
+    "Saved capture label": "1918-06-15 Waters VC-NEL.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/51-1918-06-15-waters-vc-nel.png",
+    "Comparison candidate (not necessarily same article)": "",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "39f4fc7936b72692d1408abeb420c71c1184275eea17648975b0b3a821cff01f"
+  },
+  {
+    "Saved capture label": "1915-05-22 Sydnor VC-RIV.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/52-1915-05-22-sydnor-vc-riv.png",
+    "Comparison candidate (not necessarily same article)": "clips/1915-05-22-sydner-sn90052005-p5.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "7a6a551402f945a565e66340420c0709ae2c2a522c3e543470016ae4370ed1e2"
+  },
+  {
+    "Saved capture label": "1903-04-25 Board VC-VP.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/53-1903-04-25-board-vc-vp.png",
+    "Comparison candidate (not necessarily same article)": "clips/1903-04-25-watters-sn85038615-p6.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "a10ff1b7beb2a2df417f7284ea12d95095f6f411a033d315480fb3cd2d1d4ef8"
+  },
+  {
+    "Saved capture label": "1946-09-13 Fletcher and Holland VC-PE p1.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/54-1946-09-13-fletcher-and-holland-vc-pe-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1946-09-13-holland-and-fletcher-sn94060041-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "e2777d8cad973adbb2c00e8f279abacb163cc2e37dcc568073731218af8fd6cc"
+  },
+  {
+    "Saved capture label": "1895-05-04 Hopkins VC-RP p2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/55-1895-05-04-hopkins-vc-rp-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1895-05-04-hopkins-sn84025841-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "f87febd4a752c235a5039cda34af47961e0e48d771e597a6aa1d545ec5035df3"
+  },
+  {
+    "Saved capture label": "1962-03-08 Unclaimed VC-TFL p2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/56-1962-03-08-unclaimed-vc-tfl-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1962-03-08-curtis-sn95079002-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "c94df8936493246e5f87299147b4a38dd826aa8e3ad631432feaf4708db726ff"
+  },
+  {
+    "Saved capture label": "1946-06-20 CadaverShortage VC-TCX.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/57-1946-06-20-cadavershortage-vc-tcx.png",
+    "Comparison candidate (not necessarily same article)": "clips/1946-06-20-cadavershortage-newspapers1043470758-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "10f504059b620c8228e2b57f7c8b030a0957a8c2a3a9bc6553b27e669c3a3399"
+  },
+  {
+    "Saved capture label": "1897-02-12 Weatherholt VC-TNL p4.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/58-1897-02-12-weatherholt-vc-tnl-p4.png",
+    "Comparison candidate (not necessarily same article)": "clips/1897-02-12-unresolved-vc-tnl-p4.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "075e6377eb67af59bc00ac35b52cd73ed43be0d4fec454f09cb61b040cfc1732"
+  },
+  {
+    "Saved capture label": "1897-11-12 Hankins VC-AG p2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/59-1897-11-12-hankins-vc-ag-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1897-11-12-unresolved-vc-ag-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "dbe05633042610969ff20dd9a99a36d8b6cdfa6e2b56f847cfffe2c2d8114a6d"
+  },
+  {
+    "Saved capture label": "1907-07-23 Davis VC-NEL p4.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/60-1907-07-23-davis-vc-nel-p4.png",
+    "Comparison candidate (not necessarily same article)": "clips/1907-07-23-unresolved-vc-nel-p4.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "1779b347c87a769a4e54eb62ae11c823ba7ddc5d1a02a9b0a427b32054c75f21"
+  },
+  {
+    "Saved capture label": "1902-02-25 Higginbotham VC-RD p5.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/61-1902-02-25-higginbotham-vc-rd-p5.png",
+    "Comparison candidate (not necessarily same article)": "clips/1902-02-25-higginbotham-sn85038614-p5.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "7adc09791944934be2b017adb8e5866f1d735382de4c98d047a9ebed2dc7be12"
+  },
+  {
+    "Saved capture label": "1908-02-07 Booth VC-TCX p2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/62-1908-02-07-booth-vc-tcx-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1908-02-07-unresolved-vc-ce-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "ce1feccd3652bcaac8973db69bfea8e163a44ee76f0a90865e647b895460dfbe"
+  },
+  {
+    "Saved capture label": "1902-07-09 Bennett VC-T p2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/63-1902-07-09-bennett-vc-t-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1902-07-09-bennett-sn85034438-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "a08fdac650aed825798b5ebea26f2be4681aeeb16132e62133d1af635deaf346"
+  },
+  {
+    "Saved capture label": "1902-07-09 Bennett VC-RD p7.png",
+    "Reconciliation result": "Alternate capture of visually matched page",
+    "Public file": "clips/drive-audit/64-1902-07-09-bennett-vc-rd-p7.png",
+    "Comparison candidate (not necessarily same article)": "clips/1902-07-09-unresolved-vc-rd-p7.png",
+    "Verification note": "Page layout matches the comparison file, but the intended article is not independently verified.",
+    "Original SHA-256": "403b867ba3fd6cf7c77cd87be85d7c8af30f8db33a208c5cc636321727c742b5"
+  },
+  {
+    "Saved capture label": "1898-11-05 Morton VC-DP p1.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/65-1898-11-05-morton-vc-dp-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1898-11-05-morton-sn83045830-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "9a7885d9e0316c088acebb288c3b96791ea83e44099d10a90237816f4abfa38d"
+  },
+  {
+    "Saved capture label": "1897-11-12 Hankins VC-RD p6.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/66-1897-11-12-hankins-vc-rd-p6.png",
+    "Comparison candidate (not necessarily same article)": "clips/1897-11-12-hankins-sn85038614-p6.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "0af4955cabfd3eed242c5cf78e867b11665d6e10b3b45290944472ddb821509f"
+  },
+  {
+    "Saved capture label": "1902-07-09 Unresolved VC-T p2.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/67-1902-07-09-unresolved-vc-t-p2.png",
+    "Comparison candidate (not necessarily same article)": "clips/1902-07-09-bennett-sn85034438-p2.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "777f4e933efb890b64d7c902101185b10b1cd5ebc91b108207ca60c88c000436"
+  },
+  {
+    "Saved capture label": "1905-02-17 McCue VC-VC p1.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/68-1905-02-17-mccue-vc-vc-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1905-02-17-mccue-sn95079220-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "b3f34b8963e0bb1535c60be294f48c7cee832c99e8136f17197d13dd28bd610e"
+  },
+  {
+    "Saved capture label": "1902-12-23 Kimbrough VC-T p3.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/69-1902-12-23-kimbrough-vc-t-p3.png",
+    "Comparison candidate (not necessarily same article)": "clips/1902-12-23-kimbrough-sn85034438-p3.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "1cd51fe3278965c115865e6dd7260ed899b32b692e275a5bc710c30f876d736f"
+  },
+  {
+    "Saved capture label": "1905-09-14 Dean VC-TVN p1.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/70-1905-09-14-dean-vc-tvn-p1.png",
+    "Comparison candidate (not necessarily same article)": "clips/1905-09-14-dean-sn83045830-p1.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "22b009770afb797babb43ba9a886b468165fd428cccd67c365c77995ec61f880"
+  },
+  {
+    "Saved capture label": "1948-06-28 DeadPoor VC-RNL p12.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/71-1948-06-28-deadpoor-vc-rnl-p12.png",
+    "Comparison candidate (not necessarily same article)": "clips/1948-06-28-chichester-newspapers760774051-p12.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "39a090fcb35539718ffaf50493e9966704659c90f3e1cd8468da833f00d038b4"
+  },
+  {
+    "Saved capture label": "1900-01-09 Watts VC-RD p6.png",
+    "Reconciliation result": "Unverified supplementary capture",
+    "Public file": "clips/drive-audit/72-1900-01-09-watts-vc-rd-p6.png",
+    "Comparison candidate (not necessarily same article)": "clips/1900-01-09-watts-sn85038614-p6.png",
+    "Verification note": "Original saved label retained; article, page or person match not established. The comparison candidate is a research lead, not a citation.",
+    "Original SHA-256": "839ee7bdffa94d844010765debe7f2f48431c88699f38d794958a4bccdb40319"
+  },
+  {
+    "Saved capture label": "1915-05-01 Caple VC-RTD p7.png",
+    "Reconciliation result": "Comparable article already published",
+    "Public file": "clips/1915-05-01-caple-sn83045389-p7.png",
+    "Comparison candidate (not necessarily same article)": "clips/1915-05-01-caple-sn83045389-p7.png",
+    "Verification note": "Visual and text comparison: public file contains the same article or more complete article text; the older capture remains in the private archive.",
+    "Original SHA-256": "9d58fd60ae3cf9fac8cde473f534270d01784db9e710e8ec5c048dbd13fd5000"
+  }
+]
