@@ -38,7 +38,16 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
     }""")
-    assert page.locator('#ev-bars b').all_text_contents()==['691','249','236','66','32','4','2']
+    assert page.locator('#ev-bars b').all_text_contents()==['721','249','236','66','4','2']
+    assert page.locator('#ev-text').count()==0
+    page.click('#source-scans summary')
+    assert page.locator('#scan-list button').count()==31
+    page.click('#scan-list [data-newspaper="A0798"]')
+    clark = page.locator('.press-reader[open]')
+    clark.get_by_role('tab', name='Full transcript').click()
+    assert 'his body left for Richmond' in clark.locator('.art-text').text_content()
+    page.keyboard.press('Escape')
+    page.click('#source-scans summary')
     page.click('#ev-press')
     page.fill('#ev-query','A0556')
     page.click('#ev-list [data-newspaper="A0556"]')
@@ -110,7 +119,7 @@ def check(browser, width):
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
         GTD.A.filter(a=>a.reading==='passage').length===32 &&
-        GTD.A.filter(a=>a.reading==='checked').length===244 &&
+        GTD.A.filter(a=>a.reading==='checked').length===280 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')

@@ -630,9 +630,9 @@ def attach_lead_readings(articles):
     return captures
 
 
-def attach_press_recovery(articles):
+def attach_press_recovery(articles, filename='press-recovery.json'):
     """Apply readings from additional scans without renumbering source records."""
-    with open(os.path.join(ROOT, 'tools', 'press-recovery.json'), encoding='utf-8') as f:
+    with open(os.path.join(ROOT, 'tools', filename), encoding='utf-8') as f:
         pending = json.load(f)
     for a in articles:
         key = a['id']
@@ -657,6 +657,8 @@ def attach_press_recovery(articles):
                  chk='', extract=int(status == 'passage'), reading=status, notes='', sum='')
         if 'ChatGPT' not in a['by']:
             a['by'] = ' | '.join(filter(None, [a['by'], 'ChatGPT (clipping and transcription)']))
+        if r.get('replace_locator'):
+            a['locator'] = ''
         for field in ('archive', 'locator'):
             values = [a[field], r.get(field, '')]
             if r.get('scan'):
@@ -664,6 +666,22 @@ def attach_press_recovery(articles):
             a[field] = ' | '.join(dict.fromkeys(v for s in values for v in s.split(' | ') if v))
     if pending:
         raise ValueError('Unmatched newspaper readings ' + ', '.join(pending))
+
+
+def attach_source_scans(articles, executions):
+    """Link shared printings and keep the case notes aligned with the complete reports."""
+    attach_press_recovery(articles, 'source-scans.json')
+    people = {e['id']: e for e in executions}
+    for a in articles:
+        if a['id'] not in ('A0798', 'A0815', 'A0827'):
+            continue
+        e = people[a['eid']]
+        prefix = a['id'] + ' '
+        lines = [line for line in e['notes'].splitlines() if not line.startswith(prefix)]
+        e['notes'] = '\n'.join(lines + [prefix + a['reading_note']])
+        if a['id'] == 'A0798':
+            e.update(outcome='Shipment to Richmond reported', body=a['reading_note'],
+                     board='Receipt by the school or the Anatomical Board remains unverified.')
 
 
 def main(path):
@@ -951,6 +969,7 @@ def main(path):
     local_references(articles, executions, data)
     review = attach_lead_readings(articles)
     attach_press_recovery(articles)
+    attach_source_scans(articles, executions)
     unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))
     if unread:
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '

@@ -401,12 +401,13 @@ What was read and what was not:
 
 * Read from the page image: Richmond Dispatch, Oct. 29, 1893 (A0270); The Times and the Dispatch,
   June 27, 1895 (A0271, A0272). Clippings are in `clips/`.
-* Machine text only, not checked against the image: The Times Dispatch, July 18 and 20, 1911
-  (A0273, A0274).
+* Read from Virginia Chronicle scans of The Times Dispatch, July 18, 1911, p. 3 and
+  July 20, 1911, p. 12 (A0273 and A0274). The Library of Congress page API confirmed
+  reel 0017503187A, frames 0361 and 0390. A0473 and A0478 refer to the same pages.
 * Second-hand: the 1939 well under the Egyptian Building (Koste, citing the Richmond Times-Dispatch of
   March 8, 1939, which is not in a free archive) and Chris Baker's quicklime and five-dollar skeletons
   (Schmitz, citing the college Bulletin of 1940 and The Scarab of 1954).
-* Not done: Virginia Chronicle (blocked to the assistant by a CAPTCHA), the 1939 Times-Dispatch, Oakwood
+* Not done: the 1939 Times-Dispatch, Oakwood
   Cemetery registers, Richmond Health Department records, Bliley ledgers, the schools' own archives.
 
 The 1884 act says "decently interred." An earlier version of the site quoted it as "decently buried";
@@ -514,3 +515,16 @@ for examination of the record. Absence of a flag does not certify a claim.
 The comparison under `#ev-comparison` sets aside classifications whose stated
 basis is missing, limited to notes or a burial reference, or unsupported by
 the expected linked material. It leaves the original register unchanged.
+
+
+### Newspaper scans and transcripts
+
+The 32 text-only passages represented 31 printings. The two passages on Walter
+Harris and Robert Williams come from one Greensville report. The 29 Newspapers.com
+pages and two Virginia Chronicle pages are transcribed through the visible end of
+each article. The site displays 72 images in reading order. Shared printings retain
+each source ID and case association. The inventory counts each clipping once.
+
+The build applies `tools/source-scans.json` after the earlier newspaper corrections.
+It checks the citation and the image files before applying each reading. The complete
+A0798 report describes dispatch to Richmond. Receipt remains unverified.

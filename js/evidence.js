@@ -159,6 +159,7 @@
   }
   const max=Math.max(...categories.map(c=>c[3].length));
   for(const [id,label,where,rows,note] of categories){
+    if(!rows.length) continue;
     const b=el('button','ev-bar'), title=el('span','ev-label',label), track=el('span','ev-track');
     b.id='ev-'+id;
     title.append(el('small','',where));

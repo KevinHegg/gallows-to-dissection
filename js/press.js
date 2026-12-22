@@ -200,7 +200,8 @@ window.GTDPress = (function () {
     var topic = a.topic && a.topic.indexOf(': ') > 0 ? a.topic.slice(a.topic.indexOf(': ') + 2) : '';
     card.appendChild(el('p', { class: 'art-head', text: a.paper }));
     const original = GTD_DATA.press_review?.[a.id];
-    if (original || a.clip.startsWith('clips/recovered-') || a.id==='A0391') {
+    const reviewed = original || /^clips\/(?:recovered|source)-/.test(a.clip) || a.id==='A0391';
+    if (reviewed) {
       topic = '';
       card.appendChild(el('p',{class:'art-note',text:a.topic}));
     }
@@ -222,7 +223,7 @@ window.GTDPress = (function () {
     else if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
-    if ((original || a.clip.startsWith('clips/recovered-') || a.id==='A0391') && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.replaceAll(' | ', ' · ')}));
+    if ((reviewed) && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.replaceAll(' | ', ' · ')}));
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
     if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
@@ -234,7 +235,7 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (original || a.clip.startsWith('clips/recovered-') || a.id==='A0391' ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (reviewed ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };

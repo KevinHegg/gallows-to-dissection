@@ -1122,7 +1122,7 @@
       const full = items.filter(a => a.reading === 'checked').length;
       const partial = items.filter(a => a.reading === 'passage').length;
       const leads = items.filter(isLead).length;
-      $(count).textContent = full + ' full transcripts · ' + partial + (partial === 1 ? ' excerpt' : ' excerpts') +
+      $(count).textContent = full + ' full transcripts' + (partial ? ' · ' + partial + (partial === 1 ? ' excerpt' : ' excerpts') : '') +
         (leads ? ' · ' + leads + ' research leads' : '');
       for (const a of items.sort((a,b) => a.date.localeCompare(b.date))) {
         const label = isLead(a) ? 'Research lead' : a.reading === 'passage' ? 'Excerpt' :
@@ -1135,6 +1135,11 @@
     }
     sourceList('review-list', 'reading-count', A.filter(a => DATA.press_review?.[a.id]));
     sourceList('recovery-list', 'recovery-count', A.filter(a => a.clip.startsWith('clips/recovered-') || a.id === 'A0391'));
+    const scans = new Map();
+    for (const a of A) {
+      if (a.clip.startsWith('clips/source-') && !scans.has(a.clip)) scans.set(a.clip,a);
+    }
+    sourceList('scan-list', 'scan-count', [...scans.values()]);
     var FIRST = 5, kind = 'editorial', showAll = false;
     var isEd = function (a) { return a.genre === 'Editorial' && !isLead(a); };
     var read = function (a) { return !isLead(a); };
