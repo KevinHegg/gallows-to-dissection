@@ -171,7 +171,7 @@
   captures.textContent=leads.length+' unverified page captures';
   attach(captures,'Unverified page captures',newspaper(leads,true),'These images accompany leads. A match to the cited passage has yet to be established. They are excluded from the bars and the audit’s direct source counts.');
   const filters=[
-    ['All records',r=>true],['Custody and source review',r=>w.GTD_DATA.case_review?.[r.e.id]?.cohort],['No direct source linked',r=>r.missing],['Check classification',r=>r.weak],
+    ['All records',r=>true],['All unresolved dispositions',r=>!r.classified],['Custody and source review',r=>w.GTD_DATA.case_review?.[r.e.id]?.cohort],['No direct source linked',r=>r.missing],['Check classification',r=>r.weak],
     ['Conflicting accounts',r=>r.e.status==='Conflicting'],['Dates differ',r=>r.flags.includes('Execution dates differ')],
     ['Storage',r=>r.storage],['Uncertain or unknown',r=>['Maybe','Unknown'].includes(r.e.status)]
   ];
