@@ -142,3 +142,13 @@ figcaption{font-size:.9rem;color:var(--ink-2);margin-top:.55rem}
 
 .art .badge{display:inline-block;font:inherit;border:1px solid var(--rule);padding:.2rem .4rem;margin:.25rem}
 .art .tablist button,.sheet .tablist button{letter-spacing:.03em;padding-inline:.55rem}
+/* Keep the case link visible when a long title is truncated. */
+.bar-btn{display:inline-flex;min-height:44px;align-items:center}
+.bar-btn[hidden]{display:none}
+#canonical-case{color:var(--red-dark)}
+@media(max-width:30rem){
+  .bar{gap:.35rem;padding-inline:.45rem}
+  .bar-btn{padding-inline:.45rem;letter-spacing:.045em}
+  .bar:has(#canonical-case:not([hidden])) .bar-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .bar-count{margin-left:auto;min-width:0}
+}

@@ -468,7 +468,7 @@
       });
     });
     var holder = $('table-flow');
-    holder.appendChild(table(['Race and charge', 'Executed', 'Board or school', 'Other disposition', 'Unknown'], trows));
+    holder.appendChild(table(['Race and recorded offense', 'Executed', 'Board or school', 'Other disposition', 'Unknown'], trows));
     holder.appendChild(table(['Where the body went', 'People'], last.order.filter(function (c) { return last.nodes[c]; }).map(function (c) { return [c, last.nodes[c].n]; })));
   })();
 
@@ -547,7 +547,7 @@
       $('note-charges').textContent = 'Not shown: ' + people(rest.length) + ' whose race is not recorded (' +
         rest.map(function (e) { return e.name + ', ' + e.year + ', ' + e.crime.toLowerCase(); }).join('; ') + ').';
     }
-    $('table-charges').appendChild(table(['Charge', 'Black', 'White'], order.map(function (k, i) { return [k, rb[i].list.length, rw[i].list.length]; })));
+    $('table-charges').appendChild(table(['Recorded offense', 'Black', 'White'], order.map(function (k, i) { return [k, rb[i].list.length, rw[i].list.length]; })));
   })();
 
   /* ---------- chart: rape charges by five-year period ---------- */
@@ -631,7 +631,7 @@
       });
       box.appendChild(wrap);
     });
-    $('table-era').appendChild(table(['Period and race', 'Executed', 'Recipient', 'Transfers', 'Other disposition', 'Unknown', '% sent, of known'], rows));
+    $('table-era').appendChild(table(['Period and race', 'Executed', 'Recipient', 'Linked cases', 'Other disposition', 'Unknown', '% linked, among classified'], rows));
   })();
 
   /* ---------- chart: charge, Black people only ---------- */
@@ -648,7 +648,7 @@
       rows.push([r[0], all, t, k - t, all - k, pct(t, k) + '%']);
     });
     box.appendChild(wrap);
-    $('table-charge').appendChild(table(['Charge (Black people executed)', 'Executed', 'Board or school', 'Other disposition', 'Unknown', '% sent, of known'], rows));
+    $('table-charge').appendChild(table(['Recorded offense (Black people executed)', 'Executed', 'Board or school', 'Other disposition', 'Unknown', '% linked, among classified'], rows));
   })();
 
   /* ---------- chart: five-year periods, one panel per race ---------- */
@@ -732,11 +732,11 @@
       box.textContent = '';
       var W = Math.max(280, box.clientWidth), narrow = W < 520;
       var L = 6, R = 8, labH = 18, gap = 10, y = 22;
-      var x0 = BIN0, x1 = CUTOFF_YEAR + 1;
+      var x0 = 1880, x1 = CUTOFF_YEAR + 1;
       var xs = function (yr) { return L + (W - L - R) * (yr - x0) / (x1 - x0); };
       var total = 22; rows.forEach(function (r) { total += labH + r[2] + gap; });
       var H = total + 22;
-      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Bodies sent, by year and destination. The table below gives the numbers.' });
+      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Recorded destinations by year. The table below gives the numbers.' });
       var marks = svgEl('g', {});
       rows.forEach(function (r) {
         var list = sent.filter(function (e) { return (e.dest || 'board') === r[0]; });
@@ -1024,11 +1024,11 @@
       leads.forEach(function (a) { recBody.appendChild(articleCard(a)); });
     }
     const original=e.was && e.was!=='(not in original sheet)';
-    const prior={Yes:'Board or medical school',No:'other disposition',Unknown:'unknown',Maybe:'uncertain',Conflicting:'conflicting accounts'};
+    const prior={Yes:'Board or medical school',No:'other disposition','No data':'unrecorded',Unknown:'unknown',Maybe:'uncertain',Conflicting:'conflicting accounts'};
     const notes=el('section',{class:'case-notes',id:'rec-research'},[
       el('h3',{text:'Research notes'}),
-      el('p',{text:original?'Kevin Hegg’s original register listed this person. Earlier disposition code: '+(prior[e.was]||e.was)+'.':'Researchers added this person during the AI-assisted review.'}),
-      el('p',{text:'The offense label can reflect an allegation. Check the proceedings and reports for the charge, verdict and sentence.'})
+      el('p',{text:original?'Kevin Hegg’s original register listed this person. The earlier entry listed the disposition as '+(prior[e.was]||e.was)+'.':'Researchers added this person during the AI-assisted review.'}),
+      el('p',{text:'An offense label can reflect an allegation. Consult the proceedings for the charge, verdict and sentence.'})
     ]);
     if(review.flags.length)notes.append(el('ul',{},review.flags.map(text=>el('li',{text}))));
     notes.append(el('a',{href:'#r-'+e.id,text:'Permanent link to this case',class:'case-url'}),el('small',{text:e.id}));

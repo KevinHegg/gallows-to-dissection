@@ -26,7 +26,7 @@ id('load').onclick=()=>{
   frame.title='Public exhibit';
   result.value='Loading '+page+' at '+frame.width+' px…';
   frame.onload=()=>{id('test').disabled=false;result.value=page+' at '+frame.width+' px. Ready to check.';};
-  frame.src='../'+page+'.html';
+  frame.src='../'+page+'.html?layout=reading3'+(page==='casefiles'?'#pannell':'');
   id('frame').replaceChildren(frame);
 };
 id('test').onclick=async()=>{
@@ -42,6 +42,11 @@ id('test').onclick=async()=>{
     const root=doc.documentElement;
     check(root.scrollWidth<=root.clientWidth+1,'page width '+root.scrollWidth);
     notes.push(root.clientWidth+' px');
+    if(page==='casefiles'){
+      check(get('bar').scrollWidth<=get('bar').clientWidth,'header width');
+      check(get('canonical-case').getAttribute('href')==='index.html#r-anat-19320520-51083-01','case link');
+    }
+    if(page==='sources')check(all('#source-results .library-result').length>0,'inventory');
     if(page==='index'){
       const G=w.GTD;
       check(G.S.n_all===G.ALL.length && G.S.n_exec===G.E.length,'period totals');
@@ -70,6 +75,11 @@ id('test').onclick=async()=>{
       get('filters').reset();
       const toggle=get('race-scope');toggle.click();
       check(all('#chart-race .s-unknown').length===2,'race totals');toggle.click();
+      for(const [input,prev,next] of [['year-slider','year-prev','year-next'],['map-range','map-prev','map-next']]){
+        const start=+get(input).value;
+        get(prev).click();await tick();check(+get(input).value===start-1,prev);
+        get(next).click();await tick();check(+get(input).value===start,next);
+      }
       const news=doc.querySelector('.claim-row [data-newspaper]');
       news.click();await tick();
       const popup=doc.querySelector('.press-reader[open]');

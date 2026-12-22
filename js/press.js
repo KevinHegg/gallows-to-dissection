@@ -117,9 +117,18 @@ window.GTDPress = (function () {
       const more=el('button',{type:'button',class:'link-btn',text:'Read the other passages and telegrams'});
       more.onclick=()=>{
         if (viewer.open) viewer.close();
-        if(!document.getElementById('record').open) GTD.openRecord(a.eid);
-        const first=document.querySelector('#rec-body [data-passage="A0067"]');
-        if(first){first.open=true;first.querySelector('summary').focus();first.scrollIntoView({block:'start'});}
+        if(!document.getElementById('record').open || location.hash!=='#r-'+a.eid) GTD.openRecord(a.eid);
+        const story=document.querySelector('#rec-body .story-fold');
+        if(!story)return;
+        const reveal=()=>{
+          const first=story.querySelector('[data-passage="A0067"]');
+          if(!first)return;
+          first.tabIndex=-1;
+          first.focus({preventScroll:true});
+          first.scrollIntoView({block:'start'});
+        };
+        if(story.open && story.querySelector('.story-pages'))reveal();
+        else {story.addEventListener('toggle',reveal,{once:true});story.open=true;}
       };
       p.append(more);
     }
