@@ -13,7 +13,7 @@
   };
   const files=e=>[...new Set((e.notes||'').match(/https:\/\/arvasarchive\.org\/catalog\/vi_vi00990_[a-z0-9_]+/ig)||[])];
   const context=new Set(['A0784','H0187','H0189','H0199']);
-  const direct=a=>!context.has(a.id)&&!/connection unverified/i.test(a.type);
+  const direct=(a,id)=>!(a.id==='A0113'&&id==='anat-19020909-51193-01')&&!context.has(a.id)&&!/connection unverified/i.test(a.type);
   const readable=a=>a.text&&!a.withheld&&!/^\[Note in original sheet|^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text);
   const eligible=a=>(!a.chk||a.chk==='excerpt')&&(a.clip||readable(a));
   // The Roanoke Times item survives in two scans of the same printing.
@@ -31,7 +31,7 @@
     'anat-19381125-51069-01':'The press describes temporary Board custody. The death certificate names Strasburg. These accounts describe different stages.'
   };
   const audit=executions.map(e=>{
-    const all=linked.get(e.id), items=all.filter(a=>eligible(a)&&direct(a)), scans=items.filter(a=>a.clip);
+    const all=linked.get(e.id), items=all.filter(a=>eligible(a)&&direct(a,e.id)), scans=items.filter(a=>a.clip);
     const death=deaths.find(c=>c.eid===e.id), court=appeals.filter(a=>a.eid===e.id), urls=files(e);
     const classified=['Yes','No'].includes(e.status);
     const before=items.length>0&&items.every(a=>a.type==='Report before the execution'||(a.date&&a.date<e.date));
@@ -53,7 +53,7 @@
     if(mismatch||review?.dateConflict||e.id==='anat-18960710-51195-01') flags.push('Execution dates differ');
     if(death?.kind==='buried'&&e.status==='Yes') flags.push('Compare burial entry with reported shipment');
     if(court.some(provisional)) flags.push('Provisional court match');
-    if(all.some(a=>!direct(a))) flags.push('Contextual article excluded from direct evidence');
+    if(all.some(a=>!direct(a,e.id))) flags.push('Contextual article excluded from direct evidence');
     const note=review?.note||cautions[e.id]||(storage?'The death record indicates storage. It does not document subsequent anatomical use.':
       weak?(e.basis==='Original sheet note only'?'The disposition rests on a note in the original register.':
         e.basis==='Burial reference'?'Only a burial reference supports the classification.':'Check the source for this classification. The attached material does not establish the disposition on its own.'):'');
@@ -88,7 +88,7 @@
   const people=list=>[...new Set(list)].map(id=>byId.get(id)?.e).filter(Boolean);
   const newspaper=(list,lead=false)=>list.map(g=>{
     const a=g.find(x=>x.reading==='checked')||g[0];
-    const names=people(g.filter(direct).flatMap(ids));
+    const names=people(g.flatMap(a=>ids(a).filter(id=>direct(a,id))));
     const what=lead?'Unverified capture':!a.clip?'Text only':!g.some(readable)?'Image only':a.reading==='checked'?'Image and transcript':'Image and text';
     const title=[a.paper,a.date,a.page?'p. '+a.page:''].filter(Boolean).join(' · ');
     const detail=[g.map(x=>x.id).join(' / '),what,a.topic||a.head,names.map(e=>e.name).join(', ')].filter(Boolean).join(' · ');

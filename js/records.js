@@ -27,6 +27,8 @@
   }
   // Each label is relative to the named person. No inference about parentage between other people.
   const kin={
+    A0831:['Sister'], A0836:['Wife','Mother-in-law|Malinda Brown'], A0837:['Mother','Brother'],
+    A0840:['Wife'], A0464:['Wife','Two children','Father-in-law|Reid or Reed Swain'], A0842:['Wife'],
     A0806:['Mother'], A0807:['Father','Mother'], A0009:['Brother|Peter Jarvis'],
     A0809:['Father','Mother'], A0772:['Wife','Three children','Brother'], A0013:['Wife'],
     A0116:['Father'], A0796:['Brother'], A0017:['Wife'], A0018:['Wife','Six children'], A0019:['Father'],
