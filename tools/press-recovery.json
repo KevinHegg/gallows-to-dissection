@@ -1,0 +1,83 @@
+{
+  "A0032": {
+    "date": "1895-05-11",
+    "paper": "Richmond Planet (Richmond, Virginia)",
+    "eid": "anat-18950419-51069-01",
+    "clip": "clips/1895-05-11-parker-sn84025841-p2.png",
+    "chk": "excerpt",
+    "status": "checked",
+    "topic": "Thornton Parker and lynch law",
+    "images": [
+      "clips/recovered-a0032-1.jpg",
+      "clips/recovered-a0032-2.jpg"
+    ],
+    "text": "DOES anybody believe that a white man would be hanged in Virginia for committing a criminal assault upon a colored woman? Does anybody believe that a white man would be hanged for attempting to commit a criminal assault upon a white woman? Then why was the law enacted under the provisions of which THORNTON PARKER was hanged? Is’nt it as plain as the nose in your face that it was done in order to an extent, legalize lynch-law, and hang Americans of African descent indiscriminately. It was done too to save the alleged victims the necessity of being ever careful in their testimony. Gentlemen it was a license to hang Negroes. Mark the prediction, some white man will yet fall a victim to this trap set for members of the despised race.",
+    "note": "This untitled editorial begins at the foot of the first column and continues at the top of the second. A separate item farther down the column concerns Morris Hopkins.",
+    "archive": "Library of Congress"
+  },
+  "A0383": {
+    "date": "1901-02-06",
+    "paper": "Richmond Dispatch (Richmond, Va.)",
+    "eid": "",
+    "clip": "",
+    "chk": "excerpt",
+    "status": "checked",
+    "topic": "William Watkins’s remains",
+    "images": [
+      "clips/recovered-a0383-1.jpg"
+    ],
+    "text": "A Convicts Remains.\n\nThe remains of William Watkins, No. [9?]65, of the State Penitentiary, have been turned over to the State Anatomical Board, in pursuance of the State statute. Watkins was sent to the penitentiary from Pittsylvania county.",
+    "note": "The first digit of Watkins’s prison number is unclear. The earlier transcription read 665.",
+    "archive": "Library of Congress"
+  },
+  "A0387": {
+    "date": "1901-07-20",
+    "paper": "Richmond Times-Dispatch (Richmond, Va.)",
+    "eid": "",
+    "clip": "",
+    "chk": "excerpt",
+    "scan": "81014146",
+    "status": "checked",
+    "topic": "Convict Dead",
+    "images": [
+      "clips/recovered-a0387-1.jpg"
+    ],
+    "text": "Convict Dead.\n\nViney Ely, colored, who was sentenced to eighteen years in the penitentiary by the judge of Isle of Wight County Court about eight years ago, served about half his term before he died. Ely had been in the penitentiary seven years, ten months and eight days up to Thursday, when his death occurred. It is said to have been due to close confinement. His body was turned over to the State Anatomical Board.",
+    "note": ""
+  },
+  "A0391": {
+    "date": "1902-12-23",
+    "paper": "Richmond Times-Dispatch (Richmond, Va.)",
+    "eid": "anat-19021222-51085-01",
+    "clip": "",
+    "chk": "excerpt",
+    "scan": "80978174",
+    "status": "checked",
+    "topic": "Kimbrough Hanged in Hanover Jail",
+    "images": [
+      "clips/1902-12-23-a0118-kimb.png"
+    ],
+    "text": "KIMBROUGH HANGED IN HANOVER JAIL\n\nPays Penalty for Attempted Criminal Assault Near Doswell.\n\n(Special Dispatch to The Times.)\n\nHANOVER C. H., VA., December 22.—Jerry Kimbrough was hanged in the county jail here to-day for attempted criminal assault upon Mrs. Butler Taylor, at her home, near Doswell, about four weeks ago. Kimbrough slept well last night, and arose at 7 o’clock this morning ate a hearty breakfast of ham, eggs, fish and coffee after which he smoked a cigar, replying to inquiries that he “felt first rate.” The execution was scheduled to take place at 1 o’clock. Sheriffs Alexander and Hall arrived about 11 o’clock. The trap was sprung by Deputy Sheriff Hall, and the drop fell at 1:03 P. M., and the man was pronounced dead at 1:25 P. M. by Dr. B. L. Winston. When the drop fell Kimbrough was saying “Save me, dear Saviour.” He climbed the steps with no assistance and without tremor.\n\nKimbrough made a full confession of his crime to Rev. S. S. Hepburn, implicating a man named Millard Gilliam. He also confessed to several robberies committed in this State and West Virginia. He says it was his intention to kill Mrs. Taylor and rob the house. The body was taken in charge by Dr. Pilvet, representing the State Anatomical Board, who shipped it to the University of Virginia.",
+    "note": "This is the same report as A0118. The newspaper was then titled The Times. The two entries represent one account.",
+    "archive": "Library of Congress",
+    "title": "The Times (Richmond, Va.)",
+    "locator": "Library of Congress sn85034438/1902-12-23/ed-1/?sp=3 | Virginia Chronicle T19021223.1.3"
+  },
+  "H0280": {
+    "date": "1908-10-14",
+    "paper": "Daily Press",
+    "eid": "anat-19081013-51740-01",
+    "clip": "",
+    "chk": "index",
+    "scan": "243598483",
+    "status": "checked",
+    "topic": "First Electric Chair Victim Electrocuted",
+    "images": [
+      "clips/recovered-h0280-1.jpg"
+    ],
+    "text": "FIRST ELECTRIC CHAIR VICTIM ELECTROCUTED\n\nPrison Authorities Prohibited by Law from Giving Out Details—Smith Was Rapist.\n\n(By Associated Press)\n\nRICHMOND, VA., Oct. 13.—The first execution under the new statute of Virginia which substitutes electrocution for hanging took place in the penitentiary early today in this city.\n\nThe man to suffer the penalty was Henry Smith, a negro convicted of rape upon an aged lady of Portsmouth, and robbery.\n\nIt was not five minutes from the time Smith left the condemned cell before he was pronounced dead.\n\nNo details of the execution were given out by the prison authorities save that there was no hitch, the law prohibiting the publishing of details.\n\nThe usual autopsy in such cases was held.",
+    "note": "",
+    "type": "Report of the execution",
+    "title": "Daily Press (Newport News, Va.)"
+  }
+}

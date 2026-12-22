@@ -43,6 +43,7 @@ def check(browser, width):
     for aid,tab,words in [('A0545','Full transcript','purchased from the University'),
                           ('A0556','Excerpt','[Surry]'),
                           ('A0565','Full transcript','[Burr P. Harrison]'),
+                          ('A0573','Full transcript','Dr. Peter Marshall'),
                           ('A0576','Full transcript','The House passed'),
                           ('A0543','Research lead','headline')]:
         page.click(f'#review-list [data-newspaper="{aid}"]')
@@ -82,8 +83,8 @@ def check(browser, width):
     }""")
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
-        GTD.A.filter(a=>a.reading==='passage').length===39 &&
-        GTD.A.filter(a=>a.reading==='checked').length===198 &&
+        GTD.A.filter(a=>a.reading==='passage').length===38 &&
+        GTD.A.filter(a=>a.reading==='checked').length===204 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -288,7 +289,7 @@ def check(browser, width):
         assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
         page.keyboard.press('Escape')
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['486','entries','38','towns','·','228','paths']
+    assert page.inner_text('#pn-totals').split()==['486','entries','38','towns','·','229','paths']
     assert page.locator('#pn-case option').count()==250
     assert page.locator('#pn-map g[role=button]').count()==38
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
@@ -311,9 +312,9 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.locator('#pn-holder #pn-map').wait_for()
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '252 entries' in page.inner_text('#pn-totals')
+    assert '251 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',444),('board',243),('before',32)]:
+    for section,n in [('law',42),('cases',444),('board',242),('before',32)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':

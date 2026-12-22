@@ -268,12 +268,17 @@ The review at `index.html#newspaper-review` covers 38 Virginia newspaper leads d
 1930–1961. The build matches `tools/lead-readings.json` by article ID, newspaper,
 date, execution ID and original page capture. It preserves the earlier captures in
 `press_review` and records the source image number when a second scan was used.
-There are 23 full readings, 10 excerpts and five unresolved leads. A0543 shows only
+There are 24 full readings, nine excerpts and five unresolved leads. A0543 shows only
 a headline fragment. A0576 includes the full House report. For A0556 and A0565, the reader
 links parallel newspaper accounts that helped interpret blurred print. Brackets
 in A0565 include words supplied from parallel editions.
 Readers should check uncertain readings against the images, especially when the
 only available copy is a small page capture.
+
+Subsequent recoveries are in `tools/press-recovery.json`. Each record retains the
+original citation identity. The reader distinguishes complete articles from passages.
+A0391 and A0118 reproduce the same December 23 Kimbrough report. Both IDs still
+resolve, and the newspaper map counts it once.
 
 Of 296 entries lacking a local image, 194 matched 200 of Hegg’s saved clippings
 and five matched additional pages in his files. All 199 entries now have public images and readings.

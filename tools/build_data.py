@@ -628,6 +628,42 @@ def attach_lead_readings(articles):
     return captures
 
 
+def attach_press_recovery(articles):
+    """Apply readings from additional scans without renumbering source records."""
+    with open(os.path.join(ROOT, 'tools', 'press-recovery.json'), encoding='utf-8') as f:
+        pending = json.load(f)
+    for a in articles:
+        key = a['id']
+        if key not in pending:
+            continue
+        r = pending.pop(key)
+        if any(a[k] != r[k] for k in ('date', 'paper', 'eid', 'clip', 'chk')):
+            raise ValueError('Check source before applying transcription ' + key)
+        status, images = r['status'], r['images']
+        if status not in ('passage', 'checked') or not images or not r['text'].strip():
+            raise ValueError('Missing evidence for ' + key)
+        for path in images:
+            if not re.fullmatch(r'clips/[a-z0-9_-]+\.(jpg|png)', path):
+                raise ValueError('Invalid clipping path ' + path)
+            with Image.open(os.path.join(ROOT, path)) as im:
+                im.verify()
+        if a['chk'] == 'index':
+            a.update(type='Newspaper clipping', genre='Reporting')
+        a.update(topic=r['topic'], reading_note=r['note'], page=r.get('page', a['page']),
+                 paper=r.get('title', a['paper']), type=r.get('type', a['type']),
+                 clip=images[0], clip_more=' '.join(images[1:]), text=r['text'],
+                 chk='', extract=int(status == 'passage'), reading=status, notes='', sum='')
+        if 'ChatGPT' not in a['by']:
+            a['by'] = ' | '.join(filter(None, [a['by'], 'ChatGPT (clipping and transcription)']))
+        for field in ('archive', 'locator'):
+            values = [a[field], r.get(field, '')]
+            if r.get('scan'):
+                values.append('Newspapers.com' if field == 'archive' else 'Newspapers.com image ' + r['scan'])
+            a[field] = ' | '.join(dict.fromkeys(v for s in values for v in s.split(' | ') if v))
+    if pending:
+        raise ValueError('Unmatched newspaper readings ' + ', '.join(pending))
+
+
 def main(path):
     wb = load_workbook(path, data_only=True)
     ex_rows = read_tab(wb['Executions'])
@@ -908,6 +944,7 @@ def main(path):
         e['dc'] = scans.get(e['id'], '')
     local_references(articles, executions, data)
     review = attach_lead_readings(articles)
+    attach_press_recovery(articles)
     unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))
     if unread:
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '
