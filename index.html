@@ -9,7 +9,7 @@
 <meta name="description" content="Execution, race and the State Anatomical Board in Virginia. Six cases, a register of executions from 1865 to 1962, and the evidence families left behind.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/exhibit.css?v=readings3">
+<link rel="stylesheet" href="css/exhibit.css?v=year-slider">
 <noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
 <link rel="stylesheet" href="css/press.css?v=readings3">
 </head>
@@ -92,12 +92,16 @@
     <a href="#r-anat-18960703-51147-01" data-record="anat-18960703-51147-01"><small>Related case · 1896</small><h3>Solomon Marable</h3><p>John Mitchell Jr., editor of the <i>Richmond Planet</i>, intervened on behalf of Marable’s widow.</p></a>
   </div>
   <p class="chart-note"><a href="#records">Search the register</a> · <a href="#marable">Solomon Marable and the <i>Planet</i></a> · <a href="casefiles.html">Illustrated essays</a></p>
-  <div class="century">
+  <div class="century" id="executions-by-year">
     <p class="eyebrow">The register · 1865–1962</p>
     <h2>Executions by year</h2>
     <p>The register contains <span data-stat="n_all">477</span> executions. The earliest we have documented took place in 1866. The gaps in the first years after the Civil War deserve particular attention.</p>
+    <div class="year-slider">
+      <span id="year-label" aria-hidden="true"></span>
+      <input id="year-slider" type="range" min="1865" max="1962" step="1" value="1932" aria-label="Execution year" aria-controls="years annual">
+    </div>
     <div id="years"></div>
-    <p class="chart-note">Select a year to read the names. The shaded years, 1880–1948, are the period used for the comparison below. The Board began in 1884. Its powers passed to the state health commissioner in July 1948.</p>
+    <p class="chart-note">Drag the slider or select a year on the chart to read the names. The shaded years, 1880–1948, are the period used for the comparison below. The Board began in 1884. Its powers passed to the state health commissioner in July 1948.</p>
     <div id="annual" aria-live="polite"></div>
   </div>
 </section>
@@ -1279,6 +1283,6 @@
 <script src="js/app.js?v=era1884"></script>
 <script src="js/map.js?v=era1884"></script>
 <script src="js/coverage.js?v=readings3"></script>
-<script src="js/exhibit.js?v=readings3"></script>
+<script src="js/exhibit.js?v=year-slider"></script>
 </body>
 </html>

@@ -105,9 +105,24 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.click('#ai details:first-of-type summary')
     assert page.locator('#years i').count() == page.evaluate('GTD.ALL.length')
-    page.select_option('#years+select', '1865')
-    assert '1865' in page.inner_text('#annual')
-    page.select_option('#years+select', '1932')
+    slider = page.get_by_role('slider', name='Execution year', exact=True)
+    assert slider.input_value() == '1932'
+    slider.press('Home')
+    assert '1865 · No recorded executions' in page.inner_text('#annual')
+    slider.press('End')
+    assert page.inner_text('#year-label') == '1962'
+    assert page.locator('#years [aria-pressed=true]').get_attribute('value') == '1962'
+    slider.fill('1901')
+    slider.press('ArrowRight')
+    assert page.inner_text('#year-label') == '1902'
+    assert page.locator('#annual button').count() == 11
+    assert page.evaluate("""() => {
+      const bar = document.querySelector('#years [aria-pressed=true]').getBoundingClientRect();
+      const label = document.querySelector('#year-label').getBoundingClientRect();
+      return label.bottom < bar.top && Math.abs(label.x+label.width/2-bar.x-bar.width/2)<1;
+    }""")
+    page.click('#years button[value="1932"]')
+    assert slider.input_value() == '1932'
     assert 'Pannell' in page.inner_text('#annual')
     page.fill('#q', 'Samuel Pannell')
     assert page.locator('.res').count() == 1

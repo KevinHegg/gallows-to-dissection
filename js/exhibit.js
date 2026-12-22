@@ -4,37 +4,42 @@
   'use strict';
   const G=window.GTD, M=window.GTD_MAP, el=G.el, svg=G.svgEl;
   const years=document.getElementById('years'), annual=document.getElementById('annual');
+  const yearSlider=document.getElementById('year-slider'), label=document.getElementById('year-label');
+  const firstYear=+yearSlider.min, lastYear=+yearSlider.max, columns=lastYear-firstYear+1;
+  yearSlider.parentElement.style.setProperty('--half-column',50/columns+'%');
   const yearButtons=[];
   function showYear(year){
-    yearSelect.value=year;
+    yearSlider.value=year;
+    label.textContent=year;
+    label.style.setProperty('--position',100*(year-firstYear+.5)/columns+'%');
     const rows=G.ALL.filter(e=>e.year===year);
-    yearButtons.forEach(b=>b.setAttribute('aria-pressed',String(+b.value===year)));
+    yearButtons.forEach(b=>{
+      const selected=+b.value===year;
+      b.tabIndex=selected?0:-1;
+      b.setAttribute('aria-pressed',String(selected));
+    });
     annual.replaceChildren(el('b',{text:year+' · '+(rows.length||'No')+' recorded execution'+(rows.length===1?'':'s')}));
     rows.forEach(e=>annual.append(el('button',{type:'button','data-record':e.id,text:e.name})));
   }
-  for(let y=1865;y<=1962;y++){
+  for(let y=firstYear;y<=lastYear;y++){
     const list=G.ALL.filter(e=>e.year===y);
     const b=el('button',{type:'button',value:y,class:y>=1880&&y<=1948?'period':'',
       title:y+' · '+list.length,'aria-label':y+', '+list.length+' executions recorded'});
     list.forEach(()=>b.append(el('i',{'aria-hidden':'true'})));
     if([1865,1880,1900,1920,1940,1962].includes(y)) b.append(el('span',{text:String(y)}));
-    b.tabIndex=y===1932?0:-1;
-    b.onclick=()=>{yearButtons.forEach(t=>t.tabIndex=-1); b.tabIndex=0;showYear(y);};
+    b.onclick=()=>showYear(y);
     b.onkeydown=ev=>{
-      const to={ArrowLeft:y-1,ArrowRight:y+1,Home:1865,End:1962}[ev.key];
+      const to={ArrowLeft:y-1,ArrowRight:y+1,Home:firstYear,End:lastYear}[ev.key];
       if(!to)return;
       ev.preventDefault();
-      const target=yearButtons[Math.max(1865,Math.min(1962,to))-1865];
+      const target=yearButtons[Math.max(firstYear,Math.min(lastYear,to))-firstYear];
       target.focus(); target.click();
     };
     yearButtons.push(b); years.append(b);
   }
   years.setAttribute('role','group');years.setAttribute('aria-label','Executions by year. Use left and right arrows to change year.');
-  const yearSelect=el('select',{'aria-label':'Choose a year to list names'});
-  yearButtons.forEach(b=>yearSelect.append(el('option',{value:b.value,text:b.value})));
-  yearSelect.onchange=()=>yearButtons[+yearSelect.value-1865].click();
-  years.after(yearSelect);
-  showYear(1932);
+  yearSlider.oninput=()=>showYear(yearSlider.valueAsNumber);
+  showYear(yearSlider.valueAsNumber);
 
   // Locations on the same projected Virginia outline. Small places use the
   // corresponding locality center. External papers use labeled margin points.
