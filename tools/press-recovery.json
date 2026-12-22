@@ -225,6 +225,42 @@
     "note": "Complete item from the Virginia news digest. It describes a threat at the jail.",
     "type": "Report before the execution"
   },
+  "H0244": {
+    "date": "1902-08-20",
+    "paper": "The Times (Richmond, Va.)",
+    "eid": "anat-19020923-51127-01",
+    "clip": "",
+    "chk": "index",
+    "scan": "80968703",
+    "status": "checked",
+    "topic": "Burrell Johnson Is As a Dead Man",
+    "images": [
+      "clips/recovered-h0244-1.jpg",
+      "clips/recovered-h0244-2.jpg"
+    ],
+    "text": "BURRELL JOHNSON IS AS A DEAD MAN\n\nIf the Law Acts Quickly the People Will Hands Off.\n\nFEELING AT INTENSE POINT\n\nNothing Short of a Speedy Hanging Will Satisfy Citizens—Negro Sent on to Grand Jury—Is Now Safe in Jail.\n\n(Special Dispatch to The Times.)\n\nQUINTON, VA., August 19.—Burrell Johnson, the negro who Saturday evening brutally attempted to criminally assault Mrs. Addie Clow, near this place, and cruelly beat her face with a rock, was brought from the courthouse to-day by Sheriff R. C. Apperson and appeared before Magistrate E. J. Clopton, and was sent on to grand jury. Mrs. Clow, his victim, was also present. She positively identified her assailant.\n\nThe husband of the suffering woman was present, but made no demonstration, being satisfied to let his neighbors manage the affair. Mrs. Clow’s bruises are disfiguring, but not serious, and she will recover from the inhuman treatment.\n\nThere is intense feeling against the negro, which is shared in by many of his own color, but there is no danger of his immediate lynching unless the officers should falter in their determination.\n\nNothing short of speedy hanging will satisfy the citizens of New Kent. If the law acts promptly they will keep hands off. If the machinery of the law is slow in operation they will not wait for it.\n\nThe negro is safely back in jail to-night.",
+    "note": "The unusual wording “Will Hands Off” appears in the subheading. Compare the August 19 news digest, H0243.",
+    "type": "Report before the execution"
+  },
+  "H0253": {
+    "date": "1902-07-02",
+    "paper": "The Times (Richmond, Va.)",
+    "eid": "anat-19020909-51193-01",
+    "clip": "",
+    "chk": "index",
+    "scan": "80962652",
+    "status": "checked",
+    "topic": "John Lomax and the threat of a lynching",
+    "images": [
+      "clips/recovered-h0253-1.jpg",
+      "clips/recovered-h0253-2.jpg",
+      "clips/recovered-h0253-3.jpg",
+      "clips/recovered-h0253-4.jpg"
+    ],
+    "text": "OFFICERS DID WELL WITH JOHN HORNER\n\nMuch Excitement in Westmoreland Over His Crime.\n\nGIRL IN CRITICAL CONDITION\n\nThe Negro Safely Lodged in the Jail a[t] Alexandria—Special Grand Jury in Alexandria County Reported Indictments Against Rioters.\n\n(Special Dispatch to The Times.)\n\nWARSAW, VA., July 1.—Great excitement prevails in Westmoreland over the brutal criminal assault upon Miss Susie Costenbader by the negro John Lomax. The young lady, who is the daughter of Mr. R. O. Costenbader, postmaster at Remus, in that county, was returning from the store of Harvey and McKenney, where she had been to purchase a pair of shoes when the assault was made upon her. The negro was in the store when the young lady first arrived and immediately left. Miss Costenbader was walking along unconcerned when the negro sprang from the bushes; she fought bravely, but was overpowered by brute force.\n\nBADLY USED.\n\nHer clothes were badly torn and a large handful of hair was pulled from her head; a neighbor heard her continued cries for help and went to investigate the trouble and was horrified when told what had happened.\n\nThe young lady was taken to the home of her parents, which was a quarter of a mile distant; a physician was sent for and a warrant was at once issued for the arrest of Lomax, who was found at his home. He attempted to escape, but was pursued and captured; was carried before a justice of the peace, who sent him to jail at Montross to await the action of the grand jury. The sheriff fearing the prisoner would be lynched has removed him to some place of safety.\n\nSo well did the officers guard their secret, that no one has been able to learn where the negro has been carried.\n\nThe young lady belongs to one of the most prominent families of Westmoreland, and is only fifteen years of age, while Lomax is three years her senior. Her condition is critical, and great fears are entertained as to her recovery.",
+    "note": "The heading names John Horner. The Warsaw dispatch names John Lomax and ends before “In Jail for Safe-Keeping.” The heading alone cannot establish that the sheriff took Lomax to Alexandria.",
+    "type": "Report before the execution"
+  },
   "H0278": {
     "date": "1908-02-19",
     "paper": "Daily Press",
@@ -259,6 +295,54 @@
     "type": "Report of the execution",
     "title": "Daily Press (Newport News, Va.)"
   },
+  "H0289": {
+    "date": "1909-02-03",
+    "paper": "The Times-Dispatch (Richmond, Va.)",
+    "eid": "anat-19090416-51081-01",
+    "clip": "",
+    "chk": "index",
+    "scan": "827359812",
+    "status": "checked",
+    "topic": "Negro Sentenced to Death Chair",
+    "images": [
+      "clips/recovered-h0289-1.jpg"
+    ],
+    "text": "NEGRO SENTENCED TO DEATH CHAIR\n\nPerry Seaborn Found Guilty of Capital Crime in Court at Emporia.\n\n[Special to The Times-Dispatch.]\n\nEMPORIA, VA., February 2.—Perry Seaborn, a negro, tried in the Circuit Court here to-day upon the charge of criminal assault, was given the death chair penalty by the jury. Judge West will pronounce sentence on Seaborn to-morrow morning.\n\nSeveral weeks ago Seaborn committed an assault upon a negro girl in the upper portion of the county, and after committing the deed forced his victim at the point of a gun to disclose the hiding place of all the money she possessed, amounting to $60. Seaborn was apprehended in Suffolk about two weeks ago and brought to Emporia by Deputy Sheriff Saunders and lodged in the local jail.\n\nHe has served a five-year sentence in the State Penitentiary for burglary, sent up from Southampton county when a small boy. Seaborn is now only twenty-one, but from his early youth has been regarded as a desperate character.",
+    "note": "The trial report uses Perry Seaborn. The April 16 notice, H0291, gives a different first name and charge. The brackets around the dispatch credit are printed.",
+    "type": "Report before the execution"
+  },
+  "H0291": {
+    "date": "1909-04-16",
+    "paper": "The Times-Dispatch (Richmond, Va.)",
+    "eid": "anat-19090416-51081-01",
+    "clip": "",
+    "chk": "index",
+    "scan": "827346322",
+    "status": "checked",
+    "topic": "Seaborn Dies To-Day",
+    "images": [
+      "clips/recovered-h0291-1.jpg"
+    ],
+    "text": "SEABORN DIES TO-DAY\n\nWill Be Electrocuted This Morning for Murder of Colored Woman.\n\nBerry Seaborn, a negro, convicted of the murder of a colored woman in Greensville county, will die in the electric chair at the penitentiary this morning. In the trial of the case it was shown that before committing the murder he robbed her of a large sum of money.\n\nDuring the time of his confinement in the jail at Emporia he made an attempt to escape. Within the last few days application has been made to Governor Swanson to commute his sentence to life imprisonment. The Governor, however, thought the case against him a clear one and refused to interfere with the original sentence.",
+    "note": "This notice calls the charge murder. The January 29 and February 3 reports describe criminal assault and use Perry Seaborn. The place, timing and account of the attempted escape support the association in the index. The charge remains disputed in the newspaper evidence.",
+    "type": "Report before the execution"
+  },
+  "H0292": {
+    "date": "1909-01-29",
+    "paper": "The Times-Dispatch (Richmond, Va.)",
+    "eid": "anat-19090416-51081-01",
+    "clip": "",
+    "chk": "index",
+    "scan": "827359488",
+    "status": "checked",
+    "topic": "Nearly a Jail Delivery",
+    "images": [
+      "clips/recovered-h0292-1.jpg"
+    ],
+    "text": "NEARLY A JAIL DELIVERY.\n\nDesperate Negro Attempts to Burn His Way Out of Emporia Prison.\n\n[Special to The Times-Dispatch.]\n\nEMPORIA, VA., January 28.—Emporia had another attempted jail delivery at an early hour this morning, when Perry Seaborn, a desperate negro character, attempted to burn his way to liberty. Seaborn has been in prison since Tuesday of this week, being held for the February term of the Circuit Court upon the charges of burglary and criminal assault. But for the prompt response of the local fire department this morning the Greensville county jail might now be a pile of ashes and debris. The damage done by the fire has been repaired, and Seaborn, the negro responsible for the conflagration, has been put in seclusion securely shackled.",
+    "note": "The paper calls him Perry Seaborn. The April 16 notice, H0291, also reports an escape attempt at Emporia.",
+    "type": "Report before the execution"
+  },
   "H0294": {
     "date": "1910-02-12",
     "paper": "Daily Press",
@@ -276,5 +360,21 @@
     "note": "The final paragraph reports Will Blake’s execution on the same day as Howard Little’s.",
     "type": "Report of the execution",
     "title": "Daily Press (Newport News, Va.)"
+  },
+  "H0302": {
+    "date": "1913-05-31",
+    "paper": "The Times-Dispatch (Richmond, Va.)",
+    "eid": "anat-19130808-51059-01",
+    "clip": "",
+    "chk": "index",
+    "scan": "827433404",
+    "status": "checked",
+    "topic": "Sentenced to Death",
+    "images": [
+      "clips/recovered-h0302-1.jpg"
+    ],
+    "text": "SENTENCED TO DEATH.\n\nSpeedy Trial of Negro Who Attacked Six-Year-Old Girl.\n\n[Special to The Times-Dispatch.]\n\nAlexandria, Va., May 30.—Tried, convicted and sentenced to death within eight days after his crime was the speedy justice meted out to Benjamin Bailey, colored, twenty-three years old, convicted to-day in the Circuit Court of Fairfax County by a jury of criminally attacking Mary Follin, six years old, daughter of Gabriel Follin, which occurred May 22 near Great Falls. The case occupied only two hours of the court’s time. Bailey’s victim was the principal witness against him. Bailey denied the charge, although his testimony was badly shaken on the stand.\n\nThe jury was out twelve minutes. The court sentenced Bailey to be electrocuted July 11. This speedy trial probably was never before equaled in Virginia.",
+    "note": "July 11 was the date announced at sentencing. The execution record gives August 8.",
+    "type": "Report before the execution"
   }
 }
