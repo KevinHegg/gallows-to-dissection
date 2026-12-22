@@ -1,0 +1,4 @@
+.chapter-nav{display:flex;align-items:center;flex-wrap:wrap;column-gap:1.4rem;border-block:1px solid var(--rule);padding-block:.35rem;margin:1.15rem 0 1.6rem}
+.chapter-nav a{font:500 .85rem/1.4 var(--mono);display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:1px;text-underline-offset:.28em;color:var(--red)}
+#executions-by-year h3{font:400 clamp(1.9rem,4vw,3rem)/1.1 var(--display);margin:.4rem 0 1.2rem}
+#filters,#executions-by-year,.chart-card,#court-reach,#result-count{scroll-margin-top:5rem}

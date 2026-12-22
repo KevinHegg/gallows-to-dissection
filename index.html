@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/register-overview.css?v=audit3-20261222">
 <link rel="stylesheet" href="css/case-file.css?v=1">
 <link rel="stylesheet" href="css/comparisons.css?v=1">
+<link rel="stylesheet" href="css/reading.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -26,24 +27,28 @@
        section being read, which opens two rows: the parts (data-group), then the sections of the part chosen.
        data-label is the longer name used in the two-row menu. data-menu-only links appear only there. -->
   <nav class="nav" aria-label="Sections">
-    <a href="#evidence" data-group="Life" data-menu-only>Evidence</a>
-    <a href="#files" data-group="Life">Cases</a>
-    <a href="#pattern" data-group="Life" data-label="Who was executed">The life</a>
-    <a href="#map" data-group="Life" data-label="The map">Map</a>
-    <a href="#numbers" data-group="Body" data-label="Who was sent">The body</a>
-    <a href="#paper" data-group="Body">Certificates</a>
-    <a href="#dignity" data-group="Dignity" data-label="Photographs">The dignity</a>
+    <a href="#evidence" data-group="Life">Evidence</a>
+    <a href="#files" data-group="Life" data-menu-only>Featured cases</a>
+    <a href="#pattern" data-group="Life">The life</a>
+    <a href="#executions-by-year" data-group="Life" data-menu-only>By year</a>
+    <a href="#card-units" data-group="Life" data-menu-only>Race and offense</a>
+    <a href="#map" data-group="Life" data-menu-only>Map</a>
+    <a href="#numbers" data-group="Body">The body</a>
+    <a href="#family-claims" data-group="Body" data-menu-only>Family claims</a>
+    <a href="#paper" data-group="Body" data-menu-only>Death records</a>
+    <a href="#dignity" data-group="Dignity">The dignity</a>
     <a href="#richmond-1901" data-group="Dignity" data-menu-only>Richmond, 1901</a>
     <a href="#card-session" data-group="Dignity" data-menu-only>Same years</a>
     <a href="#remains" data-group="Dignity" data-menu-only>Remains</a>
     <a href="#law" data-group="Law">The law</a>
-    <a href="#timeline" data-group="Law">Timeline</a>
-    <a href="#marable" data-group="Law">Marable</a>
-    <a href="#names" data-group="Record">Names</a>
-    <a href="#records" data-group="Record">Records</a>
-    <a href="#circulation" data-group="Record" data-label="Press network">Press network</a>
-    <a href="#press" data-group="Record" data-label="The press">Press</a>
-    <a href="#ai" data-group="About" data-label="How AI was used">AI</a>
+    <a href="#timeline" data-group="Law" data-menu-only>Timeline</a>
+    <a href="#marable" data-group="Law" data-menu-only>Marable</a>
+    <a href="#names" data-group="Files" data-menu-only>Names</a>
+    <a href="#records" data-group="Files">Case files</a>
+    <a href="#overview" data-group="Files" data-menu-only>Compare periods</a>
+    <a href="#circulation" data-group="Files">Press network</a>
+    <a href="#press" data-group="Files" data-menu-only>Newspapers</a>
+    <a href="#ai" data-group="About">How AI helped</a>
     <a href="#sources" data-group="About">Sources</a>
   </nav>
   <button type="button" class="here" id="here" aria-expanded="false" aria-controls="menu"><span class="here-clip"><span class="here-label">Contents</span></span><span class="here-icon" aria-hidden="true"></span></button>
@@ -59,7 +64,7 @@
       <p class="deck">In 1895 Morris Hopkins asked to be buried beside his sister Julia. His father came to Richmond with a wagon. The State Anatomical Board claimed the body.</p>
       <p class="byline"><a href="#r-anat-18950424-unknown-01" data-record="anat-18950424-unknown-01">Morris Hopkins and his family →</a></p>
       <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>Part 1</small> The life</a><a href="#numbers"><small>Part 2</small> The body</a><a href="#dignity"><small>Part 3</small> The dignity</a></nav>
-      <div class="shortcuts"><a href="#evidence">Evidence</a><a href="#files">Six cases</a><a href="#map">Execution map</a><a href="#circulation">Press network</a><a href="#records">Search records</a></div>
+      <div class="shortcuts"><a href="#records">Search case files</a><a href="#evidence">Evidence</a><a href="#map">Execution map</a><a href="#circulation">Press network</a></div>
       <details class="more">
         <summary>Capital punishment and medical education in Virginia</summary>
   <p>In 1884 Virginia gave a board of anatomy professors authority to claim the bodies of people executed in the state. A 1908 law allowed families to claim their dead at their own expense. The prison, the courts and the medical schools left different accounts of how that authority operated.</p>
@@ -175,10 +180,17 @@
     <a href="#r-anat-19520825-51540-01" data-record="anat-19520825-51540-01"><small>1952 · Charlottesville</small><h3>Albert Jackson Jr.</h3><p>Virginia set at least three execution dates. A city register records where he lies at Oakwood.</p></a>
     <a href="#r-anat-18960703-51147-01" data-record="anat-18960703-51147-01"><small>Related case · 1896</small><h3>Solomon Marable</h3><p>John Mitchell Jr., editor of the <i>Richmond Planet</i>, intervened on behalf of Marable’s widow.</p></a>
   </div>
-  <p class="chart-note"><a href="#records">Search the register</a> · <a href="#marable">Solomon Marable and the <i>Planet</i></a> · <button class="inline-btn" type="button" id="story-filter">All illustrated case files</button> · <a href="casefiles.html">Page reader and background essays</a></p>
+  <p class="chart-note"><a href="#records">Search all case files</a> · <a href="#marable">Solomon Marable and the <i>Planet</i></a> · <button class="inline-btn" type="button" id="story-filter">All illustrated case files</button> · <a href="casefiles.html">Page reader and background essays</a></p>
+</section>
+
+<section class="prose wide" id="pattern">
+  <p class="eyebrow">Part 1 · The life</p>
+  <h2>Who did Virginia execute?</h2>
+  <p>After the hanging a reporter went to see Morris Hopkins’s mother. The <button type="button" class="inline-btn" data-newspaper="A0036 A0037"><i>Richmond Planet</i> of May 4, 1895</button> closed its account by condemning a law that “demands not only the life of the criminal, but the body as well.”</p>
+  <nav class="chapter-nav" aria-label="Explore the life"><a href="#executions-by-year">By year</a><a href="#card-units">Race and offense</a><a href="#court-reach">Appeals</a><a href="#map">Execution map</a></nav>
   <div class="century" id="executions-by-year">
     <p class="eyebrow">The register · 1865–1962</p>
-    <h2>Executions by year</h2>
+    <h3>Executions by year</h3>
     <p>The register contains <span data-stat="n_all">477</span> executions. The earliest we have documented took place in 1866. The gaps in the first years after the Civil War deserve particular attention.</p>
     <div class="year-chart">
       <button type="button" id="year-prev" class="year-step" aria-label="Previous year" aria-controls="year-slider annual">
@@ -204,34 +216,10 @@
   <div class="tile"><b><span data-stat="black_pct">61</span>% <i>vs.</i> <span data-stat="white_pct">19</span>%</b><span>of Black and white people respectively, among those with a classified disposition</span></div>
 </section>
 
-<section class="prose wide" id="pattern">
-  <p class="eyebrow">Part 1 · The life · 1880–1948</p>
-  <h2>Race, punishment and medical education</h2>
-  <p>After the hanging a reporter went to see Morris Hopkins’s mother. The <button type="button" class="inline-btn" data-newspaper="A0036 A0037"><i>Richmond Planet</i> of May 4, 1895</button> closed its account by condemning a law that “demands not only the life of the criminal, but the body as well.”</p>
-  <p>The photographs in Virginia’s medical school archives extend the <i>Planet</i>’s inquiry to the treatment of the dead in the dissecting room.</p>
-  <ol class="takings">
-    <li>
-      <p class="tk-n">Part 1</p>
-      <h3>The life</h3>
-      <p>Virginia executed <span data-stat="n_exec">396</span> people in these years. <span data-stat="black_share">84</span> percent were Black. Of the <span data-stat="rape_total">93</span> people whose records are coded as rape-related, <span data-stat="rape_black">92</span> were Black.</p>
-      <p class="tk-links"><a class="link-btn" href="#card-units">Who was executed</a></p>
-    </li>
-    <li>
-      <p class="tk-n">Part 2</p>
-      <h3>The body</h3>
-  <p>Among those with a classified disposition, the register links <span data-stat="black_pct">61</span> percent of Black people and <span data-stat="white_pct">19</span> percent of white people to the Board or a medical school.</p>
-      <p class="tk-links"><a class="link-btn" href="#numbers">Who was sent</a> <a class="link-btn" href="#paper">The certificates</a></p>
-    </li>
-    <li>
-      <p class="tk-n">Part 3</p>
-      <h3>The dignity</h3>
-  <p>In Charlottesville and Richmond, medical students posed with bodies in the dissecting room. Captions preserve the students’ names while leaving the dead unidentified.</p>
-      <p class="tk-links"><a class="link-btn" href="#dignity">The photographs</a></p>
-    </li>
-  </ol>
-
-  <h3 class="part"><span>Part 1 · The life</span> Who Virginia executed</h3>
-
+<section class="prose wide" aria-labelledby="comparison-heading">
+  <p class="eyebrow">The life · 1880–1948</p>
+  <h2 id="comparison-heading">Race and the death penalty</h2>
+  <p>Of the <span data-stat="rape_total">93</span> people in this period whose records mention rape or attempted rape, <span data-stat="rape_black">92</span> were Black. The offense listed for a person may differ from the conviction that carried the death sentence.</p>
   <div class="charts">
     <figure class="chart-card chart-wide" id="card-units">
       <h3>Black Virginians accounted for <span data-stat="black_share">84</span> percent of executions</h3>
@@ -332,6 +320,7 @@
 <section class="prose wide" id="numbers">
   <p class="eyebrow">Part 2 · The body</p>
   <h2>Who took custody of the body?</h2>
+  <nav class="chapter-nav" aria-label="Explore the body"><a href="#card-flow">Custody</a><a href="#card-race">Racial disparity</a><a href="#family-claims">Family claims</a><a href="#paper">Death certificates</a></nav>
   <p>Of the <span data-stat="n_exec">396</span> people executed in 1880–1948, <span data-stat="n_sent">175</span> are classified under the Board or a medical school. For <span data-stat="n_buried">151</span> others the record indicates another disposition, including burial, removal or release. We leave the <span data-stat="n_unknown">70</span> uncertain or conflicting cases out of both percentages.</p>
   <p>Among Black people the figure is <span data-stat="black_sent">165</span> of <span data-stat="black_known">270</span>. Among white people it is <span data-stat="white_sent">10</span> of <span data-stat="white_known">53</span>. The records rarely tell us what happened after a school took custody.</p>
   <details class="ev-method" id="ev-comparison" open>
@@ -462,6 +451,7 @@
 <section class="prose wide" id="dignity">
   <p class="eyebrow">Part 3 · The dignity</p>
   <h2>Dissecting clubs and the dignity of the dead</h2>
+  <nav class="chapter-nav" aria-label="Explore the dignity"><a href="#richmond-1901">Richmond, 1901</a><a href="#card-session">Photographs and dates</a><a href="#remains">Human remains</a></nav>
   <p>The numbers on the coffin lids identify dissecting clubs at the University of Virginia. According to the <a href="https://encyclopediavirginia.org/entries/anatomical-theatre/">account of the 1896–97 catalogue</a>, each club comprised about eight students. Five clubs could work in the laboratory at once.</p>
   <p>In the <a href="#photo-1899">1899–1900 photograph</a>, the students recorded their names on a coffin lid. They posed an unidentified person upright with a cigarette in the mouth.</p>
   <p>The project conceals human remains in these photographs. Neither the dates nor the captions establish the race of the dead or connect an individual to an execution. The images nevertheless document a practice of displaying and photographing the dead. Read alongside evidence of efforts by families to recover bodies, they open a question about dignity and the power of institutions over the dead without assuming that every person sent to a school was dissected or photographed.</p>
@@ -586,6 +576,7 @@
 <section class="prose" id="law">
   <p class="eyebrow">The law</p>
   <h2>Virginia law and the authority to claim a body</h2>
+  <nav class="chapter-nav" aria-label="Explore the law"><a href="#timeline">Timeline</a><a href="#marable">Marable’s widow</a><a href="#names">The names</a></nav>
   <p>Three statutes connected capital punishment to medical education. In 1884 the General Assembly gave the Board priority over families. In 1894 it made attempted rape a capital offense. In 1908 it allowed relatives to claim the body at their own expense.</p>
 
   <p class="fold-tools"><button type="button" class="chip" data-fold-all="#law">Open all</button></p>
@@ -1061,22 +1052,10 @@
 </section>
 
 <section class="prose wide" id="records">
-  <p class="eyebrow">The records</p>
+  <p class="eyebrow">The register · 1865–1962</p>
   <h2>Case files and primary sources</h2>
+  <nav class="chapter-nav" aria-label="Explore case files"><a href="#filters">Search</a><a href="#overview">Compare periods</a><a href="#files">Featured cases</a><a href="sources.html">Archive</a><a href="data/research-register.csv" download>Research register (CSV)</a></nav>
   <p>Search <span data-stat="n_all">477</span> people by name, relative, locality, charge or year. Each case file brings together the surviving evidence, research notes and, where available, an illustrated narrative.</p>
-  <h3 class="part"><span>All years · 1865–1962</span> Execution register by decade</h3>
-  <div class="source-figure" id="full-register-chart"><div id="full-register-bars"></div><p class="chart-note">Select a bar to see every case file for that period. Each bar counts people. The colors show how the register classifies the disposition of their bodies.</p><details class="tableview"><summary>View as a table</summary><div id="full-register-table"></div></details></div>
-
-  <figure class="source-figure">
-    <h3>How the evidence changes over time</h3>
-    <p>In 1908 Virginia began holding executions at the penitentiary. Statewide death registration followed in 1912. The Board’s authority passed to the health commissioner in 1948.</p>
-    <table id="source-matrix" aria-label="People by source and period of execution"></table>
-    <figcaption>The <a href="#evidence">Evidence chart</a> counts sources. This table counts people. Select a count to list the people. Bars show the share of each period. A person may appear in several rows. The last row includes conflicting and uncertain dispositions.</figcaption>
-    <details><summary>What the counts include</summary>
-      <p>Newspapers include images and passages tied directly to each person, including joint reports. Unverified leads and contextual matches are excluded. Court entries include provisional matches. Prison files link to the Library of Virginia catalog. Death records include county and city registers. Each person counts once, even when an entry spans two pages. Family ties count relationships identified in sources, including unnamed relatives. Possible household matches appear separately.</p>
-      <p>These counts reflect research to date. Gaps may reflect preservation, access or incomplete indexing. A report of a claim does not establish a transfer or dissection.</p>
-    </details>
-  </figure>
   <form class="filters" id="filters" role="search">
     <label class="f-search"><span>Name, relative, place, charge or year</span>
       <input type="search" id="q" autocomplete="off" placeholder="e.g. Lizzie Miller, Norfolk, 1904"></label>
@@ -1129,6 +1108,23 @@
   <div class="pager" id="pager"></div>
 
   <p class="downloads"><a href="data/research-register.csv" download>research register (simplified CSV)</a> &middot; <a href="sources.html">archival file inventory and downloads</a> &middot; <a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/hegg-index.csv" download>Hegg’s newspaper index (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
+</section>
+
+<section class="prose wide" id="overview">
+  <p class="eyebrow">The register · 1865–1962</p>
+  <h2>Executions by decade</h2>
+  <div class="source-figure" id="full-register-chart"><div id="full-register-bars"></div><p class="chart-note">Select a bar to see every case file for that period. Each bar counts people. The colors show how the register classifies the disposition of their bodies.</p><details class="tableview"><summary>View as a table</summary><div id="full-register-table"></div></details></div>
+
+  <figure class="source-figure">
+    <h3>How the evidence changes over time</h3>
+    <p>In 1908 Virginia began holding executions at the penitentiary. Statewide death registration followed in 1912. The Board’s authority passed to the health commissioner in 1948.</p>
+    <table id="source-matrix" aria-label="People by source and period of execution"></table>
+    <figcaption>The <a href="#evidence">Evidence chart</a> counts sources. This table counts people. Select a count to list the people. Bars show the share of each period. A person may appear in several rows. The last row includes conflicting and uncertain dispositions.</figcaption>
+    <details><summary>What the counts include</summary>
+      <p>Newspapers include images and passages tied directly to each person, including joint reports. Unverified leads and contextual matches are excluded. Court entries include provisional matches. Prison files link to the Library of Virginia catalog. Death records include county and city registers. Each person counts once, even when an entry spans two pages. Family ties count relationships identified in sources, including unnamed relatives. Possible household matches appear separately.</p>
+      <p>These counts reflect research to date. Gaps may reflect preservation, access or incomplete indexing. A report of a claim does not establish a transfer or dissection.</p>
+    </details>
+  </figure>
 </section>
 
 <section class="mapband" id="circulation" aria-labelledby="press-title">
