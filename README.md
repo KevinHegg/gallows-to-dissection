@@ -530,3 +530,13 @@ each source ID and case association. The inventory counts each clipping once.
 The build applies `tools/source-scans.json` after the earlier newspaper corrections.
 It checks the citation and the image files before applying each reading. The complete
 A0798 report describes dispatch to Richmond. Receipt remains unverified.
+
+### Checking custody and burial
+
+The data build applies `tools/case-review.json` after the earlier newspaper corrections.
+A shared report has one article ID and can be read from each linked record.
+The review keeps the original register categories for comparison. Only a report
+of custody, dispatch, release or burial can clear a corresponding flag here.
+A plan alone leaves the flag in place. Reported dispatch does not establish
+institutional receipt or dissection. Regenerate the downloadable audit with
+`node tools/audit_evidence.cjs` and verify it with `node tools/audit_evidence.cjs --check`.

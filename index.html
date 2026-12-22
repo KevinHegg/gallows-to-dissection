@@ -99,6 +99,12 @@
     <p>The inventory covers the newspaper and death record collections, the photographs and printed laws shown here, and two external indexes. It groups reused clippings by image and court entries by opinion or order. Separate printings count separately, even when editors copied the same dispatch. Transcripts include excerpts. The counts measure access to evidence, not independent corroboration.</p>
     <p>Library of Virginia links identify folders. CourtListener includes provisional matches. Research notes, bare citations and <button type="button" class="inline-btn" id="ev-leads">unverified page captures</button> are excluded. The <a href="#source-matrix">table by period</a> counts people instead.</p>
   </details>
+  <details class="ev-method" id="disposition-review">
+    <summary>Newspaper evidence for custody and burial</summary>
+    <p>Who claimed a body, who took charge of it, and where did it go? The Farmville Herald reports when the train left with Massie Hill and William Ruffin. The Alexandria Gazette describes how a claim for James Lyles’s body ended in a local burial. Neither a request nor a planned transfer establishes delivery.</p>
+    <p>Open a name to read the article alongside its transcript. A shared article appears once. The papers use racist language. Brackets mark uncertain readings or appear in the original.</p>
+    <ol id="disposition-list"></ol>
+  </details>
   <details class="ev-method" id="source-scans">
     <summary>31 newspaper articles previously available here only as text</summary>
     <p id="scan-count"></p>
@@ -109,7 +115,7 @@
   <details class="ev-method" id="evidence-audit">
     <summary>Check the evidence for all 477 executions</summary>
     <p>The audit checks links between records and sources. A direct source here means a death record, a newspaper image or passage tied to the person, or a court entry beyond a provisional name-and-date match. A source can establish a trial date and say nothing about burial.</p>
-    <p>“Check classification” flags an assigned disposition based only on an earlier note or burial reference, one without a listed basis, or one missing the expected source. It also flags newspaper evidence confined to pre-execution reports or scans without readable transcriptions. These checks cannot settle conflicting accounts. Categories overlap.</p>
+    <p>“Check classification” flags an assigned disposition based only on an earlier note or burial reference, one without a listed basis, or one missing the expected source. It also flags newspaper evidence confined to pre-execution reports or scans without readable transcriptions. An execution report that leaves custody unresolved can still carry a flag after review. These checks cannot settle conflicting accounts. Categories overlap.</p>
     <div id="ev-filters"></div>
     <p><a href="data/evidence-audit.csv" download>Download the 477-record audit (CSV)</a> · <a href="#ev-comparison">Compare percentages with flagged cases excluded</a></p>
   </details>
@@ -298,7 +304,7 @@
   <p>Among Black people the figure is <span data-stat="black_sent">167</span> of <span data-stat="black_known">274</span>. Among white people it is <span data-stat="white_sent">11</span> of <span data-stat="white_known">55</span>. The records rarely tell us what happened after a school took custody.</p>
   <details class="ev-method" id="ev-comparison" open>
     <summary>How gaps in the evidence affect the comparison</summary>
-    <p>Of the 332 classified cases, 31 warrant another look at the sources. Twelve of those fall in the Board or school category. The racial disparity persists when we set all 31 aside. Three people whose race the register leaves unknown are outside both rows.</p>
+    <p>Of the 332 classified cases, 20 warrant another look at the sources. 4 of those fall in the Board or school category. The racial disparity persists when we set all 20 aside. Three people whose race the register leaves unknown are outside both rows.</p>
     <table aria-label="Share classified under the Board or a medical school, 1880–1948"><thead><tr><th scope="col">Race</th><th scope="col">All classified</th><th scope="col">Excluding flagged cases</th></tr></thead><tbody id="ev-rates"></tbody></table>
     <p><button type="button" class="inline-btn" data-record="anat-18960710-51195-01">Mary Snodgrass</button> illustrates the problem. Two papers reported her execution. Neither described the disposition of her body, although the register places her in the Board category. The <a href="#evidence-audit">source audit</a> identifies the flagged records. The charts retain the register’s classifications.</p>
   </details>
@@ -1004,7 +1010,7 @@
   <div class="names-in">
     <p class="eyebrow">The names</p>
     <h2 id="names-h"><span data-stat="all_yes">180</span> people</h2>
-    <p class="names-intro">The register places these people in the Board or medical school category. The <a href="#ev-comparison">source audit</a> flags twelve of these classifications for review. Select a name to compare the evidence.</p>
+    <p class="names-intro">The register places these people in the Board or medical school category. The <a href="#ev-comparison">source audit</a> flags 4 of these classifications for review. Select a name to compare the evidence.</p>
     <ol class="namewall" id="namewall"></ol>
     <p class="names-note">An open circle marks a body that the Board took and later released to the family. The two men listed here after 1948 had certificates that still named the former Board. Three later records of storage name the State Anatomical Division and remain uncertain.</p>
   </div>
@@ -1145,8 +1151,8 @@
   <p class="eyebrow">The press</p>
   <h2>The press and the reach of the Anatomical Board</h2>
   <p>Newspapers reported on the bodies of people who died in prisons, hospitals and almshouses, as well as those killed by lynch mobs. Editorials and readers’ letters debated the Board’s authority.</p>
-  <p>The project presents <span data-stat="n_articles">775</span> newspaper entries, including <span data-stat="n_reporting">543</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. These entries include repeated associations and source notes. <a href="#evidence">Evidence</a> counts each shared clipping once. Reports of executions appear in the <a href="#records">individual records</a>.</p>
-  <p>The records also list <span data-stat="n_index">70</span> citation-only entries from Kevin Hegg’s newspaper index and <span data-stat="n_leads">260</span> research leads. To find these citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
+  <p>The project presents <span data-stat="n_articles">787</span> newspaper entries, including <span data-stat="n_reporting">555</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. These entries include repeated associations and source notes. <a href="#evidence">Evidence</a> counts each shared clipping once. Reports of executions appear in the <a href="#records">individual records</a>.</p>
+  <p>The records also list <span data-stat="n_index">70</span> citation-only entries from Kevin Hegg’s newspaper index and <span data-stat="n_leads">252</span> research leads. To find these citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
   <details id="press-recoveries">
     <summary>Newly transcribed newspaper sources</summary>
     <p id="recovery-count"></p>
@@ -1353,16 +1359,16 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js?v=ev2"></script>
+<script src="data/site-data.js?v=audit1"></script>
 <script src="data/certificates.js"></script>
 <script src="data/appeals.js"></script>
-<script src="js/press.js?v=ev3"></script>
+<script src="js/press.js?v=audit1"></script>
 <script src="js/cases.js?v=readings3"></script>
-<script src="js/evidence.js?v=2"></script>
+<script src="js/evidence.js?v=audit1"></script>
 <script src="js/records.js?v=ev1"></script>
 <script src="js/app.js?v=ev2"></script>
 <script src="js/map.js?v=map-steps"></script>
-<script src="js/coverage.js?v=recovery1"></script>
+<script src="js/coverage.js?v=audit1"></script>
 <script src="js/exhibit.js?v=year-steps"></script>
 </body>
 </html>

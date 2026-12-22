@@ -26,7 +26,9 @@
     'Waynesboro News-Virginian':'Waynesboro','Portsmouth Star':'Portsmouth','Twice a Week Virginian-Pilot':'Norfolk',
     'Virginian-Pilot and Norfolk Landmark':'Norfolk','Norfolk Landmark':'Norfolk',
     'Norfolk Virginian-Pilot':'Norfolk','Norfolk Dispatch':'Norfolk','Norfolk Virginian':'Norfolk'};
-  const city=a=>places[a.paper]||a.paper.match(/\((?:Newspapers\.com title, )?([^,\[]+)/)?.[1].trim();
+  const audited={'The Roanoke Times':'Roanoke','Richmond Times-Dispatch':'Richmond','Alexandria Gazette':'Alexandria','The Farmville Herald':'Farmville','The Mathews Journal':'Mathews','Staunton Spectator':'Staunton'};
+  Object.assign(xy,{Farmville:[600,330],Mathews:[833,309]});
+  const city=a=>(a.clip.startsWith('clips/audit-')&&audited[a.paper])||places[a.paper]||a.paper.match(/\((?:Newspapers\.com title, )?([^,\[]+)/)?.[1].trim();
   const ids=s=>new Set(s.split(' ').map(id=>'A'+id));
   // Supplemental subjects from excerpts and readings of later, untranscribed pages.
   // A broad policy debate includes no invented trial endpoint.

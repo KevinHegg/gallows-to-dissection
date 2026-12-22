@@ -26,9 +26,6 @@
   for(const a of articles) for(const id of ids(a)) linked.get(id)?.push(a);
   const provisional=a=>/order was not read/.test(a.basis);
   const cautions={
-    'anat-18960710-51195-01':'Neither attached report describes custody. Both place the hanging on July 16, while the register uses July 10. The Board classification lacks a cited source.',
-    'anat-19050324-51191-01':'An earlier note mentions shipment to Richmond. The attached account establishes neither shipment nor a medical recipient.',
-    'anat-19051122-51036-01':'The entry anticipates delivery to the university. The clipping is still a lead. Receipt remains unverified.',
     'anat-18890111-51159-01':'The death return gives January 18. The January 14 and 18 reports support January 11 provisionally.',
     'anat-19030116-51740-01':'The burial permit names Charlottesville. The Portsmouth Star reports shipment to the university. Neither documents receipt.',
     'anat-19381125-51069-01':'The press describes temporary Board custody. The death certificate names Strasburg. These accounts describe different stages.'
@@ -39,7 +36,8 @@
     const classified=['Yes','No'].includes(e.status);
     const before=items.length>0&&items.every(a=>a.type==='Report before the execution'||(a.date&&a.date<e.date));
     const missing=!death&&!items.length&&!court.some(a=>!provisional(a));
-    const weak=classified&&(['None','Original sheet note only','Burial reference'].includes(e.basis)||
+    const review=w.GTD_DATA.case_review?.[e.id];
+    const weak=classified&&(review?!review.supported:['None','Original sheet note only','Burial reference'].includes(e.basis)||
       (/Newspaper/i.test(e.basis)&&!death&&(!items.length||before||!items.some(readable)))||
       (/death (certificate|register)/i.test(e.basis)&&!death));
     const mismatch=!!death&&death.date!==e.date;
@@ -52,11 +50,11 @@
     if(weak) flags.push('Check basis for classified disposition');
     if(!classified) flags.push({Unknown:'Disposition unknown',Maybe:'Disposition uncertain',Conflicting:'Conflicting accounts of disposition'}[e.status]);
     if(storage) flags.push('Storage recorded, subsequent use unknown');
-    if(mismatch||e.id==='anat-18960710-51195-01') flags.push('Execution dates differ');
+    if(mismatch||review?.dateConflict||e.id==='anat-18960710-51195-01') flags.push('Execution dates differ');
     if(death?.kind==='buried'&&e.status==='Yes') flags.push('Compare burial entry with reported shipment');
     if(court.some(provisional)) flags.push('Provisional court match');
     if(all.some(a=>!direct(a))) flags.push('Contextual article excluded from direct evidence');
-    const note=cautions[e.id]||(storage?'The death record indicates storage. It does not document subsequent anatomical use.':
+    const note=review?.note||cautions[e.id]||(storage?'The death record indicates storage. It does not document subsequent anatomical use.':
       weak?(e.basis==='Original sheet note only'?'The disposition rests on a note in the original register.':
         e.basis==='Burial reference'?'Only a burial reference supports the classification.':'Check the source for this classification. The attached material does not establish the disposition on its own.'):'');
     return {e,items,scans,death,court,urls,missing,weak,before,mismatch,storage,flags,note,classified,all};
@@ -184,6 +182,13 @@
     const b=el('button','ev-action',label+' · '+rows.length);
     attach(b,label,rows,'These checks flag gaps in the linked sources. Open a record to compare the documents and the register’s classification.');
     by('ev-filters').append(b);
+  }
+  const reports=articles.filter(a=>a.clip.startsWith('clips/audit-')).sort((a,b)=>a.date.localeCompare(b.date));
+  for(const a of reports){
+    const li=el('li');
+    const names=ids(a).map(id=>byId.get(id).e.name).join(' and ');
+    li.append(button(names,'newspaper',a.id),el('span','', ' · '+a.paper+', '+a.date+(a.reading==='passage'?' (partial)':'')));
+    by('disposition-list').append(li);
   }
   const compare=by('ev-rates');
   for(const race of ['Black','White']){
