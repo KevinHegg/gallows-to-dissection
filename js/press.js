@@ -258,6 +258,11 @@ window.GTDPress = (function () {
       links.appendChild(el('a', {href:'clips/loc-'+a.date+'-p'+a.page+'.pdf',
         target:'_blank',rel:'noopener',class:'link-btn',text:'Library of Congress · full page (PDF)'}));
     }
+    const loc = /Library of Congress (sn[0-9]+\/[0-9-]+\/ed-[0-9]+\/\?sp=[0-9]+)/.exec(a.locator || '');
+    if (loc && a.clip.startsWith('clips/audit-')) {
+      links.appendChild(el('a',{href:'https://www.loc.gov/resource/'+loc[1],
+        target:'_blank',rel:'noopener',class:'link-btn',text:'Library of Congress · full page'}));
+    }
     var vc = /Virginia Chronicle ([a-zA-Z]+\d{8}\.\d+\.\d+)/.exec(a.locator || '');
     if (vc) {
       var pages = [vc[1]], start = { A0572:1, A0585:1, A0580:4 }[a.id];

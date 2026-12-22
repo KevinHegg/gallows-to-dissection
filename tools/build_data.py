@@ -725,6 +725,11 @@ def attach_case_review(articles, executions):
         person['n'] = counts[uid]
     for uid, detail in review['people'].items():
         person = people[uid]
+        if 'correctedDate' in detail:
+            if person['date'] not in (detail['previousDate'], detail['correctedDate']):
+                raise ValueError('Reconcile execution date: ' + uid)
+            person['date'] = detail['correctedDate']
+            person['year'] = int(person['date'][:4])
         if detail['body']:
             person.update(body=detail['body'], outcome=detail['outcome'], change=detail['note'])
         if detail['supported']:
