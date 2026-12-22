@@ -50,7 +50,7 @@
     if(weak) flags.push('Check basis for classified disposition');
     if(!classified) flags.push({Unknown:'Disposition unknown',Maybe:'Disposition uncertain',Conflicting:'Conflicting accounts of disposition'}[e.status]);
     if(storage) flags.push('Storage recorded, subsequent use unknown');
-    if(mismatch||review?.dateConflict||e.id==='anat-18960710-51195-01') flags.push('Execution dates differ');
+    if(mismatch||review?.dateConflict||['anat-18960710-51195-01','anat-19040917-unknown-01'].includes(e.id)) flags.push('Execution dates differ');
     if(death?.kind==='buried'&&e.status==='Yes') flags.push('Compare burial entry with reported shipment');
     if(court.some(provisional)) flags.push('Provisional court match');
     if(all.some(a=>!direct(a,e.id))) flags.push('Contextual article excluded from direct evidence');
@@ -182,6 +182,21 @@
     if(!rows.length) continue;
     const b=el('button','ev-action',label+' · '+rows.length);
     attach(b,label,rows,'These checks flag gaps in the linked sources. Open a record to compare the documents and the register’s classification.');
+    by('ev-filters').append(b);
+  }
+  const pending=articles.filter(a=>a.chk&&!['index','excerpt'].includes(a.chk)).sort((a,b)=>
+    Number(Boolean(b.eid))-Number(Boolean(a.eid))||a.date.localeCompare(b.date));
+  if(pending.length){
+    const queue=pending.map(a=>{
+      const names=people(ids(a));
+      const title=[a.paper,a.date,a.page?'p. '+a.page:''].filter(Boolean).join(' · ');
+      const detail=[a.id,names.map(e=>e.name).join(', '),a.topic||a.type,a.locator].filter(Boolean).join(' · ');
+      return row(title,detail,()=>[button(a.clip?'Inspect capture':'Inspect citation','newspaper',a.id),
+        ...names.map(record)],[a.sum,a.notes].join(' '));
+    });
+    const b=el('button','ev-action','Open newspaper leads · '+queue.length);
+    b.type='button';
+    attach(b,'Open newspaper leads',queue,'Unverified citations and captures are excluded from the evidence totals. Leads linked to individuals appear first, followed by broader coverage. Search by name, newspaper, date or identifier.');
     by('ev-filters').append(b);
   }
   const reports=articles.filter(a=>a.type!=='Alternate capture'&&a.clip.startsWith('clips/audit-')).sort((a,b)=>a.date.localeCompare(b.date));

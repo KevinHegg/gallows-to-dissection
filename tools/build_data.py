@@ -717,6 +717,17 @@ def attach_case_review(articles, executions):
             other.update({key:a[key] for key in ('paper','archive','by','reading','reading_note','locator','topic',
                                                   'text','clip','clip_more','chk','extract','withheld','sum','notes')})
             other.update(type='Alternate capture', index_note='Same printing as ' + aid)
+    # Keep original lead identifiers resolvable without adding duplicate record links.
+    for alias, primary in review.get('matched', {}).items():
+        other, report = by_id[alias], by_id[primary]
+        if (other['date'] != report['date'] or other['eid'] != report['eid'] or other['hegg_ids']
+                or not report['clip'] or not report['text'] or report['chk']):
+            raise ValueError('Check matched newspaper lead: ' + alias)
+        credit = other['by']
+        other.update({key:report[key] for key in ('paper','page','archive','reading','reading_note','locator',
+                     'topic','text','clip','clip_more','chk','extract','withheld','sum')})
+        other.update(type='Alternate capture', genre='', eid='', related_eids='', by=credit,
+                     index_note='Same printing as ' + primary + '. The clipping and text are filed there.')
     counts = dict.fromkeys(people, 0)
     for a in articles:
         for uid in (a['eid'] + ' ' + a['related_eids']).split():
