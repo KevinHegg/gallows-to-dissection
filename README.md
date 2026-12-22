@@ -268,7 +268,7 @@ The review at `index.html#newspaper-review` covers 38 Virginia newspaper leads d
 1930–1961. The build matches `tools/lead-readings.json` by article ID, newspaper,
 date, execution ID and original page capture. It preserves the earlier captures in
 `press_review` and records the source image number when a second scan was used.
-There are 28 full readings, 8 excerpts and 2 unresolved leads. A0543 names
+There are 36 full readings, 2 excerpts and 0 unresolved leads. A0543 names
 Sam Hayes, who died after an attack of appendicitis. A0576 includes the full House report. For A0556 and A0565, the reader
 links parallel newspaper accounts that helped interpret blurred print. Brackets
 in A0565 include words supplied from parallel editions.

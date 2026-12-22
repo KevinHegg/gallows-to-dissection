@@ -27,8 +27,8 @@ def check(browser, width):
         GTD.ALL.every(e=>e.year<=1962) &&
         GTD.A.every(a=>a.date.slice(0,4)<='1962' && !a.withheld) &&
         Object.keys(GTD_DATA.press_review).length===38 &&
-        GTD.A.filter(a=>GTD_DATA.press_review[a.id] && a.text && a.clip).length===36 &&
-        GTD.A.filter(a=>GTD_DATA.press_review[a.id] && GTDPress.isLead(a) && !a.text).length===2 &&
+        GTD.A.filter(a=>GTD_DATA.press_review[a.id] && a.text && a.clip).length===38 &&
+        GTD.A.filter(a=>GTD_DATA.press_review[a.id] && GTDPress.isLead(a) && !a.text).length===0 &&
         GTD.A.filter(a=>a.date>='1930' && !a.text && a.clip).every(a=>GTDPress.isLead(a)) &&
         GTD_CERTS.every(c=>ids.has(c.eid)) && GTD_APPEALS.every(a=>ids.has(a.eid)) &&
         !/https?:[/][/](?:[\w-]+[.])*(?:newspapers[.]com|newspaperarchive[.]com|virginiachronicle[.]com|loc[.]gov|commonwealthtimes[.]org|styleweekly[.]com|blackvirginia[.]richmond[.]edu)[/]/i.test(document.body.innerHTML+JSON.stringify(GTD_DATA)) &&
@@ -50,7 +50,7 @@ def check(browser, width):
     assert page.locator('#review-list button').count()==38
     page.click('#newspaper-review summary')
     for aid,tab,words in [('A0545','Full transcript','purchased from the University'),
-                          ('A0556','Excerpt','[Surry]'),
+                          ('A0556','Full transcript','Surry county merchant'),
                           ('A0565','Full transcript','[Burr P. Harrison]'),
                           ('A0573','Full transcript','Dr. Peter Marshall'),
                           ('A0574','Full transcript','registration fee.'),
@@ -93,8 +93,8 @@ def check(browser, width):
     }""")
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
-        GTD.A.filter(a=>a.reading==='passage').length===38 &&
-        GTD.A.filter(a=>a.reading==='checked').length===236 &&
+        GTD.A.filter(a=>a.reading==='passage').length===32 &&
+        GTD.A.filter(a=>a.reading==='checked').length===244 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')

@@ -614,6 +614,8 @@ def attach_lead_readings(articles):
                  paper=r.get('title', a['paper']), type=r.get('type', a['type']))
         if images:
             a['clip'] = images[0]
+        if r.get('vc'):
+            a.update(locator='Virginia Chronicle ' + r['vc'], archive='Virginia Chronicle')
         if status == 'lead':
             if images:
                 a['sum'] = 'Only the headline can be read with confidence.'

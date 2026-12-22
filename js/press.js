@@ -168,7 +168,7 @@ window.GTDPress = (function () {
     if (a.id==='A0335') marableJumps(p,targets);
     const labels = {
       A0335:['Photographs and declaration', ...marableSections.map(([n,,label])=>'Column '+n+' · '+label)],
-      A0572:['Page 6 · Education','Labor and public health','Highways and registration','State police and welfare'],
+      A0572:['Page 1 · Heading','Page 1 · Proposal','Page 1 · Departments','Page 6 · Education','Labor and public health','Highways and registration','State police and welfare'],
       H0265:['Page 1 · Execution','Page 1 · Shipment to Richmond','Page 1 · Under guard','Page 1 · Trial','Page 3 · Conclusion'],
       A0573:['Complete report · printed page 17','Detail · Other Bills'],
       A0574:['Complete report','Detail · Bird bill'],
@@ -252,6 +252,15 @@ window.GTDPress = (function () {
       card.appendChild(solo);
     }
     var links = el('div', { class: 'art-links' });
+    var vc = /Virginia Chronicle ([a-zA-Z]+\d{8}\.\d+\.\d+)/.exec(a.locator || '');
+    if (vc) {
+      var pages = [vc[1]], start = { A0572:1, A0585:1, A0580:4 }[a.id];
+      if (start) pages.unshift(vc[1].replace(/\.\d+$/, '.'+start));
+      pages.forEach(function (page) {
+        links.appendChild(el('a',{href:'https://www.virginiachronicle.com/?a=d&d='+page,
+          target:'_blank',rel:'noopener',class:'link-btn',text:'Virginia Chronicle · image '+page.split('.').pop()}));
+      });
+    }
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
     const related = {
@@ -261,7 +270,7 @@ window.GTDPress = (function () {
       H0279:'H0281 H0280', H0280:'H0281 H0279', H0281:'H0279 H0280',
       H0289:'H0292 H0290 H0291', H0290:'H0292 H0289 H0291', H0291:'H0292 H0289 H0290', H0292:'H0289 H0290 H0291',
       A0785:'A0786', A0786:'A0785', A0573:'A0574 A0576', A0574:'A0573 A0576',
-      A0556:'A0249 A0250 A0242 A0248', A0565:'A0657 A0658', A0588:'A0589', A0589:'A0588', A0590:'A0588 A0589',
+      A0578:'A0580', A0580:'A0578', A0556:'A0249 A0250 A0242 A0248', A0565:'A0657 A0658', A0588:'A0589', A0589:'A0588', A0590:'A0588 A0589',
       A0593:'A0594 A0595', A0594:'A0593 A0595', A0595:'A0593 A0594',
       A0576:'A0573 A0574', A0598:'A0599', A0599:'A0598', A0602:'A0603', A0603:'A0602'
     };
