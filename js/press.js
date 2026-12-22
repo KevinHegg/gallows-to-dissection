@@ -275,6 +275,7 @@ window.GTDPress = (function () {
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
     const related = {
+      A0365:'A0366 A0691', A0366:'A0365 A0691', A0691:'A0365 A0366', A0377:'A0093 H0075', A0093:'A0377', A0364:'A0690', A0690:'A0364',
       A0477:'A0274', A0411:'A0134', A0403:'A0761', A0409:'A0692', A0465:'A0748', A0501:'A0749',
       A0855:'A0853', A0853:'A0855', A0113:'A0114', A0114:'A0113', A0856:'A0857', A0857:'A0856',
       A0335:'H0236', H0236:'A0335', H0243:'H0244', H0244:'H0243',
