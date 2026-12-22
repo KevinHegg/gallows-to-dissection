@@ -85,7 +85,7 @@ def check(browser, width):
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
         GTD.A.filter(a=>a.reading==='passage').length===38 &&
-        GTD.A.filter(a=>a.reading==='checked').length===222 &&
+        GTD.A.filter(a=>a.reading==='checked').length===223 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -110,6 +110,15 @@ def check(browser, width):
     text = editorial.locator('.art-text').text_content()
     assert text.startswith('The Lynchburg Advance in recalling') and text.endswith('such cruelty.')
     assert len(text.split('\n\n')) == 4 and 'in favor of humanity.' in text
+    page.keyboard.press('Escape')
+    page.evaluate("GTDPress.show('A0335')")
+    marable = page.locator('.press-reader[open] [data-aid=A0335]')
+    assert marable.locator('a.clip img').count() == 10
+    marable.get_by_role('tab', name='Full transcript').click()
+    marable.get_by_text('Find a section').click()
+    marable.get_by_role('button', name='6 · McGuire’s order').click()
+    assert page.evaluate('document.activeElement.textContent') == 'THE ORDER TO DELIVER.'
+    assert marable.locator('.art-text').text_content().endswith('Editor Mitchell and Mr. Selden.')
     page.keyboard.press('Escape')
     page.evaluate("GTDPress.show('A0068')")
     page.locator('.press-reader[open] [role=tab]').last.click()

@@ -73,6 +73,31 @@ window.GTDPress = (function () {
       /…|\.{3}|\[(?:further text|omitted|excerpt|continued|remainder)/i.test(a.text);
   }
   function unchecked(a) { return !a.reading && !restored(a) && /^(Muse|ChatGPT)/.test(a.by) && a.text && !a.withheld && !/^\[Note in original sheet/.test(a.text); }
+  // Column numbers also identify the corresponding scan after the lead photograph.
+  const marableSections = [
+    [1, 'HIS LAST REQUEST.', 'His last request'],
+    [2, 'HIS DYING STATEMENT.', 'His statement'],
+    [3, 'THE LAST MESSAGE.', 'Message to his family'],
+    [4, 'THE LAST WORDS.', 'At the gallows'],
+    [5, 'THE BODY OF THE DEAD MAN.', 'The Board’s claim'],
+    [6, 'THE ORDER TO DELIVER.', 'McGuire’s order'],
+    [7, 'WOULD ARREST THEM.', 'The arrests'],
+    [8, 'AROUSING BROTHER BAKER.', 'At the college'],
+    [9, 'A SUCCESSFUL ARRANGEMENT.', 'Return to North Carolina']
+  ];
+  function marableJumps(p, targets) {
+    const menu = el('details',{class:'art-note'},[el('summary',{text:'Find a section'})]);
+    for (const [i,,label] of marableSections) {
+      const btn = el('button',{type:'button', class:'link-btn', text:i+' · '+label});
+      btn.onclick = () => {
+        const target = targets[i];
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start'});
+      };
+      menu.appendChild(el('div',{},[btn]));
+    }
+    p.appendChild(menu);
+  }
   function transcriptionInto(p, a) {
     if (a.reading==='ocr') p.appendChild(el('p',{class:'art-note',text:'Uncorrected machine transcription. Words may be missing or drawn from adjacent columns. Check names and quotations against the image.'}));
     if (['checked','passage'].includes(a.reading)) p.appendChild(el('p',{class:'art-note',text:'AI-assisted transcription from the clipping. Editorial brackets mark uncertain or illegible text, cut edges and page divisions. Line breaks have been normalized.'}));
@@ -104,6 +129,21 @@ window.GTDPress = (function () {
       p.appendChild(el('p', { class: 'art-note', text: 'Researcher\u2019s note: ' + a.text.replace(/^\[[^\]]*\]\s*/, '') }));
     } else if (a.text && !/^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text)) {
       const report = el('p', { class: 'art-text', text: a.text });
+      if (a.id === 'A0335') {
+        const targets = [], parts = [];
+        let start = 0;
+        for (const [i,heading] of marableSections) {
+          const pos = a.text.indexOf(heading,start);
+          if (pos < 0) break;
+          targets[i] = el('strong',{text:heading,tabindex:-1});
+          parts.push(a.text.slice(start,pos),targets[i]);
+          start = pos + heading.length;
+        }
+        if (targets.length === marableSections.length + 1) {
+          report.replaceChildren(...parts,a.text.slice(start));
+          marableJumps(p, targets);
+        }
+      }
       if (a.id === 'A0576') {
         const bill = a.text.match(/^The Bird-Caudill-Hagood .+$/m);
         if (bill) {
@@ -124,12 +164,18 @@ window.GTDPress = (function () {
   }
   function clipInto(p, a) {
     const images = [a.clip, ...(a.clip_more || '').split(' ').filter(Boolean)];
-    const labels = {A0576:['Heading','First column','Second column','Third column · Bird-Caudill-Hagood bill'],H0092:['Page 1','Page 5'],H0257:['Page 1 · Headline and photograph','Page 1 · Report','Page 3 · Photograph','Page 3 · Continuation','Page 3 · Conclusion and related reports']};
+    const targets = [];
+    if (a.id==='A0335') marableJumps(p,targets);
+    const labels = {
+      A0335:['Photographs and declaration', ...marableSections.map(([n,,label])=>'Column '+n+' · '+label)],
+      A0573:['Complete report · printed page 17','Detail · Other Bills'],
+      A0574:['Complete report','Detail · Bird bill'],
+      A0576:['Heading','First column','Second column','Third column · Bird-Caudill-Hagood bill'],H0092:['Page 1','Page 5'],H0257:['Page 1 · Headline and photograph','Page 1 · Report','Page 3 · Photograph','Page 3 · Continuation','Page 3 · Conclusion and related reports']};
     images.forEach((src,i)=>{
       if (!/^clips\/[a-z0-9._-]+$/i.test(src)) throw new Error('Invalid local clipping '+a.id);
       const label = labels[a.id]?.[i] || (images.length>1 ? 'Clipping '+(i+1)+' of '+images.length : 'Clipping');
       if (images.length>1) p.appendChild(el('p',{class:'art-meta',text:label}));
-      p.appendChild(el('a', {class:'clip',href:src,target:'_blank',rel:'noopener',title:'Open the clipping full size'}, [
+      targets[i] = p.appendChild(el('a', {class:'clip',href:src,target:'_blank',rel:'noopener',title:'Open the clipping full size'}, [
         el('img',{src,loading:'lazy',alt:label+' from '+a.paper+', '+fmtDate(a.date)+'. Open the image for full size.'})
       ]));
     });
@@ -173,7 +219,7 @@ window.GTDPress = (function () {
     else if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
-    if (original && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.replaceAll(' | ', ' · ')}));
+    if ((original || a.clip.startsWith('clips/recovered-') || a.id==='A0391') && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.replaceAll(' | ', ' · ')}));
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
     if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
@@ -185,7 +231,7 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (original ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (original || a.clip.startsWith('clips/recovered-') || a.id==='A0391' ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };
@@ -207,6 +253,9 @@ window.GTDPress = (function () {
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
     const related = {
+      A0335:'H0236', H0236:'A0335', H0243:'H0244', H0244:'H0243',
+      H0289:'H0292 H0291', H0291:'H0292 H0289', H0292:'H0289 H0291',
+      A0785:'A0786', A0786:'A0785', A0573:'A0574 A0576', A0574:'A0573 A0576',
       A0556:'A0249 A0250 A0242 A0248', A0565:'A0657 A0658', A0588:'A0589', A0589:'A0588', A0590:'A0588 A0589',
       A0593:'A0594 A0595', A0594:'A0593 A0595', A0595:'A0593 A0594',
       A0576:'A0573 A0574', A0598:'A0599', A0599:'A0598', A0602:'A0603', A0603:'A0602'
