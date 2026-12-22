@@ -25,6 +25,17 @@ const records=audit.map(r=>{
     prison_catalog:join(urls),checks:join(r.flags),comment:r.note
   };
 });
+const cohort=audit.filter(r=>GTD_DATA.case_review[r.e.id]?.cohort);
+assert.equal(cohort.length,38);
+assert(cohort.every(r=>r.scans.some(a=>a.text && !a.withheld)));
+assert(!audit.some(r=>r.missing));
+assert(!GTD_DATA.articles.some(a=>a.date.slice(0,4)>'1962'));
+const planet=GTD_DATA.articles.find(a=>a.id==='A0412');
+assert.equal(planet.clip_more.split(' ').length,13);
+for(const id of [planet.eid,planet.related_eids]) assert(byId.get(id).items.includes(planet));
+for(const a of GTD_DATA.articles.filter(a=>a.clip.startsWith('clips/audit-'))){
+  for(const file of [a.clip,...a.clip_more.split(' ').filter(Boolean)]) assert(fs.existsSync(path.join(__dirname,'..',file)),file);
+}
 assert.equal(byId.size,audit.length);
 assert.equal(audit.length,477);
 assert.equal(new Set(GTD_CERTS.map(c=>c.eid)).size,GTD_CERTS.length);

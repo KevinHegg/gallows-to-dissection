@@ -547,3 +547,13 @@ the same clipping as the corresponding primary ID and do not add a second item
 to the Evidence inventory. Four concern deaths outside judicial execution. The
 earlier images remain in the repository. Crops correct the aspect ratio of the
 saved page where needed. No missing text has been reconstructed from summaries.
+
+The 38 records in the initial custody review are marked by the cohort field
+in tools/case-review.json. Other entries record comparisons of conflicting
+sources. For instance, A0113 describes release to Burrell Johnson’s parents
+and A0114 describes a proposed shipment. A0412 includes the Richmond Planet’s
+portrait of Peter Dancey and links both men to one printing. A0365 and A0366
+are separate printings of substantially the same account. Their shared wording
+does not establish independent corroboration. The matched table preserves
+earlier lead identifiers for five identified printings without assigning a
+second copy to the same execution.

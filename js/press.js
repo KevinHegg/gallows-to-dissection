@@ -167,6 +167,7 @@ window.GTDPress = (function () {
     const targets = [];
     if (a.id==='A0335') marableJumps(p,targets);
     const labels = {
+      A0412:['Headline','Arrival at the jail','Religious services','Shrouding Dancey','Breakfast and prayer','The priests’ blessing','Austin speaks to the editor','The death warrants','Dancey asks for breakfast','The march to the gallows','Final prayers','Removal in Bliley’s wagon','Conclusion','Portrait of Peter Dancey, photographed March 8, 1905'],
       A0335:['Photographs and declaration', ...marableSections.map(([n,,label])=>'Column '+n+' · '+label)],
       A0572:['Page 1 · Heading','Page 1 · Proposal','Page 1 · Departments','Page 6 · Education','Labor and public health','Highways and registration','State police and welfare'],
       H0265:['Page 1 · Execution','Page 1 · Shipment to Richmond','Page 1 · Under guard','Page 1 · Trial','Page 3 · Conclusion'],
@@ -275,6 +276,7 @@ window.GTDPress = (function () {
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
     const related = {
+      A0412:'A0138 A0137', A0138:'A0412', A0137:'A0412',
       A0365:'A0366 A0691', A0366:'A0365 A0691', A0691:'A0365 A0366', A0377:'A0093 H0075', A0093:'A0377', A0364:'A0690', A0690:'A0364',
       A0477:'A0274', A0411:'A0134', A0403:'A0761', A0409:'A0692', A0465:'A0748', A0501:'A0749',
       A0855:'A0853', A0853:'A0855', A0113:'A0114', A0114:'A0113', A0856:'A0857', A0857:'A0856',
