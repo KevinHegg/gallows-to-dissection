@@ -2,8 +2,7 @@
 .rec-story{border-block:1px solid var(--rule);padding:1rem 0;margin:.8rem 0 1.3rem}
 .story-fold>summary,.story-reader,.case-url{font:500 .83rem/1.5 var(--mono);color:var(--red);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .story-fold>summary{padding:.5rem 0}
-.story-fold:not([open]){display:inline-block;margin-right:1.3rem}
-.story-fold[open]>summary{margin-bottom:1rem}
+.story-fold[open]>.story-reader{margin-bottom:.6rem}
 .story-passage{padding:.8rem 0 1.1rem;border-top:1px solid var(--rule);overflow-wrap:anywhere}
 .story-passage h4{font:400 1.8rem/1.12 var(--display);margin:.55rem 0 .8rem}
 .story-passage p,.case-notes p{margin:0 0 .65rem}

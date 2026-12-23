@@ -162,10 +162,11 @@
   function narrative(root,e){
     const story=stories.get(e.id), el=GTD.el;
     if(!story) return;
-    const box=el('section',{class:'rec-story',id:'rec-story','aria-label':'Illustrated narrative'});
-    const fold=el('details',{class:'story-fold'},[el('summary',{text:'Read the story'})]);
-    box.append(el('p',{class:'story-lead',text:story.pages[0].lead}),fold,
-      el('a',{class:'story-reader',href:'casefiles.html#'+story.id,text:'Read page by page'}));
+    const box=el('section',{class:'rec-story',id:'rec-story','aria-label':'Illustrated story'});
+    const fold=el('details',{class:'story-fold'},[el('summary',{text:'Read the illustrated story'})]);
+    fold.append(el('a',{class:'story-reader',href:'casefiles.html#'+story.id,
+      text:'Switch to page view ('+story.pages.length+' pages) →'}));
+    box.append(el('p',{class:'story-lead',text:story.pages[0].lead}),fold);
     root.append(box);
     fold.addEventListener('toggle',()=>{
       if(!fold.open||fold.querySelector('.story-pages'))return;

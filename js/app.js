@@ -870,6 +870,7 @@
   /* ---------- record dialog ---------- */
   var dlg = $('record'), recBody = $('rec-body');
   var curList = ALL, curIdx = -1;
+  const featured = Array.from(document.querySelectorAll('#files .files-grid [data-record]'), a => byId[a.dataset.record]);
   function withThe(school) {
     if (/^Medical college \(unspecified\)/i.test(school)) { return 'a medical college, not named'; }
     return (/^(Medical College|University|State)/.test(school) ? 'the ' : '') + school;
@@ -1076,7 +1077,7 @@
     curList = list && list.indexOf(e) >= 0 ? list : ALL;
     curIdx = curList.indexOf(e);
     renderRecord(e);
-    $('rec-pos').textContent = (curIdx + 1) + ' of ' + curList.length + (curList === ALL ? '' : ' in this list');
+    $('rec-pos').textContent = (curIdx + 1) + ' of ' + curList.length + (curList === ALL ? '' : curList === featured ? ' featured' : ' in this list');
     $('rec-prev').disabled = curIdx <= 0;
     $('rec-next').disabled = curIdx >= curList.length - 1;
     if (!dlg.open) { if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute('open', ''); } }
@@ -1133,7 +1134,7 @@
     filtered.slice(page * PAGE, page * PAGE + PAGE).forEach(function (e) {
       var b = el('button', { type: 'button', class: 'res', 'data-record': e.id, 'data-list': 'filtered' }, [
         el('span', { class: 'res-date', text: fmtDate(e.date, true) }),
-        el('span', { class: 'res-name' },[e.name,records.hasStory(e)?el('small',{class:'has-story',text:'Illustrated narrative'}):null]),
+        el('span', { class: 'res-name' },[e.name,records.hasStory(e)?el('small',{class:'has-story',text:'Illustrated story'}):null]),
         el('span', { class: 'res-meta', text: [e.county, e.race && e.race !== 'unknown' ? e.race : '', e.crime].filter(Boolean).join(' \u00b7 ') }),
         el('span', { class: 'res-side' }, [
           el('span', { class: 'st st-' + cat(e), text: statusWord(e) }),
@@ -1156,7 +1157,7 @@
   }
   if (q) {
     records.coverage(applyFilters);
-    fSource.append(el('option',{value:'story',text:'Illustrated narratives'}));
+    fSource.append(el('option',{value:'story',text:'Illustrated stories'}));
     $('story-filter').onclick=()=>{
       $('filters').reset();fSource.value='story';applyFilters();
       fSource.focus({preventScroll:true});$('filters').scrollIntoView({block:'start'});
@@ -1388,7 +1389,7 @@
     if (b.tagName === 'A') { if(ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); }
     var which = b.getAttribute('data-list');
     const group=b.closest('.files-grid,#annual,#life-list');
-    if(group){openRecord(b.dataset.record,Array.from(group.querySelectorAll('[data-record]'),a=>byId[a.dataset.record]));return;}
+    if(group){openRecord(b.dataset.record,group.matches('.files-grid') ? featured : Array.from(group.querySelectorAll('[data-record]'),a=>byId[a.dataset.record]));return;}
     openRecord(b.getAttribute('data-record'), which === 'sent' ? sentList : which === 'filtered' ? filtered : ALL);
   });
   each('[data-record]', function (b) { if (!byId[b.getAttribute('data-record')]) { b.hidden = true; } });

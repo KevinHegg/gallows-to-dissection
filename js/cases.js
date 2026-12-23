@@ -1017,7 +1017,7 @@
   /* ---------- one sheet for each kind of page ---------- */
   var KIND = {
     cover: function (pg, file, fi) {
-      var e = pg.eid && exById[pg.eid], kids = [el('p', { class: 'kicker', text: 'File ' + (fi + 1) })];
+      var e = pg.eid && exById[pg.eid], kids = [el('p', { class: 'kicker', text: file.eid ? 'Illustrated story' : 'Background essay' })];
       kids.push(el('h1', { text: e ? (file.preferTitle ? file.title : e.name) : pg.title }));
       if (e) {
         kids.push(el('p', { class: 'meta', text: 'Executed ' + fmtDate(e.date) + ' \u00b7 ' + e.method }));
@@ -1091,8 +1091,8 @@
       if (leads) { kids.push(el('p', { text: leads + (leads === 1 ? ' more report is' : ' more reports are') + ' listed for this case and not yet read.' })); }
       var links = el('div', { class: 'links' });
       if (pg.eid) { links.appendChild(el('a', { href: 'index.html#r-' + pg.eid }, [el('span', { class: 'arrow', text: '\u2192 ' }), 'Open the complete record'])); }
-      if (FILES[fi + 1]) { links.appendChild(jump(FILES[fi + 1].id, 'Next essay · ' + FILES[fi + 1].title)); }
-      links.appendChild(jump('contents', 'All essays'));
+      if (FILES[fi + 1]) { links.appendChild(jump(FILES[fi + 1].id, (FILES[fi + 1].eid ? 'Next story · ' : 'Next essay · ') + FILES[fi + 1].title)); }
+      links.appendChild(jump('contents', 'All stories and essays'));
       kids.push(links);
       if (pg.credit) { kids.push(el('p', { class: 'src', style: 'margin-top:1rem', text: pg.credit })); }
       return { cls: 'end', kids: kids };
@@ -1121,16 +1121,16 @@
       list.appendChild(el('li', null, [b]));
     });
     var sheet = el('div', { class: 'sheet toc' }, [
-      el('span', { class: 'tab', text: 'Illustrated essays' }),
+      el('span', { class: 'tab', text: 'Stories and essays' }),
       el('p', { class: 'kicker', text: 'From the Gallows to the Dissection Table' }),
-      el('h1', { text: 'Illustrated essays' }),
+      el('h1', { text: 'Stories and essays' }),
       el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'Follow one person from the courtroom to the last record of what happened to the body. Read the newspapers alongside court opinions and death certificates.' }),
       list,
       PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
       el('p', { class: 'src', text: 'Research by Kevin Hegg.' })
     ]);
     track.appendChild(el('section', { class: 'pg', id: 'contents', 'aria-label': 'Contents' }, [sheet]));
-    pages.push({ file: null, label: 'Illustrated essays' });
+    pages.push({ file: null, label: 'Stories and essays' });
   }());
 
   FILES.forEach(function (f, fi) {
@@ -1138,10 +1138,12 @@
     f.pages.forEach(function (pg, i) {
       var made = KIND[pg.t](pg, f, fi);
       var sheet = el('div', { class: 'sheet ' + made.cls }, [
-        el('span', { class: 'tab', text: 'File ' + (fi + 1) + ' \u00b7 ' + f.title }),
+        el('span', { class: 'tab', text: (f.eid ? 'Story ' : 'Essay ') + (fi + 1) + ' \u00b7 ' + f.title }),
         el('span', { class: 'folio', text: (i + 1) + ' / ' + f.pages.length })
       ].concat(made.kids));
-      track.appendChild(el('section', { class: 'pg', 'aria-label': f.title + ', page ' + (i + 1) + ' of ' + f.pages.length }, [sheet]));
+      var edge = i === 0 && fi > 0 ? ' starts-file' : '';
+      if (i + 1 === f.pages.length && fi + 1 < FILES.length) edge += ' ends-file';
+      track.appendChild(el('section', { class: 'pg' + edge, 'aria-label': f.title + ', page ' + (i + 1) + ' of ' + f.pages.length }, [sheet]));
       pages.push({ file: f, n: i + 1, of: f.pages.length, label: f.title });
     });
   });
@@ -1165,10 +1167,16 @@
     title.textContent = p.label;
     count.textContent = p.file ? p.n + ' / ' + p.of : '';
     prev.disabled = i === 0; next.disabled = i === pages.length - 1;
-    fill.style.width = (pages.length > 1 ? (i / (pages.length - 1)) * 100 : 0) + '%';
+    fill.style.width = (p.file ? p.n / p.of * 100 : 0) + '%';
+    for (const [button, step, label] of [[prev, -1, 'Previous'], [next, 1, 'Next']]) {
+      const neighbor = pages[i + step];
+      const target = neighbor && neighbor.file !== p.file ? neighbor.label : 'page';
+      button.setAttribute('aria-label', label + ' ' + target);
+      button.title = label + ' ' + target;
+    }
     var hash = p.file ? '#' + p.file.id + (p.n > 1 ? '/' + p.n : '') : '';
     try { history.replaceState(null, '', hash || location.pathname + location.search); } catch (err) { /* sandboxed frames may refuse */ }
-    document.title = (p.file ? p.label + ' \u00b7 ' : '') + 'Illustrated essays';
+    document.title = (p.file ? p.label + ' \u00b7 ' : '') + 'Stories and essays';
     cue();
   }
   function go(i, instant) {
@@ -1190,7 +1198,7 @@
   next.addEventListener('click', function () { go(cur + 1); });
   document.getElementById('to-contents').addEventListener('click', function () { go(0); });
   document.addEventListener('keydown', function (ev) {
-    if (document.querySelector('.press-reader[open]') || ev.altKey || ev.ctrlKey || ev.metaKey) { return; }
+    if (ev.defaultPrevented || document.querySelector('.press-reader[open]') || ev.altKey || ev.ctrlKey || ev.metaKey) { return; }
     if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { go(cur + 1); ev.preventDefault(); }
     else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { go(cur - 1); ev.preventDefault(); }
     else if (ev.key === 'Home') { go(0); ev.preventDefault(); }
