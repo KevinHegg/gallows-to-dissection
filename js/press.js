@@ -69,7 +69,7 @@ window.GTDPress = (function () {
   function excerpt(a) {
     if (a.reading) return a.reading === 'passage';
     return a.extract || a.chk==='excerpt' ||
-      /(?:opening|closing|one|first|disposition|shipment|transfer) (?:excerpt|passage|(?:three )?paragraph)|^opening through|^continued from the first page/i.test(a.notes) || ['A0037','A0061','A0067','A0127','A0130'].includes(a.id) ||
+      /(?:opening|closing|one|first|disposition|shipment|transfer) (?:excerpt|passage|(?:three )?paragraph)|^opening through|^continued from the first page/i.test(a.notes) || ['A0037','A0061','A0067','A0127'].includes(a.id) ||
       /…|\.{3}|\[(?:further text|omitted|excerpt|continued|remainder)/i.test(a.text);
   }
   function unchecked(a) { return !a.reading && !restored(a) && /^(Muse|ChatGPT)/.test(a.by) && a.text && !a.withheld && !/^\[Note in original sheet/.test(a.text); }
@@ -187,13 +187,19 @@ window.GTDPress = (function () {
       if (!/^clips\/[a-z0-9._-]+$/i.test(src)) throw new Error('Invalid local clipping '+a.id);
       const label = labels[a.id]?.[i] || (images.length>1 ? 'Clipping '+(i+1)+' of '+images.length : 'Clipping');
       if (images.length>1) p.appendChild(el('p',{class:'art-meta',text:label}));
-      targets[i] = p.appendChild(el('a', {class:'clip',href:src,target:'_blank',rel:'noopener',title:'Open the clipping full size'}, [
-        el('img',{src,loading:'lazy',alt:label+' from '+a.paper+', '+fmtDate(a.date)+'. Open the image for full size.'})
+      const view = window.chronicleView?.(src) || src;
+      targets[i] = p.appendChild(el('a', {class:'clip',href:view,target:'_blank',rel:'noopener',title:'Open the clipping full size'}, [
+        el('img',{src:view,loading:'lazy',alt:label+' from '+a.paper+', '+fmtDate(a.date)+'. Open the image for full size.'})
       ]));
+      if (view !== src) {
+        p.appendChild(el('a',{href:src,target:'_blank',rel:'noopener',class:'link-btn',text:'View uncropped capture'}));
+      }
     });
     const original = GTD_DATA.press_review?.[a.id];
     if (original && original !== a.clip) {
-      p.appendChild(el('a', {href:original, target:'_blank', rel:'noopener', class:'link-btn', text:'View the earlier page capture'}));
+      const earlier = window.chronicleView?.(original) || original;
+      p.appendChild(el('a', {href:earlier, target:'_blank', rel:'noopener', class:'link-btn', text:'View the earlier page capture'}));
+      if (earlier !== original) p.appendChild(el('a',{href:original,target:'_blank',rel:'noopener',class:'link-btn',text:'Uncropped earlier capture'}));
     }
   }
   /* One newspaper article: the clipping in one tab and the transcription in the other. */
@@ -245,12 +251,12 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = a.reading==='passage' && a.clip.startsWith('clips/audit-') ? 'Partial transcript' : a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (reviewed ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.reading==='passage' && (a.id==='A0130' || a.clip.startsWith('clips/audit-')) ? 'Partial transcript' : a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (reviewed ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };
     if (a.clip) {
-      var imageView = { label: isLead(a) ? (original && original !== a.clip ? 'Headline fragment' : 'Page capture') : 'Original image', build: function (p) { clipInto(p, a); } };
+      var imageView = { label: isLead(a) ? (original && original !== a.clip ? 'Headline fragment' : 'Page capture') : window.chronicleView?.(a.clip) ? 'Clipping' : 'Original image', build: function (p) { clipInto(p, a); } };
       card.appendChild(tabset([imageView, textView], 'Newspaper source ' + a.id));
       if (a.reading === 'checked' && a.notes && a.id !== 'A0784' && !/^Claude/.test(a.by)) {
         card.appendChild(el('details', {class:'art-note'}, [

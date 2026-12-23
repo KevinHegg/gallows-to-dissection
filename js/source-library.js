@@ -14,8 +14,16 @@
     const detail=[r.Type,r['Access status'],r.Date,r['Name(s)']].filter(Boolean).join(' · ');info.append(node('p',detail));
     info.append(node('p',r.File+' · '+Math.round(r.Bytes/1024).toLocaleString()+' KB','library-file'));
     el.append(info);
-    if(knownURL(r.File)){const l=link('View file',r.File,'open-file');l.target='_blank';l.rel='noopener';el.append(l);}
     const actions=node('div',null,'library-actions');
+    if(knownURL(r.File)){
+      const view=window.chronicleView?.(r.File);
+      const l=link(view?'View clipping':'View file',view||r.File,'open-file');
+      l.target='_blank';l.rel='noopener';el.append(l);
+      if(view){
+        const source=link('Uncropped capture',r.File);
+        source.target='_blank';source.rel='noopener';actions.append(source);
+      }
+    }
     split(r['Article IDs']).filter(id=>/^[AH]\d+$/.test(id)).forEach(id=>actions.append(link('Article '+id,'index.html#news-'+id)));
     split(r['Execution IDs']).filter(id=>/^anat-[\w-]+$/.test(id)).forEach((id,i)=>actions.append(link(split(r['Name(s)'])[i]||'Execution record','index.html#r-'+id)));
     split(r['Archive source(s)']).filter(url=>/^https:\/\/(www\.loc\.gov|www\.virginiachronicle\.com)\//.test(url)).forEach(url=>{const l=link(url.includes('loc.gov')?'LOC full page':'Virginia Chronicle full page',url);l.target='_blank';l.rel='noopener';actions.append(l);});

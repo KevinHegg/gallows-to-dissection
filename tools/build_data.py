@@ -430,6 +430,10 @@ def add_readings(articles):
         r = readings.get(a['id'])
         if (r and not a['withheld'] and a['clip'] == r['clip'] and
                 a['text'] == r['previous'] and not a['chk']):
+            if r.get('partial'):
+                a.update(text=r['text'], extract=1, notes=r['notes'], partial_note=r['partial'])
+                a['by'] += ' | ChatGPT (clipping and transcription)'
+                continue
             a.update(text=r['text'], extract=0)
             if a['id'] == 'A0038':
                 a['by'] += ' | ChatGPT (clipping and transcription)'
@@ -508,7 +512,8 @@ def attach_index_readings(articles):
     with open(os.path.join(ROOT, 'tools', 'index-readings.json'), encoding='utf-8') as src:
         readings = json.load(src)
     for a in articles:
-        a.update(reading='', reading_note='', clip_more='')
+        partial = a.pop('partial_note', '')
+        a.update(reading='passage' if partial else '', reading_note=partial, clip_more='')
         if a['id'] == 'A0117':
             a['reading_note'] = ('The file labeled December 22 shows the December 23 issue. '
                                  'A separate December 22 report has yet to be verified.')

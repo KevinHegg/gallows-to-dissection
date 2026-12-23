@@ -13,9 +13,6 @@ body:has(.press-reader[open]){overflow:hidden}
 .press-reader .clip img,.sheet .clip img{height:auto;max-width:100%;display:block}
 .tablist[role=tablist] button{white-space:normal;overflow-wrap:anywhere}
 .tabpanel[hidden]{display:none}
-/* Show the column excerpt. Opening the scan at full size preserves the whole capture. */
-[data-aid=A0128] .clip{display:block;width:100%;max-width:100%;overflow:hidden;aspect-ratio:465/148}
-[data-aid=A0128] .clip img{width:215.054%;max-width:none;height:auto;transform:translate(-14.3%,-59.61%);border:0}
 
 .art[data-aid] .art-text{white-space:pre-line;overflow-wrap:anywhere}
 .art .clip + .art-meta{margin-top:1.2rem}
