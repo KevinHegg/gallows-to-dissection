@@ -171,11 +171,18 @@ window.GTDPress = (function () {
       p.appendChild(el('p', { class: 'art-note', text: 'No transcription yet.' }));
     }
   }
+  const earlierClips = {
+    "A0130": "clips/1904-03-25-williams-vc-rkr-p2.png",
+    "H0119": "clips/1904-02-20-h0119-152187562.jpg",
+    "H0137": "clips/1908-03-28-h0137-61185685.jpg",
+    "A0069": "clips/1897-11-12-hankins-sn85038614-p6.png"
+  };
   function clipInto(p, a) {
     const images = [a.clip, ...(a.clip_more || '').split(' ').filter(Boolean)];
     const targets = [];
     if (a.id==='A0335') marableJumps(p,targets);
     const labels = {
+      H0119:['Headline','Column 1 · The jail interview','Column 2 · Work and travel','Column 3 · Williams’s account','Column 4 · The trial'],
       A0412:['Headline','Arrival at the jail','Religious services','Shrouding Dancey','Breakfast and prayer','The priests’ blessing','Austin speaks to the editor','The death warrants','Dancey asks for breakfast','The march to the gallows','Final prayers','Removal in Bliley’s wagon','Conclusion','Portrait of Peter Dancey, photographed March 8, 1905'],
       A0335:['Photographs and declaration', ...marableSections.map(([n,,label])=>'Column '+n+' · '+label)],
       A0572:['Page 1 · Heading','Page 1 · Proposal','Page 1 · Departments','Page 6 · Education','Labor and public health','Highways and registration','State police and welfare'],
@@ -195,7 +202,7 @@ window.GTDPress = (function () {
         p.appendChild(el('a',{href:src,target:'_blank',rel:'noopener',class:'link-btn',text:'View uncropped capture'}));
       }
     });
-    const original = GTD_DATA.press_review?.[a.id];
+    const original = GTD_DATA.press_review?.[a.id] || earlierClips[a.id];
     if (original && original !== a.clip) {
       const earlier = window.chronicleView?.(original) || original;
       p.appendChild(el('a', {href:earlier, target:'_blank', rel:'noopener', class:'link-btn', text:'View the earlier page capture'}));
@@ -223,6 +230,10 @@ window.GTDPress = (function () {
     }
     if (a.id==='A0581') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0264',text:'View the clipping and transcript'}));
     if (a.reading_note) card.appendChild(el('p',{class:'art-note',text:a.reading_note}));
+    if (a.id==='A0127') {
+      card.appendChild(el('p',{class:'art-note',text:'The left edge of this March 23 column is missing. The Rockingham Register printed a report under the same headline on March 25.'}));
+      card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0130',text:'Read the complete Rockingham Register article'}));
+    }
     if (a.id==='A0117') card.appendChild(el('button',{type:'button',class:'link-btn','data-newspaper':'A0118',text:'Read the December 23 report'}));
     if (a.chk === 'index' && !a.clip && !a.text) {
       const page = a.page ? (a.page.includes(',') ? ', pages ' : ', page ') + a.page : '';
@@ -251,7 +262,7 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = a.reading==='passage' && (a.id==='A0130' || a.clip.startsWith('clips/audit-')) ? 'Partial transcript' : a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (reviewed ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.reading==='passage' || /\((?:turn to|continued on) page [^)]*\)\s*$/i.test(a.text) ? 'Partial transcript' : a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (reviewed ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };
@@ -291,6 +302,7 @@ window.GTDPress = (function () {
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
     if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
     const related = {
+      A0130:'A0127 A0128 H0119', H0119:'A0130', H0137:'H0138',
       A0437:'A0436', A0436:'A0437', A0414:'A0693', A0693:'A0414', A0413:'A0694', A0694:'A0413', A0357:'A0069 A0070', A0069:'A0357', A0070:'A0357', A0416:'A0143', A0143:'A0416', A0425:'A0146', A0146:'A0425',
       A0341:'A0056 A0061 A0616', A0056:'A0341', A0061:'A0341', A0324:'A0031', A0031:'A0324', A0399:'A0276', A0276:'A0399', A0440:'A0844', A0844:'A0440',
       A0412:'A0138 A0137', A0138:'A0412', A0137:'A0412',

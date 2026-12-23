@@ -1083,6 +1083,7 @@ def main(path):
     attach_press_recovery(articles)
     attach_source_scans(articles, executions)
     case_review = attach_case_review(articles, executions)
+    attach_press_recovery(articles, 'complete-columns.json')
     apply_disposition_review(executions, case_review)
     unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))
     if unread:
