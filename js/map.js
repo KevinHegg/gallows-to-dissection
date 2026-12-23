@@ -11,7 +11,6 @@
 
   var START = 1880, END = (G.S.cutoff || 1948) + 1;
   var YEARS_PER_SECOND = 1.15;         /* about one minute plus pauses at normal speed */
-  var SPEEDS = [1, 2, 4, 0.5], SPEED_LABEL = { 0.5: '\u00bd\u00d7', 1: '1\u00d7', 2: '2\u00d7', 4: '4\u00d7' };
   var HOLD_MS = 3700;                  /* pause when the law changes */
   /* [year as a decimal, caption, pause here?] */
   var BOARD_FROM = 1884 + 27 / 366; // January 28, 1884
@@ -128,9 +127,9 @@
   }
 
   /* ---------- state ---------- */
-  var cur = END, playing = false, speed = 1, raf = 0, lastTs = 0, holdUntil = 0, nextM = MILESTONES.length;
+  var cur = END, playing = false, raf = 0, lastTs = 0, holdUntil = 0, nextM = MILESTONES.length;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var yearEl = $('map-year'), capEl = $('map-caption'), range = $('map-range'), playBtn = $('map-play'), speedBtn = $('map-speed');
+  var yearEl = $('map-year'), capEl = $('map-caption'), range = $('map-range'), playBtn = $('map-play');
   var prevYear = $('map-prev'), nextYear = $('map-next');
   var restCaption = capEl ? capEl.innerHTML : '';
   var tally = { sent: $('tally-sent'), buried: $('tally-buried'), unknown: $('tally-unknown') };
@@ -232,10 +231,10 @@
     var dt = Math.min(0.1, (ts - lastTs) / 1000); lastTs = ts;
     if (ts < holdUntil) { raf = requestAnimationFrame(tick); return; }
     capEl.classList.remove('is-hold');
-    var next = cur + dt * YEARS_PER_SECOND * speed;
+    var next = cur + dt * YEARS_PER_SECOND * G.playback.rate;
     while (nextM < MILESTONES.length && MILESTONES[nextM][0] <= next) {
       var m = MILESTONES[nextM++];
-      if (m[2] && !reduce) { next = m[0]; holdUntil = ts + HOLD_MS / Math.sqrt(Math.max(1, speed)); capEl.classList.add('is-hold'); break; }
+      if (m[2] && !reduce) { next = m[0]; holdUntil = ts + HOLD_MS / G.playback.rate; capEl.classList.add('is-hold'); break; }
     }
     cur = next;
     if (cur >= END) {
@@ -266,9 +265,10 @@
   range.addEventListener('input', function () { selectYear(+range.value); });
   prevYear.addEventListener('click', function () { selectYear(+range.value - 1); });
   nextYear.addEventListener('click', function () { selectYear(+range.value + 1); });
-  speedBtn.addEventListener('click', function () {
-    speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
-    speedBtn.textContent = 'Speed ' + SPEED_LABEL[speed]; speedBtn.setAttribute('aria-label', 'Playback speed ' + speed + ' times');
+  $('map-speed-slot').replaceWith(G.playback.control('map-speed','Body disposition'));
+  G.playback.onChange((rate,previous)=>{
+    const now=performance.now();
+    if(playing && holdUntil>now)holdUntil=now+(holdUntil-now)*previous/rate;
   });
   $('map-all').addEventListener('click', function () {
     selectYear(+range.max);

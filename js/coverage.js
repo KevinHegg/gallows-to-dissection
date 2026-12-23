@@ -69,8 +69,8 @@
   }
   const play=$('play'),feed=$('feed'),rank=$('ranking'),items=$('items'),big=$('big');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let pool,selected,quarters,q,frame,playing=false,pace=0,last=0,duration=0,visible=[],current=[];
-  const speeds=[['Medium',720],['Fast',320],['Slow',1550]];
+  let pool,selected,quarters,q,frame,playing=false,last=0,duration=0,visible=[],current=[];
+  const quarterMs=720;
   const keyOf=r=>r.c.fips+'|'+r.to+'|'+r.board;
   const year=n=>Math.floor(n/4);
   const tick=n=>year(n)+' Q'+(n%4+1);
@@ -249,7 +249,7 @@
       if(next==null){pause();return;}
       last=time;range.value=next;
       const n=new Set(selected.filter(r=>r.q===next).map(r=>r.e?.name)).size;
-      duration=speeds[pace][1]*(1+Math.min(3,(n-1)*.56));
+      duration=quarterMs/G.playback.rate*(1+Math.min(3,(n-1)*.56));
       draw(true);
     }
     frame=requestAnimationFrame(advance);
@@ -277,7 +277,14 @@
     last=-1;duration=0;advance(performance.now());
   };
   range.oninput=()=>{pause();draw();};
-  $('pace').onclick=()=>{pace=(pace+1)%speeds.length;$('pace').textContent='Pace · '+speeds[pace][0];};
+  $('pace-slot').replaceWith(G.playback.control('pn-pace','Newspaper coverage'));
+  G.playback.onChange((rate,previous)=>{
+    if(!playing)return;
+    const now=performance.now();
+    last=now-(now-last)*previous/rate;
+    duration*=previous/rate;
+    feed.getAnimations({subtree:true}).forEach(animation=>animation.playbackRate*=rate/previous);
+  });
   $('names').onchange=()=>feed.classList.toggle('pn-muted',!$('names').checked);
   town.onchange=()=>{person.value='';apply();};
   subject.onchange=()=>{town.value=person.value='';apply();};

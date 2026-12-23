@@ -1,11 +1,11 @@
 /* Annual and cumulative counts by the register's trial locality.
-   Both the statewide timeline and the map use the full register. */
+   The timeline, map and case lists use the same filtered records. */
 (function(){
   'use strict';
   const G=window.GTD, map=window.GTD_MAP;
   const $=id=>document.getElementById(id);
   const root=$('life-map'), svg=$('life-svg'), slider=$('year-slider');
-  if(!G || !map || !root || !G.setExecutionYear)return;
+  if(!G || !map || !root)return;
   const {el,svgEl:sv}=G, first=+slider.min,last=+slider.max;
   const list=$('life-list'),place=$('life-place'),play=$('life-play'),tip=$('life-tip');
   const single=$('life-single'),cumulative=$('life-cumulative'),back=$('life-back');
@@ -14,6 +14,132 @@
   // Fixed breaks across years so a color always represents the same count in a mode.
   const breaks={total:[0,1,3,6,11,20],annual:[0,1,2,3,4,6]};
   let year=+slider.value,accumulate=true,timer=null,selected='',groups;
+  // Offense categories overlap for combined entries. Always filter the people,
+  // never concatenate category lists. The register's rape flag includes attempts.
+  const race=$('life-race'),offense=$('life-offense');
+  const races=['Black','White','Mixed','unknown'];
+  const raceName=r=>r==='unknown'?'Unknown':r;
+  const filters={
+    'rape-related':e=>!!e.rape,
+    rape:e=>!!e.rape && !/attempt/i.test(e.crime),
+    attempt:e=>!!e.rape && /attempt/i.test(e.crime),
+    'rape-murder':e=>!!e.rape && /murder/i.test(e.crime),
+    murder:e=>/murder/i.test(e.crime),
+    robbery:e=>/robbery/i.test(e.crime),
+    burglary:e=>/burglary/i.test(e.crime),
+    arson:e=>/arson/i.test(e.crime),
+    other:e=>!e.rape
+  };
+  const years=$('years'),annual=$('annual'),labelYear=$('year-label'),chart=$('life-chart');
+  const previousYear=$('year-prev'),nextYear=$('year-next'),expand=$('life-expand');
+  const columns=last-first+1,yearButtons=[],byYear=new Map();
+  let people=[];
+  slider.parentElement.style.setProperty('--half-column',50/columns+'%');
+  years.setAttribute('role','group');
+  years.setAttribute('aria-label','Executions by year. Use left and right arrows to change year.');
+  for(let y=first;y<=last;y++){
+    const button=el('button',{type:'button',value:y,class:y>=1880&&y<=1948?'period':''});
+    button.onclick=()=>showYear(y);
+    button.onkeydown=ev=>{
+      const to={ArrowLeft:y-1,ArrowRight:y+1,Home:first,End:last}[ev.key];
+      if(!to)return;
+      ev.preventDefault();
+      const target=yearButtons[Math.max(first,Math.min(last,to))-first];
+      target.focus({preventScroll:true});target.click();
+    };
+    yearButtons.push(button);years.append(button);
+  }
+  function renderBars(){
+    byYear.clear();
+    for(let y=first;y<=last;y++)byYear.set(y,[]);
+    for(const e of people)byYear.get(e.year).push(e);
+    const totals=new Map(races.map(r=>[r,0]));
+    yearButtons.forEach((button,i)=>{
+      const y=first+i,rows=byYear.get(y),counts=[];
+      button.replaceChildren();
+      // Flex columns grow downwards. Insert the top of the stack first.
+      for(const r of races.slice().reverse()){
+        const count=rows.filter(e=>e.race===r).length;
+        if(count)counts.unshift(raceName(r)+' '+count);
+        totals.set(r,totals.get(r)+count);
+        for(let j=0;j<count;j++)button.append(el('i',{'aria-hidden':'true','data-race':r}));
+      }
+      if([first,1880,1900,1920,1940,last].includes(y))button.append(el('span',{text:String(y)}));
+      const title=y+' · '+executions(rows.length)+(counts.length?' · '+counts.join(', '):'');
+      button.title=title;
+      button.setAttribute('aria-label',title);
+    });
+    $('life-race-key').replaceChildren(...races.map(r=>el('span',{},[
+      el('i',{'aria-hidden':'true','data-race':r}),raceName(r)+' '+totals.get(r)
+    ])));
+    $('life-chart-title').textContent='Statewide · '+executions(people.length)+' · '+first+'–'+last;
+  }
+  function followYear(){
+    if(!chart.classList.contains('wide-years'))return;
+    const current=yearButtons[year-first];
+    const x=current.getBoundingClientRect().left-chart.getBoundingClientRect().left;
+    if(x<52 || x>chart.clientWidth-60)chart.scrollLeft+=x-chart.clientWidth/2;
+  }
+  expand.onclick=()=>{
+    const wide=chart.classList.toggle('wide-years');
+    expand.setAttribute('aria-pressed',String(wide));
+    expand.textContent=wide?'Fit chart':'Widen chart';
+    followYear();
+  };
+  function showYear(y,playing=false){
+    y=Math.min(last,Math.max(first,y));
+    slider.value=y;
+    previousYear.disabled=y===first;
+    nextYear.disabled=y===last;
+    labelYear.textContent=y;
+    labelYear.style.setProperty('--position',100*(y-first+.5)/columns+'%');
+    yearButtons.forEach((b,i)=>{
+      const active=i+first===y;
+      b.tabIndex=active?0:-1;
+      b.setAttribute('aria-pressed',String(active));
+    });
+    const rows=byYear.get(y);
+    const description=rows.length?executions(rows.length):'No recorded executions';
+    slider.setAttribute('aria-valuetext',y+' · '+description);
+    annual.replaceChildren(el('b',{text:y+' · '+(rows.length?rows.length+' recorded execution'+(rows.length===1?'':'s'):description)}));
+    rows.forEach(e=>annual.append(el('button',{type:'button','data-record':e.id},[
+      e.name,el('small',{text:raceName(e.race)+' · '+(e.county||'Locality unknown')})])));
+    update(y,playing);followYear();
+  }
+  G.setExecutionYear=showYear;
+  slider.oninput=()=>showYear(slider.valueAsNumber);
+  previousYear.onclick=()=>showYear(slider.valueAsNumber-1);
+  nextYear.onclick=()=>showYear(slider.valueAsNumber+1);
+
+  function filter(write=true){
+    const match=filters[offense.value];
+    people=G.ALL.filter(e=>(!race.value||race.value===e.race)&&(!match||match(e)));
+    $('life-reset').disabled=!race.value&&!offense.value;
+    const both=offense.value==='rape-related';
+    $('life-scope').textContent=both
+      ? 'Includes rape and attempted rape allegations, even when another offense carried the death sentence. Each person counts once.'
+      : 'Offenses include allegations and combined entries. Check the case file for the conviction and sentence.';
+    renderBars();showYear(year);
+    if(write){
+      const url=new URL(location.href);
+      for(const [param,value] of [['race',race.value],['offense',offense.value]]){
+        if(value)url.searchParams.set(param,value);else url.searchParams.delete(param);
+      }
+      // Keep filters shareable without changing the case-file fragment.
+      try{history.replaceState(null,'',url);}catch(error){/* Local file previews may restrict history. */}
+    }
+  }
+  race.onchange=offense.onchange=()=>filter();
+  $('life-reset').onclick=()=>{race.value=offense.value='';filter();};
+  function initialFilters(){
+    const search=new URLSearchParams(location.search);
+    for(const [param,field] of [['race',race],['offense',offense]]){
+      const value=search.get(param);
+      field.value=Array.from(field.options).some(o=>o.value===value)?value:'';
+    }
+    filter(false);
+  }
+
   const label=c=>c.name+(+c.fips>=51500?' City':' County');
   const name=k=>areas.get(k)?.name||'Locality unrecorded';
   const key=e=>areas.has(G.mapFips(e))?G.mapFips(e):'missing';
@@ -110,7 +236,7 @@
     year=y;tip.hidden=true;
     groups=new Map();
     let count=0;
-    for(const e of G.ALL){
+    for(const e of people){
       if(e.year<first || e.year>year || (!accumulate && e.year!==year))continue;
       const k=key(e);
       if(!groups.has(k))groups.set(k,[]);
@@ -152,21 +278,31 @@
   cumulative.onclick=()=>mode(true);
   single.onclick=()=>mode(false);
   $('life-full').onclick=()=>{selected=place.value='';mode(true);G.setExecutionYear(last);};
+  $('life-speed-slot').replaceWith(G.playback.control('life-speed','Execution map'));
   play.onclick=()=>{
     if(timer!==null){stop();return;}
     $('annual').setAttribute('aria-live','off');
     $('life-summary').setAttribute('aria-live','off');
     play.setAttribute('aria-pressed','true');play.textContent='Pause';
     if(year===last)G.setExecutionYear(first,true);
+    schedule();
+  };
+  function schedule(){
+    clearInterval(timer);
     timer=setInterval(()=>{
       G.setExecutionYear(year+1,true);
       if(year>=last)stop();
-    },800);
-  };
+    },800/G.playback.rate);
+  }
+  G.playback.onChange(()=>{if(timer!==null)schedule();});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{
+      if(!entries[0].isIntersecting && timer!==null)stop();
+    }).observe(root);
+  }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   document.addEventListener('click',ev=>{
     if(timer!==null && ev.target.closest('[data-record],#map-play'))stop();
   },true);
-  G.updateLife=update;
-  mode(true);
+  legend();initialFilters();
 })();

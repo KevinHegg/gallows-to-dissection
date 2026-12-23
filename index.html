@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/case-file.css?v=1">
 <link rel="stylesheet" href="css/comparisons.css?v=1">
 <link rel="stylesheet" href="css/reading.css?v=2">
-<link rel="stylesheet" href="css/life-map.css?v=2">
+<link rel="stylesheet" href="css/life-map.css?v=filters1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -194,12 +194,33 @@
     <h3 id="life-map-title">Executions by county and year</h3>
     <p>Darker shading marks more executions by trial county or independent city. From October 1908, Virginia carried out most executions at the Richmond penitentiary.</p>
     <div class="life-map" id="life-map" role="region" aria-labelledby="life-map-title">
+      <div class="life-filters">
+        <label>Race as recorded<select id="life-race">
+          <option value="">All races</option><option>Black</option><option>White</option>
+          <option>Mixed</option><option value="unknown">Unknown</option>
+        </select></label>
+        <label>Recorded offense<select id="life-offense" aria-describedby="life-scope">
+          <option value="">All offenses</option>
+          <option value="rape-related">Rape or attempted rape</option>
+          <option value="rape">Rape</option>
+          <option value="attempt">Attempted rape</option>
+          <option value="rape-murder">Rape and murder</option>
+          <option value="murder">Murder</option>
+          <option value="robbery">Robbery</option>
+          <option value="arson">Arson</option>
+          <option value="burglary">Burglary</option>
+          <option value="other">No rape allegation recorded</option>
+        </select></label>
+        <button type="button" id="life-reset">Clear filters</button>
+        <p id="life-scope">Offenses include allegations and combined entries. A rape allegation alone does not establish the conviction or the basis for a death sentence.</p>
+      </div>
       <div class="life-tools">
         <div class="life-mode" role="group" aria-label="Years shown on the map">
           <button type="button" id="life-cumulative" aria-pressed="true">Cumulative</button>
           <button type="button" id="life-single" aria-pressed="false">Single year</button>
         </div>
         <button type="button" id="life-play" aria-pressed="false">Play</button>
+        <span id="life-speed-slot"></span>
         <button type="button" id="life-full">All years</button>
       </div>
       <div class="life-visual">
@@ -209,19 +230,27 @@
           <div id="life-tip" hidden></div>
         </div>
         <div class="life-legend" id="life-key" role="group" aria-label="People executed per locality"></div>
-        <div class="life-axis">Executions each year · Statewide</div>
-        <div class="year-chart">
-          <button type="button" id="year-prev" class="year-step" aria-label="Previous year" aria-controls="year-slider annual life-map">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-          </button>
-          <div class="year-slider">
-            <span id="year-label" aria-hidden="true"></span>
-            <input id="year-slider" type="range" min="1865" max="1962" step="1" value="1962" aria-label="Execution year" aria-controls="years annual life-map">
+      </div>
+      <div class="life-timeline">
+        <div class="life-chart-head">
+          <div class="life-axis" id="life-chart-title">Executions each year · Statewide</div>
+          <button type="button" id="life-expand" aria-controls="life-chart" aria-pressed="false">Widen chart</button>
+        </div>
+        <div id="life-race-key" aria-label="Executions by race across all years" role="group"></div>
+        <div id="life-chart">
+          <div class="year-chart">
+            <button type="button" id="year-prev" class="year-step" aria-label="Previous year" aria-controls="year-slider annual life-map">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
+            <div class="year-slider">
+              <span id="year-label" aria-hidden="true"></span>
+              <input id="year-slider" type="range" min="1865" max="1962" step="1" value="1962" aria-label="Execution year" aria-controls="years annual life-map">
+            </div>
+            <button type="button" id="year-next" class="year-step" aria-label="Next year" aria-controls="year-slider annual life-map">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+            <div id="years"></div>
           </div>
-          <button type="button" id="year-next" class="year-step" aria-label="Next year" aria-controls="year-slider annual life-map">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </button>
-          <div id="years"></div>
         </div>
       </div>
       <div class="life-panel">
@@ -233,8 +262,9 @@
       </div>
     </div>
     <div id="annual" aria-live="polite"></div>
-    <p class="chart-note">Select a county or city to see the people recorded there. The arrows move one year at a time. The shaded portion of the timeline marks 1880–1948, the period used in the comparisons below.</p>
+    <p class="chart-note">Select a locality for its case files. The bars show statewide counts for the selected race and offense across the full period. Each block represents one person. Shading marks 1880–1948, the period used for the comparisons below.</p>
     <details class="more"><summary>How to read the map</summary>
+      <p>The rape and attempted rape filter includes records that also list another offense. The separate rape filter excludes attempted rape. A case can appear under several offenses but counts once in any view. The register records <a href="#r-anat-18701007-51147-01">Archer Hines</a> as “Mixed.” The chart preserves this description separately from unknown race.</p>
       <p>Each person counts once. Cumulative counts begin in 1865 and include the selected year. Single year shows that year alone. The map uses present-day boundaries. Circles mark independent cities with recorded executions. Nansemond appears in Suffolk. The case files preserve the locality names in the register.</p>
       <p>The register lists <span data-stat="n_all">477</span> people. Two entries lack a locality. <button type="button" class="inline-btn" data-record="anat-18801126-unknown-01">Marcus Hawley</button> and <button type="button" class="inline-btn" data-record="anat-18820804-unknown-01">Walter Yates</button> count in statewide totals only. The earliest documented execution in this register dates to 1866. An empty year or locality may reflect gaps in the sources.</p>
       <p>For evidence of custody after execution, see the <a href="#map">disposition map</a>.</p>
@@ -420,7 +450,7 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
             </button>
           </div>
-          <button type="button" class="btn btn-ghost" id="map-speed" aria-label="Playback speed">Speed 1&times;</button>
+          <span id="map-speed-slot"></span>
           <button type="button" class="btn btn-ghost" id="map-all">Show all</button>
           <button type="button" class="btn btn-ghost" id="map-zoom" aria-pressed="false">Zoom in</button>
         </div>
@@ -1174,7 +1204,7 @@
             <button id="pn-play" type="button">Play from 1866</button>
             <input id="pn-time" type="range" aria-label="Coverage through publication quarter">
             <output id="pn-date" for="pn-time" aria-live="off"></output>
-            <button id="pn-pace" type="button">Pace · Medium</button>
+            <span id="pn-pace-slot"></span>
             <button id="pn-size" type="button">Full screen</button>
           </div>
           <div class="pn-canvas">
@@ -1443,10 +1473,10 @@
 <script src="js/cases.js?v=files1"></script>
 <script src="js/evidence.js?v=audit3-20261222"></script>
 <script src="js/records.js?v=files1"></script>
-<script src="js/app.js?v=localities1"></script>
-<script src="js/map.js?v=localities1"></script>
-<script src="js/coverage.js?v=round36b"></script>
-<script src="js/exhibit.js?v=localities1"></script>
-<script src="js/life-map.js?v=1"></script>
+<script src="js/app.js?v=filters1"></script>
+<script src="js/map.js?v=filters1"></script>
+<script src="js/coverage.js?v=filters1"></script>
+<script src="js/exhibit.js?v=filters1"></script>
+<script src="js/life-map.js?v=filters1"></script>
 </body>
 </html>

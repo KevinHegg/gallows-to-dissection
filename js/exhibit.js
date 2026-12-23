@@ -3,51 +3,6 @@
 (function(){
   'use strict';
   const G=window.GTD, M=window.GTD_MAP, el=G.el, svg=G.svgEl;
-  const years=document.getElementById('years'), annual=document.getElementById('annual');
-  const yearSlider=document.getElementById('year-slider'), label=document.getElementById('year-label');
-  const previousYear=document.getElementById('year-prev'), nextYear=document.getElementById('year-next');
-  const firstYear=+yearSlider.min, lastYear=+yearSlider.max, columns=lastYear-firstYear+1;
-  yearSlider.parentElement.style.setProperty('--half-column',50/columns+'%');
-  const yearButtons=[];
-  function showYear(year,playing=false){
-    if(G.updateLife)G.updateLife(year,playing);
-    yearSlider.value=year;
-    previousYear.disabled=year===firstYear;
-    nextYear.disabled=year===lastYear;
-    label.textContent=year;
-    label.style.setProperty('--position',100*(year-firstYear+.5)/columns+'%');
-    const rows=G.ALL.filter(e=>e.year===year);
-    yearButtons.forEach(b=>{
-      const selected=+b.value===year;
-      b.tabIndex=selected?0:-1;
-      b.setAttribute('aria-pressed',String(selected));
-    });
-    annual.replaceChildren(el('b',{text:year+' · '+(rows.length||'No')+' recorded execution'+(rows.length===1?'':'s')}));
-    rows.forEach(e=>annual.append(el('button',{type:'button','data-record':e.id},[e.name,el('small',{text:e.county||'Locality unknown'})])));
-  }
-  for(let y=firstYear;y<=lastYear;y++){
-    const list=G.ALL.filter(e=>e.year===y);
-    const b=el('button',{type:'button',value:y,class:y>=1880&&y<=1948?'period':'',
-      title:y+' · '+list.length,'aria-label':y+', '+list.length+' executions recorded'});
-    list.forEach(()=>b.append(el('i',{'aria-hidden':'true'})));
-    if([1865,1880,1900,1920,1940,1962].includes(y)) b.append(el('span',{text:String(y)}));
-    b.onclick=()=>showYear(y);
-    b.onkeydown=ev=>{
-      const to={ArrowLeft:y-1,ArrowRight:y+1,Home:firstYear,End:lastYear}[ev.key];
-      if(!to)return;
-      ev.preventDefault();
-      const target=yearButtons[Math.max(firstYear,Math.min(lastYear,to))-firstYear];
-      target.focus(); target.click();
-    };
-    yearButtons.push(b); years.append(b);
-  }
-  years.setAttribute('role','group');years.setAttribute('aria-label','Executions by year. Use left and right arrows to change year.');
-  yearSlider.oninput=()=>showYear(yearSlider.valueAsNumber);
-  previousYear.onclick=()=>showYear(yearSlider.valueAsNumber-1);
-  nextYear.onclick=()=>showYear(yearSlider.valueAsNumber+1);
-  G.setExecutionYear=showYear;
-  showYear(yearSlider.valueAsNumber);
-
   // Locations on the same projected Virginia outline. Small places use the
   // corresponding locality center. External papers use labeled margin points.
   const loc={
@@ -182,7 +137,7 @@
   prev.setAttribute('aria-label','Previous account');next.setAttribute('aria-label','Next account');
   const slider=el('input',{type:'range',min:0,step:1,'aria-label':'Step through printings'});
   slider.oninput=()=>{stop();choose(+slider.value);};
-  rail.append(prev,play,next,slider,position);
+  rail.append(prev,play,next,G.playback.control('wire-speed','Newspaper accounts'),slider,position);
   const key=el('div',{class:'wire-key'});
   ['●  Report or source','■  Printed here','┄  Service unknown'].forEach(text=>key.append(el('span',{text})));
   stage.append(canvas,rail,key,detail);
@@ -195,8 +150,13 @@
     if(timer){stop();return;}
     if(active===selected.length-1)choose(0);
     play.textContent='Pause';
-    timer=setInterval(()=>{if(active<selected.length-1)choose(active+1);if(active===selected.length-1)stop();},5500);
+    schedule();
   }
+  function schedule(){
+    clearInterval(timer);
+    timer=setInterval(()=>{if(active<selected.length-1)choose(active+1);if(active===selected.length-1)stop();},5500/G.playback.rate);
+  }
+  G.playback.onChange(()=>{if(timer)schedule();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   function placeLabel(name,x,y,above){
     const [left,top,width,height]=view, size=width*(canvas.clientWidth<540?.037:.025);

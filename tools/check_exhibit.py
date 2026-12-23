@@ -199,6 +199,18 @@ def check(browser, width):
     assert slider.input_value() == '1962'
     assert page.inner_text('#life-total') == '477 executions'
     assert '475 mapped' in page.inner_text('#life-summary')
+    page.select_option('#life-offense','rape-related')
+    assert page.locator('#years i').count()==111
+    assert page.locator('#years i[data-race="Black"]').count()==108
+    assert page.locator('#years button[value="1951"] i').evaluate_all("nodes=>nodes.map(n=>n.dataset.race)")==['White']+['Black']*7
+    page.select_option('#life-race','White')
+    assert page.inner_text('#life-total')=='3 executions'
+    page.select_option('#life-offense','attempt')
+    assert page.inner_text('#life-total')=='0 executions'
+    page.select_option('#life-race','Black')
+    assert page.inner_text('#life-total')=='29 executions'
+    page.click('#life-reset')
+    assert page.locator('#years i').count()==477
     page.click('#life-single')
     slider.fill('1951')
     assert page.locator('#life-svg path[data-area="51690"]').get_attribute('data-count') == '7'
@@ -368,7 +380,8 @@ def check(browser, width):
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
-    page.click('#pn-pace')
+    page.select_option('#pn-pace','2')
+    assert page.locator('.playback-speed').evaluate_all("nodes=>nodes.length===4&&nodes.every(n=>n.value==='2')")
     page.wait_for_function("parseInt(document.querySelector('#pn-totals').innerText)>1")
     page.click('#pn-play')
     assert 'Resume' in page.inner_text('#pn-play')

@@ -91,6 +91,27 @@
   var records = window.GTD_RECORDS;
   var api = window.GTD = { E: V, ALL: ALL, A: A, byId: byId, artsBy: artsBy, cat: cat, fmtDate: fmtDate, el: el, svgEl: svgEl };
 
+  // The four players have different units (years, quarters and newspaper accounts).
+  // One multiplier follows the reader between them. All controls update together.
+  api.playback = (function(){
+    const rates=[0.5,1,2,4], controls=[],listeners=[];
+    let rate=1;
+    function control(id,context){
+      const select=el('select',{id,class:'playback-speed','aria-label':'Playback speed · '+context,
+        title:'Playback speed for all maps'},rates.map(value=>el('option',{value,text:'Speed '+value+'×'})));
+      select.value=String(rate);
+      controls.push(select);
+      select.onchange=()=>{
+        const previous=rate;
+        rate=Number(select.value);
+        controls.forEach(c=>c.value=String(rate));
+        listeners.forEach(f=>f(rate,previous));
+      };
+      return select;
+    }
+    return {control,get rate(){return rate;},onChange:f=>listeners.push(f)};
+  })();
+
   // Pink Barbour’s county and court note both name Rockingham. The legacy ID
   // embeds Rockbridge's code, so correct the two plotted locations only.
   api.mapFips = e => e.id==='anat-19100923-51163-01' && e.county==='Rockingham' ? '51165' : e.fips;
