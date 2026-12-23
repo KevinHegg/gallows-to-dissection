@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="css/exhibit.css?v=map-steps">
 <noscript><style>.nav{display:flex!important}.here,.progress{display:none!important}</style></noscript>
 <link rel="stylesheet" href="css/press.css?v=scans1">
-<link rel="stylesheet" href="css/evidence.css?v=1">
+<link rel="stylesheet" href="css/evidence.css?v=reading3">
 <link rel="stylesheet" href="css/register-overview.css?v=audit3-20261222">
 <link rel="stylesheet" href="css/case-file.css?v=1">
 <link rel="stylesheet" href="css/comparisons.css?v=1">
 <link rel="stylesheet" href="css/reading.css?v=2">
-<link rel="stylesheet" href="css/life-map.css?v=filters2">
+<link rel="stylesheet" href="css/life-map.css?v=steps3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -81,10 +81,6 @@
 
   <div class="notices">
     <p><strong>Before you read.</strong> This site describes executions, lynching, and the dissection of human bodies. It quotes newspapers of the period in their own words, including racial terms that are offensive now. Photographs of dissection are shown with the dead removed.</p>
-    <details class="more">
-      <summary>How this site was made</summary>
-      <p>Kevin Hegg compiled the original register and directed the research. Claude, Muse and ChatGPT helped locate and transcribe sources, compare records and build the exhibit. Check quotations against the scans. <a href="#ai">See what changed</a>.</p>
-    </details>
   </div>
 </header>
 
@@ -93,9 +89,9 @@
 <section class="prose wide" id="evidence" aria-labelledby="ev-heading">
   <p class="eyebrow">The sources · 1865–1962</p>
   <h2 id="ev-heading">Evidence</h2>
-  <p>Select a bar to browse the sources. A clipping that names several people counts once, as does a death record that spans two pages.</p>
+  <p>The <a href="#records">case files</a> document <span data-stat="n_all">477</span> executions in Virginia. Select a bar to browse the sources. A clipping that names several people counts once, as does a death record that spans two pages.</p>
   <p><a class="link-btn" href="sources.html">Browse all archival files</a> <a class="link-btn" href="data/research-register.csv" download>Download the research register (CSV)</a></p>
-  <p class="chart-note">The <a href="#records">register</a> includes <span data-stat="ai_rows0">361</span> entries from Kevin Hegg’s original research and <span data-stat="ai_added">116</span> added during the AI-assisted review. <a href="#ai">How the register grew</a></p>
+
   <div class="ev-grid">
     <div id="ev-bars" role="group" aria-label="Sources by kind and location"></div>
     <aside class="ev-example">
@@ -108,14 +104,14 @@
   <details class="ev-method">
     <summary>How the sources are counted</summary>
     <p>The inventory covers the newspaper and death record collections, the photographs and printed laws shown here, and two external indexes. It groups reused clippings by image and court entries by opinion or order. Separate printings count separately, even when editors copied the same dispatch. Transcripts include excerpts. The counts measure access to evidence, not independent corroboration.</p>
-    <p>Library of Virginia links identify folders. CourtListener includes provisional matches; the court CSV records which cluster URLs were rechecked against current API metadata. Research notes, bare citations and <button type="button" class="inline-btn" id="ev-leads">unverified page captures</button> are excluded. The <a href="#source-matrix">table by period</a> counts people instead.</p>
+    <p>Library of Virginia links identify folders. Some CourtListener matches are provisional. The inventory excludes research notes, citations without documents and <button type="button" class="inline-btn" id="ev-leads">unverified page captures</button>. The <a href="#source-matrix">table by period</a> counts people.</p>
   </details>
   <details class="ev-method" id="current-research">
-    <summary>December 22, 2026 · Death records, new newspaper evidence and archival leads</summary>
-    <p>All 249 attached death records have locally hosted images. Of the 200 registered executions dated 1912–1962, 199 have an attached death record. Joe Lee’s entry (April 21, 1916) remains the exception: a search of the indexed Virginia death returns did not identify a credible match. His <a href="https://arvasarchive.org/catalog/vi_vi00990_c02_c05_c80">penitentiary file</a> survives in accession 41558, box 373, folder 40. Absence from the index is not evidence that no return was filed.</p>
-    <p>Three newspaper scans have been added to the individual records: <button type="button" class="inline-btn" data-newspaper="A0388">Cicero Harris (1901)</button>, <button type="button" class="inline-btn" data-newspaper="A0459">Leo Thurman (1908)</button>, and <button type="button" class="inline-btn" data-newspaper="A0504">Marion Lee (1914)</button>. The first reports receipt by the University of Virginia; the second prints authorization of release; the third reports a transfer to the Board. The reports do not establish subsequent dissection or completed family burial.</p>
-    <h3>Two death register leads outside the execution count</h3>
-    <p>These entries record hanging as cause of death, not the legal or extralegal circumstances. They are leads, not additions to the 477 registered executions. The original scan files were supplied through the project’s death-record collection; the original full-page scans and row details below are rendered directly, not linked to a subscription service.</p>
+    <summary>What death registers and court records leave unresolved</summary>
+    <p>The collection includes 249 digitized death records. They cover 199 of the 200 people executed from 1912 through 1962. The exception is Joe Lee, executed April 21, 1916. His <a href="https://arvasarchive.org/catalog/vi_vi00990_c02_c05_c80">penitentiary file</a> survives in accession 41558, box 373, folder 40. The absence of a clear match in the death index leaves open whether anyone filed a return.</p>
+
+    <h3>Two deaths by hanging</h3>
+    <p>The registers give the cause of death as hanging. Neither entry establishes whether a court ordered the hanging. The execution count therefore excludes both men.</p>
     <figure>
       <a href="img/research/croxton-register.jpg"><img loading="lazy" src="img/research/croxton-detail.jpg" alt="Essex County death register entry 5 for Andrew Croxton, 1873" style="width:100%;height:auto"></a>
       <figcaption><strong>Andrew Croxton</strong> — Essex County, Central Township, register of deaths, 1873, line 5. The entry records a Black male, 16, death December 12 at Tappahannock, cause “Hanged,” parents Smith and Anna Croxton, and the sheriff as informant. <a href="img/research/croxton-register.jpg">Full-page scan</a> · <a href="img/research/croxton-detail.jpg">Row detail</a>. Search contemporary newspapers and Essex court orders for the circumstances.</figcaption>
@@ -124,18 +120,19 @@
       <a href="img/research/jinkins-register.jpg"><img loading="lazy" src="img/research/jinkins-detail.jpg" alt="Wythe County death register entry 34 for Henry Jinkins, 1881" style="width:100%;height:auto"></a>
       <figcaption><strong>Henry Jinkins</strong> — Wythe County, Western District, register of deaths, 1881, line 34. The entry records a Black male, age 24 years and 2 months, death November 4, cause “Hanged,” parents Anthony and Amanda Jinkins; the father reported the death. <a href="img/research/jinkins-register.jpg">Full-page scan</a> · <a href="img/research/jinkins-detail.jpg">Row detail</a>. Search circuit court order books and local papers under Jinkins and Jenkins. Neither the name nor the manner has been corroborated in another record.</figcaption>
     </figure>
-    <h3>Where the court records survive</h3>
+    <h3>Court records for Croxton and Jinkins</h3>
     <ul>
       <li><strong>Andrew Croxton:</strong> <a href="https://www.lva.virginia.gov/collections/ccmf/VA/VA079">Essex Circuit Court, Law Order Book 4, 1867–1889 (Library of Virginia microfilm reel 454)</a>; also County Court Order Book 4, 1873–1878 (reel 125). Both are indexed. The <a href="https://arvasarchive.org/catalog/vi_vi03335_c02">loose Commonwealth causes and judgments</a> may offer another route. The Essex public newspaper archive contains only two issues from 1873, May 10 and October 18, not the December issues needed here.</li>
-      <li><strong>Henry Jinkins:</strong> <a href="https://www.lva.virginia.gov/collections/ccmf/VA/VA305">Wythe Circuit Court, Law Orders C, 1879–1889 (reel 75)</a>. The <a href="https://wcgha.org/resources/wcgha-resources/">Wythe County Genealogical and Historical Association</a> lists criminal and law case indexes through 1912; the <a href="https://kegley.org/wp-content/uploads/2024/10/newspaper-guide.pdf#page=33">Kegley Library newspaper inventory</a> lists 1881 holdings of the <i>Southwest Virginia Enterprise</i>. The relevant individual issues have not yet been checked.</li>
+      <li><strong>Henry Jinkins:</strong> <a href="https://www.lva.virginia.gov/collections/ccmf/VA/VA305">Wythe Circuit Court, Law Orders C, 1879–1889 (reel 75)</a>. The <a href="https://wcgha.org/resources/wcgha-resources/">Wythe County Genealogical and Historical Association</a> lists criminal and law case indexes through 1912; the <a href="https://kegley.org/wp-content/uploads/2024/10/newspaper-guide.pdf#page=33">Kegley Library newspaper inventory</a> lists 1881 holdings of the <i>Southwest Virginia Enterprise</i>. Coverage of Jinkins in those issues remains unconfirmed.</li>
     </ul>
-    <p>Both circuit-court books are available on interlibrary loan. Reference requests were sent to the Library of Virginia and the Wythe County Genealogical and Historical Association on December 22, 2026. No court entries have yet been examined. See the <a href="https://github.com/KevinHegg/gallows-to-dissection/blob/main/research/croxton-jinkins.md">detailed retrieval notes</a> for the records to request and the limits of the evidence.</p>
+    <p>Both circuit court books are available through interlibrary loan. Their contents remain unverified. See the <a href="https://github.com/KevinHegg/gallows-to-dissection/blob/main/research/croxton-jinkins.md">court and newspaper citations</a>.</p>
     <h3 id="rape-murder-evidence-review">Rape-related allegations and the capital verdict</h3>
-    <p>A December 22, 2026 review of eleven records coded as rape-related distinguishes contemporary accusations from indictments, findings of guilt, and the offense for which the death sentence was imposed. The eight Black men with combined murder/rape coding and the three white men should not be read as eleven verified convictions for rape. The <a href="https://transcription.si.edu/projects/nmaahc/58141/NMAAHC-007677191_01148/view">Freedmen’s Bureau report of October 31, 1868</a> documents murder indictments for Alexander Gardiner and Lewis Kennedy. The rape-related coding for Gardiner and Horace Terrell requires corroboration. <i>Spencer v. Commonwealth</i>, 143 Va. 531 (1925), establishes a murder conviction with alleged intent to rape. A newly examined AP report in <a href="https://www.newspapers.com/image/962380902/"><i>The Bee</i>, March 11, 1935, p. 1</a> identifies Philip Jones’s capital conviction as murder and reports an alleged attempted sexual assault. It states that he did not go to trial for the other alleged murder. The newspaper page is accessible through the subscription archive; its scan has not yet been accessioned here.</p>
-    <p>Death certificates establish Anatomical Board disposition for William Spencer, Shirley Winningham, and Luther Canter; they do not identify the receiving school or establish subsequent dissection. The remaining case records distinguish documented family custody, burial or removal from unknown disposition. The existing rape-related flags and aggregate counts are unchanged pending verification of the outstanding legal records.</p>
-    <h3>Next archival requests</h3>
-    <p>The <a href="https://archives.albany.edu/static/pdf/apap330.pdf#page=67">Victor L. Streib Papers</a> (University at Albany, M. E. Grenander Department, APAP-330, series 1, box 4, folder 43) identify a file on Sam Pannell; <a href="https://archives.albany.edu/static/pdf/apap330.pdf#page=37">box 4, folder 149</a> identifies Mary Snodgrass. The finding aid does not establish what the folders contain. On December 22, 2026, the University at Albany acknowledged receipt of a request to scan the Pannell folder. The original Pannell letter to Governor Pollard remains unlocated. The Library of Virginia’s <a href="https://lva-virginia.libguides.com/clemency">clemency research guide</a> also points to the Secretary of the Commonwealth’s Executive Papers and Executive Journals; the 1934 Senate Journal is another potential source for an official record of the reported reprieve, not necessarily the letter itself. See the <a href="research/pannell.md">archival retrieval plan</a>. Inquiries should request the entire files, including any copies, notes, court material and source citations. Also consult the <a href="https://archives.albany.edu/description/catalog/apap301">M. Watt Espy Papers</a> for underlying execution documentation.</p>
-    <p>For reported transfers to Richmond, ask the VCU Health Sciences Library about records in the <a href="https://scholarscompass.vcu.edu/san/">Sanger Historical Files, accession 82/Jan/1</a>, including relevant correspondence and receipts. The collection description does not establish that an anatomical receipt register survives. For Croxton and Jinkins, consult <a href="https://communityhistoryarchives.com/places/essex-public-library-va/">Essex Public Library newspaper holdings</a> and <a href="https://kegley.org/kegley-library-collections/">Kegley Library’s Wythe County court records</a>.</p>
+    <p>A rape allegation alone cannot establish which offense carried the death sentence. This distinction matters in the cases of eight Black men accused of both murder and a rape-related offense and three white men accused of rape or attempted rape. The <a href="https://transcription.si.edu/projects/nmaahc/58141/NMAAHC-007677191_01148/view">Freedmen’s Bureau report of October 31, 1868</a> documents murder indictments for Alexander Gardiner and Lewis Kennedy. The rape-related coding for Gardiner and Horace Terrell requires corroboration. <i>Spencer v. Commonwealth</i>, 143 Va. 531 (1925), establishes a murder conviction with alleged intent to rape. An Associated Press report in <a href="https://www.newspapers.com/image/962380902/"><i>The Bee</i>, March 11, 1935, p. 1</a> identifies Philip Jones’s capital conviction as murder and reports an alleged attempted sexual assault. It states that he did not go to trial for the other alleged murder. The newspaper page requires a subscription.</p>
+    <p>Death certificates name the Anatomical Board for William Spencer, Shirley Winningham and Luther Canter. They identify no receiving school and leave open whether dissection followed.</p>
+    <h3>Samuel Pannell’s letter</h3>
+    <p>The <a href="https://archives.albany.edu/static/pdf/apap330.pdf#page=67">Victor L. Streib Papers</a> (University at Albany, M. E. Grenander Department, APAP-330, series 1, box 4, folder 43) list a file on Sam Pannell. The entry for <a href="https://archives.albany.edu/static/pdf/apap330.pdf#page=37">box 4, folder 149</a> identifies Mary Snodgrass. The finding aid does not establish what the folders contain. Pannell’s original letter to Governor Pollard remains unlocated. The Library of Virginia’s <a href="https://lva-virginia.libguides.com/clemency">clemency research guide</a> also points to the Secretary of the Commonwealth’s Executive Papers and Executive Journals. The 1934 <i>Senate Journal</i> may document the reported reprieve. See the <a href="research/pannell.md">archival references</a> and the <a href="https://archives.albany.edu/description/catalog/apap301">M. Watt Espy Papers</a>.</p>
+    <h3>Other archival sources</h3>
+    <p>Other collections include the VCU Health Sciences Library’s <a href="https://scholarscompass.vcu.edu/san/">Sanger Historical Files, accession 82/Jan/1</a>. The catalog leaves open whether a receipt register survives. For Croxton and Jinkins, see <a href="https://communityhistoryarchives.com/places/essex-public-library-va/">Essex Public Library newspaper holdings</a> and <a href="https://kegley.org/kegley-library-collections/">Kegley Library’s Wythe County court records</a>.</p>
   </details>
   <details class="ev-method" id="disposition-review">
     <summary>Newspaper evidence for custody and burial</summary>
@@ -144,18 +141,18 @@
     <ol id="disposition-list"></ol>
   </details>
   <details class="ev-method" id="source-scans">
-    <summary>31 newspaper articles previously available here only as text</summary>
+    <summary>31 newspaper clippings and their transcripts</summary>
     <p id="scan-count"></p>
-    <p>Two of the 32 passages came from one report on Walter Harris and Robert Williams. The list gives each article once. Open a title to compare the clipping and transcript. The two reports on Ola Thaxton pair Virginia Chronicle clippings with full pages from the Library of Congress. Newspapers.com supplied the other 29 scans.</p>
+    <p>One report covers both Walter Harris and Robert Williams. Two articles about Ola Thaxton pair Virginia Chronicle clippings with full pages from the Library of Congress. Newspapers.com supplied the other 29 scans.</p>
     <p>The transcripts preserve the papers’ language, including racist descriptions. Brackets mark uncertain or supplied readings. Some brackets appear in the original printing.</p>
     <ol id="scan-list"></ol>
   </details>
   <details class="ev-method" id="evidence-audit">
     <summary>Check the evidence for all 477 executions</summary>
-    <p>Every record has at least one direct source. The custody and source review covers 38 people originally flagged for a missing source or a weakly documented disposition. A direct source here means a death record, a newspaper image or passage tied to the person, or a court entry beyond a provisional name-and-date match. A source can establish a trial date and say nothing about burial.</p>
-    <p>“Check classification” flags an assigned disposition based only on an earlier note or burial reference, one without a listed basis, or one missing the expected source. It also flags newspaper evidence confined to pre-execution reports or scans without readable transcriptions. An execution report that leaves custody unresolved can still carry a flag after review. These checks cannot settle conflicting accounts. Categories overlap.</p>
+    <p>Each case file includes a death record, a newspaper image or passage tied to the person, or a court record matched by more than name and date. A source can establish a trial date and say nothing about burial.</p>
+    <p>Use the filters to find conflicting dates, disputed accounts and gaps in the evidence. A report written before an execution may describe a family’s plans without establishing who took custody.</p>
     <div id="ev-filters"></div>
-    <p><a href="data/evidence-audit.csv" download>Download the 477-record audit (CSV)</a> · <a href="#ev-comparison">How six disputed classifications affect the comparison</a></p>
+    <p><a href="data/evidence-audit.csv" download>Download the 477-record audit (CSV)</a> · <a href="#ev-comparison">How incomplete evidence affects the comparison</a></p>
   </details>
   <div id="ev-panel" role="region" aria-labelledby="ev-title" hidden>
     <div class="ev-tools"><h3 id="ev-title" tabindex="-1"></h3><button type="button" id="ev-close">Close</button></div>
@@ -167,7 +164,6 @@
   </div>
   <noscript><p>Enable JavaScript to browse sources or <a href="data/evidence-audit.csv">read the record audit</a>.</p></noscript>
 </section>
-
 
 <section class="prose wide" id="files">
   <p class="eyebrow">Selected case files</p>
@@ -313,7 +309,7 @@
   <figure class="source-figure" id="court-reach">
     <h3>Whose cases appear in Virginia’s appellate reports?</h3>
     <div id="court-bars"></div>
-    <figcaption>Each bar shows the share of people executed from 1865 through 1962 for whom the project located a Virginia appellate opinion in their own case. Select a bar to see the records. The comparison excludes federal proceedings and appeals by co-defendants. It cannot measure how often defendants sought review.</figcaption>
+    <figcaption>Each bar shows the share of people executed from 1865 through 1962 whose own cases appear in the linked Virginia appellate opinions. Select a bar to see the records. The comparison excludes federal proceedings and appeals by co-defendants. It cannot measure how often defendants sought review.</figcaption>
   </figure>
   <p class="chart-note"><a href="#r-anat-19150611-51191-01">Luther Canter</a> was the only white man in the rape-related category for 1880–1948. His death sentence was for murder. The full register adds <a href="#r-anat-18681009-51740-01">John Perkins</a> in 1868, listed for rape, and <a href="#r-anat-19510202-51083-01">George Hailey</a> in 1951, listed for rape and murder. A combined entry alone cannot tell us which conviction carried the death sentence.</p>
   <details class="fold">
@@ -331,12 +327,12 @@
   <h2>Who took custody of the body?</h2>
   <nav class="chapter-nav" aria-label="Explore the body"><a href="#card-flow">Custody</a><a href="#card-race">Racial disparity</a><a href="#family-claims">Family claims</a><a href="#map">Disposition map</a><a href="#paper">Death certificates</a></nav>
   <p>Between 1880 and 1948, Virginia executed <span data-stat="n_exec">396</span> people. The register links <span data-stat="n_sent">175</span> to the State Anatomical Board or a medical school. Sources indicate another disposition for <span data-stat="n_buried">151</span>. For the remaining <span data-stat="n_unknown">70</span>, the evidence is missing, inconclusive or conflicting.</p>
-  <p>Among people whose disposition we could classify, the register links <span data-stat="black_sent">165</span> of <span data-stat="black_known">270</span> Black people (<span data-stat="black_pct">61</span>%) and <span data-stat="white_sent">10</span> of <span data-stat="white_known">53</span> white people (<span data-stat="white_pct">19</span>%) to the Board or a school. What happened after a school took custody is often unclear.</p>
+  <p>Among people with a documented disposition, the register links <span data-stat="black_sent">165</span> of <span data-stat="black_known">270</span> Black people (<span data-stat="black_pct">61</span>%) and <span data-stat="white_sent">10</span> of <span data-stat="white_known">53</span> white people (<span data-stat="white_pct">19</span>%) to the Board or a school. What happened after a school took custody is often unclear.</p>
   <details class="ev-method" id="ev-comparison">
     <summary>How gaps in the evidence affect the comparison</summary>
-    <p>A source review withheld six previous classifications, three in the Board or school category and three in the other category. The charts now exclude those six from classified dispositions. The racial disparity persists. Three people whose race the register leaves unknown are outside both rows.</p>
-    <table aria-label="Share classified under the Board or a medical school, 1880–1948"><thead><tr><th scope="col">Race</th><th scope="col">Before this review</th><th scope="col">Current classified</th></tr></thead><tbody id="ev-rates"></tbody></table>
-    <p><button type="button" class="inline-btn" data-record="anat-18960710-51195-01">Mary Snodgrass</button> illustrates the problem. Two papers reported her execution. Neither described the disposition of her body, although the earlier register placed her in the Board category. The <a href="#evidence-audit">source audit</a> preserves the previous classifications and records the reasons for withholding them.</p>
+    <p>The comparison includes people for whom sources identify who took custody or where the body went. It omits those whose disposition remains uncertain, as well as three people whose race is unknown. Select “Include unresolved dispositions” below to see how the percentages change.</p>
+
+    <p><button type="button" class="inline-btn" data-record="anat-18960710-51195-01">Mary Snodgrass</button> illustrates the problem. Two papers reported her execution. Neither paper says who took custody of her body. See <a href="#evidence-audit">other unresolved dispositions</a>.</p>
   </details>
   <p>The sources document different stages of custody. The <button type="button" class="inline-btn" data-newspaper="A0388"><i>Daily Progress</i> report on Cicero Harris</button> describes arrival at a medical school. The <button type="button" class="inline-btn" data-newspaper="A0459"><i>Ledger-Star</i> report on Leo Thurman</button> prints an order to release the body to his family. The Norfolk permit records a local cemetery. A <button type="button" class="inline-btn" data-newspaper="A0504"><i>Danville Register and Bee</i> report on Marion Lee</button> says the authorities sent his body to the Board after relatives declined to take charge. None of these accounts establishes what the families could afford or why they acted as reported.</p>
   <details class="more"><summary>Why Thornton Parker’s disposition remains uncertain</summary><p>A newspaper anticipated a transfer to Charlottesville. No receipt has emerged. The register therefore classifies <a href="#r-anat-18950419-51069-01" data-record="anat-18950419-51069-01">Parker’s disposition</a> as uncertain.</p></details>
@@ -418,7 +414,7 @@
     <summary><span class="fold-title">How to read these charts</span><span class="fold-hint">What changed in 1908, and what the numbers cannot show</span></summary>
     <div class="fold-body">
       <p>Read the two race charts together. Before 1908 the Board decided, and it waived its claim for white men like <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button> and <button type="button" class="inline-btn" data-record="anat-19050210-51540-01">Samuel McCue</button> while holding to it for <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button> and <button type="button" class="inline-btn" data-record="anat-18970826-51760-01">Joseph Fife</button>. After 1908, families often had to learn the date and find the money to bring a body home from Richmond. The disparity persisted.</p>
-      <p>These figures will change as the <span data-stat="n_unknown">70</span> unknown cases are resolved. The register draws racial classifications from the Espy file and contemporary records. “Rape-related” includes recorded rape or attempted-rape allegations, indictments, convictions, and combined murder/rape codes. It does not establish a rape conviction or the basis for a death sentence. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
+      <p>The register draws racial classifications from the Espy file and contemporary records. “Rape-related” includes recorded rape or attempted-rape allegations, indictments, convictions, and combined murder/rape codes. It does not establish a rape conviction or the basis for a death sentence. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
     </div>
   </details>
 </section>
@@ -438,9 +434,8 @@
 
       <div class="map-panel">
 
-
         <div class="map-controls">
-          <button type="button" class="btn btn-play" id="map-play" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Play the timeline</span></button>
+          <button type="button" class="btn btn-play" id="map-play" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Play</span></button>
           <div class="map-slider">
             <button type="button" id="map-prev" class="year-step" aria-label="Previous year on disposition map" aria-controls="map-range map-svg map-ledger">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
@@ -504,8 +499,8 @@
   <details class="fold">
     <summary><span class="fold-title">About these certificates</span><span class="fold-hint">Where they come from, what is covered, and where they disagree with the list</span></summary>
     <div class="fold-body">
-      <p>Kevin Hegg began with certificates he located on Ancestry. Later research added municipal records and additional readings with AI assistance. Some records predate statewide registration. Check the handwriting against the original before relying on a name, date or disposition. Social Security numbers are obscured on the later forms. The dates above the scans follow the death records. Where a date differs from the execution list, the accompanying note explains the discrepancy.</p>
-      <p>William Brown’s certificate gives March 27, 1959. The register now follows that date and retains the original record identifier so older links still work.</p>
+      <p>County and city returns include deaths before statewide registration began in 1912. Dates above the scans follow the death records. Notes identify discrepancies with the execution register. Check names, dates and destinations against the handwriting. Social Security numbers are obscured.</p>
+
     </div>
   </details>
 </section>
@@ -710,7 +705,6 @@
   <p class="eyebrow">Timeline</p>
   <h2>Legislation, executions and public debate</h2>
   <p>Open an entry to compare the sources. Red marks legislation. The timeline distinguishes newspaper reports from the <span data-stat="n_editorial_tl">23</span> editorials and letters that debated the law.</p>
-
 
   <div class="tl-filter" role="group" aria-label="Show">
     <button type="button" class="chip is-on" data-tl="all">Everything</button>
@@ -1107,7 +1101,7 @@
   <div class="names-in">
     <p class="eyebrow">The names</p>
     <h2 id="names-h"><span data-stat="all_yes">177</span> people</h2>
-    <p class="names-intro">The register places these people in the Board or medical school category. The <a href="#ev-comparison">source audit</a> flags 3 of these classifications for review. Select a name to compare the evidence.</p>
+    <p class="names-intro">The register links each person named here to the Board or a medical school. Select a name to examine the evidence of custody. A transfer alone does not establish dissection.</p>
     <ol class="namewall" id="namewall"></ol>
     <p class="names-note">An open circle marks a body that the Board took and later released to the family. The two men listed here after 1948 had certificates that still named the former Board. Three later records of storage name the State Anatomical Division and remain uncertain.</p>
   </div>
@@ -1184,7 +1178,7 @@
     <figcaption>The <a href="#evidence">Evidence chart</a> counts sources. This table counts people. Select a count to list the people. Bars show the share of each period. A person may appear in several rows. The last row includes conflicting and uncertain dispositions.</figcaption>
     <details><summary>What the counts include</summary>
       <p>Newspapers include images and passages tied directly to each person, including joint reports. Unverified leads and contextual matches are excluded. Court entries include provisional matches. Prison files link to the Library of Virginia catalog. Death records include county and city registers. Each person counts once, even when an entry spans two pages. Family ties count relationships identified in sources, including unnamed relatives. Possible household matches appear separately.</p>
-      <p>These counts reflect research to date. Gaps may reflect preservation, access or incomplete indexing. A report of a claim does not establish a transfer or dissection.</p>
+      <p>Gaps may reflect lost or inaccessible records or incomplete indexes. A report of a claim does not establish a transfer or dissection.</p>
     </details>
   </figure>
 </section>
@@ -1197,7 +1191,7 @@
       <button id="pn-trace" type="button" aria-pressed="false">Dispatches &amp; reprints</button>
     </div>
     <div id="pn-view">
-      <p class="pn-intro">Each line connects a trial locality to a town where a newspaper covered the case. Play the timeline or choose a town to read its papers.</p>
+      <p class="pn-intro">Each line connects a trial locality to a town where a newspaper covered the case. Play or choose a town to read its papers.</p>
       <div id="pn-holder">
         <div id="pn-player">
           <div class="pn-tools">
@@ -1257,12 +1251,12 @@
   <p class="eyebrow">The press</p>
   <h2>The press and the reach of the Anatomical Board</h2>
   <p>Newspapers reported on the bodies of people who died in prisons, hospitals and almshouses, as well as those killed by lynch mobs. Editorials and readers’ letters debated the Board’s authority.</p>
-  <p>The project presents <span data-stat="n_articles">846</span> newspaper entries, including <span data-stat="n_reporting">609</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. These entries include repeated associations and source notes. <a href="#evidence">Evidence</a> counts each shared clipping once. Reports of executions appear in the <a href="#records">individual records</a>.</p>
+  <p>The newspaper collection contains <span data-stat="n_articles">846</span> newspaper entries, including <span data-stat="n_reporting">609</span> reports and <span data-stat="n_editorial">26</span> editorials or letters. These entries include repeated associations and source notes. <a href="#evidence">Evidence</a> counts each shared clipping once. Reports of executions appear in the <a href="#records">individual records</a>.</p>
   <p>The records also list <span data-stat="n_index">70</span> citation-only entries from Kevin Hegg’s newspaper index and <span data-stat="n_leads">218</span> research leads. The <a href="#evidence-audit">evidence audit</a> includes a searchable list of open newspaper leads. To find the index citations, select “Hegg’s newspaper index” in the <a href="#records">records</a> and open a name.</p>
   <details id="press-recoveries">
-    <summary>Newly transcribed newspaper sources</summary>
+    <summary>Newspaper sources, 1890–1914</summary>
     <p id="recovery-count"></p>
-    <p>These articles were previously listed by citation, summary or excerpt. Select a title to read the newspaper alongside its transcription.</p>
+    <p>Select a title to read the newspaper alongside its transcription.</p>
     <ol id="recovery-list"></ol>
   </details>
   <details id="newspaper-review">
@@ -1283,10 +1277,10 @@
 </section>
 
 <section class="prose wide" id="ai">
-  <p class="eyebrow">How AI was used</p>
+  <p class="eyebrow">Methods</p>
   <h2>What AI-assisted research added</h2>
   <p>Kevin Hegg compiled the original register from the Espy file, newspapers and death certificates. For his chapter “Uneven Justice” in <i>Lynching in Virginia</i> (2024), he indexed <strong>341 newspaper entries</strong> on executions for rape and attempted rape, including <strong>207 distinct Newspapers.com clippings</strong>. His study of the State Anatomical Board drew on some of the same reports.</p>
-  <p>In 2026 Hegg used Claude, Muse and ChatGPT to search for additional executions, transcribe newspaper accounts, compare conflicting evidence and build this website and its visualizations. Hegg set the criteria for evaluating evidence and takes responsibility for the historical interpretation.</p>
+  <p>In 2026 Hegg used Claude, Muse and ChatGPT to search for additional executions, transcribe newspaper accounts, compare conflicting evidence and build the exhibit, including the maps and charts. Hegg set the criteria for evaluating evidence and takes responsibility for the historical interpretation.</p>
 
   <div class="ba-wrap">
     <table class="ba">
@@ -1299,7 +1293,7 @@
       </tbody>
     </table>
   </div>
-  <p class="chart-note">The first column counts the original entries retained in this edition. The review classified <span data-stat="ai_newdisp">75</span> previously unresolved or newly added cases and returned <span data-stat="ai_lost">18</span> earlier classifications to unresolved status. The net gain was <span data-stat="ai_doc_net">57</span>. These counts measure changes to the register. Each finding still requires checking against the sources.</p>
+  <p class="chart-note">“Before” counts the original entries retained in this edition. The review classified <span data-stat="ai_newdisp">75</span> previously unresolved or newly added cases and returned <span data-stat="ai_lost">18</span> earlier classifications to unresolved status. The net gain was <span data-stat="ai_doc_net">57</span>. These counts measure changes to the register. Each finding still requires checking against the sources.</p>
 
   <details class="fold">
     <summary><span class="fold-title">Kevin Hegg’s newspaper research</span><span class="fold-hint">How the collections overlap</span></summary>
@@ -1318,6 +1312,12 @@
         <li>The figures compare the surviving rows with their original classifications. The expanded register reaches back to 1865. Excluded duplicates, a police shooting and an unconfirmed hanging remain in the working sheet for cross-reference.</li>
         <li>Of the newly classified dispositions, <span data-stat="ai_newdisp_added">44</span> concern additions to the register and <span data-stat="ai_resolved">31</span> concern existing records.</li>
       </ul>
+      <div class="review-rates">
+        <h3>Six disputed dispositions, 1880–1948</h3>
+        <p>A review of the sources left six dispositions unresolved. The register had assigned three to the Board or a medical school and three to other destinations. The table shows the share attributed to the Board or a school among people with a classified disposition before and after those six exclusions.</p>
+        <table aria-label="Share classified under the Board or a medical school, 1880–1948"><thead><tr><th scope="col">Race</th><th scope="col">Before review</th><th scope="col">After review</th></tr></thead><tbody id="ev-rates"></tbody></table>
+        <p>See the <a href="#evidence-audit">evidence audit</a> for the six cases and the <a href="data/research-register.csv" download>research register</a> for each person’s original classification.</p>
+      </div>
     </div>
   </details>
 
@@ -1367,7 +1367,7 @@
   <details class="fold">
     <summary><span class="fold-title">Reading a case file</span><span class="fold-hint">Transcripts, legal sources and family relationships</span></summary>
     <div class="fold-body">
-      <p>For the 175 machine transcriptions reviewed against the scans, ChatGPT retained the newspapers’ spelling and punctuation. Editorial brackets mark uncertain readings, illegible text and breaks in the clipping. Some brackets are part of the original printing. The label “Full transcript” identifies an article transcribed through its visible end. An excerpt preserves only a passage. Historical reporting often repeated allegations, and a reprint may provide no independent corroboration. Select “Original image” and the adjacent tab to compare a clipping with its text. A citation alone can help locate a newspaper issue. A research lead identifies an account that still needs verification. The saved page may show several columns or only part of the report.</p>
+      <p>Choose “Original image” to compare a newspaper clipping with its transcript. A full transcript runs to the visible end of the article. An excerpt covers a passage. Brackets mark gaps, uncertain readings or breaks in the clipping. Some appear in the original printing. A research lead identifies an unverified account. Reprints may repeat the same allegation without independent corroboration.</p>
       <p>Appellate opinions may summarize motions and testimony. Newspaper accounts of filings and catalog descriptions identify further sources. A finding aid alone cannot establish the contents of a folder.</p>
       <p>Family diagrams identify relationships to the person executed. A role without a name preserves the wording of a source that identifies a relative only by relationship. The diagrams are partial. Unconfirmed identifications appear outside them.</p>
     </div>
@@ -1375,7 +1375,7 @@
   <details class="fold">
     <summary><span class="fold-title">The list of executions</span><span class="fold-hint">The Espy file, newspapers and death records</span></summary>
     <div class="fold-body">
-      <p>Research began with the Espy file, a catalog of executions in the United States. The register now covers 1865–1962. It includes state and federal executions in Virginia. The principal charts cover 1880–1948. Search all <span data-stat="n_all">477</span> dated entries in the register.</p>
+      <p>The Espy file catalogs executions in the United States. The <a href="#records">Virginia register</a> covers <span data-stat="n_all">477</span> state and federal executions from 1865 through 1962. The principal comparisons cover 1880–1948.</p>
     </div>
   </details>
 
@@ -1394,10 +1394,9 @@
   <details class="fold" id="appeals">
       <summary><span class="fold-title">Court proceedings</span><span class="fold-hint"><span data-stat="n_appeals">66</span> distinct court entries linked to <span data-stat="n_appeal_people">62</span> people</span></summary>
     <div class="fold-body">
-      <p>The project matched <span data-stat="n_appeals_va">57</span> Virginia and <span data-stat="n_appeals_fed">9</span> federal court entries in CourtListener. One decision can concern several defendants. Each person’s record identifies the proceeding and the basis for the match. All 66 canonical court links were revalidated against CourtListener metadata on December 22, 2026; this does not independently confirm provisional person-to-case matches.</p>
+      <p>The case files link to <span data-stat="n_appeals_va">57</span> Virginia and <span data-stat="n_appeals_fed">9</span> federal court entries in CourtListener. One decision can concern several defendants. Each person’s record identifies the proceeding and the basis for the match. Matches based on name and date alone are provisional.</p>
       <p>A reported opinion can document an objection at trial, the instructions a jury received or evidence excluded from consideration. The absence of an opinion leaves open whether a defendant sought review.</p>
-      <p>Two newspapers reported an unsuccessful application for an injunction to secure <a data-record="anat-19040318-51161-01" href="#r-anat-19040318-51161-01">Henry Williams’s body</a> for his mother in 1904. The project has yet to locate the application or a published decision in that dispute.</p>
-      <p>The project checked names against the locality, charge or other details in the opinions. Some federal orders remain provisional matches by name and date. Each is marked in the relevant record.</p>
+      <p>Two newspapers reported an unsuccessful application for an injunction to secure <a data-record="anat-19040318-51161-01" href="#r-anat-19040318-51161-01">Henry Williams’s body</a> for his mother in 1904. The application and any published ruling remain unlocated.</p>
     </div>
   </details>
 
@@ -1407,7 +1406,7 @@
       <ul class="plain">
         <li>Newspapers sometimes reported what was expected to happen to a body rather than what did. Henry Smith&rsquo;s case in 1908 shows how wrong that could be.</li>
         <li>Charges reflect the language of the records. The racial composition of juries and the threat of mob violence bear directly on the interpretation of trial evidence and verdicts.</li>
-        <li>An AI review compares a transcript with the image. It does not establish the accuracy of the newspaper’s account. Check quotations against the original image.</li>
+        <li>Check quotations against the newspaper image. Even a faithful transcription can reproduce an error in the article.</li>
         <li>The register and newspaper collection run through 1962. The <a href="#executions-by-year">execution map</a> covers 1865–1962. The <a href="#map">disposition map</a> covers 1880–1948.</li>
         <li>Both maps use the locality of trial. From October 1908 most executions took place in Richmond.</li>
       </ul>
@@ -1425,14 +1424,14 @@
     <summary><span class="fold-title">Credits and further reading</span><span class="fold-hint">Photographs, newspapers, statutes, books</span></summary>
     <div class="fold-body">
       <ul class="refs">
-        <li>This site grows out of Kevin Hegg, &ldquo;Unquiet Repose: The Role of Virginia&rsquo;s State Anatomical Board in the Jim Crow Era,&rdquo; Virginia Forum, April 2024, and his chapter “Uneven Justice” in Gianluca De Fazio, ed., <i>Lynching in Virginia: Racial Terror and Its Legacy</i> (University of Virginia Press, 2024), 173–196.</li>
+        <li>Kevin Hegg, &ldquo;Unquiet Repose: The Role of Virginia&rsquo;s State Anatomical Board in the Jim Crow Era,&rdquo; Virginia Forum, April 2024, and “Uneven Justice” in Gianluca De Fazio, ed., <i>Lynching in Virginia: Racial Terror and Its Legacy</i> (University of Virginia Press, 2024), 173–196.</li>
         <li>Photographs: University of Virginia Visual History Collection, Historical Collections &amp; Services, Claude Moore Health Sciences Library, Charlottesville, Va. Cadavers erased by Kevin Hegg.</li>
         <li>What the photographs showed: captions to the Cadaver Society images in <a href="https://encyclopediavirginia.org/12439-d6a63040186f43a/" rel="noopener">Encyclopedia Virginia</a>, and the Claude Moore library&rsquo;s exhibit on the Anatomical Theatre, <a href="https://exhibits.hsl.virginia.edu/anatomical-theatre/subjects-for-anatomy-class" rel="noopener">&ldquo;Subjects&rdquo; for Anatomy Class</a>.</li>
         <li>The remains: Acts of Assembly 1883&ndash;84, chap. 48, &sect;&sect; 1 and 3; &ldquo;A Study in Real Life,&rdquo; <i>Richmond Dispatch</i>, Oct. 29, 1893, p. 1; <i>The Times</i> (Richmond), June 27, 1895, p. 5, and <i>Richmond Dispatch</i>, June 27, 1895, p. 3; <i>The Times Dispatch</i>, July 18, 1911, p. 3, and July 20, 1911, p. 12; Jodi L. Koste, &ldquo;<a href="https://core.ac.uk/download/51287418.pdf" rel="noopener">Anatomical and Surgical Training in Nineteenth-Century Richmond</a>&rdquo; (2012), part of the Smithsonian report &ldquo;Artifacts and Commingled Skeletal Remains from a Well on the Medical College of Virginia Campus&rdquo;; Tiffany Schmitz, &ldquo;<a href="https://richmondcemeteries.org/wp-content/uploads/2012/09/Schmitz_ChrisBaker.pdf" rel="noopener">A &lsquo;Professor Without Degrees&rsquo;: The Medical College of Virginia&rsquo;s Chris Baker</a>&rdquo;; <a href="https://emsw.vcu.edu/" rel="noopener">East Marshall Street Well Project</a> (Virginia Commonwealth University); &ldquo;<a href="https://uvamagazine.org/articles/theatre_of_the_macabre" rel="noopener">Theatre of the Macabre</a>,&rdquo; <i>UVA Magazine</i>, 2017; Thomas A. J. Crist, &ldquo;Analysis of Human Remains from the Former Anatomical Theatre Charnal at the University of Virginia Campus,&rdquo; 1997, Claude Moore Health Sciences Library, RG-17-1-32; University of Virginia <a href="https://bov.library.virginia.edu/" rel="noopener">Board of Visitors minutes</a>; Code of Virginia &sect;&sect; 32.1-300 and 32.1-301.</li>
         <li>Other holdings: <a href="https://archives.lib.virginia.edu/ark:/59853/196226" rel="noopener">Frederick Pilcher Jr. scrapbook</a>, Small Special Collections Library, University of Virginia; <a href="https://digital.lib.ecu.edu/special/ead/findingaids/cd01-124" rel="noopener">Cadaver Laboratory Photograph Collection</a>, East Carolina University; Michael Plunkett, <i>Afro-American Sources in Virginia: A Guide to Manuscripts</i> (University Press of Virginia); &ldquo;Black Market,&rdquo; Style Weekly, on Chris Baker and the class portrait of 1900.</li>
         <li>John Harley Warner and James M. Edmonson, <i>Dissection: Photographs of a Rite of Passage in American Medicine, 1880&ndash;1930</i> (Blast Books, 2009), and the <a href="https://artsci.case.edu/dittrick/?p=264" rel="noopener">Dittrick Medical History Center&rsquo;s</a> online exhibit.</li>
         <li>Court decisions: Virginia Reports and federal reporters, as published by <a href="https://www.courtlistener.com/" rel="noopener">CourtListener</a> (Free Law Project).</li>
-        <li>Death certificates: Virginia Department of Health, certificates of death from 1912, consulted through Ancestry and reproduced here alongside county and city returns. Initial research by Kevin Hegg, supplemented by AI-assisted readings and municipal records.</li>
+        <li>Death certificates: Virginia Department of Health, certificates of death from 1912, consulted through Ancestry and reproduced here alongside county and city returns.</li>
         <li>Newspaper engravings and clippings: Richmond Planet and other titles, from Chronicling America (Library of Congress) and Virginia Chronicle (Library of Virginia).</li>
         <li>Statutes: Acts of the General Assembly, 1883&ndash;84, ch. 48; 1893&ndash;94, ch. 32; 1908, ch. 398; 1948, ch. 76; and the 1948 reorganization, Code &sect; 32-354. Texts are online at <a href="https://modelingjimcrow.virginia.edu/" rel="noopener">Modeling Jim Crow</a> (University of Virginia).</li>
         <li>The Espy file: <i>Executions in the United States, 1608&ndash;2002</i>, as published by the <a href="https://deathpenaltyinfo.org/" rel="noopener">Death Penalty Information Center</a>.</li>
@@ -1450,7 +1449,7 @@
 </main>
 
 <footer class="foot">
-  <p>From the Gallows to the Dissection Table. Research by Kevin Hegg. Built with <a href="#ai">AI assistance</a>. Corrections are welcome.</p>
+  <p>From the Gallows to the Dissection Table. Research by Kevin Hegg. Corrections are welcome.</p>
   <p><a href="#top">Back to the top</a></p>
 </footer>
 
@@ -1469,13 +1468,13 @@
 <script src="data/site-data.js?v=audit3-20261222"></script>
 <script src="data/certificates.js"></script>
 <script src="data/appeals.js?v=court66-20261222"></script>
-<script src="js/press.js?v=reading2"></script>
-<script src="js/cases.js?v=files1"></script>
-<script src="js/evidence.js?v=audit3-20261222"></script>
+<script src="js/press.js?v=reading3"></script>
+<script src="js/cases.js?v=reading3"></script>
+<script src="js/evidence.js?v=reading3"></script>
 <script src="js/records.js?v=files1"></script>
-<script src="js/app.js?v=filters1"></script>
-<script src="js/map.js?v=filters1"></script>
-<script src="js/coverage.js?v=filters1"></script>
+<script src="js/app.js?v=reading3"></script>
+<script src="js/map.js?v=reading3"></script>
+<script src="js/coverage.js?v=reading3"></script>
 <script src="js/exhibit.js?v=filters1"></script>
 <script src="js/life-map.js?v=filters1"></script>
 </body>

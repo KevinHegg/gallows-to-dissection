@@ -49,7 +49,7 @@
   rows.sort((x,y)=>x.a.date.localeCompare(y.a.date)||x.a.id.localeCompare(y.a.id));
   const distinct=(rs,f)=>new Set(rs.map(f)).size;
   const cases=rows.filter(r=>r.e);
-  $('method').textContent=cases.length+' case entries connect '+distinct(cases,r=>r.e.id)+' people to the press. Another '+(rows.length-cases.length)+' entries cover anatomical policy. The map excludes unread leads, original worksheet notes, uncertain matches and unresolved locations. It includes AI-assisted readings checked against newspaper images.';
+  $('method').textContent=cases.length+' case entries connect '+distinct(cases,r=>r.e.id)+' people to the press. Another '+(rows.length-cases.length)+' entries cover anatomical policy. The map excludes unverified leads, notes without a newspaper source, uncertain matches and reports with no known location.';
   function options(node,caption,data){
     node.replaceChildren(el('option',{value:'',text:caption}));
     for(const [key,label] of data)node.append(el('option',{value:key,text:label}));

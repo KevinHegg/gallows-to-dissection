@@ -26,7 +26,7 @@ id('load').onclick=()=>{
   frame.title='Public exhibit';
   result.value='Loading '+page+' at '+frame.width+' px…';
   frame.onload=()=>{id('test').disabled=false;result.value=page+' at '+frame.width+' px. Ready to check.';};
-  frame.src='../'+page+'.html?layout=filters2'+(page==='casefiles'?'#pannell':'');
+  frame.src='../'+page+'.html?layout=steps3'+(page==='casefiles'?'#pannell':'');
   id('frame').replaceChildren(frame);
 };
 id('test').onclick=async()=>{
@@ -73,10 +73,18 @@ id('test').onclick=async()=>{
       check(bars().length===29,'attempted rape');
       get('life-reset').click();
       check(bars().length===477 && get('life-total').textContent==='477 executions','clear filters');
-      select('life-speed','2');
-      check(all('.playback-speed').length===4 && all('.playback-speed').every(input=>input.value==='2'),'shared speed');
-      select('pn-pace','1');
-      check(get('life-speed').value==='1','restore speed');
+      const speeds=all('.playback-speed');
+      check(speeds.length===4 && !all('select.playback-speed').length,'speed controls');
+      for(const [id,direction,rate] of [
+        ['life-speed','slower','½×'],['map-speed','faster','1×'],['pn-pace','faster','2×'],
+        ['wire-speed','faster','3×'],['life-speed','slower','2×'],['map-speed','slower','1×']
+      ]){
+        get(id).querySelector('.'+direction).click();
+        check(speeds.every(c=>c.querySelector('b').textContent===rate &&
+          c.querySelector('.slower').disabled===(rate==='½×') &&
+          c.querySelector('.faster').disabled===(rate==='3×')),'speed '+rate);
+      }
+      check(all('#ai #ev-rates tr').length===2 && !all('[data-stat^="ai_"]:not(#ai *)').length,'comparison tables');
       if(get('life-expand').offsetWidth){
         get('life-expand').click();
         check(get('life-chart').scrollWidth>get('life-chart').clientWidth,'wide timeline');
@@ -88,6 +96,7 @@ id('test').onclick=async()=>{
       city.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
       check(all('#life-list [data-record]').length===7,'Martinsville cases');
       doc.querySelector('#life-list [data-record]').click();
+      check(!/original register listed|AI-assisted review/.test(get('rec-research').textContent),'case notes');
       check(get('rec-pos').textContent.includes('of 7'),'local navigation');get('rec-close').click();
       get('life-full').click();get('life-place').value='51165';get('life-place').dispatchEvent(new w.Event('change'));
       check(get('life-list').textContent.includes('Pink Barbour'),'Rockingham');

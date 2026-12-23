@@ -21,12 +21,12 @@
     <section class="library-downloads" aria-labelledby="downloads-title">
       <h2 id="downloads-title">Download research data</h2>
       <p><a class="library-primary" href="data/research-register.csv" download>Research register (CSV)</a> <a href="data/source-assets.csv" download>Source file inventory (CSV)</a></p>
-      <p>Start with the research register. Each row gives one person’s name, execution date, recorded offense, disposition, sources and research cautions. A rape-related entry can reflect an allegation. Check the legal record for the conviction and sentence. The full exports below include transcriptions and additional fields. See the <a href="https://github.com/KevinHegg/gallows-to-dissection/blob/main/research/website-audit.md">December 22 inventory audit</a> for the checks and remaining gaps.</p>
-      <p class="library-links"><a href="data/executions.csv" download>Full execution data</a> · <a href="data/articles.csv" download>Newspaper entries and text</a> · <a href="data/certificates.csv" download>Death record metadata</a> · <a href="data/appeals.csv" download>Court decisions</a> · <a href="data/evidence-audit.csv" download>Evidence audit</a> · <a href="data/hegg-index.csv" download>Hegg’s original newspaper index</a></p>
+      <p>Each row gives one person’s name, execution date, recorded offense, disposition and sources. An offense may reflect an allegation. Consult the court record for the verdict and sentence. The full exports include transcriptions and additional fields.</p>
+      <p class="library-links"><a href="data/executions.csv" download>Full execution data</a> · <a href="data/articles.csv" download>Newspaper entries and text</a> · <a href="data/certificates.csv" download>Death record metadata</a> · <a href="data/appeals.csv" download>Court decisions</a> · <a href="data/evidence-audit.csv" download>Evidence audit</a> · <a href="data/hegg-index.csv" download>Hegg’s newspaper index</a></p>
     </section>
     <section aria-labelledby="files-title">
       <h2 id="files-title">Archival image and document files</h2>
-      <p>The <a href="data/capture-reconciliation.csv" download>December 2026 capture reconciliation (CSV)</a> accounts for 71 previously unmatched or possibly matched archival newspaper captures. Sixty-four distinct original files are now accessible as supplementary images; five comparable articles were already published and two captures were exact duplicates. Their saved filenames are not verified citations. These images are excluded from the direct-evidence counts until the intended article is established.</p>
+      <p>Some newspaper images lack a verified match to the cited article. A filename alone cannot establish a citation. The evidence counts exclude these images. See the <a href="data/capture-reconciliation.csv" download>list of newspaper images and matches (CSV)</a> and the <a href="https://github.com/KevinHegg/gallows-to-dissection/blob/main/research/website-audit.md">inventory audit</a>.</p>
       <div class="library-filters" role="search">
         <label>Search file, name, date, article ID, or citation<input type="search" id="source-query" placeholder="e.g. Pannell, A0556, 1932"></label>
         <label>Type<select id="source-type"><option value="">All types</option></select></label>
@@ -38,7 +38,7 @@
       <div class="library-paging"><button type="button" id="prev-source">Previous</button><span id="source-page"></span><button type="button" id="next-source">Next</button></div>
       <noscript><p>JavaScript is not required to download the <a href="data/source-assets.csv">file inventory</a>, which contains a direct URL to every file.</p></noscript>
     </section>
-    <footer><p>Research by Kevin Hegg, with AI assistance. Check the original before quoting a transcript. Cite the document and the archive that holds it.</p></footer>
+    <footer><p>Check quotations against the original image. Cite the document and the archive that holds it.</p></footer>
   </main>
   <script src="js/source-library.js?v=audit3-20261222" defer></script>
 </body>

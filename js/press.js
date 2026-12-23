@@ -27,10 +27,10 @@ window.GTDPress = (function () {
   }
   function isLead(a) { return !!a.chk && a.chk !== 'excerpt'; }
   var LEAD_NOTE = {
-    summary: 'Listed by Muse from the page. The passage has not been transcribed, so this is a summary, not the newspaper\u2019s words.',
+    summary: 'Summary only. Check the newspaper page before quoting.',
     search: 'Listed from a search result. The page has not been read.',
     kevin: 'Kevin Hegg\u2019s note on his own Newspapers.com clipping. The clipping has not been transcribed here.',
-    quoted: 'As quoted in Kevin Hegg, \u201cUneven Justice.\u201d The page has not been seen for this site.'
+    quoted: 'As quoted in Kevin Hegg, \u201cUneven Justice.\u201d The quotation remains unverified against the newspaper page.'
   };
   function cleanNote(s) { return String(s || '').replace(/\s*#\d+\.?/g, '').replace(/\s+/g, ' ').trim(); }
   /* Tabs: [{label, build(panel)}]. The first tab is shown; a panel is built the first time it is shown. */
@@ -239,7 +239,7 @@ window.GTDPress = (function () {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
         /Uneven Justice|chapter citation/.test(a.by) ? 'Cited by Kevin Hegg in “Uneven Justice.”' :
         /original sheet/.test(a.by) ? 'Cited in Kevin Hegg’s Anatomical Board register.' :
-        /earlier newspaper index/.test(a.by) ? 'Listed in Kevin Hegg’s earlier newspaper index.' :
+        /earlier newspaper index/.test(a.by) ? 'Listed in Kevin Hegg’s newspaper index.' :
         'Source supplied by Kevin Hegg.';
       card.appendChild(el('p',{class:'art-note',text:sourceCredit}));
     }

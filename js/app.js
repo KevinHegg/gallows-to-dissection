@@ -94,22 +94,34 @@
   // The four players have different units (years, quarters and newspaper accounts).
   // One multiplier follows the reader between them. All controls update together.
   api.playback = (function(){
-    const rates=[0.5,1,2,4], controls=[],listeners=[];
-    let rate=1;
-    function control(id,context){
-      const select=el('select',{id,class:'playback-speed','aria-label':'Playback speed · '+context,
-        title:'Playback speed for all maps'},rates.map(value=>el('option',{value,text:'Speed '+value+'×'})));
-      select.value=String(rate);
-      controls.push(select);
-      select.onchange=()=>{
-        const previous=rate;
-        rate=Number(select.value);
-        controls.forEach(c=>c.value=String(rate));
-        listeners.forEach(f=>f(rate,previous));
-      };
-      return select;
+    const rates=[0.5,1,2,3], controls=[],listeners=[];
+    let step=1;
+    function change(delta,source){
+      const next=step+delta;
+      if(next<0 || next>=rates.length) return;
+      const previous=rates[step];
+      step=next;
+      controls.forEach(sync=>sync(sync===source));
+      listeners.forEach(f=>f(rates[step],previous));
     }
-    return {control,get rate(){return rate;},onChange:f=>listeners.push(f)};
+    function control(id,context){
+      const slower=el('button',{type:'button',class:'slower',text:'−',title:'Slower','aria-label':'Slower · '+context});
+      const faster=el('button',{type:'button',class:'faster',text:'+',title:'Faster','aria-label':'Faster · '+context});
+      const value=el('b',{'aria-atomic':'true'});
+      const group=el('div',{id,class:'playback-speed',role:'group','aria-label':'Playback speed · '+context},[slower,value,faster]);
+      function sync(announce){
+        value.setAttribute('aria-live',announce?'polite':'off');
+        value.textContent=(step===0?'½':rates[step])+'×';
+        slower.disabled=step===0;
+        faster.disabled=step===rates.length-1;
+      }
+      slower.onclick=()=>change(-1,sync);
+      faster.onclick=()=>change(1,sync);
+      controls.push(sync);
+      sync(false);
+      return group;
+    }
+    return {control,get rate(){return rates[step];},onChange:f=>listeners.push(f)};
   })();
 
   // Pink Barbour’s county and court note both name Rockingham. The legacy ID
@@ -963,7 +975,7 @@
     if (records.hasDocs(e)) jump('#rec-documents','Archives');
     if (leads.length) jump('#rec-leads','Leads · '+leads.length);
     jump('#rec-custody','Disposition');
-    jump('#rec-research','Research notes');
+    jump('#rec-research','Evidence notes');
     if (nav.childNodes.length) recBody.appendChild(nav);
     if (api.storyLink) api.storyLink(e.id,nav);
     recBody.append(el('h3',{id:'rec-custody',text:'Custody and disposition'}));
@@ -987,7 +999,7 @@
     if(review.missing) recBody.appendChild(el('p',{class:'ev-caution',text:'This entry lacks a linked death record, direct newspaper image or passage, or court entry beyond a provisional match.'}));
 
     var dl = el('dl', { class: 'rec-dl' });
-    dlRow(dl, 'What the sources say about the body', e.body);
+    if (!review.bodyInNote) dlRow(dl, 'What the sources say about the body', e.body);
     dlRow(dl, 'The family', e.family);
     dlRow(dl, era(e) === 0 ? (c === 'sent' ? 'Transfer to the medical school' : 'Historical context') : 'The Board', e.board);
     if (!certs.length && /death register/i.test(e.basis)) dlRow(dl,'Source',e.basis);
@@ -1045,14 +1057,11 @@
     }
     if (leads.length) {
       recBody.appendChild(el('h3', { id:'rec-leads', text: 'Newspaper leads (' + leads.length + ')' }));
-      recBody.appendChild(el('p', { class: 'art-note', text: 'The project has yet to verify these citations against the printed pages.' }));
+      recBody.appendChild(el('p', { class: 'art-note', text: 'These citations remain unverified.' }));
       leads.forEach(function (a) { recBody.appendChild(articleCard(a)); });
     }
-    const original=e.was && e.was!=='(not in original sheet)';
-    const prior={Yes:'Board or medical school',No:'other disposition','No data':'unrecorded',Unknown:'unknown',Maybe:'uncertain',Conflicting:'conflicting accounts'};
     const notes=el('section',{class:'case-notes',id:'rec-research'},[
-      el('h3',{text:'Research notes'}),
-      el('p',{text:original?'Kevin Hegg’s original register listed this person. The earlier entry listed the disposition as '+(prior[e.was]||e.was)+'.':'Researchers added this person during the AI-assisted review.'}),
+      el('h3',{text:'Evidence notes'}),
       el('p',{text:'An offense label can reflect an allegation. Consult the proceedings for the charge, verdict and sentence.'})
     ]);
     if(review.flags.length)notes.append(el('ul',{},review.flags.map(text=>el('li',{text}))));

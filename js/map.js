@@ -10,8 +10,8 @@
   var sv = G.svgEl, el = G.el;
 
   var START = 1880, END = (G.S.cutoff || 1948) + 1;
-  var YEARS_PER_SECOND = 1.15;         /* about one minute plus pauses at normal speed */
-  var HOLD_MS = 3700;                  /* pause when the law changes */
+  var YEARS_PER_SECOND = 2.3;          /* 30 seconds plus caption pauses at 1× */
+  var HOLD_MS = 1850;                  /* pause when the law changes */
   /* [year as a decimal, caption, pause here?] */
   var BOARD_FROM = 1884 + 27 / 366; // January 28, 1884
   var MILESTONES = [
@@ -220,7 +220,7 @@
   function setPlaying(on) {
     playing = on;
     playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    playBtn.querySelector('.lbl').textContent = on ? 'Pause' : (cur >= END ? 'Play the timeline' : 'Resume');
+    playBtn.querySelector('.lbl').textContent = on ? 'Pause' : (cur >= END ? 'Play' : 'Resume');
     cancelAnimationFrame(raf);
     capEl.classList.remove('is-hold');
     if (on) { lastTs = 0; holdUntil = 0; seekMilestones(); raf = requestAnimationFrame(tick); }
@@ -260,7 +260,7 @@
     if (+range.value >= +range.max) { cur = END; capEl.innerHTML = restCaption; }
     else { cur = +range.value + 0.999; capEl.textContent = 'Through ' + range.value + ' · ' + captionAt(cur); }
     render(false);
-    playBtn.querySelector('.lbl').textContent = cur >= END ? 'Play the timeline' : 'Resume';
+    playBtn.querySelector('.lbl').textContent = cur >= END ? 'Play' : 'Resume';
   }
   range.addEventListener('input', function () { selectYear(+range.value); });
   prevYear.addEventListener('click', function () { selectYear(+range.value - 1); });

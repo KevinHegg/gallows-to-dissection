@@ -495,8 +495,7 @@
           "p": [
             "Did anyone file a claim for Parker’s body? The sheriff’s correspondence or a burial account could show what followed the hanging.",
             "A dated Board entry or a University of Virginia receipt would establish another step. No such entry has been identified here."
-          ],
-          "credit": "Research file for review · December 2026"
+          ]
         }
       ]
     },
@@ -564,7 +563,7 @@
           "t": "text",
           "h": "How old was Green?",
           "p": [
-            "The Richmond register lists Green as nineteen. Other accounts in the project put him at seventeen. No date of birth appears in the register.",
+            "The Richmond register lists Green as nineteen. Other accounts give his age as seventeen. No date of birth appears in the register.",
             "The physician recorded death at 7:35 in the morning. The city received the record the following day. Both lines for his parents’ names are blank."
           ],
           "src": "Richmond death register, no. 2126, October 30, 1908",
@@ -586,7 +585,7 @@
           "h": "Who met the coffin?",
           "p": [
             "In a later history of the penitentiary, Dale Brumfield describes a visit from Green’s family on the eve of his execution and says his father received his body for burial.",
-            "A father could have taken a coffin to Charlottesville. The register records a place. We still need a receipt, a removal permit or a burial entry to establish who took him there."
+            "The register names Charlottesville. It leaves open whether Green’s father took the coffin there. A receipt, removal permit or burial entry might identify who did."
           ],
           "src": "Dale M. Brumfield, Virginia State Penitentiary, excerpt in Style Weekly"
         },
@@ -595,10 +594,9 @@
           "eid": "anat-19081030-51041-01",
           "h": "What remains open",
           "p": [
-            "A family burial was reported as a plan in the project notes. The surviving clipping ends before that passage. Recover the complete column and compare it with the undertaker’s register.",
+            "Did the family arrange the burial? The surviving clipping breaks off before the passage about the family’s plans. The undertaker’s register might settle the question.",
             "Who petitioned for clemency? The names on an original petition could help identify Green’s family and establish his age."
-          ],
-          "credit": "Research file for review · December 2026"
+          ]
         }
       ]
     },
@@ -709,8 +707,7 @@
           "p": [
             "What survives of the testimony in each trial? The court minutes and defense papers could help test the press account of the first jury’s division.",
             "Do the Mount Chapel records show a burial in late January 1922? Who paid the undertaker, and who met the train?"
-          ],
-          "credit": "Research file for review · December 2026"
+          ]
         }
       ]
     },
@@ -842,7 +839,7 @@
           "h": "Where might the letter be?",
           "p": [
             "The governor’s staff kept a folder for electrocutions from 1930 through 1932. Two more hold penitentiary correspondence for January through March and April through December 1932. The finding aid describes the folders. It does not name Pannell.",
-            "The first place to look for the governor’s reply is the order postponing the execution. The prison kept such orders among its execution files."
+            "The prison kept postponement orders in its execution files. An order might preserve the governor’s reply."
           ],
           "src": "Pollard papers, 23344a, I, box 118, folder 2 and box 117, folders 5–6",
           "url": "https://arvasarchive.org/catalog/vi_vi04700_c01_c983"
@@ -865,7 +862,6 @@
             "What did Pannell hope to prove? The Bee paraphrased his request. The original letter and the evidence he had in mind remain missing.",
             "Who took custody after the execution? An entry in the college register or a receipt from the Board could tell us how far the body traveled."
           ],
-          "credit": "Research file for review · December 2026",
           "src": "Library of Virginia, Pollard papers, 23344a, series III, box 162",
           "url": "https://arvasarchive.org/catalog/vi_vi04700_c03_c06"
         }
@@ -969,8 +965,7 @@
           "p": [
             "Who arranged the burial? The city gives a grave location. A funeral account or the cemetery’s original order might identify the person who made the arrangements.",
             "The earlier case deserves its own record. Compare the 1948 judgment and parole file with the account of the earlier prosecution presented to the 1951 jury."
-          ],
-          "credit": "Research file for review · December 2026"
+          ]
         }
       ]
     }
@@ -1132,7 +1127,7 @@
       el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'Follow one person from the courtroom to the last record of what happened to the body. Read the newspapers alongside court opinions and death certificates.' }),
       list,
       PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
-      el('p', { class: 'src', text: 'A first draft, December 2026. Research by Kevin Hegg.' })
+      el('p', { class: 'src', text: 'Research by Kevin Hegg.' })
     ]);
     track.appendChild(el('section', { class: 'pg', id: 'contents', 'aria-label': 'Contents' }, [sheet]));
     pages.push({ file: null, label: 'Illustrated essays' });

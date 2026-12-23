@@ -70,7 +70,7 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.click('#ev-close')
     page.click('#evidence-audit summary')
-    page.click('#ev-filters button:has-text("Check classification")')
+    page.click('#ev-filters button:has-text("Disputed custody or burial")')
     page.fill('#ev-query','Snodgrass')
     page.click('#ev-list [data-record]')
     assert 'July 16' in page.locator('#record .ev-caution').first.inner_text()
@@ -172,9 +172,11 @@ def check(browser, width):
     page.locator('.press-reader[open] [role=tab]').last.click()
     assert 'ROBBED OF HER ALL' in page.inner_text('.press-reader .art-text')
     page.keyboard.press('Escape')
+    assert page.locator('[data-stat^="ai_"]:not(#ai *)').count()==0
+    assert page.locator('#ai #ev-rates tr').count()==2
     assert '341 newspaper entries' in page.inner_text('#ai')
     assert '207 distinct Newspapers.com clippings' in page.inner_text('#ai')
-    assert 'Newspaper' not in page.inner_text('#ai table')
+    assert 'Newspaper' not in page.inner_text('#ai table.ba')
     assert page.evaluate("""() => ['A0784','A0785','A0612','A0613'].every(id=>{
       const a=GTD.A.find(a=>a.id===id);
       return a.by.includes('Kevin Hegg') && a.by.includes('ChatGPT');
@@ -343,7 +345,7 @@ def check(browser, width):
            body.querySelector('.cert[data-person]')?.dataset.person && body.querySelector('.cert').dataset.person!==e.id ||
            body.querySelector('a[href*="ancestry"]') ||
            body.querySelector('.death-scan')?.getAttribute('href')!==(e.dc || undefined) ||
-           body.textContent.includes('Notes from the original research sheet'))return false;
+           /original register listed this person|added this person during|Notes from the original research sheet/.test(body.textContent))return false;
         for(const c of GTD_CERTS.filter(c=>c.eid===e.id)){
           const imgs=body.querySelectorAll('.death-scan img');
           if(imgs.length!==c.images || body.querySelectorAll('.scan-caption a[download]').length!==c.images)return false;
@@ -380,8 +382,8 @@ def check(browser, width):
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
-    page.select_option('#pn-pace','2')
-    assert page.locator('.playback-speed').evaluate_all("nodes=>nodes.length===4&&nodes.every(n=>n.value==='2')")
+    page.click('#pn-pace .faster')
+    assert page.locator('.playback-speed b').all_text_contents()==['2×']*4
     page.wait_for_function("parseInt(document.querySelector('#pn-totals').innerText)>1")
     page.click('#pn-play')
     assert 'Resume' in page.inner_text('#pn-play')
@@ -456,7 +458,7 @@ def check(browser, width):
     page.select_option('#wire-story','hart')
     assert page.locator('.dispatches button').count()==6
     page.select_option('#wire-story','walker')
-    page.click('.wire-rail button:last-of-type')
+    page.click('.wire-rail > button:last-of-type')
     assert page.locator('.wire-rail input').input_value()=='1'
     page.click('#wire .btn')
     assert page.locator('.dispatches button').count()==68

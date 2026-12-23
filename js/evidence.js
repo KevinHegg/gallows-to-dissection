@@ -30,6 +30,17 @@
     'anat-19030116-51740-01':'The burial permit names Charlottesville. The Portsmouth Star reports shipment to the university. Neither documents receipt.',
     'anat-19381125-51069-01':'The press describes temporary Board custody. The death certificate names Strasburg. These accounts describe different stages.'
   };
+  // Keep the full revision history in the audit export. In the exhibit, explain
+  // the evidence for each disputed finding without repeating the old codes.
+  const readingNotes={
+    'anat-18960710-51195-01':'Two newspapers (A0661 and A0662) give July 16 as the execution date. The conflicting date of July 10 leaves the execution date uncertain pending confirmation from the Wise County court. Neither paper identifies who took custody.',
+    'anat-19050324-51191-01':'Three reports (A0747, A0829 and A0851) describe the execution. None confirms shipment to Richmond or identifies a recipient.',
+    'anat-19051122-51036-01':'A0418 and A0850 describe plans to send the body to the University of Virginia. Neither confirms shipment or receipt. The reports disagree on the execution date, so November 22 remains provisional.',
+    'anat-18960414-51580-01':'The Richmond Dispatch dates the alleged assault to April 14, 1896. Its June 19 dispatch reports the execution that morning and burial that afternoon.',
+    'anat-19070322-51139-01':'The Evening Star (A0843) quotes Good on his funeral arrangements. A burial reference names the Seventh-Day Adventist Church Cemetery in Stanley, Virginia. No independent interment record confirms the burial.',
+    'anat-19000621-unknown-01':'The June 21 newspapers (H0229 and H0232) date the execution to June 20. H0072 describes the sheriff’s plan for burial. Whether he carried it out remains unknown.',
+    'anat-19001228-51590-01':'A0837 describes the casket Griffin’s mother supplied and the family’s plans for burial in Brucetown. A0852 reports a request for intervention. Neither establishes family custody or burial.'
+  };
   const audit=executions.map(e=>{
     const all=linked.get(e.id), items=all.filter(a=>eligible(a)&&direct(a,e.id)), scans=items.filter(a=>a.clip);
     const death=deaths.find(c=>c.eid===e.id), court=appeals.filter(a=>a.eid===e.id), urls=files(e);
@@ -65,6 +76,18 @@
   if(!w.document) return;
   const host=document.getElementById('ev-bars');
   if(!host) return;
+  for(const row of audit){
+    const review=w.GTD_DATA.case_review?.[row.e.id];
+    if(review?.reclassified){
+      row.flags=row.flags.filter(flag=>flag!=='Prior classification withheld pending evidence');
+      if(readingNotes[row.e.id]){
+        row.note=readingNotes[row.e.id];
+        row.bodyInNote=true;
+      }
+    }else if(review?.correctedDate && readingNotes[row.e.id]){
+      row.note=readingNotes[row.e.id];
+    }
+  }
   const el=(tag,cls,text)=>{
     const n=document.createElement(tag);
     if(cls) n.className=cls;
@@ -172,7 +195,7 @@
   captures.textContent=leads.length+' unverified page captures';
   attach(captures,'Unverified page captures',newspaper(leads,true),'These images accompany leads. A match to the cited passage has yet to be established. They are excluded from the bars and the audit’s direct source counts.');
   const filters=[
-    ['All records',r=>true],['All unresolved dispositions',r=>!r.classified],['Custody and source review',r=>w.GTD_DATA.case_review?.[r.e.id]?.cohort],['No direct source linked',r=>r.missing],['Previously classified; now unresolved',r=>w.GTD_DATA.case_review?.[r.e.id]?.reclassified],['Check classification',r=>r.weak],
+    ['All records',r=>true],['All unresolved dispositions',r=>!r.classified],['Custody and source review',r=>w.GTD_DATA.case_review?.[r.e.id]?.cohort],['No direct source linked',r=>r.missing],['Disputed custody or burial',r=>w.GTD_DATA.case_review?.[r.e.id]?.reclassified],['Check classification',r=>r.weak],
     ['Conflicting accounts',r=>r.e.status==='Conflicting'],['Dates differ',r=>r.flags.includes('Execution dates differ')],
     ['Storage',r=>r.storage],['Uncertain or unknown',r=>['Maybe','Unknown'].includes(r.e.status)]
   ];
