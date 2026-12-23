@@ -26,7 +26,7 @@ id('load').onclick=()=>{
   frame.title='Public exhibit';
   result.value='Loading '+page+' at '+frame.width+' px…';
   frame.onload=()=>{id('test').disabled=false;result.value=page+' at '+frame.width+' px. Ready to check.';};
-  frame.src='../'+page+'.html?layout=reading3'+(page==='casefiles'?'#pannell':'');
+  frame.src='../'+page+'.html?layout=localities1'+(page==='casefiles'?'#pannell':'');
   id('frame').replaceChildren(frame);
 };
 id('test').onclick=async()=>{
@@ -51,6 +51,25 @@ id('test').onclick=async()=>{
       const G=w.GTD;
       check(G.S.n_all===G.ALL.length && G.S.n_exec===G.E.length,'period totals');
       notes.push(G.S.n_all+' files, '+G.S.n_exec+' in comparison');
+      const heat=get('life-map'), range=get('year-slider');
+      check(heat.scrollWidth<=heat.clientWidth+1,'map width '+heat.scrollWidth);
+      check(all('#life-svg path[data-area]').length===133,'Virginia polygons');
+      check(get('life-total').textContent==='477 executions' && get('life-summary').textContent.includes('475 mapped'),'statewide coverage');
+      const setYear=y=>{range.value=y;range.dispatchEvent(new w.Event('input'));};
+      get('life-single').click();setYear(1951);
+      const city=doc.querySelector('#life-svg circle[data-area="51690"]');
+      city.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+      check(all('#life-list [data-record]').length===7,'Martinsville cases');
+      doc.querySelector('#life-list [data-record]').click();
+      check(get('rec-pos').textContent.includes('of 7'),'local navigation');get('rec-close').click();
+      get('life-full').click();get('life-place').value='51165';get('life-place').dispatchEvent(new w.Event('change'));
+      check(get('life-list').textContent.includes('Pink Barbour'),'Rockingham');
+      get('life-full').click();get('life-play').click();
+      check(range.value==='1865' && get('life-total').textContent==='0 executions','play from start');
+      get('year-next').click();
+      check(range.value==='1866' && get('life-play').getAttribute('aria-pressed')==='false','pause on step');
+      get('life-full').click();
+      notes.push('county map');
       const stories=w.GTD_ESSAYS.filter(f=>f.eid);
       get('story-filter').click();await tick();
       check(all('#results [data-record]').length===stories.length,'story filter');

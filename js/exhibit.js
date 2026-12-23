@@ -9,7 +9,8 @@
   const firstYear=+yearSlider.min, lastYear=+yearSlider.max, columns=lastYear-firstYear+1;
   yearSlider.parentElement.style.setProperty('--half-column',50/columns+'%');
   const yearButtons=[];
-  function showYear(year){
+  function showYear(year,playing=false){
+    if(G.updateLife)G.updateLife(year,playing);
     yearSlider.value=year;
     previousYear.disabled=year===firstYear;
     nextYear.disabled=year===lastYear;
@@ -22,7 +23,7 @@
       b.setAttribute('aria-pressed',String(selected));
     });
     annual.replaceChildren(el('b',{text:year+' · '+(rows.length||'No')+' recorded execution'+(rows.length===1?'':'s')}));
-    rows.forEach(e=>annual.append(el('button',{type:'button','data-record':e.id,text:e.name})));
+    rows.forEach(e=>annual.append(el('button',{type:'button','data-record':e.id},[e.name,el('small',{text:e.county||'Locality unknown'})])));
   }
   for(let y=firstYear;y<=lastYear;y++){
     const list=G.ALL.filter(e=>e.year===y);
@@ -44,6 +45,7 @@
   yearSlider.oninput=()=>showYear(yearSlider.valueAsNumber);
   previousYear.onclick=()=>showYear(yearSlider.valueAsNumber-1);
   nextYear.onclick=()=>showYear(yearSlider.valueAsNumber+1);
+  G.setExecutionYear=showYear;
   showYear(yearSlider.valueAsNumber);
 
   // Locations on the same projected Virginia outline. Small places use the

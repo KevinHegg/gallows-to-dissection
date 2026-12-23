@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/case-file.css?v=1">
 <link rel="stylesheet" href="css/comparisons.css?v=1">
 <link rel="stylesheet" href="css/reading.css?v=2">
+<link rel="stylesheet" href="css/life-map.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -30,11 +31,11 @@
     <a href="#evidence" data-group="Life">Evidence</a>
     <a href="#files" data-group="Life" data-menu-only>Featured cases</a>
     <a href="#pattern" data-group="Life">The life</a>
-    <a href="#executions-by-year" data-group="Life" data-menu-only>By year</a>
+    <a href="#executions-by-year" data-group="Life" data-menu-only>Execution map</a>
     <a href="#card-units" data-group="Life" data-menu-only>Race and offense</a>
-    <a href="#map" data-group="Life" data-menu-only>Map</a>
     <a href="#numbers" data-group="Body">The body</a>
     <a href="#family-claims" data-group="Body" data-menu-only>Family claims</a>
+    <a href="#map" data-group="Body" data-menu-only>Disposition map</a>
     <a href="#paper" data-group="Body" data-menu-only>Death records</a>
     <a href="#dignity" data-group="Dignity">The dignity</a>
     <a href="#richmond-1901" data-group="Dignity" data-menu-only>Richmond, 1901</a>
@@ -64,7 +65,7 @@
       <p class="deck">In 1895 Morris Hopkins asked to be buried beside his sister Julia. His father came to Richmond with a wagon. The State Anatomical Board claimed the body.</p>
       <p class="byline"><a href="#r-anat-18950424-unknown-01" data-record="anat-18950424-unknown-01">Read Morris Hopkins’s case file →</a></p>
       <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>Part 1</small> The life</a><a href="#numbers"><small>Part 2</small> The body</a><a href="#dignity"><small>Part 3</small> The dignity</a></nav>
-      <div class="shortcuts"><a href="#records">Search case files</a><a href="#evidence">Evidence</a><a href="#map">Execution map</a><a href="#circulation">Press network</a></div>
+      <div class="shortcuts"><a href="#records">Search case files</a><a href="#evidence">Evidence</a><a href="#executions-by-year">Execution map</a><a href="#circulation">Press network</a></div>
       <details class="more">
         <summary>Capital punishment and medical education in Virginia</summary>
   <p>In 1884 Virginia gave a board of anatomy professors authority to claim the bodies of people executed in the state. A 1908 law allowed families to claim their dead at their own expense. The prison, the courts and the medical schools left different accounts of how that authority operated.</p>
@@ -187,26 +188,57 @@
   <p class="eyebrow">Part 1 · The life</p>
   <h2>Who did Virginia execute?</h2>
   <p>After Virginia hanged Morris Hopkins in 1895, a reporter visited his mother. The <button type="button" class="inline-btn" data-newspaper="A0036 A0037"><i>Richmond Planet</i> of May 4, 1895</button> closed its account by condemning a law that “demands not only the life of the criminal, but the body as well.”</p>
-  <nav class="chapter-nav" aria-label="Explore the life"><a href="#executions-by-year">By year</a><a href="#card-units">Race and offense</a><a href="#court-reach">Appeals</a><a href="#map">Execution map</a></nav>
+  <nav class="chapter-nav" aria-label="Explore the life"><a href="#executions-by-year">County and year</a><a href="#card-units">Race and offense</a><a href="#court-reach">Appeals</a></nav>
   <div class="century" id="executions-by-year">
     <p class="eyebrow">The register · 1865–1962</p>
-    <h3>Executions by year</h3>
-    <p>The register covers 1865–1962 and lists <span data-stat="n_all">477</span> executions. The earliest we have documented took place in 1866. Gaps in the immediate postwar years may reflect missing evidence.</p>
-    <div class="year-chart">
-      <button type="button" id="year-prev" class="year-step" aria-label="Previous year" aria-controls="year-slider annual">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-      </button>
-      <div class="year-slider">
-        <span id="year-label" aria-hidden="true"></span>
-        <input id="year-slider" type="range" min="1865" max="1962" step="1" value="1932" aria-label="Execution year" aria-controls="years annual">
+    <h3 id="life-map-title">Executions by county and year</h3>
+    <p>Darker shading marks more executions. The map groups people by trial county or independent city and year of execution. Beginning in 1908, Virginia carried out most executions at the penitentiary in Richmond.</p>
+    <div class="life-map" id="life-map" role="region" aria-labelledby="life-map-title">
+      <div class="life-tools">
+        <div class="life-mode" role="group" aria-label="Years shown on the map">
+          <button type="button" id="life-cumulative" aria-pressed="true">Cumulative</button>
+          <button type="button" id="life-single" aria-pressed="false">Single year</button>
+        </div>
+        <button type="button" id="life-play" aria-pressed="false">Play</button>
+        <button type="button" id="life-full">All years</button>
       </div>
-      <button type="button" id="year-next" class="year-step" aria-label="Next year" aria-controls="year-slider annual">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-      </button>
-      <div id="years"></div>
+      <div class="life-visual">
+        <div class="life-stage">
+          <div class="life-count"><span id="life-span"></span><strong id="life-total"></strong><span id="life-geography"></span></div>
+          <svg id="life-svg" role="img" aria-label="Virginia trial localities" viewBox="0 0 960 470" aria-describedby="life-summary"></svg>
+          <div id="life-tip" hidden></div>
+        </div>
+        <div class="life-legend" id="life-key" role="group" aria-label="People executed per locality"></div>
+        <div class="life-axis">Executions each year · Statewide</div>
+        <div class="year-chart">
+          <button type="button" id="year-prev" class="year-step" aria-label="Previous year" aria-controls="year-slider annual life-map">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          </button>
+          <div class="year-slider">
+            <span id="year-label" aria-hidden="true"></span>
+            <input id="year-slider" type="range" min="1865" max="1962" step="1" value="1962" aria-label="Execution year" aria-controls="years annual life-map">
+          </div>
+          <button type="button" id="year-next" class="year-step" aria-label="Next year" aria-controls="year-slider annual life-map">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+          <div id="years"></div>
+        </div>
+      </div>
+      <div class="life-panel">
+        <label for="life-place">County or independent city</label>
+        <select id="life-place"><option value="">All localities</option></select>
+        <div id="life-summary" role="status" aria-atomic="true"></div>
+        <button type="button" id="life-back" hidden>← All localities</button>
+        <div id="life-list" tabindex="0" role="group" aria-label="Locality counts and case files"></div>
+      </div>
     </div>
-    <p class="chart-note">Drag the slider to see the names. Tap the arrows to move one year at a time. The shaded years, 1880–1948, are the period used for the comparison below. The Board began in 1884. Its powers passed to the state health commissioner in July 1948.</p>
     <div id="annual" aria-live="polite"></div>
+    <p class="chart-note">Select a county or city to see the people recorded there. The arrows move one year at a time. The shaded portion of the timeline marks 1880–1948, the period used in the comparisons below.</p>
+    <details class="more"><summary>How to read the map</summary>
+      <p>Each person counts once. Cumulative counts begin in 1865 and include the selected year. Single year shows that year alone. The map uses present-day boundaries. Circles mark independent cities with recorded executions. Nansemond appears in Suffolk. The case files preserve the locality names in the register.</p>
+      <p>The register lists <span data-stat="n_all">477</span> people. Two entries lack a locality. <button type="button" class="inline-btn" data-record="anat-18801126-unknown-01">Marcus Hawley</button> and <button type="button" class="inline-btn" data-record="anat-18820804-unknown-01">Walter Yates</button> count in statewide totals only. The earliest documented execution in this register dates to 1866. An empty year or locality may reflect gaps in the sources.</p>
+      <p>For evidence of custody after execution, see the <a href="#map">disposition map</a>.</p>
+    </details>
   </div>
 </section>
 <section class="band tiles" aria-label="Key figures for 1880 through 1948">
@@ -264,63 +296,10 @@
 
 </section>
 
-<section class="mapband" id="map" aria-labelledby="map-h">
-  <div class="mapband-in">
-    <p class="eyebrow">Virginia · 1880–1948</p>
-    <h2 id="map-h">Trial localities and medical schools</h2>
-    <p class="map-intro">A line connects the trial locality to the medical school named in the record. After 1908 most executions took place at the penitentiary in Richmond. A line shows an association in the register. The route taken and receipt by the school require separate evidence. See the <a href="#ev-comparison">source audit</a> for gaps and the <a href="#executions-by-year">annual chart</a> for the full period through 1962.</p>
-    <div class="map-legend"><span><i class="dot dot-sent"></i><span data-transfer-label>Board or school</span></span><span><i class="dot dot-buried"></i>Other disposition</span><span><i class="dot dot-unknown"></i>Unknown or disputed</span></div>
-    <div class="map-grid">
-      <div class="map-stage">
-        <div class="map-year" aria-live="off"><span id="map-year">1948</span></div>
-        <div class="map-scroll" id="map-scroll"><svg id="map-svg" viewBox="0 0 960 470" role="img" aria-label="Map of Virginia showing where each executed person was tried, color-coded by what happened to the body."></svg></div>
-        <div class="map-tip" id="map-tip" hidden></div>
-      </div>
-
-      <div class="map-panel">
-
-
-        <div class="map-controls">
-          <button type="button" class="btn btn-play" id="map-play" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Play the timeline</span></button>
-          <div class="map-slider">
-            <button type="button" id="map-prev" class="year-step" aria-label="Previous year on execution map" aria-controls="map-range map-svg map-ledger">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-            </button>
-            <input type="range" id="map-range" min="1880" max="1948" step="1" value="1948" aria-label="Execution map year" aria-controls="map-svg map-ledger">
-            <button type="button" id="map-next" class="year-step" aria-label="Next year on execution map" aria-controls="map-range map-svg map-ledger">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-            </button>
-          </div>
-          <button type="button" class="btn btn-ghost" id="map-speed" aria-label="Playback speed">Speed 1&times;</button>
-          <button type="button" class="btn btn-ghost" id="map-all">Show all</button>
-          <button type="button" class="btn btn-ghost" id="map-zoom" aria-pressed="false">Zoom in</button>
-        </div>
-
-        <div class="hubs" aria-label="Cumulative records by named school location"></div>
-        <p class="map-caption" id="map-caption">Through 1948 · <span data-stat="n_mapped">394</span> people plotted by trial locality. The counts include people whose trial locality is missing.</p>
-        <div class="map-below">
-          <div class="tally" aria-live="off">
-            <div><b id="tally-sent">0</b><span data-transfer-label>Board or school</span></div>
-            <div><b id="tally-buried">0</b><span>other disposition</span></div>
-            <div><b id="tally-unknown">0</b><span>unknown</span></div>
-          </div>
-          <ol class="ledger" id="map-ledger" aria-label="Most recent executions at this point in the timeline"></ol>
-        </div>
-      </div>
-    </div>
-
-    <details class="more map-more">
-      <summary>How to read the map</summary>
-      <p>Figures accumulate by execution date. <span data-stat="map_uva">27</span> records name the University of Virginia, <span data-stat="map_named_richmond">41</span> name one or both Richmond colleges, and <span data-stat="map_noline">107</span> name no specific school. We count each person once. A school may appear as undertaker, intended recipient or custodian. No line establishes a travel route, receipt or dissection.</p>
-      <p>Marks use modern boundaries and spread apart near the center of a locality. Nansemond appears in modern Suffolk. <span data-stat="n_unmapped">2</span> records lack a location. Tap a mark to read the evidence. <a href="#records">Search all years</a>.</p>
-    </details>
-  </div>
-</section>
-
 <section class="prose wide" id="numbers">
   <p class="eyebrow">Part 2 · The body</p>
   <h2>Who took custody of the body?</h2>
-  <nav class="chapter-nav" aria-label="Explore the body"><a href="#card-flow">Custody</a><a href="#card-race">Racial disparity</a><a href="#family-claims">Family claims</a><a href="#paper">Death certificates</a></nav>
+  <nav class="chapter-nav" aria-label="Explore the body"><a href="#card-flow">Custody</a><a href="#card-race">Racial disparity</a><a href="#family-claims">Family claims</a><a href="#map">Disposition map</a><a href="#paper">Death certificates</a></nav>
   <p>Between 1880 and 1948, Virginia executed <span data-stat="n_exec">396</span> people. The register links <span data-stat="n_sent">175</span> to the State Anatomical Board or a medical school. Sources indicate another disposition for <span data-stat="n_buried">151</span>. For the remaining <span data-stat="n_unknown">70</span>, the evidence is missing, inconclusive or conflicting.</p>
   <p>Among people whose disposition we could classify, the register links <span data-stat="black_sent">165</span> of <span data-stat="black_known">270</span> Black people (<span data-stat="black_pct">61</span>%) and <span data-stat="white_sent">10</span> of <span data-stat="white_known">53</span> white people (<span data-stat="white_pct">19</span>%) to the Board or a school. What happened after a school took custody is often unclear.</p>
   <details class="ev-method" id="ev-comparison">
@@ -412,6 +391,59 @@
       <p>These figures will change as the <span data-stat="n_unknown">70</span> unknown cases are resolved. The register draws racial classifications from the Espy file and contemporary records. “Rape-related” includes recorded rape or attempted-rape allegations, indictments, convictions, and combined murder/rape codes. It does not establish a rape conviction or the basis for a death sentence. Convictions of Black defendants by white juries in this period are not reliable evidence of what happened.</p>
     </div>
   </details>
+</section>
+
+<section class="mapband" id="map" aria-labelledby="map-h">
+  <div class="mapband-in">
+    <p class="eyebrow">Part 2 · The body · 1880–1948</p>
+    <h2 id="map-h">Where did the bodies go?</h2>
+    <p class="map-intro">Each mark represents one person. Its color shows the recorded disposition of the body. A line connects the trial locality to a medical school named in the record. A school’s receipt of a body requires separate evidence. See the <a href="#ev-comparison">source audit</a> for gaps and the <a href="#executions-by-year">county map</a> for the full period through 1962.</p>
+    <div class="map-legend"><span><i class="dot dot-sent"></i><span data-transfer-label>Board or school</span></span><span><i class="dot dot-buried"></i>Other disposition</span><span><i class="dot dot-unknown"></i>Unknown or disputed</span></div>
+    <div class="map-grid">
+      <div class="map-stage">
+        <div class="map-year" aria-live="off"><span id="map-year">1948</span></div>
+        <div class="map-scroll" id="map-scroll"><svg id="map-svg" viewBox="0 0 960 470" role="img" aria-label="Map of Virginia showing where each executed person was tried, color-coded by what happened to the body."></svg></div>
+        <div class="map-tip" id="map-tip" hidden></div>
+      </div>
+
+      <div class="map-panel">
+
+
+        <div class="map-controls">
+          <button type="button" class="btn btn-play" id="map-play" aria-pressed="false"><span class="ico" aria-hidden="true"></span><span class="lbl">Play the timeline</span></button>
+          <div class="map-slider">
+            <button type="button" id="map-prev" class="year-step" aria-label="Previous year on disposition map" aria-controls="map-range map-svg map-ledger">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            </button>
+            <input type="range" id="map-range" min="1880" max="1948" step="1" value="1948" aria-label="Disposition map year" aria-controls="map-svg map-ledger">
+            <button type="button" id="map-next" class="year-step" aria-label="Next year on disposition map" aria-controls="map-range map-svg map-ledger">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="map-speed" aria-label="Playback speed">Speed 1&times;</button>
+          <button type="button" class="btn btn-ghost" id="map-all">Show all</button>
+          <button type="button" class="btn btn-ghost" id="map-zoom" aria-pressed="false">Zoom in</button>
+        </div>
+
+        <div class="hubs" aria-label="Cumulative records by named school location"></div>
+        <p class="map-caption" id="map-caption">Through 1948 · <span data-stat="n_mapped">394</span> people plotted by trial locality. The counts include people whose trial locality is missing.</p>
+        <div class="map-below">
+          <div class="tally" aria-live="off">
+            <div><b id="tally-sent">0</b><span data-transfer-label>Board or school</span></div>
+            <div><b id="tally-buried">0</b><span>other disposition</span></div>
+            <div><b id="tally-unknown">0</b><span>unknown</span></div>
+          </div>
+          <ol class="ledger" id="map-ledger" aria-label="Most recent executions at this point in the timeline"></ol>
+        </div>
+      </div>
+    </div>
+
+    <details class="more map-more">
+      <summary>How to read the map</summary>
+      <p>Figures accumulate by execution date. <span data-stat="map_uva">27</span> records name the University of Virginia, <span data-stat="map_named_richmond">41</span> name one or both Richmond colleges, and <span data-stat="map_noline">107</span> name no specific school. We count each person once. A school may appear as undertaker, intended recipient or custodian. No line establishes a travel route, receipt or dissection.</p>
+      <p>Marks use modern boundaries and spread apart near the center of a locality. Nansemond appears in modern Suffolk. <span data-stat="n_unmapped">2</span> records lack a location. Tap a mark to read the evidence. <a href="#records">Search all years</a>.</p>
+    </details>
+  </div>
 </section>
 
 <section class="prose wide" id="paper">
@@ -1320,7 +1352,7 @@
   <details class="fold">
     <summary><span class="fold-title">What happened to each body, and how it is coded</span><span class="fold-hint">Board or school, other disposition, or unknown</span></summary>
     <div class="fold-body">
-      <p>Newspapers, municipal death registers and state certificates answer different questions. The map and charts group people by the evidence available about each disposition.</p>
+      <p>Newspapers, municipal death registers and state certificates answer different questions. The disposition map and charts group people by the available evidence of custody.</p>
       <ul class="plain">
         <li><b>Board or school.</b> Before January 28, 1884, this category refers only to medical schools. From that date it includes the State Anatomical Board and its agents. This includes later releases and schools named as undertakers. It does not establish dissection. The full register also includes two post-1948 entries naming Board storage.</li>
         <li><b>Other disposition.</b> Evidence of burial, removal, release, or another disposition. A named cemetery is stronger evidence of burial than a removal permit.</li>
@@ -1346,8 +1378,8 @@
         <li>Newspapers sometimes reported what was expected to happen to a body rather than what did. Henry Smith&rsquo;s case in 1908 shows how wrong that could be.</li>
         <li>Charges reflect the language of the records. The racial composition of juries and the threat of mob violence bear directly on the interpretation of trial evidence and verdicts.</li>
         <li>An AI review compares a transcript with the image. It does not establish the accuracy of the newspaper’s account. Check quotations against the original image.</li>
-        <li>The register and newspaper collection run through 1962. The execution map covers 1880–1948, the period used for the comparison of dispositions.</li>
-        <li>After October 1908 the map shows the county where a person was tried, not where the person died.</li>
+        <li>The register and newspaper collection run through 1962. The <a href="#executions-by-year">execution map</a> covers 1865–1962. The <a href="#map">disposition map</a> covers 1880–1948.</li>
+        <li>Both maps use the locality of trial. From October 1908 most executions took place in Richmond.</li>
       </ul>
     </div>
   </details>
@@ -1411,9 +1443,10 @@
 <script src="js/cases.js?v=files1"></script>
 <script src="js/evidence.js?v=audit3-20261222"></script>
 <script src="js/records.js?v=files1"></script>
-<script src="js/app.js?v=reading3"></script>
-<script src="js/map.js?v=map-steps"></script>
+<script src="js/app.js?v=localities1"></script>
+<script src="js/map.js?v=localities1"></script>
 <script src="js/coverage.js?v=round36b"></script>
-<script src="js/exhibit.js?v=year-steps"></script>
+<script src="js/exhibit.js?v=localities1"></script>
+<script src="js/life-map.js?v=1"></script>
 </body>
 </html>

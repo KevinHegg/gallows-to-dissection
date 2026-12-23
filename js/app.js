@@ -91,6 +91,10 @@
   var records = window.GTD_RECORDS;
   var api = window.GTD = { E: V, ALL: ALL, A: A, byId: byId, artsBy: artsBy, cat: cat, fmtDate: fmtDate, el: el, svgEl: svgEl };
 
+  // Pink Barbour’s county and court note both name Rockingham. The legacy ID
+  // embeds Rockbridge's code, so correct the two plotted locations only.
+  api.mapFips = e => e.id==='anat-19100923-51163-01' && e.county==='Rockingham' ? '51165' : e.fips;
+
   /* ---------- figures used in the text ---------- */
   var isB = function (e) { return e.race === 'Black'; };
   var isW = function (e) { return e.race === 'White'; };
@@ -1353,7 +1357,8 @@
     if (!b) { return; }
     if (b.tagName === 'A') { if(ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); }
     var which = b.getAttribute('data-list');
-    if(b.closest('.files-grid')){openRecord(b.dataset.record,Array.from(document.querySelectorAll('.files-grid [data-record]'),a=>byId[a.dataset.record]));return;}
+    const group=b.closest('.files-grid,#annual,#life-list');
+    if(group){openRecord(b.dataset.record,Array.from(group.querySelectorAll('[data-record]'),a=>byId[a.dataset.record]));return;}
     openRecord(b.getAttribute('data-record'), which === 'sent' ? sentList : which === 'filtered' ? filtered : ALL);
   });
   each('[data-record]', function (b) { if (!byId[b.getAttribute('data-record')]) { b.hidden = true; } });

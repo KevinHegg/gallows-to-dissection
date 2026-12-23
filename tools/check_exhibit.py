@@ -186,7 +186,9 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.click('#ai details:first-of-type summary')
     assert page.locator('.chapters small').all_text_contents() == ['Part 1', 'Part 2', 'Part 3']
-    assert page.locator('.takings .tk-n').all_text_contents() == ['Part 1', 'Part 2', 'Part 3']
+    assert page.locator('#pattern #life-svg path[data-area]').count() == 133
+    assert page.locator('.nav a[href="#map"]').get_attribute('data-group') == 'Body'
+    assert page.locator('.nav a[href="#executions-by-year"]').get_attribute('data-group') == 'Life'
     assert page.locator('#years i').count() == page.evaluate('GTD.ALL.length')
     slider = page.get_by_role('slider', name='Execution year', exact=True)
     previous_year = page.get_by_role('button', name='Previous year', exact=True)
@@ -194,7 +196,18 @@ def check(browser, width):
     for control in (previous_year, next_year):
         bounds = control.bounding_box()
         assert bounds['width'] >= 44 and bounds['height'] >= 44
-    assert slider.input_value() == '1932'
+    assert slider.input_value() == '1962'
+    assert page.inner_text('#life-total') == '477 executions'
+    assert '475 mapped' in page.inner_text('#life-summary')
+    page.click('#life-single')
+    slider.fill('1951')
+    assert page.locator('#life-svg path[data-area="51690"]').get_attribute('data-count') == '7'
+    page.click('#life-list [data-locality="51690"]')
+    assert page.locator('#life-list [data-record]').count() == 7
+    page.click('#life-full')
+    page.select_option('#life-place','51165')
+    assert 'Pink Barbour' in page.inner_text('#life-list')
+    page.click('#life-full')
     slider.press('Home')
     assert previous_year.is_disabled() and next_year.is_enabled()
     assert '1865 · No recorded executions' in page.inner_text('#annual')

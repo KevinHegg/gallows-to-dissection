@@ -1,0 +1,74 @@
+/* The map, the register and the annual chart share one date selection. */
+.life-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,29%);grid-template-rows:auto 1fr;column-gap:clamp(1.1rem,2.8vw,2.15rem);border-block:1px solid var(--rule);padding:1rem 0;margin-top:1.4rem}
+.life-tools,.life-mode,.life-legend,.life-legend span{display:flex;align-items:center}
+.life-tools{gap:.6rem;flex-wrap:wrap;align-self:start}
+.life-map button{cursor:pointer}
+.life-tools button,#life-back{font:500 .8rem/1.2 var(--mono);min-height:44px;background:var(--card);border:1px solid #938c80;color:var(--ink);padding:.6rem .8rem}
+.life-tools button[aria-pressed=true],.life-tools button:hover{color:var(--card);background:var(--slate-2);border-color:var(--slate-2)}
+.life-mode button+button{border-left:0}
+#life-play{min-width:5.3rem;margin-left:auto}
+#life-play:before{content:'▶';font-size:.72em;margin-right:.5em}
+#life-play[aria-pressed=true]:before{content:'Ⅱ'}
+.life-visual{min-width:0;grid-column:1}
+.life-stage{position:relative;margin-top:1.2rem}
+#life-svg{display:block;width:100%;height:auto;overflow:visible}
+#life-svg [data-area]{stroke:#faf8ee;stroke-width:.85;vector-effect:non-scaling-stroke;cursor:pointer}
+#life-svg circle[data-area]{stroke:#fffdf7;stroke-width:1.1}
+#life-svg [data-area]:hover,#life-svg .life-hot{stroke:var(--red);stroke-width:1.8}
+.life-outline,.life-focus{fill:none;stroke:#78867f;stroke-width:.8;pointer-events:none;vector-effect:non-scaling-stroke}
+.life-focus{stroke:var(--red);stroke-width:2}
+.life-count{position:absolute;left:0;top:2%;pointer-events:none;line-height:1.2}
+.life-count span{display:block;font:500 .81rem/1.35 var(--mono);color:var(--ink-2)}
+.life-count strong{display:block;font:400 clamp(1.7rem,3.1vw,2.6rem)/1.16 var(--display);margin:.15rem 0 .3rem}
+#life-span{color:var(--red);font-size:1rem}
+#life-tip{position:absolute;background:var(--slate);color:var(--card);font:500 .79rem/1.45 var(--mono);padding:.5rem .7rem;pointer-events:none;max-width:100%;z-index:1}
+.life-legend{justify-content:center;gap:.75rem 1.1rem;flex-wrap:wrap;margin:1rem 0}
+.life-legend span{font:500 .8rem var(--mono);gap:.32rem}
+.life-legend i{width:1.35rem;height:.83rem;box-shadow:inset 0 0 0 1px #16242720}
+.life-panel{display:flex;flex-direction:column;min-width:0;grid-area:1/2/3/3;padding-left:1.25rem;border-left:1px solid var(--rule)}
+.life-panel label,.life-axis{font:500 .75rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.045em;color:var(--ink-2)}
+.life-axis{border-top:1px solid var(--rule);padding-top:.85rem}
+#life-place{background:var(--card);border:1px solid #938c80;border-radius:0;width:100%;color:var(--ink);font:1rem var(--serif);padding:.45rem;min-height:44px;margin:.5rem 0}
+#life-summary{font:500 .8rem/1.5 var(--mono);color:var(--red);padding:.4rem 0 .7rem}
+#life-back{padding:.4rem 0;border:0;background:none;align-self:start;text-decoration:underline;text-underline-offset:3px}
+#life-list{height:0;flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#989c92 var(--paper-2);border-block:1px solid var(--rule);font-size:1rem}
+#life-list button{display:flex;align-items:baseline;gap:.55rem;justify-content:space-between;text-align:left;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--rule);padding:.7rem .4rem;background:transparent;color:var(--ink);font:1rem/1.3 var(--serif)}
+#life-list button:is(:hover,:focus-visible){background:var(--card);color:var(--red);outline-offset:-3px}
+#life-list b,#life-list small{font:500 .78rem/1.35 var(--mono);color:#155c5a}
+#life-list [data-record]{flex-direction:column;gap:.2rem}
+#life-list [data-record] span{text-decoration:underline;text-underline-offset:.22em}
+.life-map .year-chart{margin-top:.65rem;margin-bottom:2rem}
+.life-map #years i{height:5px;margin-top:1px}
+#annual button{display:grid;gap:.2rem;text-align:left;min-height:44px;padding:.4rem 0}
+#annual button small{font:400 .76rem var(--mono);color:var(--muted)}
+@media(max-width:50rem){
+ .life-map{display:block}
+ .life-panel{border:0;border-top:1px solid var(--rule);padding:1rem 0 0;display:grid;grid-template-columns:1fr auto;column-gap:.5rem;align-items:center}
+ .life-panel label,#life-place,#life-list{grid-column:1/-1}
+ #life-list{height:auto;max-height:14rem}
+ #life-place{margin-bottom:.1rem}
+ .life-map .year-chart{margin-bottom:2.3rem}
+}
+@media(max-width:36rem){
+ .life-tools{gap:.35rem}
+ .life-tools button{font-size:.72rem;padding:.55rem .45rem;letter-spacing:-.015em}
+ #life-play{min-width:4rem}
+ .life-legend{justify-content:space-between;gap:.35rem;margin:.85rem 0}
+ .life-legend span{font-size:.7rem;gap:.18rem}
+ .life-legend i{width:.85rem;height:.77rem}
+ .life-count{top:0;max-width:43%}
+ .life-count strong{font-size:clamp(1.18rem,5.3vw,1.65rem);margin:.12rem 0}
+ .life-count span,#life-span{font-size:.68rem}
+ #life-svg [data-area]{stroke-width:.5}
+ #life-svg circle[data-area]{stroke-width:.7;r:8px}
+ .life-map .year-chart{margin-inline:-.6rem}
+ .life-map #years i{height:3px}
+ .life-axis{font-size:.68rem}
+}
+@media(max-width:22rem){
+ .life-tools button{padding-inline:.29rem;font-size:.68rem}
+ #life-play{min-width:3.4rem}
+ #life-play:before{display:none}
+ .life-legend span{display:grid;text-align:center}
+ .life-legend i{width:1.9rem}
+}

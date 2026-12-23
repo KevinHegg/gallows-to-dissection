@@ -69,9 +69,9 @@
   var perCounty = {};
   items.forEach(function (it) {
     if (it.cat === 'sent') it.hub = it.e.dest === 'uva' ? 'uva' : SCHOOL_AT[it.e.dest] ? 'richmond' : 'unassigned';
-    var c = centroid[it.e.fips];
+    var c = centroid[G.mapFips(it.e)];
     if (!c) { return; }
-    var arr = perCounty[it.e.fips] = perCounty[it.e.fips] || [];
+    var arr = perCounty[G.mapFips(it.e)] = perCounty[G.mapFips(it.e)] || [];
     it.k = arr.length; arr.push(it);
     it.cx = c[0]; it.cy = c[1];
     it.dot = sv('circle', { class: 'm-dot c-' + it.cat });
@@ -103,7 +103,7 @@
     rUnits = rPx / scale;
     var step = rUnits * 1.95;
     mapped.forEach(function (it) {
-      var n = perCounty[it.e.fips].length;
+      var n = perCounty[G.mapFips(it.e)].length;
       var rad = n === 1 ? 0 : step * Math.sqrt(it.k + 0.35);
       var ang = it.k * 2.39996323;
       it.x = it.cx + rad * Math.cos(ang);
@@ -177,7 +177,7 @@
         it.line.style.transition = ''; it.line.style.strokeDasharray = ''; it.line.style.strokeDashoffset = '';
       }, 1900);
     }
-    var p = countyPath[it.e.fips];
+    var p = countyPath[G.mapFips(it.e)];
     if (p) { if (lit && lit !== p) { lit.classList.remove('is-lit'); } p.classList.add('is-lit'); lit = p; }
   }
   var transferLabels = document.querySelectorAll('#map [data-transfer-label]');
