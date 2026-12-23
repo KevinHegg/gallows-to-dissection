@@ -214,7 +214,7 @@
     }
     localSource(r.a,r.a.clip?'View clipping':r.a.text?'Read the text':'View source note');
     if(r.source)localSource(r.source,'Compare');
-    for(const p of r.people)detail.append(btn('Record for '+p.name,()=>{stop();G.openRecord(p.id);},'link-btn'));
+    for(const p of r.people)detail.append(btn('Case file for '+p.name,()=>{stop();G.openRecord(p.id);},'link-btn'));
   }
   function draw(){
     stop();active=0;

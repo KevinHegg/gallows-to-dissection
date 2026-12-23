@@ -30,7 +30,7 @@
           'In 1894 Virginia made attempted rape a capital crime. Every person in the 1880–1948 register executed on an attempted rape charge was Black.',
           'In 1908 a new law let a family claim its dead. The family had to learn the date and pay to bring the body home.' ] },
         { t: 'stats', h: 'What it came to',
-          after: 'The essays that follow draw on newspapers, court opinions and death records.' }
+          after: 'The case files draw on newspapers, court opinions and death records.' }
       ]
     },
     {
@@ -972,6 +972,18 @@
   ];
   window.GTD_ESSAYS = FILES;
   if (!document.getElementById('track')) return;
+  // Old story bookmarks enter the same case file at the requested page.
+  const people = FILES.filter(f=>f.eid);
+  function oldLink() {
+    const match = /^#([a-z0-9-]+)(?:\/(\d+))?$/.exec(location.hash);
+    const story = match && people.find(f=>f.id===match[1]);
+    if (!story) return false;
+    const n=Math.max(1, Math.min(story.pages.length, Number(match[2]) || 1));
+    location.replace('index.html#r-'+story.eid+'/page/'+n);
+    return true;
+  }
+  if (oldLink()) return;
+  FILES = FILES.filter(f=>!f.eid);
   var PLANNED = [];
 
   /* ---------- small helpers ---------- */
@@ -1092,7 +1104,7 @@
       var links = el('div', { class: 'links' });
       if (pg.eid) { links.appendChild(el('a', { href: 'index.html#r-' + pg.eid }, [el('span', { class: 'arrow', text: '\u2192 ' }), 'Open the complete record'])); }
       if (FILES[fi + 1]) { links.appendChild(jump(FILES[fi + 1].id, (FILES[fi + 1].eid ? 'Next story · ' : 'Next essay · ') + FILES[fi + 1].title)); }
-      links.appendChild(jump('contents', 'All stories and essays'));
+      links.appendChild(jump('contents', 'All background essays'));
       kids.push(links);
       if (pg.credit) { kids.push(el('p', { class: 'src', style: 'margin-top:1rem', text: pg.credit })); }
       return { cls: 'end', kids: kids };
@@ -1121,16 +1133,17 @@
       list.appendChild(el('li', null, [b]));
     });
     var sheet = el('div', { class: 'sheet toc' }, [
-      el('span', { class: 'tab', text: 'Stories and essays' }),
+      el('span', { class: 'tab', text: 'Background essays' }),
       el('p', { class: 'kicker', text: 'From the Gallows to the Dissection Table' }),
-      el('h1', { text: 'Stories and essays' }),
-      el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'Follow one person from the courtroom to the last record of what happened to the body. Read the newspapers alongside court opinions and death certificates.' }),
+      el('h1', { text: 'Background essays' }),
+      el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'These essays examine the law and the limits of the execution register.' }),
       list,
+      el('div',{class:'links'},[el('a',{href:'index.html#files',text:'Six Lives · Illustrated case files →'}),el('a',{href:'index.html#records',text:'Search all case files →'})]),
       PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
       el('p', { class: 'src', text: 'Research by Kevin Hegg.' })
     ]);
     track.appendChild(el('section', { class: 'pg', id: 'contents', 'aria-label': 'Contents' }, [sheet]));
-    pages.push({ file: null, label: 'Stories and essays' });
+    pages.push({ file: null, label: 'Background essays' });
   }());
 
   FILES.forEach(function (f, fi) {
@@ -1176,7 +1189,7 @@
     }
     var hash = p.file ? '#' + p.file.id + (p.n > 1 ? '/' + p.n : '') : '';
     try { history.replaceState(null, '', hash || location.pathname + location.search); } catch (err) { /* sandboxed frames may refuse */ }
-    document.title = (p.file ? p.label + ' \u00b7 ' : '') + 'Stories and essays';
+    document.title = (p.file ? p.label + ' \u00b7 ' : '') + 'Background essays';
     cue();
   }
   function go(i, instant) {
@@ -1213,7 +1226,7 @@
     var f = FILES.filter(function (x) { return x.id === m[1]; })[0];
     return first[m[1]] + (f && m[2] ? Math.max(1, Math.min(f.pages.length, +m[2])) - 1 : 0);
   }
-  window.addEventListener('hashchange', function () { var i = fromHash(); if (i !== cur) { go(i, true); } });
+  window.addEventListener('hashchange', function () { if(oldLink())return; var i = fromHash(); if (i !== cur) { go(i, true); } });
   var start = fromHash();
   show(start);
   if (start) { requestAnimationFrame(function () { go(start, true); }); }

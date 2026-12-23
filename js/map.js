@@ -317,7 +317,7 @@
         : it.cat === 'buried' ? (e.outcome || 'Other disposition')
           : e.status === 'Conflicting' ? 'Sources conflict about the body.' : e.status === 'Maybe' ? 'Fate of the body uncertain.' : 'Fate of the body unknown.'));
     if (pin) {
-      var b = el('button', { type: 'button', text: 'Open the record' });
+      var b = el('button', { type: 'button', text: 'Open the case file' });
       b.addEventListener('click', function () { G.openRecord(e.id); });
       tipEl.appendChild(el('div', null, [b]));
     }

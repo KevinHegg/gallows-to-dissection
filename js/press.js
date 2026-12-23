@@ -118,17 +118,7 @@ window.GTDPress = (function () {
       more.onclick=()=>{
         if (viewer.open) viewer.close();
         if(!document.getElementById('record').open || location.hash!=='#r-'+a.eid) GTD.openRecord(a.eid);
-        const story=document.querySelector('#rec-body .story-fold');
-        if(!story)return;
-        const reveal=()=>{
-          const first=story.querySelector('[data-passage="A0067"]');
-          if(!first)return;
-          first.tabIndex=-1;
-          first.focus({preventScroll:true});
-          first.scrollIntoView({block:'start'});
-        };
-        if(story.open && story.querySelector('.story-pages'))reveal();
-        else {story.addEventListener('toggle',reveal,{once:true});story.open=true;}
+        GTD.goToSource(document.querySelector('#rec-body [data-passage="A0067"]'));
       };
       p.append(more);
     }
@@ -300,7 +290,7 @@ window.GTDPress = (function () {
       });
     }
     if ((a.extract || ['A0796','A0799','A0814'].includes(a.id)) && !a.withheld && !isLead(a) && a.notes && !/^Claude/.test(a.by)) card.appendChild(el('p',{class:'art-note',text:cleanNote(a.notes)}));
-    if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Record for ' + byId[a.eid].name })); }
+    if (opts.record && a.eid && byId[a.eid]) { links.appendChild(el('button', { type: 'button', class: 'link-btn', 'data-record': a.eid, text: 'Case file for ' + byId[a.eid].name })); }
     const related = {
       A0130:'A0127 A0128 H0119', H0119:'A0130', H0137:'H0138',
       A0437:'A0436', A0436:'A0437', A0414:'A0693', A0693:'A0414', A0413:'A0694', A0694:'A0413', A0357:'A0069 A0070', A0069:'A0357', A0070:'A0357', A0416:'A0143', A0143:'A0416', A0425:'A0146', A0146:'A0425',
@@ -341,7 +331,7 @@ window.GTDPress = (function () {
   function show(ids) {
     const items = ids.split(' ').map(id => works.get(id)).filter(Boolean);
     if (!items.length) return;
-    body.replaceChildren(...items.map(a => articleCard(a)));
+    body.replaceChildren(...items.map(a => articleCard(a, {record: !!window.GTD && !document.getElementById('record').open})));
     if (!viewer.open) viewer.showModal();
     body.scrollTop = 0;
   }

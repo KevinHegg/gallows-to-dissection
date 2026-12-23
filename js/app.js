@@ -927,7 +927,7 @@
     card.appendChild(dl);
     if (c.note && !opts.noNote) { card.appendChild(el('p', { class: 'cert-note', text: c.note })); }
     if (!opts.noRecord && byId[c.eid]) {
-      card.appendChild(el('div', { class: 'art-links' }, [el('button', { type: 'button', class: 'link-btn', 'data-record': c.eid, text: 'Open the record for ' + byId[c.eid].name })]));
+      card.appendChild(el('div', { class: 'art-links' }, [el('button', { type: 'button', class: 'link-btn', 'data-record': c.eid, text: 'Open the case file for ' + byId[c.eid].name })]));
     }
     return card;
   }
@@ -941,18 +941,24 @@
   function renderRecord(e) {
     recBody.textContent = '';
     var c = cat(e);
-    var place = e.county ? (e.date >= '1908-10-13' && e.method === 'Electrocution' ? 'Tried in ' + e.county + '; executed at the penitentiary, Richmond' : e.county) : 'County not recorded';
-    recBody.appendChild(el('p', { class: 'rec-kicker', text: 'Case file · Executed ' + fmtDate(e.date) + (e.method ? ' \u00b7 ' + e.method : '') }));
-    recBody.appendChild(el('h2', { id: 'rec-name', text: e.name }));
-    var facts = [];
-    var who = [e.race && e.race !== 'unknown' ? e.race : '', e.sex ? e.sex.toLowerCase() : ''].filter(Boolean).join(' ');
-    if (who) { facts.push(who.charAt(0).toUpperCase() + who.slice(1) + (e.age ? ', age ' + e.age : '')); }
-    else if (e.age) { facts.push('Age ' + e.age); }
-    facts.push(place);
-    if (e.crime) { facts.push('Offense listed in the register · ' + e.crime.toLowerCase().replace(/\s*-\s*/g, ' and ')); }
-    recBody.appendChild(el('p', { class: 'rec-facts', text: facts.join(' \u00b7 ') }));
-
-    records.narrative(recBody,e);
+    const story=records.story(e);
+    const name=story?.preferTitle?story.title:e.name;
+    const sex=e.sex==='Male'?'Man':'Woman';
+    const who=[e.race==='unknown'?sex:e.race+' '+sex.toLowerCase(),e.age?'Age '+e.age:''].filter(Boolean);
+    const person=[
+      el('p',{class:'rec-kicker',text:'Case file · '+e.year+(e.county?' · '+e.county:'')}),
+      el('h2',{id:'rec-name',text:name}),
+      el('p',{class:'rec-facts',text:who.join(' · ')})
+    ];
+    const lead=story?el('p',{class:'story-lead',text:story.pages[0].lead}):null;
+    const detail=el('dl',{class:'case-facts'});
+    dlRow(detail,'Execution',fmtDate(e.date)+' · '+e.method);
+    dlRow(detail,'Recorded offense',e.crime.replace(/\s*-\s*/g,' and '));
+    dlRow(detail,'Locality',e.county||'Unrecorded');
+    if(e.method==='Electrocution' && e.date>='1908-10-13')dlRow(detail,'Execution site','State Penitentiary, Richmond');
+    const caseInfo=el('section',{class:'case-info',id:'rec-case'},[
+      el('h3',{text:'The case'}),detail,
+      el('p',{class:'art-note',text:'The register may list an allegation. Check the court proceedings for the conviction and sentence.'})]);
     var arts = (artsBy[e.id] || []).slice().sort(function (a,b) {return a.date.localeCompare(b.date);});
     var citations = arts.filter(a => a.chk === 'index');
     var leads = arts.filter(a => isLead(a) && a.chk !== 'index'); arts = arts.filter(function (a) { return !isLead(a); });
@@ -962,24 +968,24 @@
       var button=el('button',{type:'button',text:label});
       button.onclick=function(){
         var node=recBody.querySelector(target);
-        if(node){node.tabIndex=-1; node.focus({preventScroll:true}); node.scrollIntoView({block:'start'});}
+        goToSource(node);
       };
       nav.appendChild(button);
     }
     var deathLabel = certs.length && /death register/i.test(certs[0].form) ? 'Death register' : 'Death certificate';
+    if (story) jump('#rec-story','The story');
+    if (records.hasKin(e)) jump('#rec-kin','Family');
+    jump('#rec-custody','The body');
     if (certs.length) jump('#rec-death',deathLabel);
     if (arts.length) jump('#rec-news','Newspapers · '+arts.length);
     if (citations.length) jump('#rec-index','Citations · '+citations.length);
     if (aps.length) jump('#rec-court','Court · '+aps.length);
     if (records.hasFiling(e)) jump('#rec-filing','Legal request');
-    if (records.hasKin(e)) jump('#rec-kin','Family');
     if (records.hasDocs(e)) jump('#rec-documents','Archives');
     if (leads.length) jump('#rec-leads','Leads · '+leads.length);
-    jump('#rec-custody','Disposition');
     jump('#rec-research','Evidence notes');
-    if (nav.childNodes.length) recBody.appendChild(nav);
     if (api.storyLink) api.storyLink(e.id,nav);
-    recBody.append(el('h3',{id:'rec-custody',text:'Custody and disposition'}));
+    recBody.append(el('h3',{id:'rec-custody',text:'The body'}));
     var st = el('div', { class: 'rec-status' });
     if (window.GTD_EVIDENCE.byId.get(e.id).weak) {
       st.appendChild(el('span',{class:'rec-label unknown',text:'Classification needs review'}));
@@ -1016,13 +1022,15 @@
         const b=el('button',{type:'button',class:'rec-ref',text:part,title:item.paper+', '+fmtDate(item.date)});
         b.onclick=()=>{
           const card=recBody.querySelector('[data-aid="'+part+'"]');
-          if(card) {card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'start'});}
+          goToSource(card);
         };
         dd.append(b);
       });
     });
     if (!dl.childNodes.length) dl.remove();
 
+    const bodyNodes=[...recBody.children];
+    recBody.replaceChildren();
     records.relatives(recBody,e);
     records.filing(recBody,e);
     if (certs.length) recBody.appendChild(el('h3',{id:'rec-death',text:deathLabel}));
@@ -1048,7 +1056,7 @@
     records.documents(recBody,e);
     if (arts.length) recBody.appendChild(el('h3', { id:'rec-news',text:'Newspaper articles (' + arts.length + ')' }));
     if (!arts.length && !citations.length && !certs.length && !leads.length && !aps.length && !e.dc && !records.hasDocs(e)) {
-      recBody.appendChild(el('p',{class:'empty-source',text:'No primary source is linked to this record yet.'}));
+      recBody.appendChild(el('p',{class:'empty-source',text:'No primary source is linked to this case file yet.'}));
     }
     arts.forEach(function (a) { recBody.appendChild(articleCard(a)); });
     if (citations.length) {
@@ -1063,41 +1071,195 @@
     }
     const notes=el('section',{class:'case-notes',id:'rec-research'},[
       el('h3',{text:'Evidence notes'}),
-      el('p',{text:'An offense label can reflect an allegation. Consult the proceedings for the charge, verdict and sentence.'})
+      el('p',{text:'Source for the disposition · '+(e.basis && e.basis!=='None' ? e.basis : 'No source specified in the register')})
     ]);
     if(review.flags.length)notes.append(el('ul',{},review.flags.map(text=>el('li',{text}))));
     notes.append(el('a',{href:'#r-'+e.id,text:'Permanent link to this case',class:'case-url'}),el('small',{text:e.id}));
     recBody.append(notes);
+    compose(e,lead,person,caseInfo,nav,bodyNodes);
   }
-  function setHash(id) {
-    try { history.replaceState(null, '', id ? '#r-' + id : location.pathname + location.search); } catch (err) { /* sandboxed frames may refuse */ }
+  // One tree of evidence for both reading modes. Section links reveal the same
+  // nodes, including any open transcripts and selected certificate views.
+  const originalTitle=document.title;
+  let sheets=[], current=0, paged=false, returnHash='', activeCase=null;
+  const contents=$('rec-sections'),mode=$('rec-mode'),footer=$('rec-pages');
+  function sheet(title,cls,items) {
+    const n=el('section',{class:'case-sheet '+cls,'aria-label':title},items);
+    n.dataset.label=title;
+    recBody.append(n);
+    return n;
   }
-  function openRecord(id, list) {
-    var e = byId[id]; if (!e || !dlg) { return; }
-    curList = list && list.indexOf(e) >= 0 ? list : ALL;
-    curIdx = curList.indexOf(e);
-    renderRecord(e);
-    $('rec-pos').textContent = (curIdx + 1) + ' of ' + curList.length + (curList === ALL ? '' : curList === featured ? ' featured' : ' in this list');
-    $('rec-prev').disabled = curIdx <= 0;
-    $('rec-next').disabled = curIdx >= curList.length - 1;
-    if (!dlg.open) { if (dlg.showModal) { dlg.showModal(); } else { dlg.setAttribute('open', ''); } }
-    recBody.scrollTop = 0;
-    recBody.focus();
-    setHash(id);
-  }
-  api.openRecord = openRecord;
-  if (dlg) {
-    $('rec-top').onclick=()=>{recBody.scrollTop=0;recBody.focus({preventScroll:true});};
-    $('rec-close').addEventListener('click', function () { if (dlg.close) { dlg.close(); } else { dlg.removeAttribute('open'); } });
-    $('rec-prev').addEventListener('click', function () { if (curIdx > 0) { openRecord(curList[curIdx - 1].id, curList); } });
-    $('rec-next').addEventListener('click', function () { if (curIdx < curList.length - 1) { openRecord(curList[curIdx + 1].id, curList); } });
-    dlg.addEventListener('close', function () { setHash(''); });
-    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) { dlg.close(); } });
-    dlg.addEventListener('keydown', function (ev) {
-      if (ev.key === 'ArrowLeft') { $('rec-prev').click(); }
-      if (ev.key === 'ArrowRight') { $('rec-next').click(); }
+  function compose(e,lead,person,caseInfo,nav,bodyNodes) {
+    const rest=[...recBody.children];
+    recBody.replaceChildren();
+    const cover=sheet('Overview','case-cover',[...person,lead,nav,caseInfo]);
+    const story=records.story(e);
+    records.narrative(recBody,e);
+    if(story?.id==='marable') {
+      const chronology=$('marable-chronology').content.cloneNode(true);
+      recBody.lastElementChild.append(chronology);
+    }
+    const family=rest.find(n=>n.id==='rec-kin');
+    const filing=rest.find(n=>n.id==='rec-filing');
+    if(family) cover.append(family);
+    if(filing) cover.append(filing);
+    sheet('The body','case-body',bodyNodes);
+    const sections=rest.filter(n=>n!==family && n!==filing);
+    const notes=sections.pop();
+    let group='',header=null;
+    for (const node of sections) {
+      if(node.matches('h3')) {header=node;group=node.textContent;continue;}
+      const label=node.querySelector('.art-head,.cert-head,h3')?.textContent || group || 'Sources';
+      const meta=node.querySelector('.art-meta')?.textContent.split(' · ')[0];
+      const title=label+(meta?' · '+meta:'');
+      const page=sheet(title,'case-source',[header,node]);
+      if(!header && group && !node.id)page.dataset.group=group;
+      header=null;
+    }
+    sheet('Evidence notes','case-end',[notes]);
+    sheets=[...recBody.children];
+    contents.replaceChildren(el('option',{value:'',text:'Contents',disabled:true}));
+    sheets.forEach((s,i)=>{
+      const label=s.dataset.label;
+      contents.append(el('option',{value:String(i),text:(i+1)+' · '+label}));
     });
+    contents.value='';
   }
+  function currentSheet(){
+    if(paged)return current;
+    const edge=recBody.getBoundingClientRect().top+55;
+    let i=0;
+    while(i+1<sheets.length && sheets[i+1].getBoundingClientRect().top<=edge)i++;
+    return i;
+  }
+  function displaySheet(index,focus=false) {
+    current=Math.max(0,Math.min(sheets.length-1,index));
+    const selected=sheets[current];
+    for(const item of sheets)item.hidden=paged && item!==selected;
+    dlg.classList.toggle('paged',paged);
+    mode.setAttribute('aria-pressed',String(paged));
+    mode.title=paged?'Read by scrolling':'Read page by page';
+    mode.querySelector('span').textContent=paged?'Scroll':'Pages';
+    footer.hidden=!paged;
+    $('sheet-title').textContent=activeCase.name;
+    $('sheet-count').textContent='Page '+(current+1)+' of '+sheets.length;
+    footer.style.setProperty('--progress',((current+1)*100/sheets.length)+'%');
+    contents.value='';
+    for(const [dir,key] of [[-1,'prev'],[1,'next']]){
+      const b=$('sheet-'+key),boundary=!sheets[current+dir],other=curList[curIdx+dir];
+      b.disabled=boundary && !other;
+      b.classList.toggle('cross-file',!!(boundary&&other));
+      const label=(dir<0?'Previous':'Next')+(boundary&&other?' file · '+other.name:' page');
+      b.title=label;
+      b.setAttribute('aria-label',label);
+      b.textContent=boundary&&other?(dir<0?'← File':'File →'):(dir<0?'←':'→');
+    }
+    recBody.scrollTop=0;
+    if(focus)recBody.focus({preventScroll:true});
+  }
+  function goToSource(node) {
+    if(!node)return;
+    const s=node.closest('.case-sheet');
+    const i=sheets.indexOf(s);
+    if(i<0)return;
+    if(paged && current!==i)displaySheet(i);
+    node.tabIndex=-1;
+    node.focus({preventScroll:true});
+    recBody.scrollTop+=node.getBoundingClientRect().top-recBody.getBoundingClientRect().top-18;
+  }
+  api.goToSource=goToSource;
+  function moveFile(dir,last=false){
+    const entry=curList[curIdx+dir];
+    if(!entry)return;
+    openRecord(entry.id,curList,{paged,last});
+    if(paged&&!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      recBody.animate([{opacity:.5,transform:'translateX('+(dir*15)+'px)'},{opacity:1,transform:'none'}],{duration:230});
+    }
+  }
+  function turn(dir){
+    if(sheets[current+dir])displaySheet(current+dir,true);
+    else moveFile(dir,dir<0);
+  }
+  function openRecord(id,list,opts={}) {
+    const e=byId[id];if(!e || !dlg)return;
+    const alreadyOpen=dlg.open;
+    if(!alreadyOpen) returnHash=/^#(?:r-|marable$|steps$|news-)/.test(location.hash)?'':location.hash;
+    curList=list?.includes?.(e)?list:ALL;
+    curIdx=curList.indexOf(e);
+    activeCase=e;
+    paged=opts.paged??(alreadyOpen&&paged);
+    renderRecord(e);
+    $('rec-copy').textContent='Copy link';
+    $('rec-pos').textContent=(curList===featured?'Six Lives':curList===ALL?'File':'Result')+' '+(curIdx+1)+' / '+curList.length;
+    for(const [dir,key] of [[-1,'prev'],[1,'next']]){
+      const target=curList[curIdx+dir],b=$('rec-'+key);
+      b.disabled=!target;
+      b.title=(dir<0?'Previous':'Next')+' case file'+(target?' · '+target.name:'');
+      b.setAttribute('aria-label',b.title);
+    }
+    if(!alreadyOpen)dlg.showModal();
+    displaySheet(opts.last?sheets.length-1:(opts.page||1)-1,true);
+    document.title=e.name+' · '+e.year+' · '+originalTitle;
+    const hash='#r-'+id;
+    if(location.hash!==hash){
+      // One history entry per visit. Paging and switching files keep the return location.
+      if(!alreadyOpen&&!opts.direct)history.pushState({caseVisit:true},'',hash);
+      else history.replaceState(history.state,'',hash);
+    }
+    if(opts.chronology){
+      const n=recBody.querySelector('.case-chronology');
+      if(n){n.open=true;goToSource(n);}
+    }
+  }
+  api.openRecord=openRecord;
+  $("sheet-prev").onclick=()=>turn(-1);
+  $("sheet-next").onclick=()=>turn(1);
+  $('rec-top').onclick=()=>displaySheet(0,true);
+  $('rec-prev').onclick=()=>moveFile(-1);
+  $('rec-next').onclick=()=>moveFile(1);
+  $('rec-close').onclick=()=>dlg.close();
+  contents.onchange=()=>{
+    const i=Number(contents.value);
+    if(paged)displaySheet(i,true);
+    else goToSource(sheets[i]);
+    contents.value='';
+  };
+  mode.onclick=()=>{
+    const i=currentSheet(),s=sheets[i];
+    const offset=recBody.getBoundingClientRect().top-s.getBoundingClientRect().top;
+    paged=!paged;
+    displaySheet(i);
+    recBody.scrollTop+=s.getBoundingClientRect().top-recBody.getBoundingClientRect().top+offset;
+  };
+  $('rec-copy').onclick=async function(){
+    const url=new URL('index.html#r-'+activeCase.id,location.href).href;
+    try{await navigator.clipboard.writeText(url);this.textContent='Copied';setTimeout(()=>{this.textContent='Copy link';},1900);}
+    catch {window.prompt('Copy this case file link',url);}
+  };
+  dlg.addEventListener('close',()=>{
+    if(dlg.open)return;
+    document.title=originalTitle;
+    if(location.hash==='#r-'+activeCase?.id){
+      history.replaceState(null,'',location.pathname+location.search+returnHash);
+    }
+    recBody.replaceChildren();sheets=[];activeCase=null;
+  });
+  dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close();});
+  dlg.addEventListener('keydown',ev=>{
+    if(ev.defaultPrevented||ev.altKey||ev.ctrlKey||ev.metaKey||ev.target.closest('select,input,textarea,[role="tablist"],.scrollx'))return;
+    const dir=ev.key==='ArrowLeft'?-1:ev.key==='ArrowRight'?1:0;
+    if(dir){ev.preventDefault();if(paged)turn(dir);else moveFile(dir);}
+  });
+  let touch=null;
+  recBody.addEventListener('touchstart',ev=>{
+    touch=paged && ev.touches.length===1&&!ev.target.closest('.scrollx,select')?ev.touches[0]:null;
+  },{passive:true});
+  recBody.addEventListener('touchend',ev=>{
+    if(!touch||!paged||ev.touches.length||window.visualViewport?.scale>1)return;
+    const dx=ev.changedTouches[0].clientX-touch.clientX,dy=ev.changedTouches[0].clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)>60 && Math.abs(dx)>2*Math.abs(dy))turn(dx<0?1:-1);
+  },{passive:true});
 
   /* ---------- records explorer ---------- */
   var PAGE = 25, page = 0, filtered = ALL;
@@ -1128,11 +1290,11 @@
     if (!list) { return; }
     list.textContent = '';
     $('result-count').textContent = filtered.length === ALL.length
-      ? 'All ' + ALL.length + ' records, oldest first.'
-      : plural(filtered.length, 'record') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + (filtered.length && filtered.every(function (e) { return era(e) === 0; }) ? ' linked to a medical school.' : ' linked to the Board or a school.');
-    if (!filtered.length) { list.appendChild(el('li', { class: 'empty', text: 'No records match. Clear a filter or try a shorter search.' })); }
+      ? 'All ' + ALL.length + ' case files, oldest first.'
+      : plural(filtered.length, 'case file') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + (filtered.length && filtered.every(function (e) { return era(e) === 0; }) ? ' linked to a medical school.' : ' linked to the Board or a school.');
+    if (!filtered.length) { list.appendChild(el('li', { class: 'empty', text: 'No case files match. Clear a filter or try a shorter search.' })); }
     filtered.slice(page * PAGE, page * PAGE + PAGE).forEach(function (e) {
-      var b = el('button', { type: 'button', class: 'res', 'data-record': e.id, 'data-list': 'filtered' }, [
+      var b = el('a', { href:'#r-'+e.id, class: 'res', 'data-record': e.id, 'data-list': 'filtered' }, [
         el('span', { class: 'res-date', text: fmtDate(e.date, true) }),
         el('span', { class: 'res-name' },[e.name,records.hasStory(e)?el('small',{class:'has-story',text:'Illustrated story'}):null]),
         el('span', { class: 'res-meta', text: [e.county, e.race && e.race !== 'unknown' ? e.race : '', e.crime].filter(Boolean).join(' \u00b7 ') }),
@@ -1282,7 +1444,7 @@
     }
     box.appendChild(el('p', { class: 'proof-h', text: 'Newspaper evidence' }));
     shown.forEach(function (a) { box.appendChild(articleCard(a)); });
-    if (arts.length > shown.length) { box.appendChild(el('p', { class: 'art-note', text: (arts.length - shown.length) + ' more in the record.' })); }
+    if (arts.length > shown.length) { box.appendChild(el('p', { class: 'art-note', text: (arts.length - shown.length) + ' more in the case file.' })); }
   }
   function lazyProof(box, id, max) {
     var d = box.closest ? box.closest('details') : null;
@@ -1387,6 +1549,7 @@
     var b = ev.target.closest ? ev.target.closest('[data-record]') : null;
     if (!b) { return; }
     if (b.tagName === 'A') { if(ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); }
+    if (b.closest('.press-reader')) b.closest('.press-reader').close();
     var which = b.getAttribute('data-list');
     const group=b.closest('.files-grid,#annual,#life-list');
     if(group){openRecord(b.dataset.record,group.matches('.files-grid') ? featured : Array.from(group.querySelectorAll('[data-record]'),a=>byId[a.dataset.record]));return;}
@@ -1395,9 +1558,20 @@
   each('[data-record]', function (b) { if (!byId[b.getAttribute('data-record')]) { b.hidden = true; } });
   function fromHash() {
     var h = location.hash || '';
+    const m=/^#r-([\w-]+)(?:\/page\/(\d+))?$/.exec(h);
+    if(m && byId[m[1]]) {
+      if(dlg.open&&activeCase?.id===m[1]&&!m[2])return;
+      const list=m[2]&&featured.includes(byId[m[1]])?featured:ALL;
+      openRecord(m[1],list,{direct:true,paged:!!m[2],page:Number(m[2])});
+      return;
+    }
+    if(['#marable','#steps','#marable-h'].includes(h)){
+      openRecord('anat-18960703-51147-01',ALL,{direct:true,chronology:h==='#steps'});
+      return;
+    }
+    if(dlg.open)dlg.close();
     if (h.startsWith('#news-')) { GTDPress.show(h.slice(6)); return; }
-    var m = /^#r-(.+)$/.exec(h);
-    if (m && byId[m[1]]) { openRecord(m[1], ALL); } else if (h.length > 1) { reveal(h.slice(1)); }
+    if(h.length>1)reveal(h.slice(1));
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();

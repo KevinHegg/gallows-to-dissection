@@ -417,12 +417,16 @@ that was wrong and is corrected.
 
 ## Case files
 
-`casefiles.html` is a second page: a full-screen reader that tells one case at a time, one sheet per
-screen, built for a phone first. Its address can be shared (`casefiles.html#fife`, or `#fife/5` for a
-page). It has its own stylesheet (`css/cases.css`) and script (`js/cases.js`) and loads `data/site-data.js`.
+Each execution has one case file at `index.html#r-<eid>`. The search, maps, evidence lists and Six Lives
+cards all open the same reader. In `js/app.js`, the scrolling and page views share the same sections
+so an open transcript or certificate stays in place when switching views. See `css/case-file.css`.
 
-The words of each file are written by hand in `FILES`, at the top of `js/cases.js`. A file is a list of
-pages, and each page has a kind:
+Ten files include illustrated narratives. To feature one on the landing page, link its card in
+`#files` to the corresponding case file and set `data-record` to its execution ID.
+`casefiles.html` holds the two background essays. It forwards old story links like
+`casefiles.html#fife/5` to the corresponding page of the individual case file.
+
+The narratives and essays are written by hand in `FILES` in `js/cases.js`. Each uses these page types.
 
 | Kind | What it shows |
 |---|---|
@@ -431,7 +435,7 @@ pages, and each page has a kind:
 | `quote` | A quotation with its source. `art` opens the local reader. |
 | `pic` | A picture with a caption (`img`, and `iw`, `ih` for its size) |
 | `doc` | A newspaper clipping and reading in adjacent tabs, or an archival document |
-| `clip` | An article's clipping from `clips/`, by article ID; `read: true` adds its transcription from the master under "The passage reads" (use only for articles whose transcription was checked against the clip) |
+| `clip` | A newspaper source selected by article ID, with the scan and transcription where available |
 | `stats` | Counts worked out from the data (`from` and `to` set the years; `white: true` adds a line on white people; `before` and `after` are paragraphs) |
 | `end` | What is not known, and links to the record and the next file |
 

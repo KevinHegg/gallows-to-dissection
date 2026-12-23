@@ -13,6 +13,7 @@
   };
   function go(node) {
     if (!node) return;
+    if(node.closest('#rec-body'))return GTD.goToSource(node);
     node.tabIndex=-1;
     node.focus({preventScroll:true});
     node.scrollIntoView({block:'start'});
@@ -162,19 +163,16 @@
   function narrative(root,e){
     const story=stories.get(e.id), el=GTD.el;
     if(!story) return;
-    const box=el('section',{class:'rec-story',id:'rec-story','aria-label':'Illustrated story'});
-    const fold=el('details',{class:'story-fold'},[el('summary',{text:'Read the illustrated story'})]);
-    fold.append(el('a',{class:'story-reader',href:'casefiles.html#'+story.id,
-      text:'Switch to page view ('+story.pages.length+' pages) →'}));
-    box.append(el('p',{class:'story-lead',text:story.pages[0].lead}),fold);
-    root.append(box);
-    fold.addEventListener('toggle',()=>{
-      if(!fold.open||fold.querySelector('.story-pages'))return;
-      const list=el('div',{class:'story-pages'});
-      for(const page of story.pages.slice(1)){
-        const title=page.h || 'Illustration';
-        const item=el('section',{'data-passage':page.art,class:'story-passage'});
-        if(page.h)item.append(el('h4',{text:title}));
+    const illustrated=story.pages.some(p=>p.img);
+    let previewed=false;
+    story.pages.slice(1).forEach((page,i)=>{
+        const title=page.h || page.alt || 'Illustration';
+        const item=el('section',{'data-passage':page.art,'data-label':page.h||'Illustration',class:'case-sheet story-passage'});
+        if(!i) {
+          item.id='rec-story';
+          item.append(el('p',{class:'case-caption',text:'The story'}));
+        }
+        if(page.h)item.append(el('h3',{text:title}));
         function paragraphs(value,tag='p'){
           if(!value)return;
           for(const v of [].concat(value))item.append(el(v.hd?'strong':tag,{text:v.hd||v.sig||v}));
@@ -207,13 +205,22 @@
         else if(page.url && /^https:\/\/(?:www\.courtlistener\.com|arvasarchive\.org|apps\.charlottesville\.gov)\//.test(page.url)) item.append(external(page.url,story.id==='parker' && page.url.includes('6919153')?'Later discussion in Hart v. Commonwealth':'Consult source'));
         if(page.art && news.has(page.art)){
           const a=news.get(page.art);
-          item.append(button((a.clip?'View clipping · ':'Read source · ')+source(a),()=>GTDPress.show(a.id)));
+          if(page.t==='clip' && (a.clip||a.text)) {
+            const sourceCard=GTDPress.articleCard(a);
+            sourceCard.removeAttribute('data-aid');
+            item.append(sourceCard);
+          } else {
+            if(!illustrated && !previewed && a.clip){
+              const view=window.chronicleView?.(a.clip)||a.clip;
+              item.append(el('button',{type:'button',class:'story-detail','data-newspaper':a.id,'aria-label':'Open '+source(a)},[
+                el('img',{src:view,alt:'',loading:'lazy'}),el('span',{text:'Detail · '+source(a)})]));
+              previewed=true;
+            }
+            item.append(button((a.clip?'View clipping · ':'Read source · ')+source(a),()=>GTDPress.show(a.id)));
+          }
         }
         if(page.credit) item.append(el('cite',{text:page.credit}));
-        list.append(item);
-      }
-      list.append(button('Return to the case summary',()=>go(root.querySelector('#rec-name'))));
-      fold.append(list);
+        root.append(item);
     });
   }
   function filing(root,e) {
@@ -241,7 +248,7 @@
       const [start,end]=val.split('-');
       return GTD.ALL.filter(e=>!val || e.year>=+start && e.year<=+end);
     });
-    const head=el('tr',{},[el('th',{scope:'col',text:'Records'}),...periods.map(([,title],i)=>el('th',{scope:'col'},[title,el('small',{text:'n = '+groups[i].length})]))]);
+    const head=el('tr',{},[el('th',{scope:'col',text:'Case files'}),...periods.map(([,title],i)=>el('th',{scope:'col'},[title,el('small',{text:'n = '+groups[i].length})]))]);
     table.append(el('thead',{},[head]));
     const body=el('tbody');
     for(const [key,[title,match]] of Object.entries(evidence)){
@@ -264,7 +271,7 @@
     }
     table.append(body);
   }
-  window.GTD_RECORDS={coverage,documents,narrative,relatives,filing,hasStory:e=>stories.has(e.id),
+  window.GTD_RECORDS={coverage,documents,narrative,relatives,filing,story:e=>stories.get(e.id),hasStory:e=>stories.has(e.id),
     hasKin:e=>family.has(e.id)||candidates.has(e.id),hasFiling:e=>!!reported[e.id],
     hasDocs:e=>archive.has(e.id),
     searchable:e=>family.has(e.id)?family.get(e.id).members.join(' ').replace(/\|/g,' '):'',

@@ -127,7 +127,7 @@
     ['press','Newspaper clippings','On site',newspaper(clips),'Each clipping has accompanying text. Some transcripts cover only part of an article. Search by name, phrase, date or article ID.'],
     ['vital','Death records','On site',deaths.map(c=>row(byId.get(c.eid).e.name+' · '+c.date,c.form,()=>[
       ...Array.from({length:c.images},(_,i)=>link(c.images>1?'Page '+(i+1):'View scan','img/certs/'+c.file+(i?'-p'+(i+1):'')+'.jpg')),
-      button('Record and transcription','record',c.eid)],c.name+' '+c.lines.flat().join(' '))),'Certificates and register entries occupy '+deaths.reduce((n,c)=>n+c.images,0)+' pages. Dates here follow the documents.'],
+      button('Case file and transcription','record',c.eid)],c.name+' '+c.lines.flat().join(' '))),'Certificates and register entries occupy '+deaths.reduce((n,c)=>n+c.images,0)+' pages. Dates here follow the documents.'],
     ['files','Prison file descriptions','Library of Virginia',catalog.map(g=>row(g.map(x=>x.e.name).join(', '),g[0].e.date+' · '+g[0].url.split('/').pop(),()=>[link('Catalog entry',g[0].url),...g.map(x=>record(x.e))])),'Finding aids describe the folders. A catalog entry does not establish what a particular document says.'],
     ['court','Court entries','CourtListener',courts.map(g=>row(g[0].case+' · '+g[0].cite,[g[0].court,g[0].date.slice(0,4),g.some(provisional)?'Provisional identification':g[0].kind].join(' · '),()=>[link('CourtListener',g[0].url||'https://www.courtlistener.com/opinion/'+g[0].cluster+'/opinion/'),...people(g.map(a=>a.eid)).map(record)],g.map(a=>byId.get(a.eid).e.name).join(' '))),'Each opinion or order counts once, even when several people appear. Provisional matches rely on names and dates.'],
     ['text','Newspaper text only','On site',newspaper(texts),'Transcribed passages without an accompanying scan. Search the text or an article ID.'],
@@ -202,10 +202,10 @@
   for(const [label,test] of filters){
     const rows=audit.filter(test).map(r=>row(r.e.name+' · '+r.e.date,
       [r.e.county,r.e.status==='Yes'?'Board or school':r.e.status==='No'?'Other disposition':r.e.status,r.note,...r.flags].filter(Boolean).join(' · '),
-      ()=>[button('Inspect record','record',r.e.id)],r.e.id+' '+r.e.basis));
+      ()=>[button('Open case file','record',r.e.id)],r.e.id+' '+r.e.basis));
     if(!rows.length) continue;
     const b=el('button','ev-action',label+' · '+rows.length);
-    attach(b,label,rows,'These checks flag gaps in the linked sources. Open a record to compare the documents and the register’s classification.');
+    attach(b,label,rows,'These checks flag gaps in the linked sources. Open a case file to compare the documents and the register’s classification.');
     by('ev-filters').append(b);
   }
   const pending=articles.filter(a=>a.chk&&!['index','excerpt'].includes(a.chk)).sort((a,b)=>
