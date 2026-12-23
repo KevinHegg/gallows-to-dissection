@@ -1,7 +1,3 @@
-> **December 21 review edition**  
-> See [Research scope, counts and checks](research/review.md) and [Samuel Pannell’s letter](research/pannell.md). The notes below describe the earlier site where they conflict with the review edition.
-> The full register covers 1865–1962. The comparison and execution map cover 1880–1948. The newspaper map and annual register use `js/exhibit.js` and `css/exhibit.css`.
-
 # From the Gallows to the Dissection Table
 
 A documentary site about Virginia's State Anatomical Board, which from 1884 to 1948 claimed the bodies
@@ -9,6 +5,12 @@ of people the state executed and sent them to medical schools for dissection.
 
 Research by Kevin Hegg. The site and much of the newspaper research were produced with AI assistance and
 are still being checked.
+
+## December 23 review
+
+The [counts and checks](research/review.md) cover 477 execution records, 176 Board or school classifications, 182 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 174, 151 and 71. There are 1,134 newspaper entries, 774 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+
+Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on pardon-revision only. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
 ## What is here
 
@@ -37,7 +39,7 @@ in a browser, or run `python3 -m http.server` in this folder and go to http://lo
 All the data lives in one Google Sheet in Kevin's Drive:
 
 **COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board, 1880-1962 (drives the website)**
-https://docs.google.com/spreadsheets/d/17tydLsccEtl04-FhA-buhH-A4HuVio0JqCP-VO4HF5M
+
 
 It holds the data used by the exhibit. Hegg also maintained a separate newspaper index for his research on rape prosecutions.
 It was copied on December 19, 2026 from the earlier "MASTER" sheet, which is kept unchanged, as is Kevin's
@@ -227,7 +229,7 @@ Keep source URLs in the research master. Check each scan against the name and da
 The before-and-after table in `#ai` is computed from the `Original sheet status` and `Change vs. original`
 columns of the master workbook (exported as `was` and `change`). Keep those columns when the sheet is updated.
 
-The table compares execution records and dispositions. Newspaper collection and transcription are separate activities.
+The private register retains 361 baseline records and adds 116. The clipping estimate uses the same grouping as js/evidence.js. Credit a group to Hegg if any contributor or archive credit names Kevin Hegg or if it includes A0070, A0088, A0091 or A0209 from his earlier clipping list. This gives 293 credited and 481 additional clippings. Certificates.Source credits Hegg with 21 of 198 forms. Another 45 local records in Certificates and six in tools/death-registers.json bring the total to 249. The AI-assisted additions include 177 forms, 51 register entries, 66 distinct court clusters and 236 catalog descriptions. These counts describe collection growth. They cannot establish who first discovered a report. Newspaper collection and transcription are separate activities.
 On December 21, 2026, the Articles tab of Kevin Hegg’s *Virginia Executions for Rape Crimes* contained 341
 distinct article IDs, including 207 distinct Newspapers.com clipping IDs. The Related Newspaper Clippings tab
 of his Anatomical Board sheet contained 33 rows. These counts overlap. They cannot be added together or
@@ -446,45 +448,11 @@ and nothing is said about a person that the sources do not say. Pictures cut for
 
 ## Open questions in the data
 
-* 71 people executed through 1948 have no documented outcome. Many date from 1908 to 1912, when the law
-  forbade newspapers to describe executions and death certificates had not begun.
-* Five people have no race recorded (George Gibson, Wayne Powers, William Finchum, John Kennedy, Arizona
-  Wilson). The Roanoke Times calls Wilson "the negro hanged at Charlottesville".
-* The site says that in each Cadaver Society photograph a Black man is posed below the students. Encyclopedia
-  Virginia's captions call these men "probably" custodians of the Anatomical Laboratory, and suggest that an
-  eleventh name on the 1899-1900 coffin lid may be the man's. Kevin should confirm the reading for the
-  1898-99 photograph, which Encyclopedia Virginia does not publish.
-* The readings of the death certificates in `data/certificates.js` were made by an AI assistant from Kevin's
-  images. The clerk's "Antomical Board" (1912-1925) and the place on Harry Farris's certificate (read as
-  "Forest Lawn"; Kevin's file name says Crest Lawn) need a human eye.
-* On James Mooring's certificate the mother's first name is hard to read. It is given as Roxana in his case
-  file and in the master's research notes; a human eye should confirm it.
-* William Brown’s record now follows the certificate date of March 27, 1959. The original identifier is unchanged.
-* Certificates and the dataset disagree on some ages (John Winzor 22 against 25, Mency Harris 20 against 19,
-  Grover Lucas 51 against 57) and spellings (Ferby/Furby, Winzor/Winsor, Bunch/Burch, McCray/McGray).
-* Chris Baker's arrest is dated December 1882 on the site, following the Library of Virginia. A Style Weekly
-  article gives 1892.
-* The photograph holdings at VCU's Tompkins-McCaw Library ("Anatomy Class", the class of 1900 portrait) are
-  taken from a published guide and a magazine article and have not been confirmed with the archive.
-* Virginia's Black population share (41.8% in 1880, 22.1% in 1950) was taken from a Wikipedia table of census
-  figures and should be checked against the Census Bureau's own tables.
-* Four executions found in newspapers are not in the Espy file and need their dates and details checked:
-  William Downing and Charles Williams (Norfolk, 1896 or 1897), John Kennedy (1904) and Arizona Wilson (1910).
-* Sources conflict for Burrell Johnson (1902) and Willie Leake (1937).
-* All seven Martinsville defendants are dated February 2, 1951; three of them were executed on February 5.
-* The "Rape related" column flags 62 rows, but 101 rows carry a rape or attempted-rape charge. The site uses
-  the charge text.
-* Aurelius Christian's "Change vs. original" value says "Confirmed by new source" although his outcome is
-  still Unknown.
-* Morris Hopkins's original note says "the Morris family"; it should read "the Hopkins family".
-* 10 rows have no county and so do not appear on the map.
-* Twelve passages found in Virginia Chronicle were not captured legibly and are not shown.
+Three records have no recorded race and two lack map coordinates. A0423 still needs a legible page. A0661 and A0662 support July 16 provisionally. A0418 and A0850 disagree on an execution date. See [review notes](research/review.md) for the denominators and [the build report](data/build-report.txt) for source rows requiring investigation.
 
 ## Publishing with GitHub Pages
 
-In the repository on GitHub: Settings > Pages > Build and deployment > Deploy from a branch > `main`, folder
-`/ (root)`. The page carries `noindex` so search engines are asked not to list it; remove that line from the
-`<head>` of `index.html` when the research is ready to be found.
+Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads and keep family research private.
 
 ## Credits
 

@@ -52,10 +52,24 @@ const withheld=audit.filter(r=>GTD_DATA.case_review?.[r.e.id]?.reclassified);
 assert.equal(withheld.length,6);
 assert(withheld.every(r=>!r.classified));
 assert.equal(withheld.filter(r=>GTD_DATA.case_review[r.e.id].previousStatus==='Yes').length,3);
-assert.equal(audit.filter(r=>r.e.year>=1880&&r.e.year<=1948&&r.classified).length,326);
+assert.equal(audit.filter(r=>r.e.year>=1880&&r.e.year<=1948&&r.classified).length,325);
+assert.equal(byId.get('anat-19060406-51071-01').e.status,'Unknown');
+assert(!eligible(GTD_DATA.articles.find(a=>a.id==='A0423')));
+assert.equal(clips.length,774);
 assert(audit.filter(r=>r.weak).every(r=>r.e.year>=1880&&r.e.year<=1948));
 const csv=[Object.keys(records[0]),...records.map(r=>Object.values(r))].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
 const file=path.join(__dirname,'../data/evidence-audit.csv');
 if(process.argv.includes('--check')) assert.equal(fs.readFileSync(file,'utf8')===csv,true,'Regenerate evidence-audit.csv');
 else fs.writeFileSync(file,csv);
 console.log({records:audit.length,clippings:clips.length,textOnly:texts.length,deathRecords:GTD_CERTS.length,courtEntries:courts.length,folders:catalog.length,missing:audit.filter(r=>r.missing).length,check:audit.filter(r=>r.weak).length});
+
+// The downloadable register and browser use the same source grouping.
+const register=[['Execution ID','Name','Execution date','Jurisdiction','Race (recorded)','Sex (recorded)','Age (recorded)','Execution method','Offense coding (not necessarily conviction)','Rape-related coding','Body disposition classification','Reported disposition','Medical school or destination','Disposition evidence','Provenance','Original disposition code','Newspaper items (direct)','Newspaper scans (direct)','Death record scan(s)','Court entries (including provisional)','Prison catalog (description, not scan)','Evidence cautions','Research notes','Case and all linked primary sources','Original offense label','Occupation (recorded)','Original occupation code','Occupation source']];
+for(const [i,r] of records.entries()){
+  const e=audit[i].e;
+  register.push([e.id,e.name,e.date,e.county,e.race,e.sex,e.age,e.method,e.crime,e.rape,e.status,e.outcome,e.school,e.body,e.basis,e.was,r.direct_press_ids,join(audit[i].scans.map(a=>base+a.clip)),r.death_images,r.court_entries,r.prison_catalog,r.checks,r.comment,r.record,e.crime_original,e.occupation,e.occupation_code,e.occupation_source]);
+}
+const pathReg=path.join(__dirname,'../data/research-register.csv');
+const output=register.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+if(process.argv.includes('--check')) assert(fs.readFileSync(pathReg,'utf8')===output,'Regenerate research-register.csv');
+else fs.writeFileSync(pathReg,output);

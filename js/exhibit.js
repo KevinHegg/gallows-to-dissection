@@ -54,11 +54,11 @@
     ['0783','Richmond','Charlottesville','ap'],
     ['0564','Richmond','Charlottesville','ap','The Daily Progress reported a family visit and said Walker’s body would go to the Board. His death certificate names the Board twice.'],
     ['0033','','Richmond','local','A Dispatch reporter interviewed the secretary of the Anatomical Board about his refusal to release Morris Hopkins’s body to his father.'],
-    ['0034','','Richmond','local','The Dispatch objected to the law that kept John Hopkins from taking his son home for burial. The Planet would reprint this editorial eight days later.'],
+    ['0034','','Richmond','local','The Dispatch objected to the law that kept Morris Hopkins’s father from taking his son home for burial. The Planet would reprint this editorial eight days later.'],
     ['0035','','Staunton','local','The Vindicator called for changing the law. It named UVA, while Richmond accounts named the Medical College of Virginia.'],
     ['0611','Staunton','Richmond','reply','The Dispatch named the Staunton Vindicator and endorsed its position on the rights of families. The editors summarized the argument.','0035'],
-    ['0036','','Richmond','local','The Black-owned Planet gave Hopkins’s mother space on its front page. She said Morris had asked to be buried next to his sister Julia.'],
-    ['0037','','Richmond','local','On page two the Planet described John Hopkins waiting with his wagon. Its editors condemned the Board’s intervention.'],
+    ['0036','','Richmond','local','The Black-owned Planet gave Hopkins’s mother space on its front page. She said Morris had asked to be buried next to his sister.'],
+    ['0037','','Richmond','local','On page two the Planet described Morris Hopkins’s father waiting with his wagon. Its editors condemned the Board’s intervention.'],
     ['0612','','Richmond','local','The Planet returned to the question of race. Would the authorities apply the same law to Philip Nicholas, a white man?'],
     ['0639','Richmond','Roanoke','parallel','The wording matches the Landmark telegram apart from punctuation and hyphenation. No service is named here.','0640'],
     ['0641','Richmond','Lynchburg','parallel','The News printed the same short report under a different headline. Compare its Richmond dateline with the Norfolk telegram.','0640'],
@@ -78,7 +78,7 @@
   loc['Drakes Branch']=[572,389];
   const stories={
     walker:['One AP report, three papers','Howard Ross Walker · 1944','The Associated Press sent out one Richmond account of Walker’s execution. Editors in three cities used different headlines but repeated the same account of his family’s visit and the planned transfer of his body. Compare that prediction with his death certificate.','0564 0657 0658'],
-    hopkins:['A family challenges the Board','Morris Hopkins · 1895','John Hopkins brought a wagon to take his son home. The Board refused him. Follow the newspaper debate between Richmond and Staunton, then see how the Richmond Planet put the family’s account alongside a white editor’s argument.','0033 0034 0035 0036 0037 0611 0628 0612'],
+    hopkins:['A family challenges the Board','Morris Hopkins · 1895','Morris Hopkins’s father brought a wagon to take his son home. The Board refused him. Follow the newspaper debate between Richmond and Staunton, then see how the Richmond Planet put the family’s account alongside a white editor’s argument.','0033 0034 0035 0036 0037 0611 0628 0612'],
     harris:['A telegram in two editions','Cicero Harris · 1901','Two accounts of the same execution differ on the disposition of Harris’s body. The Richmond Dispatch reported a completed shipment. Both Norfolk editions retained the future tense. Their shared wording gives us one account in two printings.','0102 0623 0103'],
     hart:['A crowd outside the courthouse','Harry Hart · 1920–22','On December 10 one Charlottesville front page combined a wire report, a later dispatch and a quotation from a Staunton paper. Their accounts of the jury and the threat of mob violence capture different moments.','0789 0790 0791 0524'],
     robinson:['One sentence, three headlines','Parker Robinson Jr. · 1904','Robinson was hanged in Lawrenceville. Three papers printed nearly identical sentences with a Richmond dateline. Only the Norfolk paper identified a telegram. Each line starts in Richmond because that is where the reports begin.','0639 0640 0641'],

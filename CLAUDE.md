@@ -10,7 +10,7 @@ The site's data files in `data/` are generated. Never edit them by hand. The sou
 Sheet, the **comprehensive master**:
 
     COMPREHENSIVE MASTER - Virginia executions and the State Anatomical Board, 1880-1962 (drives the website)
-    https://docs.google.com/spreadsheets/d/17tydLsccEtl04-FhA-buhH-A4HuVio0JqCP-VO4HF5M
+
 
 ## "Update the site from the master"
 
@@ -28,7 +28,7 @@ Sheet, the **comprehensive master**:
    no "NaN" or "undefined" in the text.
 6. Reread the sentences around numbers that moved (they are `<span data-stat="...">` in `index.html`). The
    numbers update themselves; the sentences do not.
-7. Commit `data/`, `clips/` and any page changes, and push to `main`. GitHub Pages serves the `main` branch at
+7. Commit `data/`, `clips/` and any page changes, on `pardon-revision` only. Do not merge or push to `main`. GitHub Pages serves the `main` branch at
    https://kevinhegg.github.io/gallows-to-dissection/
 
 ## Do not
@@ -41,7 +41,8 @@ Sheet, the **comprehensive master**:
   the **Reading** column and their words go under **Finder's summary** (see README, "Articles that are
   listed but not read"). Muse's page captures are screenshots of a viewer, not clippings: do not copy them
   into `clips/`.
-* Do not publish the text of an article from 1929 or later. The build withholds it; keep it that way.
+* Kevin approved retaining existing transcriptions through 1962 on December 23, 2026.
+  Accusers may be named throughout. Keep relatives' names, private links and review ratings off the site.
 * Do not remove the `noindex` and `no-referrer` tags from `index.html` unless Kevin asks.
 
 ## Where things are

@@ -189,12 +189,34 @@ def build_certificates(rows, ids):
             if entry['eid'] in ids and not any(c['eid'] == entry['eid'] for c in out):
                 entry['w'] = []
                 out.append(entry)
+    # A sparse checkout may reuse scan dimensions from the same revision.
+    # Never reuse certificate descriptions or assume a new image is present.
+    previous = os.environ.get('GTD_CERT_MANIFEST')
+    if previous:
+        with open(previous) as source:
+            layouts = {c['file']: c for c in json.loads(source.read().split(' = ',1)[1].rstrip(';\n'))}
+        with open(os.path.join(ROOT,'data','source-assets.csv'), encoding='utf-8-sig') as source:
+            assets = {r['File'] for r in csv.DictReader(source)}
     for c in out:
         key = c['file']
+        if previous:
+            layout = layouts[key]
+            suffixes = ['', '-p2'][:layout['images']] + (['-line'] if layout['detail'] else [])
+            if (layout['eid'] != c['eid'] or len(layout['sizes']) != layout['images']
+                    or any('img/certs/' + key + suffix + '.jpg' not in assets for suffix in suffixes)):
+                raise ValueError('Stale certificate inventory for ' + key)
         # Pannell, state file 10584. Compare the first digit of the day in fields 15 and 19.
         if key == '1932-05-20-pannell' and ['Date', '5-31-32', 'handwritten'] in c['lines']:
             c['lines'][c['lines'].index(['Date', '5-31-32', 'handwritten'])][1] = '5-21-32'
             c['note'] = (c['note'] + ' The day in field 19 appears to be 21. An earlier transcription read 31. The filing date in field 15 is May 21.').strip()
+        if key == '1914-03-27-boyd':
+            c['note'] = re.sub(r'Father [^.]+\. ', '', c['note'])
+        c['lines'] = [line for line in c['lines'] if 'Name of husband or wife' not in line[0]]
+        if previous:
+            c.update({k:layout[k] for k in ('images','detail','sizes')})
+            if not c['detail']:
+                c['w'] = []
+            continue
         c['images'] = int(scan_exists(key))
         if c['images'] and scan_exists(key + '-p2'):
             c['images'] += 1
@@ -382,7 +404,7 @@ def build_report(old, executions, articles):
         b = before.get(label)
         out.append('  %-32s %4d%s' % (label, n, '' if b is None or b == n else '   (was %d)' % b))
     na, nb = len(articles), len(was_art)
-    out.append('  %-32s %4d%s' % ('newspaper articles', na, '' if not old or na == nb else '   (was %d)' % nb))
+    out.append('  %-32s %4d%s' % ('newspaper catalog rows', na, '' if not old or na == nb else '   (was %d)' % nb))
     if old:
         added = [e for e in executions if e['id'] not in was]
         gone = [e for e in was.values() if e['id'] not in now]
@@ -749,7 +771,7 @@ def attach_case_review(articles, executions):
     for uid, detail in review['people'].items():
         person = people[uid]
         if 'correctedDate' in detail:
-            if person['date'] not in (detail['previousDate'], detail['correctedDate']):
+            if person['date'] != detail['correctedDate']:
                 raise ValueError('Reconcile execution date: ' + uid)
             person['date'] = detail['correctedDate']
             person['year'] = int(person['date'][:4])
@@ -767,10 +789,10 @@ def apply_disposition_review(executions, case_review):
     people = {e['id']: e for e in executions}
     for uid, detail in dispositions.items():
         person = people[uid]
-        if person['status'] not in (detail['previousStatus'], detail['status']):
+        if person['status'] != detail['status']:
             raise ValueError('Reconcile disposition status before applying audit: ' + uid)
         if 'date' in detail:
-            if person['date'] not in (detail['previousDate'], detail['date']):
+            if person['date'] != detail['date']:
                 raise ValueError('Reconcile execution date before applying audit: ' + uid)
             person['date'] = detail['date']
             person['year'] = int(detail['date'][:4])
@@ -792,6 +814,10 @@ def main(path):
     ar_rows = read_tab(wb['Articles'])
     clips_dir = os.path.join(ROOT, 'clips')
     have_clips = set(os.listdir(clips_dir)) if os.path.isdir(clips_dir) else set()
+    if os.environ.get('GTD_CERT_MANIFEST'):
+        # Includes superseded captures checked against the lead register.
+        with open(os.path.join(ROOT,'data','source-assets.csv'), encoding='utf-8-sig') as inventory:
+            have_clips.update(r['File'][6:] for r in csv.DictReader(inventory) if r['File'].startswith('clips/'))
 
     for tab, heads in REQUIRED.items():
         have = set((ex_rows if tab == 'Executions' else ar_rows)[0].keys())
@@ -868,8 +894,12 @@ def main(path):
             'fips': map_fips,
             'race': norm_race(r.get('Race'), who),
             'sex': norm_sex(r.get('Sex')),
-            'age': r.get('Age') or '',
+            'age': str(r.get('Age') or ''),
             'crime': str(r.get('Crime') or ''),
+            'crime_original': str(r.get('Crime (original wording)') or r.get('Crime') or ''),
+            'occupation': str(r.get('Occupation') or ''),
+            'occupation_code': r.get('Occupation (original V21 code)') or '',
+            'occupation_source': str(r.get('Occupation source') or ''),
             # The sheet's "Rape related" flag is incomplete, so the charge text decides as well.
             'rape': 1 if (str(r.get('Rape related') or '') in ('1', '1.0')
                           or re.search(r'rape', str(r.get('Crime') or ''), re.I)) else 0,
@@ -1003,7 +1033,7 @@ def main(path):
             'eid': eid,
             'paper': paper,
             'date': date,
-            'page': r.get('Page') or '',
+            'page': str(r.get('Page') or ''),
             'archive': str(r.get('Archive') or ''),
             'url': url if url.startswith('http') else '',
             'text': text,
@@ -1085,6 +1115,16 @@ def main(path):
     case_review = attach_case_review(articles, executions)
     attach_press_recovery(articles, 'complete-columns.json')
     apply_disposition_review(executions, case_review)
+    # Omit family leads and names from editorial metadata. Preserve the private workbook.
+    for person in executions:
+        person['family'] = ''
+        person['orig'] = ''
+        if person['name'] == 'John Jarvis':
+            person['body'] = re.sub(r'brother [^.,]+ for interment', 'brother for interment', person['body'])
+        if person['name'] == 'James Mooring Jr.':
+            person['notes'] = '\n'.join(line for line in person['notes'].splitlines() if 'maiden name' not in line)
+        if person['name'] == 'Luther Canter':
+            person['notes'] = re.sub(r'brother [A-Z][a-z]+,', 'brother,', person['notes'])
     unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))
     if unread:
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '
@@ -1131,6 +1171,17 @@ def main(path):
             note('not on the map', '%s (%s): the county "%s" could not be placed. Add the FIPS code, or spell the county as other rows do.'
                  % (e['name'], e['date'], e['county']))
     report = build_report(old, executions, articles)
+    counts = {k:sum(e['status']==k for e in executions) for k in ('Yes','No')}
+    clips = {('Wilson19101130' if a['id'] in ('A0187','A0695') else a['clip'])
+             for a in articles if a['clip'] and not a['chk']}
+    report += '\nFULL REGISTER AND EVIDENCE\n'
+    report += f"  Board or school {counts['Yes']}, other {counts['No']}, unresolved {len(executions)-sum(counts.values())}\n"
+    report += f"  Distinct clippings {len(clips)}, catalog rows without a reading {sum(bool(a['chk']) for a in articles)}\n"
+    if 'Certificates' in wb.sheetnames:
+        report += f"  Death records {len(certs)}, pages {sum(c['images'] for c in certs)}\n"
+    if 'Appeals' in wb.sheetnames:
+        report += f"  Court entries {len(set(a['cluster'] for a in appeals))}, people {len(set(a['eid'] for a in appeals))}\n"
+    report += f"  Prison catalog descriptions {sum('arvasarchive.org/catalog/vi_vi00990_' in e['notes'] for e in executions)}\n"
     with open(os.path.join(data, 'build-report.txt'), 'w') as f:
         f.write(report)
     print()
