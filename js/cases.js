@@ -460,32 +460,32 @@
         {
           "t": "quote",
           "h": "Who took his body?",
-          "before": "Several relatives had come to Winchester. The Herald ended its account of the hanging with a prediction.",
+          "before": "Several relatives had come to Winchester. The Herald described what might happen to Parker’s body.",
           "q": [
             "Several of his relatives were present, but his body not being claimed by them it is supposed it will be sent to the anatomical board at Charlottesville."
           ],
-          "after": "The reporter had seen the relatives. He did not report seeing the body leave Winchester.",
+          "after": "The paper reported that relatives were present. It did not say that anyone saw the body leave Winchester.",
           "src": "Shenandoah Herald, April 26, 1895, p. 2",
           "art": "A0031"
         },
         {
           "t": "text",
-          "h": "Two men on one page",
+          "h": "Two families",
           "p": [
-            "Farther down the same newspaper column, the Planet described a father driving twelve miles home with an empty wagon after officials refused to release his son’s body.",
-            "That father had come for Morris Hopkins. The story of his protest cannot establish what Parker’s relatives asked the sheriff to do."
+            "On May 4 the Planet reported that a father had brought a wagon to take his son home. A representative of the Medical College demanded the body.",
+            "That father had come for Morris Hopkins. The account cannot establish what Parker’s relatives asked the sheriff to do."
           ],
-          "src": "Richmond Planet, May 11, 1895, p. 2",
-          "art": "A0032"
+          "src": "Richmond Planet, May 4, 1895, p. 2",
+          "art": "A0037"
         },
         {
           "t": "text",
           "h": "A mother in Richmond",
           "p": [
             "A week before its May 11 editorial, the Planet had interviewed Morris Hopkins’s mother. Her son wanted to lie beside his sister. The family had made arrangements to take him home.",
-            "The law, the paper wrote, “demands not only the life of the criminal, but the body as well.” For Hopkins, the family described what officials had refused. For Parker, we have a reporter’s prediction."
+            "For Hopkins, the account records the family’s arrangements for burial. For Parker, the Herald offers a prediction."
           ],
-          "src": "Richmond Planet, “Morris Hopkins,” May 4, 1895",
+          "src": "Richmond Planet, May 4, 1895, p. 1",
           "art": "A0036"
         },
         {
@@ -676,7 +676,7 @@
           "q": [
             "was expected to arrive here early this morning to be claimed by relatives."
           ],
-          "after": "The newspaper went to press before it could report whether they had arrived.",
+          "after": "The report does not establish whether the family received Hart’s body.",
           "src": "The News Leader, Staunton, January 24, 1922, p. 1",
           "art": "A0524"
         },
