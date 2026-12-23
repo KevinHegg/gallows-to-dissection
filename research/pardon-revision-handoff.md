@@ -4,6 +4,12 @@ December 23, 2026 · Branch `pardon-revision` · [Initial site revision 77551dc]
 
 The starting revision on main was f1447d1. No merge or deployment. The dated Drive copy is **2026-12-23 — COMPREHENSIVE MASTER before pardon-revision (backup)**. Neither earlier workbook was edited. Nothing was deleted in Drive.
 
+## Virginia Chronicle follow-up on December 23
+
+[Twenty-one reports](record-search.md) from 23 pages supply the first linked readings for the remaining 18 files. All 93 now have newspaper material, with the Dobie match provisional. Thirty-seven still lack a report before execution. The review now gives 31 trial-to-execution intervals and 85 trial sections. The register still lists 477 people. The new evidence raises questions about the capital counts for Johnnie Edward James and Minzer Harris.
+
+A0861–A0881 have 25 local images. The two reports that continue on another page link to both archive pages. The evidence audit finds 806 distinct readable clippings in 1,158 catalog entries. Revision log 3 records 235 changes in rows 393–627 of the private master. Rows 383–392 were left blank. The build from the fresh export matched the test build. At both 390 and 1,366 pixels the reader passed checks on 477 files and 3,031 pages. The figures below describe earlier stages.
+
 ## Newspaper follow-up on December 23
 
 [Eleven reports](record-search.md) supply the first readable newspaper evidence in five files. Eight preserve Hegg’s index IDs and three are new entries (A0858–A0860). Each has a local image and a transcription. The newspaper dates support three additional reported trial-to-execution intervals, bringing the total to 25. The July 15 date for Matthews and Rollins follows from the weekday in the July 17 account. No court order was examined for these five cases.

@@ -1,8 +1,45 @@
 # Searches for trial and execution records
 
-December 23, 2026. Names, localities and execution years come from the [register](../data/research-register.csv). The private Search log records terms for all 93 people. I searched publicly indexed pages for arrest and trial reporting and repeated the 23 cases without a reading against newspaper domains. Search snippets and titles do not count as new transcriptions. The initial search left 23 without a reading. Direct page inspection on Newspapers.com supplied 11 complete reports for five of them. Eighteen still lack a reading and 48 lack one dated before execution. The Library of Congress API timed out. No Virginia Chronicle image was used in this pass.
+December 23, 2026. Names, localities and execution years come from the [register](../data/research-register.csv). The private Search log records terms for all 93 people. I searched publicly indexed pages for arrest and trial reporting and repeated the 23 cases without a reading against newspaper domains. Search snippets and titles do not count as new transcriptions. The initial search left 23 without a reading. Direct page inspection on Newspapers.com supplied 11 complete reports for five of them. The Library of Congress API timed out. Virginia Chronicle supplied 21 reports for the remaining 18 files. A newspaper reading is now linked to each of the 93 files. The Dobie identification remains provisional. In 37 files no linked report predates execution.
 
-## Newspaper images checked on December 23
+## Virginia Chronicle pages checked on December 23
+
+The 21 reports below come from 23 pages. Use the report ID to find the transcription in the [newspaper catalog](../data/articles.csv). Each image link opens the local clipping. Read the images in the order listed. In A0863 damage to the original column leaves a gap. The adjacent fire report is unrelated. A0866 ends at the next item in the court column.
+
+| Register name | Report | Date | Local images | Archive pages |
+| --- | --- | --- | --- | --- |
+| Minnie Collins | A0861 · Virginian-Pilot and the Norfolk Landmark | 1913-09-18 | [1](../clips/vc-a0861.jpg) | [3](https://www.virginiachronicle.com/?a=d&d=VPTNL19130918.1.3) |
+| Giles Sydnor | A0862 · News Leader | 1921-04-08 | [1](../clips/vc-a0862.jpg) | [19](https://www.virginiachronicle.com/?a=d&d=NEL19210408.1.19) |
+| Mancy Christian | A0863 · Suffolk News-Herald | 1945-03-14 | [1](../clips/vc-a0863.jpg) | [8](https://www.virginiachronicle.com/?a=d&d=SNH19450314.1.8) |
+| John Henry McCann | A0864 · Norfolk Virginian-Pilot | 1939-10-10 | [1](../clips/vc-a0864-1.jpg) · [2](../clips/vc-a0864-2.jpg) · [3](../clips/vc-a0864-3.jpg) | [20](https://www.virginiachronicle.com/?a=d&d=NVP19391010.1.20) · [8](https://www.virginiachronicle.com/?a=d&d=NVP19391010.1.8) |
+| Milton Maloy | A0865 · Evening Journal | 1916-07-03 | [1](../clips/vc-a0865.jpg) | [8](https://www.virginiachronicle.com/?a=d&d=TEJ19160703.1.8) |
+| William Gee | A0866 · Richmond News Leader | 1927-01-12 | [1](../clips/vc-a0866.jpg) | [4](https://www.virginiachronicle.com/?a=d&d=RNL19270112.1.4) |
+| John Henry Williams | A0867 · News Leader | 1916-05-26 | [1](../clips/vc-a0867.jpg) | [1](https://www.virginiachronicle.com/?a=d&d=NEL19160526.1.1) |
+| Andrew Jackson Holloman | A0868 · Norfolk Virginian-Pilot | 1945-11-24 | [1](../clips/vc-a0868-1.jpg) · [2](../clips/vc-a0868-2.jpg) | [18](https://www.virginiachronicle.com/?a=d&d=NVP19451124.1.18) · [7](https://www.virginiachronicle.com/?a=d&d=NVP19451124.1.7) |
+| Johnnie Edward James | A0869 · Portsmouth Star | 1948-07-30 | [1](../clips/vc-a0869.jpg) | [3](https://www.virginiachronicle.com/?a=d&d=TPS19480730.1.3) |
+| John Major Jr. Brooks | A0870 · Progress-Index | 1948-01-21 | [1](../clips/vc-a0870.jpg) | [2](https://www.virginiachronicle.com/?a=d&d=PRI19480121.1.2) |
+| Minzer Harris | A0871 · News Leader | 1916-07-14 | [1](../clips/vc-a0871-1.jpg) · [2](../clips/vc-a0871-2.jpg) | [11](https://www.virginiachronicle.com/?a=d&d=NEL19160714.1.11) |
+| Minzer Harris | A0872 · News Leader | 1916-10-02 | [1](../clips/vc-a0872.jpg) | [1](https://www.virginiachronicle.com/?a=d&d=NEL19161002.1.1) |
+| William Thomas | A0873 · Rappahannock Times | 1927-04-22 | [1](../clips/vc-a0873.jpg) | [1](https://www.virginiachronicle.com/?a=d&d=RHT19270422.1.1) |
+| Henry Jones | A0874 · Charlotte Gazette | 1929-03-07 | [1](../clips/vc-a0874.jpg) | [1](https://www.virginiachronicle.com/?a=d&d=CHG19290307.1.1) |
+| John F. Anderson | A0875 · Richmond News Leader | 1939-02-10 | [1](../clips/vc-a0875.jpg) | [20](https://www.virginiachronicle.com/?a=d&d=RNL19390210.1.20) |
+| Charlie Brown | A0876 · Suffolk News-Herald | 1941-09-25 | [1](../clips/vc-a0876.jpg) | [1](https://www.virginiachronicle.com/?a=d&d=SNH19410925.1.1) |
+| Floyd J. Dobie | A0877 · Suffolk News-Herald | 1957-07-19 | [1](../clips/vc-a0877.jpg) | [12](https://www.virginiachronicle.com/?a=d&d=SNH19570719.1.12) |
+| Willie Rogers Jones | A0878 · Waynesboro News-Virginian | 1945-02-02 | [1](../clips/vc-a0878.jpg) | [1](https://www.virginiachronicle.com/?a=d&d=WNV19450202.1.1) |
+| Henry Pearman | A0879 · Portsmouth Star | 1925-09-30 | [1](../clips/vc-a0879.jpg) | [9](https://www.virginiachronicle.com/?a=d&d=TPS19250930.1.9) |
+| Johnnie Edward James | A0880 · Richmond News Leader | 1948-10-29 | [1](../clips/vc-a0880.jpg) | [29](https://www.virginiachronicle.com/?a=d&d=RNL19481029.1.29) |
+| Floyd J. Dobie | A0881 · Richmond News Leader | 1957-07-13 | [1](../clips/vc-a0881.jpg) | [9](https://www.virginiachronicle.com/?a=d&d=RNL19570713.1.9) |
+
+### Questions for the court record
+
+* **William Gee.** A0866 reports allegations in his petition about access to counsel and the denial of time for a mental examination. The seven days ran from the alleged offense to trial. The report does not date the arrest.
+* **Mancy Christian.** A0863 distinguishes his pleas on two indictments from his reported testimony. The article describes a closed hearing. Its reference to mob violence concerns an earlier prosecution.
+* **Johnnie Edward James.** A0869 reports a first-degree murder conviction and deferred sentencing. A0880 describes an execution for rape and murder. Obtain the separate judgments and identify the capital count before revising the register.
+* **Minzer Harris.** A0871 and A0872 call him Mincie. The latter describes an attempt. The register lists rape. The notice error in the last paragraph concerns James Corbett.
+* **Floyd J. Dobie.** A0877 and A0881 name Lloyd Junius Dobie, as do the opinion and the prison catalog. The death certificate gives Floyd. Check the commitment papers and prison number.
+* **Other spelling differences.** The papers give Malloy for Maloy, Perman for Pearman, Charles for Charlie Brown and Rodgers for Rogers in Willie Jones’s name. The register retains its earlier spellings.
+
+## Newspapers.com images checked on December 23
 
 * **James Harris.** [Roanoke, August 24, 1895](../clips/press-h0212-911531166.jpg) and [Alexandria](../clips/press-h0213-46172919.jpg) describe the jailer protecting Harris during the arrest. The wording overlaps closely.
 * **Owen Goggins.** Searching for Goggin located the [June 5 reprieve](../clips/press-h0307-347356992.jpg), [June 17 advance report](../clips/press-h0306-347358151.jpg) and [June 28 execution account](../clips/press-a0860-911782337.jpg). The June 17 headline concerns Frank Hargrove. The reference to court review is a lead for the docket.

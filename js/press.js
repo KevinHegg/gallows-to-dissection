@@ -186,6 +186,9 @@ window.GTDPress = (function () {
     const targets = [];
     if (a.id==='A0335') marableJumps(p,targets);
     const labels = {
+      A0864:['Page 20 · Opening','Page 8 · Continuation','Page 8 · Conclusion'],
+      A0868:['Page 18 · Opening','Page 7 · Continuation'],
+      A0871:['Page 11 · Opening','Page 11 · Next column'],
       H0119:['Headline','Column 1 · The jail interview','Column 2 · Work and travel','Column 3 · Williams’s account','Column 4 · The trial'],
       A0412:['Headline','Arrival at the jail','Religious services','Shrouding Dancey','Breakfast and prayer','The priests’ blessing','Austin speaks to the editor','The death warrants','Dancey asks for breakfast','The march to the gallows','Final prayers','Removal in Bliley’s wagon','Conclusion','Portrait of Peter Dancey, photographed March 8, 1905'],
       A0335:['Photographs and declaration', ...marableSections.map(([n,,label])=>'Column '+n+' · '+label)],
@@ -297,6 +300,9 @@ window.GTDPress = (function () {
     var vc = /Virginia Chronicle ([a-zA-Z]+\d{8}\.\d+\.\d+)/.exec(a.locator || '');
     if (vc) {
       var pages = [vc[1]], start = { A0572:1, A0585:1, A0580:4 }[a.id];
+      for (const part of a.locator.split(' | ')) {
+        if (/^[a-zA-Z]+\d{8}\.\d+\.\d+$/.test(part) && !pages.includes(part)) pages.push(part);
+      }
       if (start) pages.unshift(vc[1].replace(/\.\d+$/, '.'+start));
       pages.forEach(function (page) {
         links.appendChild(el('a',{href:'https://www.virginiachronicle.com/?a=d&d='+page,
