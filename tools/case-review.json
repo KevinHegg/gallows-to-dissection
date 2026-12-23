@@ -1568,6 +1568,226 @@
       "locator": "Newspapers.com image 952501629",
       "topic": "Send Body Home.",
       "text": "Send Body Home.\n\nContrary to expectations, the body of Thurman will be sent to his home in Louisville. It was at first thought it would be turned over to the Anatomical Board, in Richmond, but through some influence it has been decided to dispose of it otherwise; and the following telegram was received by Sheriff Lawler shortly before noon today:\n\n“Richmond, Va., April 9, 1908.\n“Deliver the body of Leo Thurman to his family.\n“(Signed.) J. F. BRIGHT,\n“Secretary Anatomical Board.”\n\nWhile Sergeant Lawler does not know why the original plans were changed in regard to the disposition of Thurman’s body, it is supposed that Thurman’s brother asked Governor Swanson to have the body delivered to the family, and that the Governor made the request of the Anatomical Board.\n\nAs far as Thurman is concerned, he was under the impression that his body would be buried here in Norfolk, and was satisfied. Now that it is proposed to deliver it to his family, he expresses a doubt that his brother will be able to stand the expense of the transportation."
+    },
+    "H0212": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/press-h0212-911531166.jpg"
+      ],
+      "paper": "The Roanoke Times",
+      "date": "1895-08-24",
+      "page": "4",
+      "eid": "anat-18950825-51097-01",
+      "related_eids": "",
+      "archive": "Chronicling America (LOC) | Newspapers.com",
+      "by": "Kevin Hegg (Virginia Executions for Rape Crimes) | ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "The August 23 dispatch gives only the surname. H0213 repeats much of its wording.",
+      "locator": "Library of Congress sn86071868/1895-08-24/ed-1/?sp=4 | Newspapers.com image 911531166",
+      "topic": "A Private Hanging",
+      "text": "A Private Hanging.\n\nWASHINGTON, August 23.—A special to the Times from Richmond, Va., says: The negro Harris, who was recently charged with an attempt to commit a criminal assault upon a 6 year-old white girl in King and Queen county and sentenced to be hanged, was executed to-day in private. A unique feature of the case was that the child was the daughter of the jailor of the county who made the arrest and on the way to the jail protected the prisoner from a mob of would-be lynchers. The prisoner confessed the crime.",
+      "type": "Report of the execution"
+    },
+    "H0213": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/press-h0213-46172919.jpg"
+      ],
+      "paper": "Alexandria Gazette",
+      "date": "1895-08-24",
+      "page": "2",
+      "eid": "anat-18950825-51097-01",
+      "related_eids": "",
+      "archive": "Chronicling America (LOC) | Newspapers.com",
+      "by": "Kevin Hegg (Virginia Executions for Rape Crimes) | ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "Untitled brief. Compare H0212 before treating these as independent accounts.",
+      "locator": "Library of Congress sn85025007/1895-08-24/ed-1/?sp=2 | Newspapers.com image 46172919",
+      "topic": "[Harris executed in King and Queen County]",
+      "text": "The negro, Harris, recently charged with an attempt to commit criminal assault upon a six-year-old child in King and Queen county, and sentenced to be hanged, was executed in private yesterday. A unique feature of the case was that the child was the daughter of the jailor of the county who made the arrest and on the way to the jail protected the prisoner from a mob of would-be lynchers. The prisoner confessed his crime.",
+      "type": "Report of the execution"
+    },
+    "H0307": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/press-h0307-347356992.jpg"
+      ],
+      "paper": "Alexandria Gazette",
+      "date": "1913-06-05",
+      "page": "3",
+      "eid": "anat-19130627-51019-01",
+      "related_eids": "",
+      "archive": "Chronicling America (LOC) | Newspapers.com",
+      "by": "Kevin Hegg (Virginia Executions for Rape Crimes) | ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "The Gazette spells the surname Goggin. The register uses Goggins.",
+      "locator": "Library of Congress sn85025007/1913-06-05/ed-1/?sp=3 | Newspapers.com image 347356992",
+      "topic": "Negro Respited",
+      "text": "NEGRO RESPITED.\n\nOwen Goggin, of Richmond Gets Stay of Sentence.\n\nRichmond, June 5.—Owen Goggin, a young negro, who was sentenced to die in the electric chair Friday of this week, has been granted a respite by Governor Mann until June 27 in order that the executive may consider the application for commutation.\n\nGoggin was convicted of the charge of attempting to attack Mrs. Ras Nance, of Bedford county. He was tried and convicted April 10, the sentence being pronounced by Judge W. E. Staples. He was brought to the death chamber here a few days ago after being held for some time in the Lynchburg jail. He was taken to Lynchburg for safekeeping, it being feared that he would be attacked in Bedford City.",
+      "type": "Report before the execution"
+    },
+    "H0306": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/press-h0306-347358151.jpg"
+      ],
+      "paper": "Alexandria Gazette",
+      "date": "1913-06-17",
+      "page": "3",
+      "eid": "anat-19130627-51019-01",
+      "related_eids": "anat-19130620-51177-01 anat-19130627-51177-01",
+      "archive": "Chronicling America (LOC) | Newspapers.com",
+      "by": "Kevin Hegg (Virginia Executions for Rape Crimes) | ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "The refusal of commutation and disputed identification concern Hargrove. This advance report gives June 27 for all three men. The register dates Hargrove’s execution to June 20. Compare A0860 for June 27.",
+      "locator": "Library of Congress sn85025007/1913-06-17/ed-1/?sp=3 | Newspapers.com image 347358151",
+      "topic": "Three to Die in Chair the 27th",
+      "text": "THREE TO DIE IN CHAIR THE 27th\n\nExecutive Refuses Commutation in Case of Hargrove, Spottsylvania Murderer.\n\nRichmond, Va., June 17.—Governor Mann yesterday declined to commute the sentence of Frank L. Hargrove, the Spottsylvania county negro, who is sentenced to die in the electric chair Friday, June 27th, for the murder of an aged negro couple. Hargrove’s crime was peculiarly atrocious the negro having set fire to the home after the muder to conceal the crime. It was represented by counsel that he was convicted on circumstantial evidence and the question of mistaken identity was raised, but neither the Supreme Court nor the executive have found merit in these claims.\n\nWith the action of the executive yesterday, the death chair at the state prison will claim three victims Friday, June 27th. Hargrove Owen Goggin the negro convicted of criminal assault in Bedford county, and Nelson V. Carter, the wife murderer from Spottsylvania county.All three of the condemned men have had their cases reviewed by the Supreme Court and all have enjoyed executive respites as well.",
+      "type": "Report before the execution"
+    },
+    "H0321": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/press-h0321-827377083.jpg"
+      ],
+      "paper": "Richmond Times-Dispatch",
+      "date": "1915-06-05",
+      "page": "3",
+      "eid": "anat-19150604-51117-01",
+      "related_eids": "",
+      "archive": "Chronicling America (LOC) | Newspapers.com",
+      "by": "Kevin Hegg (Virginia Executions for Rape Crimes) | ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "The newspaper calls him Tom Coles. The register lists Thomas Cole. The locality, offense and execution date agree.",
+      "locator": "Library of Congress sn83045389/1915-06-05/ed-1/?sp=3 | Newspapers.com image 827377083",
+      "topic": "Coles Is Executed",
+      "text": "COLES IS EXECUTED\n\nTom Coles, the negro recently tried and convicted on the charge of criminal assault at Boydton, Mecklenburg County, expiated his crime in the death chair at the Virginia State Penitentiary yesterday morning.\n\nColes confessed his crime. Popular sentiment was so strong against the negro that it was necessary for Governor Stuart to send the Petersburg Guards and the militia company from Chase City to Boydton to protect the accused man from mob violence during the trial.\n\nNo application for a pardon or commutation of sentence was received at the Governor’s office after the trial of the negro.",
+      "type": "Report of the execution"
+    },
+    "H0338": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/press-h0338-347391957.jpg"
+      ],
+      "paper": "Alexandria Gazette",
+      "date": "1915-07-17",
+      "page": "3",
+      "eid": "anat-19150820-51033-02",
+      "related_eids": "anat-19150820-51033-01",
+      "archive": "Chronicling America (LOC) | Newspapers.com",
+      "by": "Kevin Hegg (Virginia Executions for Rape Crimes) | ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "The brief distinguishes the two allegations but does not specify the count of conviction for each man.",
+      "locator": "Library of Congress sn85025007/1915-07-17/ed-1/?sp=3 | Newspapers.com image 347391957",
+      "topic": "[Rollins and Matthews sentenced]",
+      "text": "John Rollins and George Matthews, the negroes who assaulted Mrs. Burnley Coleman, and attempted to assault her invalid daughter, Miss Eula Coleman, at their summer home at Rappahannock Academy Sunday night, were returned to the Henrico county jail Thursday night after both men had been sentenced to death in the electric chair on August 20th. The negroes will be held in the Henrico jail until taken to the penitentiary to be placed in the death cell.",
+      "type": "Report before the execution"
+    },
+    "H0336": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/press-h0336-347396563.jpg"
+      ],
+      "paper": "Alexandria Gazette",
+      "date": "1915-08-20",
+      "page": "3",
+      "eid": "anat-19150820-51033-02",
+      "related_eids": "anat-19150820-51033-01",
+      "archive": "Chronicling America (LOC) | Newspapers.com",
+      "by": "Kevin Hegg (Virginia Executions for Rape Crimes) | ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "Brief under Virginia News. Faint letters are supplied in brackets. The scan appears to read “Couty.”",
+      "locator": "Library of Congress sn85025007/1915-08-20/ed-1/?sp=3 | Newspapers.com image 347396563",
+      "topic": "[Two executions at the State Penitentiary]",
+      "text": "Two negroes were executed at the State Penitentiary this morning. They were John Lewis Rollins and George Matthew[s], convicted of crimina[l] assault in Caroline Couty.",
+      "type": "Report of the execution"
+    },
+    "H0337": {
+      "new": false,
+      "previous": "",
+      "images": [
+        "clips/press-h0337-827387939.jpg"
+      ],
+      "paper": "Richmond Times-Dispatch",
+      "date": "1915-08-20",
+      "page": "12",
+      "eid": "anat-19150820-51033-02",
+      "related_eids": "anat-19150820-51033-01",
+      "archive": "Chronicling America (LOC) | Newspapers.com",
+      "by": "Kevin Hegg (Virginia Executions for Rape Crimes) | ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "This advance notice treats the trial as a single proceeding. The July 17 account (A0858) says Rollins waived a jury.",
+      "locator": "Library of Congress sn83045389/1915-08-20/ed-1/?sp=12 | Newspapers.com image 827387939",
+      "topic": "Execute Condemned Negroes",
+      "text": "Execute Condemned Negroes.\n\nTwo negroes will be legally executed at the State Penitentiary this morning. They are John Lewis Rollins and George Matthews, convicted of criminal assault in Caroline County six weeks ago. The negroes when captured made a complete confession, implicating each other.\n\nA special term of the Circuit Court was held to try Rollins and Matthews, and the jury was out less than five minutes. No plea for executive clemency was made in behalf of either of the condemned men.",
+      "type": "Report before the execution"
+    },
+    "A0858": {
+      "new": true,
+      "previous": "",
+      "images": [
+        "clips/press-a0858-827377836.jpg"
+      ],
+      "paper": "Richmond Times-Dispatch",
+      "date": "1915-07-17",
+      "page": "10",
+      "eid": "anat-19150820-51033-02",
+      "related_eids": "anat-19150820-51033-01",
+      "archive": "Newspapers.com",
+      "by": "ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "The paper reports a jury verdict and a separate waiver by Rollins. Check both judgments before assigning the verdict to Matthews with certainty.",
+      "locator": "Newspapers.com image 827377836",
+      "topic": "In Henrico Jail",
+      "text": "IN HENRICO JAIL\n\nTwo Men Convicted of Criminal Assault Await Removal to Penitentiary.\n\nJohn Rollins and George Matthews, the two negroes convicted at Bowling Green Thursday of criminal assault on Mrs. Burnley Coleman and her daughter, Miss Eula Coleman, of Rappahannock Academy, Sunday night, and sentenced to pay the death penalty in the electric chair August 20, are being held in the Henrico County Jail awaiting removal to the State Penitentiary. Sheriff Gill, of Caroline, brought them there the night after the trial.\n\nRollins confessed his guilt and implicated Matthews, who, when placed on the witness stand, broke down and admitted the part he took in the crime. The Commonwealth submitted the case without argument, and the jury returned a verdict within five minutes. Rollins waived trial by jury. The extreme penalty was given by Judge Chichester.\n\nThough a large crowd attended the trial, there was no semblance of disorder, nor any signs of a disposition on the part of the crowd to prevent the law from taking its course.",
+      "type": "Report before the execution"
+    },
+    "A0859": {
+      "new": true,
+      "previous": "",
+      "images": [
+        "clips/press-a0859-315268291.jpg"
+      ],
+      "paper": "The Evening Leader (Staunton, Va.)",
+      "date": "1915-08-20",
+      "page": "1",
+      "eid": "anat-19150820-51033-02",
+      "related_eids": "anat-19150820-51033-01",
+      "archive": "Newspapers.com",
+      "by": "ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "The headline says three. The text names only Rollins and Matthews. No third person has been inferred.",
+      "locator": "Newspapers.com image 315268291",
+      "topic": "3 Negroes Go to Chair, Confessed",
+      "text": "3 NEGROES GO TO CHAIR; CONFESSED\n\nRichmond, Aug. 20.—John Rollins and George Matthews, the two negroes convicted of assaulting a Caroline county widow, were electrocuted to-day. Both confessed.",
+      "type": "Report of the execution"
+    },
+    "A0860": {
+      "new": true,
+      "previous": "",
+      "images": [
+        "clips/press-a0860-911782337.jpg"
+      ],
+      "paper": "The Roanoke Times",
+      "date": "1913-06-28",
+      "page": "1",
+      "eid": "anat-19130627-51019-01",
+      "related_eids": "anat-19130627-51177-01",
+      "archive": "Newspapers.com",
+      "by": "ChatGPT (clipping and transcription)",
+      "reading": "checked",
+      "reading_note": "The first paragraph names both men. The following paragraphs concern Carter alone.",
+      "locator": "Newspapers.com image 911782337",
+      "topic": "Two Go to Electric Chair in Richmond",
+      "text": "TWO GO TO ELECTRIC CHAIR IN RICHMOND\n\nRichmond, Va., June 27.—Nelson V. Carter, a white man, who was convicted of wife murder and Owen Goggin, a negro convicted of attempted assault were electrocuted at the State penitentiary here today.\n\nEarly in the year Carter and his wife separated, the latter filing suit for divorce. While the petition was pending in the court Carter went to her home on February 6, last, and shot her five times.\n\nSeveral weeks ago their daughter, Florence Carter and Lee Coleman applied to the Hustings court of Richmond, for a marriage license. The clerk refused to grant it on the information that the girl was a minor and as her father was in the death row in the penitentiary he could not come forward and give his consent. Another court, however, appointed a guardian for Miss Carter and in that way license was issued.",
+      "type": "Report of the execution"
     }
   },
   "people": {

@@ -1,6 +1,13 @@
 # Searches for trial and execution records
 
-December 23, 2026. Names, localities and execution years come from the [register](../data/research-register.csv). The private Search log records terms for all 93 people. I searched publicly indexed pages for arrest and trial reporting and repeated the 23 cases without a reading against newspaper domains. Search snippets and titles do not count as new transcriptions. No new readable, securely matched newspaper article was established for those 23. This is a limit of the search, not evidence that coverage is absent. Subscription databases and local microfilm still need direct searches.
+December 23, 2026. Names, localities and execution years come from the [register](../data/research-register.csv). The private Search log records terms for all 93 people. I searched publicly indexed pages for arrest and trial reporting and repeated the 23 cases without a reading against newspaper domains. Search snippets and titles do not count as new transcriptions. The initial search left 23 without a reading. Direct page inspection on Newspapers.com supplied 11 complete reports for five of them. Eighteen still lack a reading and 48 lack one dated before execution. The Library of Congress API timed out. No Virginia Chronicle image was used in this pass.
+
+## Newspaper images checked on December 23
+
+* **James Harris.** [Roanoke, August 24, 1895](../clips/press-h0212-911531166.jpg) and [Alexandria](../clips/press-h0213-46172919.jpg) describe the jailer protecting Harris during the arrest. The wording overlaps closely.
+* **Owen Goggins.** Searching for Goggin located the [June 5 reprieve](../clips/press-h0307-347356992.jpg), [June 17 advance report](../clips/press-h0306-347358151.jpg) and [June 28 execution account](../clips/press-a0860-911782337.jpg). The June 17 headline concerns Frank Hargrove. The reference to court review is a lead for the docket.
+* **Thomas Cole.** The [June 5, 1915 report](../clips/press-h0321-827377083.jpg) calls him Tom Coles and places two militia units in Boydton during the trial.
+* **George Matthews and John Lewis Rollins.** Compare the July 17 reports from [Alexandria](../clips/press-h0338-347391957.jpg) and [Richmond](../clips/press-a0858-827377836.jpg). The latter says Rollins waived a jury. Check the separate judgments before assigning the verdict. The [August 20 Richmond notice](../clips/press-h0337-827387939.jpg) anticipated the executions. [Alexandria](../clips/press-h0336-347396563.jpg) and [Staunton](../clips/press-a0859-315268291.jpg) reported them. Staunton’s headline counts three, but the story names two.
 
 ## Trial and appellate records
 

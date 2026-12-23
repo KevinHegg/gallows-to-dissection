@@ -8,13 +8,13 @@ are still being checked.
 
 ## December 23 review
 
-The [counts and checks](research/review.md) cover 477 execution records, 176 Board or school classifications, 182 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 174, 151 and 71. There are 1,134 newspaper entries, 774 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+The [counts and checks](research/review.md) cover 477 execution records, 176 Board or school classifications, 182 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 174, 151 and 71. There are 1,137 newspaper entries, 785 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
 Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on pardon-revision only. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
 ## Reviewing the trial evidence
 
-Run `python tools/pardon_review.py export.xlsx` before rebuilding. The case selector checks 93 register entries and seven pardons. The build exports only designated trial fields and source references for 64 files. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
+Run `python tools/pardon_review.py export.xlsx` before rebuilding. The case selector checks 93 register entries and seven pardons. The build exports only designated trial fields and source references for 69 files. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
 
 Use `index.html#pardon-review` to open the filtered list and `index.html#pardons-2021` for the seven cases. At 390px and desktop width, run [the reader test](tools/check_pardon_site.js) in a fresh page's console. Check the press map separately. Keep noindex until Kevin explicitly approves removal.
 
@@ -236,7 +236,7 @@ Keep source URLs in the research master. Check each scan against the name and da
 The before-and-after table on `ai.html` records the December 23 snapshot calculated from the `Original sheet status` and `Change vs. original`
 columns of the master workbook (exported as `was` and `change`). Keep those columns when the sheet is updated.
 
-The private register retains 361 baseline records and adds 116. The clipping estimate uses the same grouping as js/evidence.js. Credit a group to Hegg if any contributor or archive credit names Kevin Hegg or if it includes A0070, A0088, A0091 or A0209 from his earlier clipping list. This gives 293 credited and 481 additional clippings. Certificates.Source credits Hegg with 21 of 198 forms. Another 45 local records in Certificates and six in tools/death-registers.json bring the total to 249. The AI-assisted additions include 177 forms, 51 register entries, 66 distinct court clusters and 236 catalog descriptions. These counts describe collection growth. They cannot establish who first discovered a report. Newspaper collection and transcription are separate activities.
+The private register retains 361 baseline records and adds 116. The clipping estimate uses the same grouping as js/evidence.js. Credit a group to Hegg if any contributor or archive credit names Kevin Hegg or if it includes A0070, A0088, A0091 or A0209 from his earlier clipping list. This gives 301 credited and 484 additional clippings. Certificates.Source credits Hegg with 21 of 198 forms. Another 45 local records in Certificates and six in tools/death-registers.json bring the total to 249. The AI-assisted additions include 177 forms, 51 register entries, 66 distinct court clusters and 236 catalog descriptions. These counts describe collection growth. They cannot establish who first discovered a report. Newspaper collection and transcription are separate activities.
 On December 21, 2026, the Articles tab of Kevin Hegg’s *Virginia Executions for Rape Crimes* contained 341
 distinct article IDs, including 207 distinct Newspapers.com clipping IDs. The Related Newspaper Clippings tab
 of his Anatomical Board sheet contained 33 rows. These counts overlap. They cannot be added together or

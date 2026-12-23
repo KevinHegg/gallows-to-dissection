@@ -744,6 +744,8 @@ def attach_case_review(articles, executions):
                                            'reading','reading_note','locator','topic','text')})
         a.update(clip=item['images'][0], clip_more=' '.join(item['images'][1:]), chk='', extract=0,
                  withheld=0, sum='', notes='', finding='')
+        if a['hegg_ids'] and item.get('type', '').startswith('Report '):
+            a['genre'] = 'Reporting'
         if item.get('type'):
             a['type'] = item['type']
         for alias in item.get('duplicates', []):
@@ -1145,8 +1147,6 @@ def main(path):
     if missing_leads:
         note('clipping not in the repository', '%d articles that have not been read yet name a page capture in Drive. These are not copied to the site '
              'until the article is read.' % len(missing_leads))
-    indexed = sum(a['chk'] == 'index' for a in articles)
-    note('newspaper index', '%d additional citations from Kevin Hegg, kept separate from transcriptions.' % indexed)
     if no_finder:
         note('value to check', '%d articles have nothing under "Found by", so the AI section cannot credit them.' % no_finder)
 
@@ -1184,6 +1184,8 @@ def main(path):
             person['notes'] = '\n'.join(line for line in person['notes'].splitlines() if 'maiden name' not in line)
         if person['name'] == 'Luther Canter':
             person['notes'] = re.sub(r'brother [A-Z][a-z]+,', 'brother,', person['notes'])
+    indexed = sum(a['chk'] == 'index' for a in articles)
+    note('newspaper index', '%d citation-only entries remain in Kevin Hegg’s index after attaching readings.' % indexed)
     unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))
     if unread:
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '

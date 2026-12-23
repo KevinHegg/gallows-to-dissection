@@ -51,7 +51,7 @@
     }
   } finally { history.replaceState=previous; }
   by('record').close();
-  check(totals.files===477 && totals.trial===64 && totals.pardons===7,'unexpected totals');
+  check(totals.files===477 && totals.trial===69 && totals.pardons===7,'unexpected totals');
   if(issues.length) throw Error(JSON.stringify([issues.length,...issues.slice(0,5)]));
   return totals;
 })();

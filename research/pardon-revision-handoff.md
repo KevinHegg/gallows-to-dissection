@@ -4,6 +4,12 @@ December 23, 2026 · Branch `pardon-revision` · [Initial site revision 77551dc]
 
 The starting revision on main was f1447d1. No merge or deployment. The dated Drive copy is **2026-12-23 — COMPREHENSIVE MASTER before pardon-revision (backup)**. Neither earlier workbook was edited. Nothing was deleted in Drive.
 
+## Newspaper follow-up on December 23
+
+[Eleven reports](record-search.md) supply the first readable newspaper evidence in five files. Eight preserve Hegg’s index IDs and three are new entries (A0858–A0860). Each has a local image and a transcription. The newspaper dates support three additional reported trial-to-execution intervals, bringing the total to 25. The July 15 date for Matthews and Rollins follows from the weekday in the July 17 account. No court order was examined for these five cases.
+
+The review now includes 69 trial sections. Eighteen of 93 men lack a newspaper reading and 48 lack one before execution. Revision log 3 records 76 changes in rows 307–382. The reader passed at 390 and 1,366 pixels across 477 records and 3,008 pages per width. The figures below describe earlier stages.
+
 ## Follow-up on December 23
 
 This section updates the initial review below. The live site and main branch remain unchanged. The private master records the changes in Revision log 3, rows 42–306. The ledger includes 52 edits to Pardon review, 14 to Review priorities, eight to Execution checks and 191 to Quotation audit. The register still contains 477 executions. The private review now has 22 reported trial-to-execution intervals, including two based on newspaper accounts of trial dates.
@@ -40,7 +46,7 @@ Column E of the private audit preserves the OCR result. Column F gives the visua
 
 A new export of the saved master reproduced the tested build. The evidence and cohort checks passed. At 390 and 1,366 pixels the reader passed all 477 files and 3,005 pages, including 64 trial summaries and seven notices of pardon. The test also checked all seven revised summaries. The generated site data changed only those trial sections and the H0119 transcription. The build script permits the specific Swanson finding aid as a trial source. The landing page requests the revised data file.
 
-Twenty-three men still have no verified newspaper reading. Eight existing Library of Congress citations cover five of them. Start with H0212–H0213 for James Harris, H0306–H0307 for Owen Goggins, H0321 for Thomas Cole and H0336–H0338 for George Matthews and John Lewis Rollins. Neither the Library of Congress viewer nor Virginia Chronicle yielded a new scan during this pass. Keep these as leads.
+At that stage, 23 men had no verified newspaper reading. Eight existing Library of Congress citations cover five of them. Start with H0212–H0213 for James Harris, H0306–H0307 for Owen Goggins, H0321 for Thomas Cole and H0336–H0338 for George Matthews and John Lewis Rollins. Neither the Library of Congress viewer nor Virginia Chronicle yielded a new scan during this pass. The newspaper follow-up above resolves those eight leads.
 
 ## Initial review
 
