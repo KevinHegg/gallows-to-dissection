@@ -101,7 +101,7 @@
       const host=new URL(href).hostname;
       if (host==='arvasarchive.org'){
         const citation=e.notes.slice(0,match.index).match(/Library of Virginia, 41558[^\n]*$/);
-        links.set(href,citation?citation[0].trim():'Library of Virginia · penitentiary file');
+        links.set(href,citation?'Prison file description · '+citation[0].trim():'Library of Virginia · catalog entry');
       } else if (labels[host] && href!==e.dc) links.set(href,labels[host]);
     }
     if (links.size) archive.set(e.id,links);
@@ -155,7 +155,7 @@
       const links=el('div',{class:'source-list'});
       for(const [url,title] of files) links.append(external(url,title));
       box.append(links);
-      if(hasFile(e)) box.append(el('p',{class:'art-note',text:'The Library of Virginia catalog identifies the penitentiary file. Its contents require consultation at the archive.'}));
+      if(hasFile(e)) box.append(el('p',{class:'art-note',text:'The Library of Virginia catalog identifies the folder. We have not examined the documents inside it.'}));
     }
     root.append(box);
   }
@@ -236,7 +236,7 @@
   const evidence={
     press:['Newspapers',e=>window.GTD_EVIDENCE.byId.get(e.id).items.length>0],
     court:['Court entries',e=>window.GTD_APPEALS.some(a=>a.eid===e.id)],
-    file:['Prison files',hasFile],
+    file:['Prison file descriptions',hasFile],
     death:['Death records',e=>!!e.dc||window.GTD_CERTS.some(c=>c.eid===e.id)],
     kin:['Family ties',e=>family.has(e.id)],
     open:['Unresolved',e=>GTD.cat(e)==='unknown']
