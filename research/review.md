@@ -27,7 +27,7 @@ The occupation values are [Espy V21 labels](https://web.stanford.edu/group/ssds/
 
 ## Petition review
 
-The selection uses dated execution records throughout the full register, recorded sex Male and race Black, with rape anywhere in the offense label and murder absent. Exclude the seven men pardoned in 2021. The result is 93. A separate list retains eight murder combinations and Arthur Neal (A0782). Run `python tools/pardon_review.py export.xlsx` to verify this against the private review.
+The selection uses dated execution records throughout the full register, recorded sex Male and race Black, with rape anywhere in the offense label and murder absent. Exclude the seven men pardoned in 2021. The result is 93. Of these files, 64 contain a public trial section with source links. The other 29 remain searchable without a trial summary. A separate list retains eight murder combinations and Arthur Neal (A0782). Run `python tools/pardon_review.py export.xlsx` to verify this against the private review.
 
 Use these as research leads, never as a count of confirmed rape convictions. H0257 reports that the jury convicted Henry Williams of robbery and the reporter expected a separate charge to be dropped. In the Dobie case, [the opinion](https://www.courtlistener.com/opinion/1209390/dobie-v-commonwealth/) and [prison file description](https://arvasarchive.org/catalog/vi_vi00990_c02_c05_c225) name Lloyd Junius Dobie. The death certificate names Floyd J. Dobie. Verify identity before attributing the plea proceedings to the person on the certificate.
 

@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/reading.css?v=2">
 <link rel="stylesheet" href="css/life-map.css?v=steps3">
 <link rel="stylesheet" href="css/case-file.css?v=lives1">
+<link rel="stylesheet" href="css/revision.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -28,11 +29,13 @@
        section being read, which opens two rows: the parts (data-group), then the sections of the part chosen.
        data-label is the longer name used in the two-row menu. data-menu-only links appear only there. -->
   <nav class="nav" aria-label="Sections">
+    <a href="#pardon" data-group="Life" data-menu-only>Case for pardon</a>
     <a href="#evidence" data-group="Life">Evidence</a>
     <a href="#files" data-group="Life" data-menu-only>Six Lives</a>
     <a href="#pattern" data-group="Life">The life</a>
     <a href="#executions-by-year" data-group="Life" data-menu-only>Execution map</a>
     <a href="#card-units" data-group="Life" data-menu-only>Race and offense</a>
+    <a href="#records" data-group="Life">Case files</a>
     <a href="#numbers" data-group="Body">The body</a>
     <a href="#family-claims" data-group="Body" data-menu-only>Family claims</a>
     <a href="#map" data-group="Body" data-menu-only>Disposition map</a>
@@ -44,7 +47,6 @@
     <a href="#law" data-group="Law">The law</a>
     <a href="#timeline" data-group="Law" data-menu-only>Timeline</a>
     <a href="#names" data-group="Files" data-menu-only>Names</a>
-    <a href="#records" data-group="Files">Case files</a>
     <a href="#overview" data-group="Files" data-menu-only>Compare periods</a>
     <a href="#circulation" data-group="Files">Press network</a>
     <a href="#press" data-group="Files" data-menu-only>Newspapers</a>
@@ -61,10 +63,10 @@
     <div class="hero-text">
       <p class="kicker">Virginia &nbsp; / &nbsp; 1865–1962</p>
       <h1>From the gallows to the dissection table</h1>
-      <p class="deck">In 1895 Morris Hopkins asked to be buried beside his sister. His father came to Richmond with a wagon. The State Anatomical Board claimed the body.</p>
-      <p class="byline"><a href="#r-anat-18950424-unknown-01" data-record="anat-18950424-unknown-01">Read Morris Hopkins’s case file →</a></p>
+      <p class="deck">Who had a lawyer? Who faced a mob? What happened to the bodies of the people Virginia executed?</p>
+      <p class="byline"><a href="#r-anat-18950424-unknown-01" data-record="anat-18950424-unknown-01">Morris Hopkins’s request for burial and the Board’s claim →</a></p>
       <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>Part 1</small> The life</a><a href="#numbers"><small>Part 2</small> The body</a><a href="#dignity"><small>Part 3</small> The dignity</a></nav>
-      <div class="shortcuts"><a href="#records">Search case files</a><a href="#files">Six Lives</a><a href="#evidence">Evidence</a><a href="#executions-by-year">Execution map</a><a href="#circulation">Press network</a></div>
+      <div class="shortcuts"><a href="#pardon">Case for pardon</a><a href="#records">Search case files</a><a href="#files">Six Lives</a><a href="#evidence">Evidence</a><a href="#executions-by-year">Execution map</a><a href="press-network.html#circulation">Press network</a></div>
       <details class="more">
         <summary>Capital punishment and medical education in Virginia</summary>
   <p>In 1884 Virginia gave a board of anatomy professors authority to claim the bodies of people executed in the state. A 1908 law allowed families to claim their dead at their own expense. The prison, the courts and the medical schools left different accounts of how that authority operated.</p>
@@ -84,6 +86,19 @@
 </header>
 
 <main id="main">
+
+<section class="prose wide" id="pardon">
+  <p class="eyebrow">Due process in Virginia</p>
+  <h2>Case for pardon</h2>
+  <div class="review-intro">
+    <div><p>On August 31, 2021, Governor Ralph Northam granted posthumous pardons to the Martinsville Seven. He cited the lack of due process and racial disparities in capital punishment. The pardons made no finding about guilt.</p>
+    <details class="pardon-source"><summary>Source for the pardons</summary><p>Office of Governor Ralph Northam, August 31, 2021. See the <a href="https://www.wakeforestlawreview.com/wp-content/uploads/2022/05/12WakeForestLRevOnline66.pdf#page=1">archival citation in the Wake Forest Law Review</a>, note 1. The <a href="https://deathpenaltyinfo.org/martinsville-7-granted-posthumous-pardons-70-years-after-their-executions">Death Penalty Information Center</a> reproduces Northam’s explanation.</p><p>Original address for archival lookup<br><samp>https://www.governor.virginia.gov/newsroom/all-releases/2021/august/headline-908808-en.html</samp></p></details>
+    <p><a href="#pardons-2021">Read the seven case files in the timeline</a></p></div>
+    <div><p>Who represented the accused? How long did the jury deliberate? Did a mob threaten the defendant? The case files bring together what newspapers and courts recorded about the trials.</p>
+    <p>The register lists 93 other Black men under rape or attempted rape, excluding cases that also list murder. These labels can include allegations. In Henry Williams’s case, for example, <button type="button" class="inline-btn" data-newspaper="H0257">the paper reported a robbery verdict</button>.</p>
+    <p><strong><a href="#pardon-review">Review the 93 cases →</a></strong></p></div>
+  </div>
+</section>
 
 <section class="prose wide" id="evidence" aria-labelledby="ev-heading">
   <p class="eyebrow">The sources · 1865–1962</p>
@@ -325,6 +340,66 @@
 
 </section>
 
+<section class="prose wide" id="records">
+  <p class="eyebrow">The register · 1865–1962</p>
+  <h2>Case files and primary sources</h2>
+  <nav class="chapter-nav" aria-label="Explore case files"><a href="#filters">Search</a><a href="#overview">Compare periods</a><a href="#files">Six Lives</a><a href="sources.html">Archive</a><a href="data/research-register.csv" download>Research register (CSV)</a></nav>
+  <p>Search <span data-stat="n_all">477</span> case files by name, locality, offense or year. Each file brings together the sources for one person. Use the book button in any file to turn the pages. Choose “Illustrated stories” under Evidence to find the longer accounts.</p>
+  <form class="filters" id="filters" role="search">
+    <label class="f-search"><span>Name, place, offense or year</span>
+      <input type="search" id="q" autocomplete="off" placeholder="e.g. Harry Hart, Norfolk, 1904"></label>
+    <label><span>Evidence</span><select id="f-source"><option value="">All case files</option></select></label>
+    <label><span>Disposition</span>
+      <select id="f-status">
+        <option value="">Any outcome</option>
+        <option value="Yes">Board or school</option>
+        <option value="No">Other disposition</option>
+        <option value="Unknown">Unknown</option>
+        <option value="Other">Uncertain or conflicting</option>
+      </select></label>
+    <label><span>Race</span>
+      <select id="f-race">
+        <option value="">Any</option>
+        <option value="Black">Black</option>
+        <option value="White">White</option>
+        <option value="other">Other or unrecorded</option>
+      </select></label>
+    <label><span>Years</span>
+      <select id="f-era">
+        <option value="">1865&ndash;1962</option>
+        <option value="1865-1907">1865–1907</option>
+        <option value="1908-1948">1908–1948</option>
+        <option value="1865-1869">1865–1869</option>
+        <option value="1870-1879">1870s</option>
+        <option value="1880-1889">1880s</option>
+        <option value="1890-1899">1890s</option>
+        <option value="1900-1909">1900s</option>
+        <option value="1910-1919">1910s</option>
+        <option value="1920-1929">1920s</option>
+        <option value="1930-1939">1930s</option>
+        <option value="1940-1949">1940s</option><option value="1950-1959">1950s</option><option value="1960-1962">1960–1962</option>
+        <option value="1940-1948">1940&ndash;1948</option>
+        <option value="1949-1962">After the Board, 1949&ndash;1962</option>
+      </select></label>
+    <label><span>Recorded offense</span>
+      <select id="f-charge">
+        <option value="">Any</option>
+        <option value="rape">Rape-related coding</option>
+        <option value="other">All other offenses</option>
+      </select></label>
+    <label class="f-check" id="pardon-review"><input type="checkbox" id="f-pardon"> <span>Pardon review</span></label>
+    <label class="f-check"><input type="checkbox" id="f-articles"> <span>Has an indexed newspaper item</span></label>
+    <label class="f-check"><input type="checkbox" id="f-appeal"> <span>Has a court entry</span></label>
+    <button type="reset" class="btn btn-quiet" id="f-reset">Clear</button>
+  </form>
+
+  <p class="result-count" id="result-count" aria-live="polite"></p>
+  <ol class="results" id="results"></ol>
+  <div class="pager" id="pager"></div>
+
+  <p class="downloads"><a href="data/research-register.csv" download>research register (simplified CSV)</a> &middot; <a href="sources.html">archival file inventory and downloads</a> &middot; <a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/hegg-index.csv" download>Hegg’s newspaper index (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
+</section>
+
 <section class="prose wide" id="numbers">
   <p class="eyebrow">Part 2 · The body</p>
   <h2>Who took custody of the body?</h2>
@@ -374,6 +449,10 @@
       <div class="claim-grid claim-row"><button type="button" data-record="anat-18970826-51760-01"><small>1897</small>Joseph Fife</button><button type="button" data-newspaper="A0618"><small>Family claim</small>Fife’s family sought his body before the execution.</button><button type="button" data-newspaper="A0067"><small>Official action</small>The Board’s secretary assigned it to the University of Virginia.</button><button type="button" data-newspaper="A0068"><small>Assignment</small>The Planet reported that his mother never received his body.</button></div>
       <div class="claim-grid claim-row"><button type="button" data-record="anat-19040318-51161-01"><small>1904</small>Henry Williams</button><button type="button" data-newspaper="A0131"><small>Family claim</small>A petition sought to have the body delivered to his mother.</button><button type="button" data-newspaper="A0126"><small>Official action</small>Virginia’s highest court upheld the refusal to intervene.</button><button type="button" data-newspaper="A0130"><small>Receipt</small>The Rockingham Register reported receipt at the University of Virginia.</button></div>
     </figure>
+  </div>
+  <details class="fold">
+    <summary><span class="fold-title">Compare custody by period, school, age, offense and locality</span></summary>
+    <div class="charts">
     <figure class="chart-card chart-wide" id="card-time">
       <h3>In every period most of the people executed were Black</h3>
       <p class="chart-sub">The first bars cover 1880–83. Subsequent bars cover five years each. Both panels use the same scale. Gray marks include conflicting accounts. Richmond burial records help fill gaps before statewide death registration.</p>
@@ -411,7 +490,8 @@
       <div class="chart" id="chart-place"></div>
       <details class="tableview"><summary>View as a table</summary><div id="table-place"></div></details>
     </figure>
-  </div>
+    </div>
+  </details>
 
   <details class="fold">
     <summary><span class="fold-title">How to read these charts</span><span class="fold-hint">What changed in 1908, and what the numbers cannot show</span></summary>
@@ -488,6 +568,8 @@
   </ol>
 
   <p>Compare the transcriptions with <span data-stat="n_images">251</span> scanned pages from <span data-stat="n_certs">249</span> death records. Two Portsmouth entries continue on a facing page. Select any scan to read it at full size.</p>
+  <details class="fold">
+    <summary><span class="fold-title">Browse certificates and death registers</span></summary>
   <div class="tl-filter" role="group" aria-label="Which certificates to show">
     <button type="button" class="chip is-on" data-certs="key">Six to start</button>
     <button type="button" class="chip" data-certs="all">All <span data-stat="n_certs">249</span></button>
@@ -498,6 +580,7 @@
     <button type="button" class="chip" data-certs="cremated">Cremation</button>
   </div>
   <div class="certs" id="certs"></div>
+  </details>
 
   <details class="fold">
     <summary><span class="fold-title">About these certificates</span><span class="fold-hint">Where they come from, what is covered, and where they disagree with the list</span></summary>
@@ -616,21 +699,7 @@
     </div>
   </details>
 
-  <details class="fold">
-    <summary><span class="fold-title">Where other photographs are held</span><span class="fold-hint">Charlottesville, Richmond, and two collections outside Virginia</span></summary>
-    <div class="fold-body">
-      <p>A search of archive catalogs and finding aids in December 2026 turned up the following. Entries marked &ldquo;not yet seen&rdquo; come from a catalog or a published description and have not been checked against the item.</p>
-      <ul class="holdings">
-        <li><b>University of Virginia, Claude Moore Health Sciences Library, Historical Collections &amp; Services.</b> University of Virginia Visual History Collection, RG-30/1/10.011: the Sixth Club in 1893 (prints21917) and 1899&ndash;1900 (prints21919), the &ldquo;3rd Club&rdquo; in 1909 (prints21920), two students with a body in the Anatomical Laboratory about 1890, and a &ldquo;Dissecting Club&rdquo; of 1906&ndash;07 by Holsinger&rsquo;s Studio. Encyclopedia Virginia publishes several with captions. The photographs on this site come from this collection.</li>
-        <li><b>University of Virginia, Albert and Shirley Small Special Collections Library.</b> Frederick Pilcher Jr. scrapbook, MSS 16824, about 1923&ndash;1932. The finding aid describes a photograph of Pilcher, a medical student, posing with the body of an African American man, over a caption the library calls racially offensive. The catalog also lists &ldquo;Photographs of University of Virginia Medical Students, 1890s&rdquo; (not yet seen).</li>
-        <li><b>Scottsville Museum.</b> <a href="#richmond-1901">1901 Medical College of Virginia anatomy class</a>, PH01cdPH01.tif. The museum identifies six students in this photograph.</li>
-        <li><b>Virginia Commonwealth University, Tompkins-McCaw Library, Special Collections and Archives.</b> For the Medical College of Virginia: a file titled &ldquo;Anatomy Class,&rdquo; twelve undated photographs described in a published guide as showing African American cadavers, and the class portrait of 1900 with Chris Baker in the background (both not yet seen). The November 2, 2006, report in <i>The Commonwealth Times</i> on Shannon Jones&rsquo;s illustrated talk offers another trail. The credits for those slides could tell us where the originals are held.</li>
-        <li><b>East Carolina University, Laupus Library History Collections.</b> Cadaver Laboratory Photograph Collection (CD01.124), from the Country Doctor Museum: a Medical College of Virginia cadaver laboratory photograph dated March 20, 1917, which belonged to a student in the picture.</li>
-        <li><b>Dittrick Medical History Center, Case Western Reserve University, Cleveland.</b> About three hundred dissection photographs from American schools, searchable online and the basis of Warner and Edmonson&rsquo;s book <i>Dissection</i>. The group portrait exhibit offers comparisons. A Virginia example in this collection has yet to be verified.</li>
-        <li><b>Not found.</b> No dissection photographs turned up in the online catalogs of the Library of Virginia, The Valentine or the Virginia Museum of History &amp; Culture, and none from the University College of Medicine. The catalogs may not describe everything the boxes hold.</li>
-      </ul>
-    </div>
-  </details>
+  <p><a href="photographs.html">Where other photographs are held →</a></p>
 </section>
 
 <section class="prose" id="law">
@@ -709,6 +778,7 @@
   <h2>Legislation, executions and public debate</h2>
   <p>Open an entry to compare the sources. Red marks legislation. The timeline distinguishes newspaper reports from the <span data-stat="n_editorial_tl">23</span> editorials and letters that debated the law.</p>
 
+  <details class="fold"><summary><span class="fold-title">Explore the timeline, 1825–2021</span></summary>
   <div class="tl-filter" role="group" aria-label="Show">
     <button type="button" class="chip is-on" data-tl="all">Everything</button>
     <button type="button" class="chip" data-tl="law">Laws</button>
@@ -863,7 +933,7 @@
       <details>
         <summary><time>March 18, 1904</time><span class="tag">Case</span><h3>Henry Williams: &ldquo;Shipped as potatoes&rdquo;</h3></summary>
         <div class="tl-body">
-      <p>After the hanging in Roanoke, newspapers reported that a judge denied an injunction seeking release of Henry Williams’s body to his mother, Laura. The <i>Free Lance</i> reported that the state’s highest court upheld the refusal. The <i>Rockingham Register</i> described the shipment to the University of Virginia as billed freight for potatoes.</p>
+      <p>After the hanging in Roanoke, newspapers reported that a judge denied an injunction seeking release of Henry Williams’s body to his mother. The <i>Free Lance</i> reported that the state’s highest court upheld the refusal. The <i>Rockingham Register</i> described the shipment to the University of Virginia as billed freight for potatoes.</p>
           <button type="button" class="link-btn" data-record="anat-19040318-51161-01">Open the case file for Henry Williams</button>
         </div>
       </details>
@@ -923,7 +993,7 @@
       <details>
         <summary><time>July 1911</time><span class="tag">Case</span><h3>Ola Thaxton’s family seeks her return</h3></summary>
         <div class="tl-body">
-          <p>Ola Thaxton died at Richmond’s City Home on March 30, 1911. Her brother Lee said the family learned of her death three weeks later. The <button type="button" class="inline-btn" data-newspaper="A0273"><i>Times Dispatch</i> of July 18</button> cited telegrams dated March 30 and a Health Department record showing that the Medical College of Virginia received her body on May 10.</p>
+          <p>Ola Thaxton died at Richmond’s City Home on March 30, 1911. Her brother said the family learned of her death three weeks later. The <button type="button" class="inline-btn" data-newspaper="A0273"><i>Times Dispatch</i> of July 18</button> cited telegrams dated March 30 and a Health Department record showing that the Medical College of Virginia received her body on May 10.</p>
           <p>The <button type="button" class="inline-btn" data-newspaper="A0192"><i>Evening Journal</i></button> reported that the Anatomical Board issued a permit for removal. On <button type="button" class="inline-btn" data-newspaper="A0274">July 20 the <i>Times Dispatch</i></button> printed a message saying her father would receive her body in Raleigh. The paper described plans for shipment. It did not confirm burial.</p>
         </div>
       </details>
@@ -1004,7 +1074,16 @@
         </div>
       </details>
     </li>
+    <li class="tl-item" id="pardons-2021" data-kind="case">
+      <details>
+        <summary><time>August 31, 2021</time><span class="tag">Pardons</span><h3>The Martinsville Seven</h3></summary>
+        <div class="tl-body" id="precedent"><p>On August 31, 2021, Governor Ralph Northam granted posthumous pardons to the Martinsville Seven. He cited the lack of due process and racial disparities in capital punishment. The pardons made no finding about guilt.</p>
+    <details class="pardon-source"><summary>Source for the pardons</summary><p>Office of Governor Ralph Northam, August 31, 2021. See the <a href="https://www.wakeforestlawreview.com/wp-content/uploads/2022/05/12WakeForestLRevOnline66.pdf#page=1">archival citation in the Wake Forest Law Review</a>, note 1. The <a href="https://deathpenaltyinfo.org/martinsville-7-granted-posthumous-pardons-70-years-after-their-executions">Death Penalty Information Center</a> reproduces Northam’s explanation.</p><p>Original address for archival lookup<br><samp>https://www.governor.virginia.gov/newsroom/all-releases/2021/august/headline-908808-en.html</samp></p></details></div>
+        <ul class="seven"><li><a href="#r-anat-19510202-51690-02" data-record="anat-19510202-51690-02">Francis DeSales Grayson</a></li><li><a href="#r-anat-19510202-51690-01" data-record="anat-19510202-51690-01">Frank Hairston Jr.</a></li><li><a href="#r-anat-19510202-51690-05" data-record="anat-19510202-51690-05">Howard Lee Hairston</a></li><li><a href="#r-anat-19510202-51690-04" data-record="anat-19510202-51690-04">James Luther Hairston</a></li><li><a href="#r-anat-19510202-51690-07" data-record="anat-19510202-51690-07">Joe Henry Hampton</a></li><li><a href="#r-anat-19510202-51690-03" data-record="anat-19510202-51690-03">Booker T. Millner</a></li><li><a href="#r-anat-19510202-51690-06" data-record="anat-19510202-51690-06">John Claborn Taylor</a></li></ul>
+      </details>
+    </li>
   </ol>
+  </details>
 </section>
 
 <template id="marable-chronology">
@@ -1093,68 +1172,11 @@
     <p class="eyebrow">The names</p>
     <h2 id="names-h"><span data-stat="all_yes">176</span> people</h2>
     <p class="names-intro">The register links each person named here to the Board or a medical school. Select a name to examine the evidence of custody. A transfer alone does not establish dissection.</p>
+    <details><summary>Read the names</summary>
     <ol class="namewall" id="namewall"></ol>
     <p class="names-note">An open circle marks a body that the Board took and later released to the family. The two men listed here after 1948 had certificates that still named the former Board. Three later records of storage name the State Anatomical Division and remain uncertain.</p>
+    </details>
   </div>
-</section>
-
-<section class="prose wide" id="records">
-  <p class="eyebrow">The register · 1865–1962</p>
-  <h2>Case files and primary sources</h2>
-  <nav class="chapter-nav" aria-label="Explore case files"><a href="#filters">Search</a><a href="#overview">Compare periods</a><a href="#files">Six Lives</a><a href="sources.html">Archive</a><a href="data/research-register.csv" download>Research register (CSV)</a></nav>
-  <p>Search <span data-stat="n_all">477</span> case files by name, locality, offense or year. Each file brings together the sources for one person. Use the book button in any file to turn the pages. Choose “Illustrated stories” under Evidence to find the longer accounts.</p>
-  <form class="filters" id="filters" role="search">
-    <label class="f-search"><span>Name, place, offense or year</span>
-      <input type="search" id="q" autocomplete="off" placeholder="e.g. Harry Hart, Norfolk, 1904"></label>
-    <label><span>Evidence</span><select id="f-source"><option value="">All case files</option></select></label>
-    <label><span>Disposition</span>
-      <select id="f-status">
-        <option value="">Any outcome</option>
-        <option value="Yes">Board or school</option>
-        <option value="No">Other disposition</option>
-        <option value="Unknown">Unknown</option>
-        <option value="Other">Uncertain or conflicting</option>
-      </select></label>
-    <label><span>Race</span>
-      <select id="f-race">
-        <option value="">Any</option>
-        <option value="Black">Black</option>
-        <option value="White">White</option>
-        <option value="other">Other or unrecorded</option>
-      </select></label>
-    <label><span>Years</span>
-      <select id="f-era">
-        <option value="">1865&ndash;1962</option>
-        <option value="1865-1907">1865–1907</option>
-        <option value="1908-1948">1908–1948</option>
-        <option value="1865-1869">1865–1869</option>
-        <option value="1870-1879">1870s</option>
-        <option value="1880-1889">1880s</option>
-        <option value="1890-1899">1890s</option>
-        <option value="1900-1909">1900s</option>
-        <option value="1910-1919">1910s</option>
-        <option value="1920-1929">1920s</option>
-        <option value="1930-1939">1930s</option>
-        <option value="1940-1949">1940s</option><option value="1950-1959">1950s</option><option value="1960-1962">1960–1962</option>
-        <option value="1940-1948">1940&ndash;1948</option>
-        <option value="1949-1962">After the Board, 1949&ndash;1962</option>
-      </select></label>
-    <label><span>Recorded offense</span>
-      <select id="f-charge">
-        <option value="">Any</option>
-        <option value="rape">Rape-related coding</option>
-        <option value="other">All other offenses</option>
-      </select></label>
-    <label class="f-check"><input type="checkbox" id="f-articles"> <span>Has an indexed newspaper item</span></label>
-    <label class="f-check"><input type="checkbox" id="f-appeal"> <span>Has a court entry</span></label>
-    <button type="reset" class="btn btn-quiet" id="f-reset">Clear</button>
-  </form>
-
-  <p class="result-count" id="result-count" aria-live="polite"></p>
-  <ol class="results" id="results"></ol>
-  <div class="pager" id="pager"></div>
-
-  <p class="downloads"><a href="data/research-register.csv" download>research register (simplified CSV)</a> &middot; <a href="sources.html">archival file inventory and downloads</a> &middot; <a href="data/executions.csv" target="_blank" rel="noopener">executions (CSV)</a> &middot; <a href="data/articles.csv" target="_blank" rel="noopener">newspaper articles (CSV)</a> &middot; <a href="data/hegg-index.csv" download>Hegg’s newspaper index (CSV)</a> &middot; <a href="data/appeals.csv" target="_blank" rel="noopener">court decisions (CSV)</a> &middot; <a href="data/certificates.csv" target="_blank" rel="noopener">death certificates (CSV)</a></p>
 </section>
 
 <section class="prose wide" id="overview">
@@ -1174,70 +1196,7 @@
   </figure>
 </section>
 
-<section class="mapband" id="circulation" aria-labelledby="press-title">
-  <div class="mapband-in">
-    <h2 id="press-title">How news of racial terror traveled</h2>
-    <div class="pn-modes" role="group" aria-label="Newspaper maps">
-      <button id="pn-open" type="button" aria-pressed="true">Coverage over time</button>
-      <button id="pn-trace" type="button" aria-pressed="false">Dispatches &amp; reprints</button>
-    </div>
-    <div id="pn-view">
-      <p class="pn-intro">Each line connects a trial locality to a town where a newspaper covered the case. Play or choose a town to read its papers.</p>
-      <div id="pn-holder">
-        <div id="pn-player">
-          <div class="pn-tools">
-            <button id="pn-play" type="button">Play from 1866</button>
-            <input id="pn-time" type="range" aria-label="Coverage through publication quarter">
-            <output id="pn-date" for="pn-time" aria-live="off"></output>
-            <span id="pn-pace-slot"></span>
-            <button id="pn-size" type="button">Full screen</button>
-          </div>
-          <div class="pn-canvas">
-            <div id="pn-feed" aria-live="off"></div>
-            <div id="pn-scroll"><svg id="pn-map" viewBox="0 0 960 476" role="group" aria-label="Newspaper coverage by town. The town list below offers the same controls."></svg></div>
-            <div id="pn-totals"></div>
-            <div id="pn-peek" hidden></div>
-            <button id="pn-zoom" type="button" aria-pressed="false">Zoom in</button>
-          </div>
-          <div class="pn-legend">
-            <span><i></i> Trial locality</span><span><i></i> Newspaper town</span><span><i></i> Board or medical school</span>
-            <label><input id="pn-names" type="checkbox" checked> Names</label>
-          </div>
-          <div class="pn-picks">
-            <select id="pn-subject" aria-label="Coverage to display">
-              <option value="all">All coverage</option><option value="before">Before execution</option>
-              <option value="cases">Execution cases</option><option value="board">Board &amp; medical schools</option>
-              <option value="law">Anatomical law &amp; policy</option>
-            </select>
-            <select id="pn-town" aria-label="Newspaper town"></select>
-            <select id="pn-case" aria-label="Person in the execution register"></select>
-            <button id="pn-clear" type="button">Reset</button>
-          </div>
-        </div>
-      </div>
-      <dialog id="pn-big" aria-label="Expanded newspaper map"></dialog>
-      <div class="pn-browse">
-        <div><h3>Newspaper towns</h3><div id="pn-ranking"></div></div>
-        <div id="pn-source"><h3>In the papers</h3><div id="pn-items"></div></div>
-      </div>
-      <details class="wire-method"><summary>What the map counts</summary>
-        <p id="pn-method"></p>
-        <p>A dot marks the approximate center of the trial locality recorded in the register. A circle grows with the number of newspaper entries in that town. A loop means the trial and the paper share a locality. Articles on anatomical policy without an execution record add to the newspaper circle alone. A line marks coverage. To see where a newspaper credited another source, choose Dispatches &amp; reprints.</p>
-        <p>The blue circle counts all entries. The rust center shows coverage of the Board, medical schools and anatomical use of bodies. This includes proposed, refused and disputed transfers, as well as the public debate about dissection. It cannot establish what happened to anyone’s body. The filters overlap. Before execution uses the article classification in the index.</p>
-        <p>Dates follow publication. Playback skips quarters without matching entries. A paper covering several people can contribute an entry for each, and separate passages can share a page. The counts reflect the surviving material collected here. They cannot measure all newspaper coverage or readership.</p>
-      </details>
-    </div>
-    <div id="pn-evidence" hidden>
-    <p class="pn-intro">A dispatch, a quotation and a reprint can carry the same story in different ways. Compare the pages and the credits their editors printed.</p>
-    <div id="wire"></div>
-    <details class="wire-method"><summary>How to read the evidence</summary>
-      <p>Expand a citation to see the available clipping, transcript or source note. An arrow starts at a printed dateline or a newspaper credited by the editor. A square alone marks where an item appeared when its source is unknown. A dispatch could pass through other offices. The lines show the places named in print, not the route of a wire or a body.</p>
-      <p>A reprint credits another paper. An editorial response discusses it. A special dispatch identifies a report sent to a paper. It may leave the means of transmission unstated. Matching text suggests shared copy. It cannot tell us which editor copied whom.</p>
-      <p>Dates are publication dates. Items on the same day have no implied order. These selected examples include several stages of one case and sometimes several credits on one page. Two people in a single dispatch count as one printing. Locations are approximate.</p>
-    </details>
-    </div>
-  </div>
-</section>
+<div class="back" id="circulation"><a href="press-network.html">Explore the press network and newspaper reprints →</a></div>
 <section class="prose wide" id="press">
   <p class="eyebrow">The press</p>
   <h2>The press and the reach of the Anatomical Board</h2>
@@ -1256,6 +1215,8 @@
     <p>Select a title to compare the clipping with its transcription. Some titles describe the subject of a passage. Brackets mark gaps and uncertain readings.</p>
     <ol id="review-list"></ol>
   </details>
+  <details class="fold">
+    <summary><span class="fold-title">Browse editorials, letters and reports</span></summary>
   <div class="tl-filter" role="group" aria-label="Kind of article">
     <button type="button" class="chip is-on" data-press="editorial">Editorials and letters</button>
     <button type="button" class="chip" data-press="law">Reports on the law and the Board</button>
@@ -1265,94 +1226,16 @@
   </div>
   <ol class="presslist" id="presslist"></ol>
   <p class="fold-tools"><button type="button" class="chip" id="press-more" hidden>Show all</button></p>
+  </details>
 </section>
 
 <section class="prose wide" id="ai">
   <p class="eyebrow">Methods</p>
   <h2>How AI was used</h2>
-  <p>Kevin Hegg compiled the original register from the Espy file, newspapers and death certificates. For his chapter “Uneven Justice” in <i>Lynching in Virginia</i> (2024), he indexed <strong>341 newspaper entries</strong> on executions for rape and attempted rape, including <strong>207 distinct Newspapers.com clippings</strong>. His study of the State Anatomical Board drew on some of the same reports.</p>
-  <p>In 2026 Hegg used Claude, Muse and ChatGPT to search for additional executions, transcribe newspaper accounts, compare conflicting evidence and build the exhibit, including the maps and charts. Hegg set the criteria for evaluating evidence and takes responsibility for the historical interpretation.</p>
-
-  <p><strong>What the research added.</strong> The register grew by 116 people. The assistants also helped assemble an estimated 481 additional newspaper clippings, 177 death certificates and related forms, 51 death register entries, 66 CourtListener entries and 236 descriptions of prison files. Nine court matches remain provisional. The descriptions tell researchers where to request the files.</p>
-  <p class="chart-note">Of 774 distinct clippings, 293 can be traced to Hegg’s collections. The balance includes items without a conclusive earlier credit. Hegg supplied 21 of the 249 death records. See the <a href="https://github.com/KevinHegg/gallows-to-dissection#the-ai-section">counting method</a>.</p>
-  <div class="ba-wrap">
-    <table class="ba">
-      <thead><tr><th scope="col"><span class="vh">Measure</span></th><th scope="col">Before</th><th scope="col">Change</th><th scope="col">Now</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Executions in the register</th><td data-stat="ai_rows0">361</td><td class="ba-add">+<span data-stat="ai_added">116</span></td><td data-stat="n_all">477</td></tr>
-        <tr><th scope="row">Classified dispositions</th><td data-stat="ai_doc0">302</td><td class="ba-add">+<span data-stat="ai_doc_net">56</span></td><td data-stat="ai_doc1">358</td></tr>
-        <tr class="ba-sub"><th scope="row">Board or school</th><td data-stat="ai_yes0">150</td><td class="ba-add">+<span data-stat="ai_yes_add">26</span></td><td data-stat="ai_yes1">176</td></tr>
-        <tr class="ba-sub"><th scope="row">Other disposition</th><td data-stat="ai_no0">152</td><td class="ba-add">+<span data-stat="ai_no_add">30</span></td><td data-stat="ai_no1">182</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="chart-note">“Before” counts the original entries retained in this edition. The review classified <span data-stat="ai_newdisp">74</span> previously unresolved or newly added cases and returned <span data-stat="ai_lost">18</span> earlier classifications to unresolved status. The net gain was <span data-stat="ai_doc_net">56</span>. These counts measure changes to the register. Each finding still requires checking against the sources.</p>
-
-  <details class="fold">
-    <summary><span class="fold-title">Kevin Hegg’s newspaper research</span><span class="fold-hint">How the collections overlap</span></summary>
-    <div class="fold-body">
-      <p>Hegg’s <i>Virginia Executions for Rape Crimes</i> index brings together clippings from Newspapers.com and references to Chronicling America, Virginia Chronicle and NewspaperArchive. The 341 entries include overlapping clippings and articles that continued on another page. The <a href="data/hegg-index.csv" download>newspaper index (CSV)</a> identifies each clipping and the records to which it belongs.</p>
-      <p>For example, the <i>Richmond Planet</i> of September 4, 1897, described how John Mitchell Jr. photographed <button type="button" class="inline-btn" data-record="anat-18970826-51760-01">Joseph Fife</button> with his father. That account appears on the first page. On page two, <button type="button" class="inline-btn" data-newspaper="A0068">“Robbed of Her All”</button> describes his mother’s efforts to recover his body.</p>
-      <p>Hegg listed 33 entries on a separate worksheet for the Anatomical Board study. Both collections include the <i>Richmond Planet</i> of May 11, 1895. Hegg’s clipping note identifies <button type="button" class="inline-btn" data-record="anat-18950424-unknown-01">Morris Hopkins</button>, whose father sought to bury him. The same editorial also appears in the record for <button type="button" class="inline-btn" data-record="anat-18950725-51087-01">Philip Nicholas</button>.</p>
-      <p>One newspaper report can appear in several people’s records. A single entry can credit both the researcher who saved the clipping and the assistant that transcribed it. Some entries also credit more than one assistant.</p>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fold-title">Changes to the register</span><span class="fold-hint"><span data-stat="ai_added">116</span> executions, <span data-stat="ai_newdisp">74</span> newly classified dispositions</span></summary>
-    <div class="fold-body">
-      <ul class="plain">
-        <li>The figures compare the surviving rows with their original classifications. The expanded register reaches back to 1865. Excluded duplicates, a police shooting and an unconfirmed hanging remain in the working sheet for cross-reference.</li>
-        <li>Of the newly classified dispositions, <span data-stat="ai_newdisp_added">44</span> concern additions to the register and <span data-stat="ai_resolved">30</span> concern existing records.</li>
-      </ul>
-      <div class="review-rates">
-        <h3>Six disputed dispositions, 1880–1948</h3>
-        <p>A review of the sources left six dispositions unresolved. The register had assigned three to the Board or a medical school and three to other destinations. The table shows the share attributed to the Board or a school among people with a classified disposition before and after those six exclusions.</p>
-        <table aria-label="Share classified under the Board or a medical school, 1880–1948"><thead><tr><th scope="col">Race</th><th scope="col">Before review</th><th scope="col">After review</th></tr></thead><tbody id="ev-rates"></tbody></table>
-        <p>See the <a href="#evidence-audit">evidence audit</a> for the six cases and the <a href="data/research-register.csv" download>research register</a> for each person’s original classification.</p>
-      </div>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fold-title">Claude</span><span class="fold-hint">Chronicling America, the merged dataset, and this site</span></summary>
-    <div class="fold-body">
-      <p>Claude searched Chronicling America, prepared clippings and transcriptions, compared the register with the Espy file and integrated findings from Muse. The newspaper index credits Claude with work on <span data-stat="ai_art_claude">125</span> entries.</p>
-      <p>Claude prepared the original site, examined certificates and searched archival catalogs. Subsequent revisions incorporate additional readings and links to the sources in each record.</p>
-      <p>The master spreadsheet supplies the register. The site also incorporates editorial corrections, supplemental transcriptions and family research.</p>
-    </div>
-  </details>
-
-  <details class="fold">
-      <summary><span class="fold-title">Muse</span><span class="fold-hint">Virginia Chronicle and Newspapers.com</span></summary>
-    <div class="fold-body">
-      <p>Muse contributed to <span data-stat="ai_art_muse">210</span> newspaper entries, including <span data-stat="ai_art_muse_vc">174</span> in Virginia Chronicle. It also located reports of executions absent from the Espy file.</p>
-      <p>Muse also catalogued clippings Hegg had saved on Newspapers.com. The <i>Times-Dispatch</i> corroborates the 1903 hanging of Samuel Watters. The surviving capture for Morris Cremeans (A0423) is too faint to establish who took custody of his body.</p>
-      <p>Muse&rsquo;s transcriptions are labeled &ldquo;AI transcription, unchecked&rdquo; until a person has compared them with the page.</p>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fold-title">ChatGPT</span><span class="fold-hint">A longer list of executions, checked against the papers</span></summary>
-    <div class="fold-body">
-      <p>ChatGPT compared published lists against newspaper reports, read death records and helped prepare the illustrated stories and maps. The newspaper index credits ChatGPT with work on <span data-stat="ai_art_chatgpt">492</span> entries, including a comparison of 175 machine transcriptions with Hegg’s newspaper scans. Those readings include partial transcriptions; the record identifies the reading status and links to available images.</p>
-      <p>Newspaper accounts identified transfers to medical schools in three additional cases. They reported that William Henry Custis went to the University of Virginia in 1891, John Clements to a Richmond medical college in 1904 and Sim Bagby to the Medical College of Virginia in 1906.</p>
-      <p>Five reports were checked against Library of Congress pages with a second model. AI transcriptions still require human verification.</p>
-    </div>
-  </details>
-
-  <details class="fold">
-    <summary><span class="fold-title">Responsibility for the research</span><span class="fold-hint">The argument and the checking</span></summary>
-    <div class="fold-body">
-      <ul class="plain">
-        <li>Hegg began the certificate research. Subsequent readings by AI assistants require verification.</li>
-        <li>Kevin Hegg developed the argument and the criteria for evaluating evidence. The project builds on his conference paper and book chapter. He also prepared the masked photographs.</li>
-        <li>Researchers have corrected errors in transcriptions and classifications. Consult the original source before citing a passage.</li>
-      </ul>
-    </div>
-  </details>
+  <p><strong>What the research added.</strong> The register grew from 361 to 477 people, an increase of 116. Hegg used Claude, Muse and ChatGPT to help assemble an estimated 481 additional newspaper clippings, 177 death certificates and related forms, 51 death register entries, 66 CourtListener entries and 236 descriptions of prison files. Nine court matches remain provisional. The descriptions tell researchers where to request the files.</p>
+  <p class="chart-note">Of 774 distinct clippings, 293 can be traced to Hegg’s collections. The balance includes items without a conclusive earlier credit. Hegg supplied 21 of the 249 death records. See the <a href="ai.html#counts">counting method</a>.</p>
+  <p><a href="ai.html">How the assistants worked and how the counts were calculated →</a></p>
 </section>
-
 <section class="prose" id="sources">
   <p class="eyebrow">Sources and method</p>
   <h2>Sources, classification and limits</h2>
@@ -1473,18 +1356,17 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js?v=columns1"></script>
+<script src="data/site-data.js?v=pardons1"></script>
 <script src="data/certificates.js"></script>
 <script src="data/appeals.js?v=court66-20261222"></script>
 <script src="js/chronicle-views.js?v=vc1"></script>
-<script src="js/press.js?v=lives1"></script>
-<script src="js/cases.js?v=lives1"></script>
-<script src="js/evidence.js?v=lives1"></script>
-<script src="js/records.js?v=descriptions1"></script>
-<script src="js/app.js?v=lives1"></script>
+<script src="js/press.js?v=pardons1"></script>
+<script src="js/cases.js?v=pardons1"></script>
+<script src="js/evidence.js?v=pardons1"></script>
+<script src="js/records.js?v=pardons1"></script>
+<script src="js/app.js?v=pardons1"></script>
 <script src="js/map.js?v=lives1"></script>
-<script src="js/coverage.js?v=reading3"></script>
-<script src="js/exhibit.js?v=lives1"></script>
+<script src="js/exhibit.js?v=pardons1"></script>
 <script src="js/life-map.js?v=filters1"></script>
 </body>
 </html>

@@ -1,3 +1,13 @@
+// Embedded readers based on Chromium 83 lack Element.replaceChildren.
+if (typeof Element !== 'undefined' && !Element.prototype.replaceChildren) {
+  Object.defineProperty(Element.prototype,'replaceChildren',{
+    configurable:true,writable:true,value:function(...nodes){
+      this.textContent='';
+      this.append(...nodes);
+    }
+  });
+}
+
 /* The same newspaper card serves the register, press maps and illustrated essays. */
 window.GTDPress = (function () {
   'use strict';
@@ -99,6 +109,10 @@ window.GTDPress = (function () {
     p.appendChild(menu);
   }
   function transcriptionInto(p, a) {
+    if(a.id==='H0073') {
+      p.appendChild(el('p',{class:'art-note',text:'Headline only. Article text has not been verified.'}));
+      return;
+    }
     if (a.reading==='ocr') p.appendChild(el('p',{class:'art-note',text:'Uncorrected machine transcription. Words may be missing or drawn from adjacent columns. Check names and quotations against the image.'}));
     if (['checked','passage'].includes(a.reading)) p.appendChild(el('p',{class:'art-note',text:'AI-assisted transcription from the clipping. Editorial brackets mark uncertain or illegible text, cut edges and page divisions. Line breaks have been normalized.'}));
     if (isLead(a)) {
@@ -117,8 +131,8 @@ window.GTDPress = (function () {
       const more=el('button',{type:'button',class:'link-btn',text:'Read the other passages and telegrams'});
       more.onclick=()=>{
         if (viewer.open) viewer.close();
-        if(!document.getElementById('record').open || location.hash!=='#r-'+a.eid) GTD.openRecord(a.eid);
-        GTD.goToSource(document.querySelector('#rec-body [data-passage="A0067"]'));
+        if(!document.getElementById('record')?.open || location.hash!=='#r-'+a.eid) GTD.openRecord(a.eid);
+        GTD.goToSource?.(document.querySelector('#rec-body [data-passage="A0067"]'));
       };
       p.append(more);
     }
@@ -240,7 +254,7 @@ window.GTDPress = (function () {
     else if (isLead(a)) { m.appendChild(el('span', { class: 'badge', text: 'Research lead' })); }
     else if (unchecked(a)) { m.appendChild(el('span', { class: 'badge', text: 'AI transcription, unchecked' })); }
     card.appendChild(m);
-    if (reviewed && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.replaceAll(' | ', ' · ')}));
+    if (reviewed && a.locator) card.appendChild(el('p',{class:'art-meta',text:a.locator.split(' | ').join(' · ')}));
     if (a.index_note) card.appendChild(el('p', {class:'art-note',text:a.index_note}));
     if (/Kevin Hegg/.test(a.by) && a.chk!=='kevin') {
       var sourceCredit = /Newspapers\.com clipping/.test(a.by) ? 'Clipping saved by Kevin Hegg.' :
@@ -252,7 +266,7 @@ window.GTDPress = (function () {
     }
     if (topic && !/^\[/.test(topic)) { card.appendChild(el('p', { class: 'art-note', text: 'Headline: ' + topic })); }
     var noteOnly = /^\[Note in original sheet/.test(a.text);
-    var label = a.reading==='passage' || /\((?:turn to|continued on) page [^)]*\)\s*$/i.test(a.text) ? 'Partial transcript' : a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (reviewed ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
+    var label = a.id==='H0073' ? 'Headline only' : a.reading==='passage' || /\((?:turn to|continued on) page [^)]*\)\s*$/i.test(a.text) ? 'Partial transcript' : a.reading==='ocr' ? 'OCR transcript' : a.reading==='checked' ? (reviewed ? 'Full transcript' : 'Transcript') : isLead(a) ? 'Research lead' : a.withheld ? (a.notes ? 'Summary' : 'Citation') :
       noteOnly || !a.text || /^\[illegible\](?:\s*Phrase passage.*)?$/i.test(a.text) ? 'Source note' :
       restored(a) || ['A0772','A0773'].includes(a.id) ? 'Full transcript' : excerpt(a) ? 'Excerpt' : 'Transcript';
     var textView = { label: label, build: function (p) { transcriptionInto(p, a); } };
@@ -331,7 +345,7 @@ window.GTDPress = (function () {
   function show(ids) {
     const items = ids.split(' ').map(id => works.get(id)).filter(Boolean);
     if (!items.length) return;
-    body.replaceChildren(...items.map(a => articleCard(a, {record: !!window.GTD && !document.getElementById('record').open})));
+    body.replaceChildren(...items.map(a => articleCard(a, {record: !!window.GTD && !document.getElementById('record')?.open})));
     if (!viewer.open) viewer.showModal();
     body.scrollTop = 0;
   }

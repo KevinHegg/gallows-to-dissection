@@ -242,6 +242,6 @@
       const n=sample.filter(r=>code(r)==='Yes').length;
       tr.append(el('td','',n+' of '+sample.length+' ('+(100*n/sample.length).toFixed(1)+'%)'));
     }
-    compare.append(tr);
+    compare?.append(tr);
   }
 })(window);

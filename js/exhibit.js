@@ -106,6 +106,18 @@
     (before.has(id)?'Sentence':after.has(id)?'Public debate':board.has(id)?'Execution & body':'Execution');
   // The curated routes refer to A-series numbers only.
   const articles=new Map(G.A.filter(a=>a.id.startsWith('A')).map(a=>[a.id.slice(1),a]));
+  const storyFor=id=>Object.keys(stories).find(k=>stories[k][3].split(' ').some(n=>articles.get(n)?.eid===id));
+  if(!document.body.hasAttribute('data-network')){
+    G.storyLink=(id,nav)=>{
+      if(!storyFor(id)||nav.querySelector('.to-story'))return;
+      const button=el('button',{type:'button',class:'to-story',text:'Press network'});
+      button.onclick=()=>{location.href='press-network.html?case='+encodeURIComponent(id)+'#wire';};
+      nav.append(button);
+    };
+    const nav=document.querySelector('#record[open] .source-jumps');
+    if(nav)G.storyLink(location.hash.slice(3).split('/')[0],nav);
+    return;
+  }
   const rows=entries.map(([ids,from,to,kind,note,source])=>{
     const matches=ids.split(' ').map(id=>articles.get(id)),a=matches[0],id=ids.split(' ')[0];
     const people=matches.map(v=>G.byId[v.eid]).filter(Boolean);
@@ -271,22 +283,6 @@
     list.scrollTop=0;choose(0);
   }
   function reset(){topic.value=mode.value=period.value='all';draw();}
-  // Link a record to the selected account without depending on the spelling of a name.
-  G.storyLink=(id,nav)=>{
-    const story=Object.keys(stories).find(k=>stories[k][3].split(' ').some(n=>articles.get(n)?.eid===id));
-    if(!story||nav.querySelector('.to-story'))return;
-    nav.append(btn('Press network',()=>{
-      const dlg=document.getElementById('record');
-      dlg.addEventListener('close',()=>{
-        G.pressMode(true);pick.value=story;reset();
-        history.replaceState(null,'','#circulation');
-        pick.focus({preventScroll:true});host.scrollIntoView({block:'start'});
-      },{once:true});
-      dlg.close();
-    },'to-story'));
-  };
-  const openNav=document.querySelector('#record[open] .source-jumps');
-  if(openNav)G.storyLink(location.hash.slice(3),openNav);
   document.getElementById('pn-open').addEventListener('click',stop);
   G.showCredit=aid=>{
     const index=rows.findIndex(r=>r.a.id===aid);
@@ -299,4 +295,9 @@
   pick.onchange=reset;
   for(const input of [period,topic,mode])input.onchange=draw;
   draw();
+  const story=storyFor(new URLSearchParams(location.search).get('case'));
+  if(story || location.hash.startsWith('#wire')){
+    G.pressMode(true);
+    if(story){pick.value=story;reset();}
+  }
 })();

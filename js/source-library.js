@@ -35,7 +35,7 @@
     const filtered=all.filter(r=>(!type.value||r.Type===type.value)&&(!status.value||r['Access status']===status.value)&&terms.every(t=>r.search.includes(t)));
     const pages=Math.max(1,Math.ceil(filtered.length/limit));page=Math.min(page,pages-1);
     summary.textContent=filtered.length.toLocaleString()+' of '+all.length.toLocaleString()+' files'+(filtered.length?' · showing '+(page*limit+1)+'–'+Math.min((page+1)*limit,filtered.length):'');
-    results.replaceChildren(...filtered.slice(page*limit,(page+1)*limit).map(one));if(!filtered.length)results.append(node('p','No matches. Try a different name, file, or date.'));
+    results.textContent='';results.append(...filtered.slice(page*limit,(page+1)*limit).map(one));if(!filtered.length)results.append(node('p','No matches. Try a different name, file, or date.'));
     $('source-page').textContent='Page '+(page+1)+' of '+pages;prev.disabled=page===0;next.disabled=page>=pages-1;
   }
   function options(select, values){for(const v of [...new Set(values)].sort()){const n=node('option',v);n.value=v;select.append(n);}}
@@ -46,5 +46,5 @@
     $('source-clear').addEventListener('click',()=>{q.value=type.value=status.value='';render(true);q.focus();});
     prev.addEventListener('click',()=>{page--;render(false);summary.scrollIntoView({block:'start'});});
     next.addEventListener('click',()=>{page++;render(false);summary.scrollIntoView({block:'start'});});render(true);
-  }).catch(()=>{summary.replaceChildren(node('span','The searchable inventory is unavailable. '),link('Download the CSV instead.','data/source-assets.csv'));prev.disabled=next.disabled=true;});
+  }).catch(()=>{summary.textContent='';summary.append(node('span','The searchable inventory is unavailable. '),link('Download the CSV instead.','data/source-assets.csv'));prev.disabled=next.disabled=true;});
 })();

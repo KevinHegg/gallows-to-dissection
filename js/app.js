@@ -128,6 +128,16 @@
   // embeds Rockbridge's code, so correct the two plotted locations only.
   api.mapFips = e => e.id==='anat-19100923-51163-01' && e.county==='Rockingham' ? '51165' : e.fips;
 
+  if (document.body.hasAttribute('data-network')) {
+    api.articleCard=GTDPress.articleCard;
+    api.openRecord=id=>{ if(byId[id]) location.href='index.html#r-'+id; };
+    document.addEventListener('click',ev=>{
+      const link=ev.target.closest('[data-record]');
+      if(link){ev.preventDefault();api.openRecord(link.dataset.record);}
+    });
+    return;
+  }
+
   /* ---------- figures used in the text ---------- */
   var isB = function (e) { return e.race === 'Black'; };
   var isW = function (e) { return e.race === 'White'; };
@@ -952,8 +962,8 @@
     ];
     const lead=story?el('p',{class:'story-lead',text:story.pages[0].lead}):null;
     const detail=el('dl',{class:'case-facts'});
-    dlRow(detail,'Execution',fmtDate(e.date)+' · '+e.method);
     dlRow(detail,'Recorded offense',e.crime.replace(/\s*-\s*/g,' and '));
+    dlRow(detail,'Execution',fmtDate(e.date)+' · '+e.method);
     dlRow(detail,'Locality',e.county||'Unrecorded');
     if(e.method==='Electrocution' && e.date>='1908-10-13')dlRow(detail,'Execution site','State Penitentiary, Richmond');
     const caseInfo=el('section',{class:'case-info',id:'rec-case'},[
@@ -973,6 +983,7 @@
       nav.appendChild(button);
     }
     var deathLabel = certs.length && /death register/i.test(certs[0].form) ? 'Death register' : 'Death certificate';
+    if (e.trial || e.pardoned) jump('#rec-trial', e.pardoned?'Pardon':'Trial');
     if (story) jump('#rec-story','The story');
     if (records.hasKin(e)) jump('#rec-kin','Family');
     jump('#rec-custody','The body');
@@ -1089,10 +1100,30 @@
     recBody.append(n);
     return n;
   }
+  function trialSection(e) {
+    if (!e.trial && !e.pardoned) return null;
+    const node=el('section',{class:'case-info',id:'rec-trial'},[
+      el('h3',{text:e.pardoned?'Posthumous pardon · 2021':'Trial and review'})]);
+    if(e.pardoned) {
+      node.append(el('p',{text:e.name+' was one of the Martinsville Seven.'}));
+      for(const child of $('precedent').children) node.append(child.cloneNode(true));
+    }
+    if(e.trial) {
+      const facts=el('dl',{class:'trial-facts'});
+      for(const [label,value] of e.trial.facts) dlRow(facts,label,value);
+      const sources=el('div',{class:'trial-links'},[el('strong',{text:'Sources'})]);
+      for(const id of e.trial.ids) sources.append(el('button',{
+        type:'button',class:'link-btn','data-newspaper':id,text:id}));
+      for(const [title,href] of e.trial.links) sources.append(el('a',{
+        href,rel:'noopener',target:'_blank',text:title}));
+      node.append(facts,sources);
+    }
+    return node;
+  }
   function compose(e,lead,person,caseInfo,nav,bodyNodes) {
     const rest=[...recBody.children];
     recBody.replaceChildren();
-    const cover=sheet('Overview','case-cover',[...person,lead,nav,caseInfo]);
+    const cover=sheet('Overview','case-cover',[...person,nav,caseInfo,trialSection(e),lead].filter(Boolean));
     const story=records.story(e);
     records.narrative(recBody,e);
     if(story?.id==='marable') {
@@ -1262,13 +1293,16 @@
   },{passive:true});
 
   /* ---------- records explorer ---------- */
-  var PAGE = 25, page = 0, filtered = ALL;
+  var PAGE = 10, page = 0, filtered = ALL;
+  var fPardon = $('f-pardon');
   var fSource = $('f-source'), q = $('q'), fStatus = $('f-status'), fRace = $('f-race'), fEra = $('f-era'), fCharge = $('f-charge'), fArt = $('f-articles'), fApp = $('f-appeal');
   function hay(e) { return ((e.id === 'anat-19320520-51083-01' ? 'Samuel Pannell ' : '') + e.name + ' ' + e.sort + ' ' + e.county + ' ' + e.crime + ' ' + e.year + ' ' + e.school + ' ' + records.searchable(e)).toLowerCase(); }
   function applyFilters() {
     var terms = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
     var st = fStatus.value, race = fRace.value, er = fEra.value.split('-'), ch = fCharge.value, art = fArt.checked;
+    if(!fPardon.checked && location.hash==='#pardon-review') history.replaceState(null,'','#records');
     filtered = ALL.filter(function (e) {
+      if (fPardon.checked && !e.pardon_review) return false;
       if (st === 'Other' ? !(e.status === 'Maybe' || e.status === 'Conflicting') : (st && e.status !== st)) { return false; }
       if (race === 'other' ? (e.race === 'Black' || e.race === 'White') : (race && e.race !== race)) { return false; }
       if (er.length === 2 && (e.year < +er[0] || e.year > +er[1])) { return false; }
@@ -1341,7 +1375,7 @@
       };
       $('court-bars').append(b);
     });
-    [q, fSource, fStatus, fRace, fEra, fCharge, fArt, fApp].forEach(function (n) { if (!n) { return; } n.addEventListener('input', applyFilters); if(n !== q) n.addEventListener('change', applyFilters); });
+    [q, fPardon, fSource, fStatus, fRace, fEra, fCharge, fArt, fApp].forEach(function (n) { if (!n) { return; } n.addEventListener('input', applyFilters); if(n !== q) n.addEventListener('change', applyFilters); });
     $('filters').addEventListener('submit', function (ev) { ev.preventDefault(); });
     $('filters').addEventListener('reset', function () { setTimeout(applyFilters, 0); });
     renderResults();
@@ -1558,6 +1592,23 @@
   each('[data-record]', function (b) { if (!byId[b.getAttribute('data-record')]) { b.hidden = true; } });
   function fromHash() {
     var h = location.hash || '';
+    if (/^#(circulation$|press-title$|pn-|wire)/.test(h)) return location.replace('press-network.html'+h);
+    if (h==='#ev-rates') return location.replace('ai.html'+h);
+    if (h==='#pardon-review') {
+      if(dlg.open) dlg.close();
+      $('filters').reset();
+      fPardon.checked=true;
+      applyFilters();
+      $('filters').scrollIntoView({block:'start'});
+      fPardon.focus({preventScroll:true});
+      return;
+    }
+    if(h==='#pardons-2021'){
+      $('pardons-2021').querySelector('details').open=true;
+      $('pardons-2021').hidden=false;
+      reveal('pardons-2021');
+      $('pardons-2021').scrollIntoView({block:'start'});
+    }
     const m=/^#r-([\w-]+)(?:\/page\/(\d+))?$/.exec(h);
     if(m && byId[m[1]]) {
       if(dlg.open&&activeCase?.id===m[1]&&!m[2])return;

@@ -261,7 +261,7 @@
     populate();
     selected=pool.filter(r=>(!town.value||r.to===town.value)&&(!person.value||r.e?.id===person.value));
     quarters=[...new Set(selected.map(r=>r.q))];
-    range.min=quarters[0];range.max=quarters.at(-1);
+    range.min=quarters[0];range.max=quarters[quarters.length-1];
     range.value=resetTime?+range.max:Math.max(+range.min,Math.min(old,+range.max));
     range.disabled=quarters.length<2;
     play.disabled=false;
@@ -319,6 +319,11 @@
   $('open').onclick=()=>G.pressMode(false);
   $('trace').onclick=()=>G.pressMode(true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause();});
-  new ResizeObserver(()=>{if(map.clientWidth)namesOnMap(ranking);}).observe(map);
+  let lastWidth=0;
+  new ResizeObserver(()=>{
+    if(map.clientWidth===lastWidth)return;
+    lastWidth=map.clientWidth;
+    if(lastWidth) requestAnimationFrame(()=>{if(map.clientWidth)namesOnMap(ranking);});
+  }).observe(map);
   apply();
 })();
