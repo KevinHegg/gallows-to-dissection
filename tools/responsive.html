@@ -26,7 +26,7 @@ id('load').onclick=()=>{
   frame.title='Public exhibit';
   result.value='Loading '+page+' at '+frame.width+' px…';
   frame.onload=()=>{id('test').disabled=false;result.value=page+' at '+frame.width+' px. Ready to check.';};
-  frame.src='../'+page+'.html?layout=filters1'+(page==='casefiles'?'#pannell':'');
+  frame.src='../'+page+'.html?layout=filters2'+(page==='casefiles'?'#pannell':'');
   id('frame').replaceChildren(frame);
 };
 id('test').onclick=async()=>{
@@ -55,6 +55,9 @@ id('test').onclick=async()=>{
       check(heat.scrollWidth<=heat.clientWidth+1,'map width '+heat.scrollWidth);
       check(all('#life-svg path[data-area]').length===133,'Virginia polygons');
       check(get('life-total').textContent==='477 executions' && get('life-summary').textContent.includes('475 mapped'),'statewide coverage');
+      const places=get('life-list');
+      check(places.clientHeight>=88 && places.clientHeight<places.scrollHeight,'scrollable locality list');
+      check(get('life-chart-title').getBoundingClientRect().top-get('life-key').getBoundingClientRect().bottom<110,'chart follows map');
       const setYear=y=>{range.value=y;range.dispatchEvent(new w.Event('input'));};
       const select=(id,value)=>{get(id).value=value;get(id).dispatchEvent(new w.Event('change'));};
       const bars=()=>all('#years i');

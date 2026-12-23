@@ -89,6 +89,11 @@
 .life-filters button:disabled{color:var(--muted);border-color:var(--rule);cursor:default}
 #life-scope{grid-column:1/-1;max-width:100%;margin:0;font-size:.93rem;line-height:1.4;color:var(--ink-2)}
 .life-panel{grid-area:2/2/4/3}
+/* Let the map determine the height of the adjacent scrolling list. */
+@media (width > 50rem){
+ .life-panel{contain:size;min-height:0}
+ #life-list{min-height:0;flex:1 1 0}
+}
 .life-timeline{grid-column:1/-1;min-width:0;border-top:1px solid var(--rule);padding-top:.9rem;margin-top:1.2rem}
 .life-chart-head,#life-race-key,#life-race-key span{display:flex;align-items:center;gap:.45rem}
 .life-chart-head{justify-content:space-between}
