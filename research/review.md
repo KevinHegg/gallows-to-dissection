@@ -24,3 +24,11 @@ Of 1,134 newspaper catalog rows, 838 have readings representing 774 distinct cli
 See [build instructions](../README.md) and [build report](../data/build-report.txt). The site groups a repeated image once and combines A0187 and A0695. Related printings do not count as independent testimony. Press map links describe a possible route for a report. A similar story in two newspapers alone cannot establish which editor copied the other.
 
 The occupation values are [Espy V21 labels](https://web.stanford.edu/group/ssds/dewidocs/icpsr8451/cb8451.pdf). The original code and page references remain alongside each decoded value. Offense standardization changes spacing and the order of robbery and murder. See crime_original for the prior wording.
+
+## Petition review
+
+The selection uses dated execution records throughout the full register, recorded sex Male and race Black, with rape anywhere in the offense label and murder absent. Exclude the seven men pardoned in 2021. The result is 93. A separate list retains eight murder combinations and Arthur Neal (A0782). Run `python tools/pardon_review.py export.xlsx` to verify this against the private review.
+
+Use these as research leads, never as a count of confirmed rape convictions. H0257 reports that the jury convicted Henry Williams of robbery and the reporter expected a separate charge to be dropped. In the Dobie case, [the opinion](https://www.courtlistener.com/opinion/1209390/dobie-v-commonwealth/) and [prison file description](https://arvasarchive.org/catalog/vi_vi00990_c02_c05_c225) name Lloyd Junius Dobie. The death certificate names Floyd J. Dobie. Verify identity before attributing the plea proceedings to the person on the certificate.
+
+As of the December 23 review, 23 of the 93 had no linked article with a reading. For 51 no read item predated execution. These counts exclude contextual matches. A newspaper date is not a trial date. Days use calendar differences only where timing is documented. Where a report supplies only a weekday or a relative interval the review identifies the calculation or leaves the value open. The review assesses the documentation for further inquiry. It makes no determination of guilt.
