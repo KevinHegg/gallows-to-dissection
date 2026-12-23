@@ -858,7 +858,9 @@ def public_trials(wb, executions, articles):
         links = []
         for url in re.findall(r'https://[^\s]+',str(r['Sources'])):
             domain=url.split('/')[2]
-            if domain in sources:
+            if url == 'https://arvasarchive.org/catalog/viu_repositories_4_resources_1628_c01':
+                links.append(['Swanson case file finding aid', url])
+            elif domain in sources:
                 links.append([sources[domain],url])
         if not ids and not links:
             raise ValueError('Missing trial source for '+e['id'])

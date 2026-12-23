@@ -1,8 +1,48 @@
 # Pardon revision handoff
 
-December 23, 2026 · Branch `pardon-revision` · [Last site commit 77551dc](https://github.com/KevinHegg/gallows-to-dissection/commit/77551dc750b4e60d5cad86e4f9d9f916c5d0f77f) · [Branch history including this report](https://github.com/KevinHegg/gallows-to-dissection/commits/pardon-revision)
+December 23, 2026 · Branch `pardon-revision` · [Initial site revision 77551dc](https://github.com/KevinHegg/gallows-to-dissection/commit/77551dc750b4e60d5cad86e4f9d9f916c5d0f77f) · [Branch history including this report](https://github.com/KevinHegg/gallows-to-dissection/commits/pardon-revision)
 
 The starting revision on main was f1447d1. No merge or deployment. The dated Drive copy is **2026-12-23 — COMPREHENSIVE MASTER before pardon-revision (backup)**. Neither earlier workbook was edited. Nothing was deleted in Drive.
+
+## Follow-up on December 23
+
+This section updates the initial review below. The live site and main branch remain unchanged. The private master records the changes in Revision log 3, rows 42–306. The ledger includes 52 edits to Pardon review, 14 to Review priorities, eight to Execution checks and 191 to Quotation audit. The register still contains 477 executions. The private review now has 22 reported trial-to-execution intervals, including two based on newspaper accounts of trial dates.
+
+### Checking the quotations
+
+The first comparison counted 178 pairs of quotation marks, including 20 repeated checks for reports shared by two case files. The follow-up compared all 158 distinct article-and-passage pairs against the saved images. These counts describe the selected passages only. They do not certify the surrounding articles, original testimony or punctuation.
+
+| Image review | OCR differed | OCR agreed | Total |
+| --- | ---: | ---: | ---: |
+| Wording supported | 97 | 67 | 164 |
+| Letters unclear | 4 | 0 | 4 |
+| Speech mixed with headings or narration | 4 | 0 | 4 |
+| Narration between quotations | 2 | 1 | 3 |
+| Blank space between quotations | 2 | 0 | 2 |
+| Signature | 1 | 0 | 1 |
+| Total | 110 | 68 | 178 |
+
+Column E of the private audit preserves the OCR result. Column F gives the visual finding. Check H0092 (8), A0031 (1), H0032 (1) and H0077 (5) against better copies before citing them verbatim. Parentheses indicate the original pair number. The interview in H0119 includes subheadings and several paragraphs that lack closing marks. The [third column](../clips/recovered-1904-02-20-williams-planet-3.jpg) prints “I want say” after “Bible,” though the preceding lines use “wont.” The source transcription in tools/complete-columns.json now preserves the difference. The original image is unchanged.
+
+### Changes to the trial sections
+
+| Case | Evidence and limits |
+| --- | --- |
+| Burrell Johnson | H0092, p. 5. The reporter interpreted a spectator’s complaint as a reference to the absence of Black jurors. The jury roll remains unchecked. |
+| Jerry Kimbrough | H0101 gives two hours from the start of trial to its end. Jury deliberation time remains unknown. |
+| Gabriel Battaile | H0265, pp. 1 and 3, reports a May 4 trial, appointment of George W. Mason, submission without argument by agreement and about 20 minutes of deliberation. |
+| Frank Allen | H0123, p. 8, reports a July 20 special session and 20 minutes of deliberation. The verb in the sentence about the absence of counsel is damaged. Check the Mecklenburg order book. |
+| Berry Seaborne | H0289, H0290, H0150 and H0291 differ on name or charge. The brief deliberation in H0290 refers to Howard Toler in Pulaski. Neither that article nor the [April 29 advance report](https://newspapers.swco.ttu.edu/bitstream/handle/20.500.12255/221833/Wichita_Daily_Times_1909_04_29.pdf#page=1) establishes that Toler was executed. |
+| Albert Jackson Jr. | A0783 reports the jury’s composition and 98 minutes of deliberation. It places the verdict on July 5, 1951, and sentencing on July 6. The [Swanson finding aid](https://arvasarchive.org/catalog/viu_repositories_4_resources_1628_c01) gives July 6 for the conviction. Leave the interval open until the court record resolves the dates. |
+| Linwood Bunch | The right column of H0204 reports 90 minutes of deliberation. The full sentence is visible even though the clipping ends mid-article. |
+
+### Verification and remaining searches
+
+A new export of the saved master reproduced the tested build. The evidence and cohort checks passed. At 390 and 1,366 pixels the reader passed all 477 files and 3,005 pages, including 64 trial summaries and seven notices of pardon. The test also checked all seven revised summaries. The generated site data changed only those trial sections and the H0119 transcription. The build script permits the specific Swanson finding aid as a trial source. The landing page requests the revised data file.
+
+Twenty-three men still have no verified newspaper reading. Eight existing Library of Congress citations cover five of them. Start with H0212–H0213 for James Harris, H0306–H0307 for Owen Goggins, H0321 for Thomas Cole and H0336–H0338 for George Matthews and John Lewis Rollins. Neither the Library of Congress viewer nor Virginia Chronicle yielded a new scan during this pass. Keep these as leads.
+
+## Initial review
 
 ## 1. Corrections and counts
 
