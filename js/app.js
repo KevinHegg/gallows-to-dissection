@@ -1128,6 +1128,7 @@
       }
       for(const [title,href] of e.trial.links) sources.append(el('a',{
         href,rel:'noopener',target:'_blank'},[trialCitation(title)]));
+      if(e.pardoned) node.append(el('h4',{text:'The trial'}));
       node.append(facts,sources);
     }
     return node;
@@ -1369,6 +1370,7 @@
   // In the pardon review, say what the sources report about the trial.
   function trialNote(e) {
     if(!e.trial)return '';
+    if(e.pardoned)return 'Already pardoned in 2021';
     const days=e.trial.days;
     return [e.trial.threat?'Mob or threat reported':'',
       days&&days<=4?'Tried '+(days===1?'the day after':days+' days after')+' arrest':''].filter(Boolean).join(' \u00b7 ');
@@ -1390,7 +1392,8 @@
       : plural(filtered.length, 'case file') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + (filtered.length && filtered.every(function (e) { return era(e) === 0; }) ? ' linked to a medical school.' : ' linked to the Board or a school.');
     if(fPardon.checked && filtered.length){
       const mobs=filtered.filter(e=>e.trial?.threat).length;
-      $('result-count').textContent=plural(filtered.length,'case file')+' in the pardon review.'+(mobs?' Sources report a mob or threat in '+mobs+'.':'');
+      $('result-count').textContent=plural(filtered.length,'case file')+' in the pardon review.'+(mobs?' Sources report a mob or threat in '+mobs+'.':'')+
+        (filtered.filter(e=>e.pardoned).length===7?' Governor Northam pardoned seven of these men in 2021.':'');
     }
     if (!filtered.length) {
       const empty=el('li',{class:'empty',text:'No case files match. '});

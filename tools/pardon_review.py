@@ -25,14 +25,15 @@ def check(path):
     related = rows('Related cases')
     ranked = rows('Review priorities')
     ids = Counter(r['Execution ID'] for r in review)
-    assert ids == Counter(expected)
+    assert ids == Counter(expected | seven)
+    assert {r['Execution ID'] for r in review if str(r['Pardon status']).startswith('Already pardoned')} == seven
     assert {r['Execution ID'] for r in related if r['Group'] == 'Murder combination'} == mixed
     assert [r['Name'] for r in related if r['Group'] == 'Ambiguous verdict'] == ['Arthur Neal']
     assert len({r['Execution ID'] for r in ranked}) == len(ranked) == 15
     assert all(r['Execution ID'] in ids for r in ranked)
     assert all(r['Sources'] and r['Reason for rating'] and
                r['Strength of evidence'] in ('A', 'B', 'C') for r in review)
-    print('Reviewed', len(ids), 'Murder combinations', len(mixed), 'Pardoned', len(seven))
+    print('Reviewed', len(ids), 'Attempts', sum(bool(r['What he was accused of doing']) for r in review), 'Murder combinations', len(mixed), 'Pardoned', len(seven))
     for col in ('Articles read (linked IDs)', 'Article before execution'):
         print(col, 'missing', sum(r[col] == 'Not found' for r in review))
 

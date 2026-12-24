@@ -832,10 +832,18 @@ def public_trials(wb, executions, articles):
              and e['date'] in ('1951-02-02','1951-02-05')}
     eligible = {e['id'] for e in executions if e['race']=='Black' and e['sex']=='Male'
                 and 'rape' in e['crime'].lower() and 'murder' not in e['crime'].lower()} - seven
-    if len(seven)!=7 or len(rows)!=93 or len(eligible)!=93 or set(review)!=eligible:
+    if len(seven)!=7 or len(rows)!=100 or len(eligible)!=93 or set(review)!=eligible|seven:
         raise ValueError('Reconcile pardon review against master before publishing.')
+    if any(str(r['Pardon status']).startswith('Already pardoned') != (r['Execution ID'] in seven) for r in rows):
+        raise ValueError('Reconcile pardon status before publishing.')
+    # Filled in for the cases that the register or a source calls an attempt. Silence is shown there.
+    attempt = {'What he was accused of doing', 'Who made the accusation', 'Other witnesses'}
+    if sum(bool(r['What he was accused of doing']) for r in rows) != 36:
+        raise ValueError('Reconcile the attempted rape cases before publishing.')
     labels = {
         'Exact charge or reported wording':'Charge in the source',
+        'What he was accused of doing':'What he was accused of doing',
+        'Who made the accusation':'Who accused him', 'Other witnesses':'Other witnesses',
         'Alleged offense':'Alleged offense', 'Arrest':'Arrest', 'Indictment':'Indictment',
         'Trial':'Trial', 'Sentence':'Sentence', 'Jury race':'Jury composition',
         'Deliberation time':'Deliberation', 'Defense counsel':'Defense',
@@ -850,7 +858,8 @@ def public_trials(wb, executions, articles):
         'theunrulyhistorian.wordpress.com':'Winchester teaching account, pp. 3–6',
         'www.handleyregional.org':'Handley collection guide',
         'archives.law.virginia.edu':'Swanson papers at UVA Law',
-        'www.courtlistener.com':'CourtListener', 'law.justia.com':'Virginia opinion'}
+        'www.courtlistener.com':'CourtListener', 'law.justia.com':'Virginia opinion',
+        'www.hmdb.org':'State historical marker A-81'}
     index={a['id']:a for a in articles}
     for e in executions:
         if e['id'] in seven:
@@ -859,7 +868,8 @@ def public_trials(wb, executions, articles):
             continue
         e['pardon_review']=True
         r=review[e['id']]
-        facts=[[label,words_date(str(r[k]))] for k,label in labels.items() if r[k] and r[k]!='Not found']
+        facts=[[label,'Not found in the sources read so far.' if r[k]=='Not found' else words_date(str(r[k]))]
+               for k,label in labels.items() if r[k] and (r[k]!='Not found' or k in attempt)]
         if not facts:
             continue
         if any(re.search(r'https?://|Family research|rating',v,re.I) for k,v in facts):
@@ -876,12 +886,15 @@ def public_trials(wb, executions, articles):
                 links.append(['%s, %s, p. %s' % (page[1], words_date(page[2]), page[3]), url])
             elif url == 'https://arvasarchive.org/catalog/viu_repositories_4_resources_1628_c01':
                 links.append(['Swanson case file finding aid', url])
+            elif domain == 'www.mhchistoricalsociety.org':
+                day = re.search(r'Historical Society, (\w+ \d+, \d{4}) '+re.escape(url)+r'$', str(r['Sources']), re.M)
+                links.append(['Martinsville-Henry County Historical Society, '+day[1], url])
             elif domain in sources:
                 links.append([sources[domain],url])
         if not ids and not links:
             raise ValueError('Missing trial source for '+e['id'])
         e['trial']={'facts':facts,'ids':ids,'links':links}
-        if r['Mob or lynching threat'] not in (None,'','Not found') and e['id'] not in NO_THREAT:
+        if r['Mob or lynching threat'] not in (None,'','Not found') and e['id'] not in NO_THREAT|seven:
             e['trial']['threat']=True
         days = re.fullmatch(r'\d+', str(r['Days from arrest to trial'] or '').strip())
         if days:
@@ -1263,7 +1276,7 @@ def main(path):
     if 'Appeals' in wb.sheetnames:
         report += f"  Court entries {len(set(a['cluster'] for a in appeals))}, people {len(set(a['eid'] for a in appeals))}\n"
     report += f"  Prison catalog descriptions {sum('arvasarchive.org/catalog/vi_vi00990_' in e['notes'] for e in executions)}\n"
-    report += f"  Pardon review 93, 2021 pardons 7, trial summaries {sum('trial' in e for e in executions)}\n"
+    report += f"  Pardon review 100, of whom 7 pardoned in 2021, trial summaries {sum('trial' in e for e in executions)}\n"
     with open(os.path.join(data, 'build-report.txt'), 'w') as f:
         f.write(report)
     print()

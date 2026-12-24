@@ -34,10 +34,10 @@ def check(browser, width):
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert page.locator('.phone-fold').count()==(9 if width<=960 else 0)
-    # "Review the 93 cases" and "Find a person" must not leave each other's filter on.
+    # "Review the 100 cases" and "Find a person" must not leave each other's filter on.
     page.click('#pardon .review-intro a[href="#pardon-review"]')
     page.wait_for_function("document.activeElement.id==='f-pardon'")
-    assert page.inner_text('#result-count').startswith('93 case files in the pardon review')
+    assert page.inner_text('#result-count').startswith('100 case files in the pardon review')
     page.locator('#pager button').last.click()
     second = page.locator('.res-name').first.inner_text()
     page.locator('.res').nth(1).click()
@@ -309,7 +309,7 @@ def check(browser, width):
     page.click('#source-matrix tbody tr:nth-child(5) td:last-child button')
     assert page.input_value('#f-source')=='kin'
     assert page.input_value('#q')==''
-    assert '64 case files match' in page.inner_text('#result-count')
+    assert '71 case files match' in page.inner_text('#result-count')
     page.click('#source-matrix tbody tr:nth-child(2) td:first-of-type button')
     assert page.input_value('#f-era')=='1865-1907'
     assert '25 case files match' in page.inner_text('#result-count')

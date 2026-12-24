@@ -13,7 +13,7 @@
   const f=by('f-pardon');
   f.checked=true;
   f.dispatchEvent(new Event('change',{bubbles:true}));
-  check(by('result-count').textContent.startsWith('93 '),'filter');
+  check(by('result-count').textContent.startsWith('100 '),'filter');
   const articles=new Set(GTD.A.map(a=>a.id));
   // Suppress rapid history changes during the bulk layout test.
   const previous=history.replaceState;
@@ -30,6 +30,7 @@
         measure(e.id+' trial',trial);
         if(e.pardoned){
           check(trial.textContent.includes('August 31, 2021') && trial.textContent.includes('headline-908808-en'),e.id+' pardon source');
+          check(e.pardon_review && e.trial && trial.querySelectorAll('.trial-links a').length>=5,e.id+' trial facts');
           totals.pardons++;
         } else {
           totals.trial++;

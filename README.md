@@ -14,7 +14,7 @@ Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cj
 
 ## Reviewing the trial evidence
 
-Run `python tools/pardon_review.py export.xlsx` before rebuilding. The case selector checks 93 register entries and seven pardons. The build exports only designated trial fields and source references for 92 files. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
+Run `python tools/pardon_review.py export.xlsx` before rebuilding. The review holds 100 rows. The case selector checks 93 register entries and the Martinsville Seven, whose Pardon status begins "Already pardoned". Three columns describe the 36 attempted rape cases (what he was accused of doing, who made the accusation, other witnesses). There the page prints "Not found" as a statement. In every other column it leaves "Not found" out. The build exports only designated trial fields and source references. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
 
 Use `index.html#pardon-review` to open the filtered list and `index.html#pardons-2021` for the seven cases. At 390px and desktop width, run [the reader test](tools/check_pardon_site.js) in a fresh page's console. Check the press map separately. Keep noindex until Kevin explicitly approves removal.
 
@@ -22,7 +22,7 @@ Use `index.html#pardon-review` to open the filtered list and `index.html#pardons
 
 | Path | What it is |
 |---|---|
-| `index.html` | Landing page, timeline, searchable case files, six featured stories and the 93-person pardon filter. |
+| `index.html` | Landing page, timeline, searchable case files, six featured stories and the 100-person pardon filter. |
 | `press-network.html`, `photographs.html`, `ai.html` | Press maps, photograph holdings and methods. |
 | `css/site.css`, `css/revision.css` | Shared styles and the review layouts. |
 | `js/app.js` | Figures in the text, the ten charts, the names, the records explorer, the press list, the tabbed clipping and certificate cards. |

@@ -61,7 +61,22 @@
   family.set(jackson,{members:['Father|Albert Jackson','Mother|Edna G. Brown','Brother|William Earl Jackson'],
     cert:'Virginia death certificate 18771',note:'The 1940 census lists Albert and William E. as sons of Edna G. Jackson. William’s death index entry names the same parents as Albert’s certificate.',
     links:[[8,'Census · Charlottesville, 1930'],[9,'Census · Charlottesville, 1940'],[19,'William Earl Jackson · Virginia death index, 1980']]});
-  family.set(hart,{members:['Father|Hart (given name unclear)','Wife'],cert:'Virginia death certificate 972',refs:['A0789']});
+  family.set(hart,{members:['Father|Hart (given name unclear)','Wife','Child'],cert:'Virginia death certificate 972',refs:['A0789'],
+    note:'The opinion in Hart v. Commonwealth says that he lived with his wife and child.'});
+  // The Martinsville Seven. Each man gave his parents' names for his own certificate.
+  const seven='anat-19510202-51690-0';
+  family.set(seven+1,{members:['Father|Frank M. Hairston','Mother|Bessie B. Harris'],cert:'Virginia death certificate 3099',
+    note:'He was not related to the other two Hairstons, according to later accounts.'});
+  family.set(seven+2,{members:['Father|Charles S. Grayson','Mother|Florence M. Carter','Wife|Josephine Smith Grayson','Son|#','Niece|#','Great-nephew|#'],
+    cert:'Virginia death certificate 3131',note:'His son, a niece and a great-nephew were there when the governor announced the pardons in 2021.'});
+  family.set(seven+3,{members:['Father|James Robert Millner','Mother|Ida Belle Smith','Sister|#','Nephew|#'],cert:'Virginia death certificate 3097',
+    note:'His sister, 14, testified at his trial. His mother asked the court for mercy. The Martinsville-Henry County Historical Society gives her first name as Ila.'});
+  family.set(seven+4,{members:['Father|Luther Hairston','Mother|Nurvy Hairston','Brother|Howard Lee Hairston'],cert:'Virginia death certificate 3124',
+    note:'The Martinsville-Henry County Historical Society calls the two men brothers. His brother’s certificate spells their mother’s name Murvy.'});
+  family.set(seven+5,{members:['Mother|Murvy Hairston','Brother|James Luther Hairston'],cert:'Virginia death certificate 3098',
+    note:'His certificate lists his father as unknown. The Martinsville-Henry County Historical Society calls the two men brothers. His brother’s certificate spells their mother’s name Nurvy.'});
+  family.set(seven+6,{members:['Father|Jerry Taylor','Mother|Jenny Hairston'],cert:'Virginia death certificate 3125'});
+  family.set(seven+7,{members:['Father|Scott Hampton','Mother|Betty Millner'],cert:'Virginia death certificate 3101'});
   family.set('anat-19430319-51710-01',{members:['Father|Bunch Mooring','Mother|Roxana Battle (given name uncertain)'],cert:'Virginia death certificate 5434'});
   family.set('anat-19140327-51760-01',{members:['Father|Billie Boyd'],cert:'Virginia death certificate 6174'});
   family.set('anat-19150611-51191-01',{members:['Brother|James Canter'],note:'Canter v. Commonwealth, 123 Va. 794, concerns James’s appeal.',court:true});
