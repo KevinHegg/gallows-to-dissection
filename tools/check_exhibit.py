@@ -297,6 +297,10 @@ def check(browser, width):
     assert page.locator('.res').count()==1
     page.click('.res')
     assert 'Lillian Pannell Moore' in page.inner_text('#rec-kin')
+    # Survivors who may be living: relationship shown, name blacked out, contact given.
+    assert page.locator('#rec-kin .redacted').count()==4
+    assert page.locator('#rec-kin .redacted').all_text_contents()==['Name withheld']*4
+    assert page.locator('#rec-kin a[href="mailto:kevinhegg@gmail.com"]').count()==1
     assert 'original letter has not been located' in page.inner_text('#rec-filing')
     page.click('#rec-kin button')
     assert page.locator('#rec-death').evaluate('n=>n===document.activeElement')

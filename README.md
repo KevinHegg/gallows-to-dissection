@@ -459,7 +459,7 @@ Three records have no recorded race and two lack map coordinates. A0423 still ne
 
 ## Publishing with GitHub Pages
 
-Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads. Parents and other kin named in public records appear on the site (Kevin, December 24, 2026). Unproved family leads and survivors who may be living stay in the private workbook.
+Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads. Parents and other kin named in public records appear on the site (Kevin, December 24, 2026). Survivors who may be living appear with their names blacked out and a note to email Kevin; their names stay in the private workbook.
 
 ## Credits
 

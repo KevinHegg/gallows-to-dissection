@@ -1,6 +1,7 @@
 /* Editorial index. Stable IDs tie each relationship and document to its evidence.
    Relationships come from published reports, death certificates and other public records. Candidates are
-   never drawn as relationships. Survivors who may still be living stay in the private workbook. */
+   never drawn as relationships. A member marked # is a survivor who may still be living: the page shows the
+   relationship with the name blacked out. Never put the name itself in this public file. */
 (function () {
   'use strict';
   const {executions,articles}=window.GTD_DATA;
@@ -54,8 +55,8 @@
         aid==='A0067'?'The Richmond Planet also published a photograph of Fife and his father. See the documents below.':''});
   }
   const pannell='anat-19320520-51083-01', jackson='anat-19520825-51540-01', hart='anat-19220123-51015-01';
-  family.set(pannell,{members:['Father|Younger Pannell','Mother|Lizzie Miller','Sister|Lillian Pannell Moore'],
-    cert:'Virginia death certificate 10584',note:'The certificate names both parents. Lillian’s obituary identifies Sam as her brother. The Halifax marriage register spells the surname Pannill.',
+  family.set(pannell,{members:['Father|Younger Pannell','Mother|Lizzie Miller','Sister|Lillian Pannell Moore','Niece|#','Nephew|#','Nephew|#','Nephew|#'],
+    cert:'Virginia death certificate 10584',note:'The certificate names both parents. Lillian’s 1997 obituary identifies Sam as her brother and names a daughter and three sons who survived her. The Halifax marriage register spells the surname Pannill.',
     links:[[10,'Marriage · Halifax, 1913'],[6,'Census · Halifax, 1930'],[11,'Lillian’s marriage · Campbell, 1964'],[12,'Obituary · The News & Advance, Dec. 19, 1997, B2']]});
   family.set(jackson,{members:['Father|Albert Jackson','Mother|Edna G. Brown','Brother|William Earl Jackson'],
     cert:'Virginia death certificate 18771',note:'The 1940 census lists Albert and William E. as sons of Edna G. Jackson. William’s death index entry names the same parents as Albert’s certificate.',
@@ -70,7 +71,7 @@
     ['anat-19371231-51107-01','Spouse'],['anat-19481029-51710-01','Spouse'],
     ['anat-19610217-51700-01','Wife|Myrtle Bunch'],['anat-19610310-51770-01','Late spouse']
   ]) family.set(id,{members:[role],cert:'Virginia death certificate'});
-  candidates.set(hart,['The 1910 census lists Harry A. Hart, age eleven, in David and Mary R. Hart’s household in Beverly Manor, Augusta County. The certificate leaves his mother unnamed. The identification remains uncertain.',4,'Census · Augusta, 1910']);
+  candidates.set(hart,['The 1910 census lists Harry A. Hart, age eleven, in David and Mary R. Hart’s household in Beverly Manor, Augusta County. The certificate leaves his mother unnamed. The identification remains uncertain. Rachel E. Brooks, who died in 1997, may have been his sister. Her obituary names their parents as Dave and Mary (Wormsley) Hart but does not mention Harry.',4,'Census · Augusta, 1910',['Possible sister’s three children','Possible sister’s surviving sister']]);
   candidates.set('anat-18950419-51069-01',['An eight-year-old Thornton Parker appears with Thornton and Susan Parker in Culpeper County, Salem district, in 1880 (ED 36, p. 394D, dwelling 467). No later document yet connects this household to the man executed in Frederick County.']);
   candidates.set('anat-19081030-51041-01',['Dale Brumfield describes Green’s father receiving the body. The Richmond register lists Charlottesville. Neither identifies the father by name or provides a receipt.',21,'Dale M. Brumfield · Virginia State Penitentiary']);
   const indexes={
@@ -107,6 +108,9 @@
     }
     if (links.size) archive.set(e.id,links);
   }
+  const redacted=()=>GTD.el('span',{class:'redacted'},[GTD.el('span',{class:'vh',text:'Name withheld'})]);
+  const withheld=()=>GTD.el('p',{class:'kin-contact'},['The blacked-out names belong to relatives who may still be living. For more information, email ',
+    GTD.el('a',{href:'mailto:kevinhegg@gmail.com',text:'kevinhegg@gmail.com'}),'.']);
   function relatives(root,e) {
     const el=GTD.el,k=family.get(e.id),hint=candidates.get(e.id);
     if (!k && !hint) return;
@@ -118,6 +122,7 @@
         const [role,name,other]=line.split('|');
         let node=el('div',{class:'kin-person'},[el('span',{text:role})]);
         if (other) node.append(button(name,()=>GTD.openRecord(news.get(other).eid)));
+        else if(name==='#') node.append(redacted());
         else if(name) node.append(el('b',{text:name}));
         groups[/^(father|mother|parents|grandfather)$/i.test(role)?0:1].push(node);
       }
@@ -126,6 +131,7 @@
       if(groups[1].length) tree.append(el('div',{class:'kin-line'},groups[1]));
       section.append(tree);
       if(k.note) section.append(el('p',{text:k.note}));
+      if(k.members.some(m=>m.endsWith('|#'))) section.append(withheld());
       const links=el('div',{class:'source-list'});
       if(k.cert) links.append(button(k.cert,()=>go(root.querySelector('#rec-death'))));
       if(k.court) links.append(button('Appeal of James Canter',()=>go(root.querySelector('#rec-documents'))));
@@ -133,7 +139,9 @@
       for(const [i,title] of k.links||[]) links.append(indexCitation(i,title));
       section.append(links);
     }
-    if(hint) section.append(el('details',{},[el('summary',{text:'Unconfirmed identification or account'}),el('p',{text:hint[0]}),hint[1]?indexCitation(hint[1],hint[2]):null]));
+    if(hint) section.append(el('details',{},[el('summary',{text:'Unconfirmed identification or account'}),el('p',{text:hint[0]}),
+      ...(hint[3]?[el('ul',{class:'kin-withheld'},hint[3].map(t=>el('li',{},[t+' ',redacted()]))),withheld()]:[]),
+      hint[1]?indexCitation(hint[1],hint[2]):null]));
     root.append(section);
   }
 
@@ -275,6 +283,6 @@
   window.GTD_RECORDS={coverage,documents,narrative,relatives,filing,story:e=>stories.get(e.id),hasStory:e=>stories.has(e.id),
     hasKin:e=>family.has(e.id)||candidates.has(e.id),hasFiling:e=>!!reported[e.id],
     hasDocs:e=>archive.has(e.id),
-    searchable:e=>family.has(e.id)?family.get(e.id).members.join(' ').replace(/\|/g,' '):'',
+    searchable:e=>family.has(e.id)?family.get(e.id).members.join(' ').replace(/[|#]/g,' '):'',
     match:(key,e)=>key==='story'?stories.has(e.id):!key||evidence[key][1](e)};
 })();
