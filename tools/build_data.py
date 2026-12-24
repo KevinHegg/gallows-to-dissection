@@ -812,7 +812,8 @@ def apply_disposition_review(executions, case_review):
 
 # Rows whose "Mob or lynching threat" cell says that no specific threat was reported.
 NO_THREAT = {'anat-19131031-51131-01','anat-19150820-51033-01','anat-19150820-51033-02',
-             'anat-19310626-51009-01','anat-19320520-51083-01','anat-19410926-51093-01'}
+             'anat-19280727-51107-01','anat-19310626-51009-01','anat-19320520-51083-01',
+             'anat-19410926-51093-01'}
 
 
 def words_date(text):
