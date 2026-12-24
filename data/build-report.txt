@@ -6,10 +6,10 @@ THE NUMBERS ON THE SITE
   other disposition                 151
   unknown                            71
   all records, every year           477
-  newspaper catalog rows           1158   (was 1137)
+  newspaper catalog rows           1192   (was 1158)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new articles: 21 (ChatGPT (clipping and transcription): 21)
+  new articles: 34 (ChatGPT (clipping and transcription): 34)
 
 TO LOOK AT
   excluded by master:
@@ -54,14 +54,14 @@ TO LOOK AT
   row held back:
     - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
   newspaper index:
-    - 62 citation-only entries remain in Kevin Hegg’s index after attaching readings.
+    - 60 citation-only entries remain in Kevin Hegg’s index after attaching readings.
   not yet read:
-    - 226 of 1158 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
+    - 226 of 1192 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
 
 FULL REGISTER AND EVIDENCE
   Board or school 176, other 182, unresolved 119
-  Distinct clippings 806, catalog rows without a reading 288
+  Distinct clippings 842, catalog rows without a reading 286
   Death records 249, pages 251
   Court entries 66, people 62
   Prison catalog descriptions 236
-  Pardon review 93, 2021 pardons 7, trial summaries 85
+  Pardon review 93, 2021 pardons 7, trial summaries 91

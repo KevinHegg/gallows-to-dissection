@@ -51,18 +51,30 @@
     }
   } finally { history.replaceState=previous; }
   by('record').close();
-  check(totals.files===477 && totals.trial===85 && totals.pardons===7,'unexpected totals');
+  check(totals.files===477 && totals.trial===91 && totals.pardons===7,'unexpected totals');
   if(issues.length) throw Error(JSON.stringify([issues.length,...issues.slice(0,5)]));
-  for(let n=861;n<=881;n++){
-    const a=GTD.A.find(row=>row.id==='A0'+n);
+  const reports=['H0227','H0340',...Array.from({length:55},(_,i)=>'A0'+(861+i))];
+  const covered=new Set();
+  for(const id of reports){
+    const a=GTD.A.find(row=>row.id===id);
+    check(a && a.clip && a.text.trim(),id+' missing source');
+    if(id.startsWith('H') || id>='A0882'){
+      for(const eid of [a.eid,...(a.related_eids||'').split(' ').filter(Boolean)]){
+        const e=GTD.ALL.find(e=>e.id===eid);
+        check(e && e.trial?.ids.includes(id) && a.date<e.date,id+' pre-execution link');
+        covered.add(eid);
+      }
+    }
     const card=GTDPress.articleCard(a);
     const scans=[a.clip,...(a.clip_more||'').split(' ').filter(Boolean)];
     const links=Array.from(card.querySelectorAll('a.clip'),el=>el.getAttribute('href'));
     check(scans.every((s,i)=>links[i]===s),a.id+' clipping order');
     const pages=Array.from(card.querySelectorAll('a[href*="virginiachronicle.com"]'),el=>new URL(el.href).searchParams.get('d'));
-    check(pages.join(' | ')===a.locator.replace('Virginia Chronicle ',''),a.id+' archive pages');
+    if(id==='A0905') check(a.locator.includes('1047941213'),id+' Danville page');
+    else check(pages.join(' | ')===a.locator.split('Virginia Chronicle ')[1],id+' archive pages');
     card.querySelectorAll('[role=tab]')[1].click();
     check(card.textContent.includes(a.text.trim().slice(-18)),a.id+' transcript ending');
   }
+  check(covered.size===37,'pre-execution coverage');
   return totals;
 })();

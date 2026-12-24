@@ -4,6 +4,12 @@ December 23, 2026 · Branch `pardon-revision` · [Initial site revision 77551dc]
 
 The starting revision on main was f1447d1. No merge or deployment. The dated Drive copy is **2026-12-23 — COMPREHENSIVE MASTER before pardon-revision (backup)**. Neither earlier workbook was edited. Nothing was deleted in Drive.
 
+## Pre-execution reporting on December 23
+
+[Thirty-six reports](record-search.md#reports-before-execution) cover the last 37 people. A0891 concerns both Jim Robinson and Benjamin White. The search supplied 42 local images and 36 transcriptions, including two entries in Hegg’s index. All 93 files now link to a report dated before execution. The Lloyd Junius Dobie match to Floyd J. Dobie remains provisional. The review has 91 public trial sections, five arrest-to-trial intervals and 41 trial-to-execution intervals. The dates and the basis for calculating them remain subject to comparison with court records.
+
+The register still contains 477 people. The catalog has 1,192 rows, 906 readings and 842 distinct clippings. Revision log 3 records the changes in rows 628–1034. A fresh export reproduced the test build. At 390 and 1,366 pixels the reader checks passed on 477 files and 3,066 pages, including the new source links and transcription endings. The figures below describe earlier stages.
+
 ## Virginia Chronicle follow-up on December 23
 
 [Twenty-one reports](record-search.md) from 23 pages supply the first linked readings for the remaining 18 files. All 93 now have newspaper material, with the Dobie match provisional. Thirty-seven still lack a report before execution. The review now gives 31 trial-to-execution intervals and 85 trial sections. The register still lists 477 people. The new evidence raises questions about the capital counts for Johnnie Edward James and Minzer Harris.
