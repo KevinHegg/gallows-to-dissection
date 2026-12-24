@@ -42,7 +42,10 @@ Sheet, the **comprehensive master**:
   listed but not read"). Muse's page captures are screenshots of a viewer, not clippings: do not copy them
   into `clips/`.
 * Kevin approved retaining existing transcriptions through 1962 on December 23, 2026.
-  Accusers may be named throughout. Keep relatives' names, private links and review ratings off the site.
+  Accusers may be named throughout. Keep private links and review ratings off the site.
+* Kevin decided on December 24, 2026 that parents and other kin named in public records belong on the site. Name
+  them, and cite the record. The `Family research` tab stays private: it holds unproved leads and survivors
+  who may still be living. Never present a possible match as a relationship.
 * Do not remove the `noindex` and `no-referrer` tags from `index.html` unless Kevin asks.
 
 ## Where things are

@@ -40,7 +40,7 @@
           lead: 'His father drove in from the country with a wagon to bring him home. The Board\u2019s secretary refused him.' },
         { t: 'text', h: 'The request', p: [
           'Morris Hopkins was hanged in Henrico County on Wednesday, April 24, 1895, for murder.',
-          'He had asked that his body go to his father, to be buried beside his sister.' ],
+          'He had asked that his body go to his father, to be buried beside his sister Julia.' ],
           src: 'Richmond Dispatch, April 26, 1895, page 2; Richmond Planet, May 4, 1895, page 1.' },
         { t: 'clip', h: 'The wagon', art: 'A0037', read: true,
           before: 'The Richmond Planet, the city\u2019s Black weekly, described what happened at the jail.' },
@@ -349,7 +349,7 @@
             'Father. 12. Name: Bunch Mooring. 13. Birthplace: Norfolk, Va.',
             'Mother. 14. Maiden name: Roxana Battle [first name uncertain]. 15. Birthplace: N.C.',
             '16. (a) Informant\u2019s own signature: C. C. Peyton. (b) Address: 500 Spring St., Richmond, Va.' ],
-          note: 'The informant is the person who supplied these facts. The doctor who signed the certificate gives the same address, 500 Spring Street. The form gives the place of death as the Virginia State Penitentiary.',
+          note: 'His mother\u2019s first name is hard to read, and Roxana is a best reading. The informant is the person who supplied these facts. The doctor who signed the certificate gives the same address, 500 Spring Street. The form gives the place of death as the Virginia State Penitentiary.',
           src: 'Virginia Department of Health, certificate of death for James Mooring Jr., state file no. 5434, 1943. Located by Kevin Hegg in Ancestry\u2019s digitized set.' },
         { t: 'doc', h: 'The cause of death',
           before: 'He died at 8:39 in the morning.',
@@ -482,7 +482,7 @@
           "t": "text",
           "h": "A mother in Richmond",
           "p": [
-            "A week before its May 11 editorial, the Planet had interviewed Morris Hopkins’s mother. Her son wanted to lie beside his sister. The family had made arrangements to take him home.",
+            "A week before its May 11 editorial, the Planet had interviewed Morris Hopkins’s mother. Her son wanted to lie beside his sister Julia. The family had made arrangements to take him home.",
             "For Hopkins, the account records the family’s arrangements for burial. For Parker, the Herald offers a prediction."
           ],
           "src": "Richmond Planet, May 4, 1895, p. 1",

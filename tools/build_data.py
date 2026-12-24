@@ -212,9 +212,6 @@ def build_certificates(rows, ids):
         if key == '1932-05-20-pannell' and ['Date', '5-31-32', 'handwritten'] in c['lines']:
             c['lines'][c['lines'].index(['Date', '5-31-32', 'handwritten'])][1] = '5-21-32'
             c['note'] = (c['note'] + ' The day in field 19 appears to be 21. An earlier transcription read 31. The filing date in field 15 is May 21.').strip()
-        if key == '1914-03-27-boyd':
-            c['note'] = re.sub(r'Father [^.]+\. ', '', c['note'])
-        c['lines'] = [line for line in c['lines'] if 'Name of husband or wife' not in line[0]]
         if previous:
             c.update({k:layout[k] for k in ('images','detail','sizes')})
             if not c['detail']:
@@ -885,6 +882,9 @@ def public_trials(wb, executions, articles):
         e['trial']={'facts':facts,'ids':ids,'links':links}
         if r['Mob or lynching threat'] not in (None,'','Not found') and e['id'] not in NO_THREAT:
             e['trial']['threat']=True
+        days = re.fullmatch(r'\d+', str(r['Days from arrest to trial'] or '').strip())
+        if days:
+            e['trial']['days']=int(days[0])
 
 
 def main(path):
@@ -1192,16 +1192,12 @@ def main(path):
     case_review = attach_case_review(articles, executions)
     attach_press_recovery(articles, 'complete-columns.json')
     apply_disposition_review(executions, case_review)
-    # Omit family leads and names from editorial metadata. Preserve the private workbook.
+    # Kevin asked on December 24, 2026 to keep parents and other kin named in public records.
+    # The "Family research" tab stays private: it holds unproved leads and people who may be living.
     for person in executions:
-        person['family'] = ''
         person['orig'] = ''
-        if person['name'] == 'John Jarvis':
-            person['body'] = re.sub(r'brother [^.,]+ for interment', 'brother for interment', person['body'])
-        if person['name'] == 'James Mooring Jr.':
-            person['notes'] = '\n'.join(line for line in person['notes'].splitlines() if 'maiden name' not in line)
-        if person['name'] == 'Luther Canter':
-            person['notes'] = re.sub(r'brother [A-Z][a-z]+,', 'brother,', person['notes'])
+        if person['family'].strip().lower() == 'not found':
+            person['family'] = ''
     indexed = sum(a['chk'] == 'index' for a in articles)
     note('newspaper index', '%d citation-only entries remain in Kevin Hegg’s index after attaching readings.' % indexed)
     unread = sum(1 for a in articles if a['chk'] not in ('', 'excerpt', 'index'))

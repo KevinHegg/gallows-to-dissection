@@ -36,7 +36,9 @@
   display:flex;flex-direction:column;margin:0;padding:1.15rem;min-width:0;
   border-top:2px solid var(--red);background:var(--card)
 }
-.register-strip{display:flex;align-items:center;min-height:48px;background:var(--paper-2);cursor:zoom-in}
+.register-strip{display:block;background:#fff;cursor:zoom-in;padding:.5rem}
+.register-strip img{display:block;width:100%;height:auto}
+.register-press{display:block;margin-top:.7rem}
 .register-pair figcaption{display:flex;flex:1;flex-direction:column;font:400 1rem/1.55 var(--serif);color:var(--ink-2);margin:1rem 0 0}
 .register-pair strong{display:block;margin-bottom:.4rem;font:400 1.8rem/1.1 var(--display);color:var(--ink)}
 .register-actions{margin-top:auto;padding-top:1rem;display:grid;grid-template-columns:1.25fr 1fr;gap:.6rem}

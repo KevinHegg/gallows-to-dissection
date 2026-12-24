@@ -14,7 +14,7 @@ Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cj
 
 ## Reviewing the trial evidence
 
-Run `python tools/pardon_review.py export.xlsx` before rebuilding. The case selector checks 93 register entries and seven pardons. The build exports only designated trial fields and source references for 91 files. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
+Run `python tools/pardon_review.py export.xlsx` before rebuilding. The case selector checks 93 register entries and seven pardons. The build exports only designated trial fields and source references for 92 files. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
 
 Use `index.html#pardon-review` to open the filtered list and `index.html#pardons-2021` for the seven cases. At 390px and desktop width, run [the reader test](tools/check_pardon_site.js) in a fresh page's console. Check the press map separately. Keep noindex until Kevin explicitly approves removal.
 
@@ -459,7 +459,7 @@ Three records have no recorded race and two lack map coordinates. A0423 still ne
 
 ## Publishing with GitHub Pages
 
-Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads and keep family research private.
+Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads. Parents and other kin named in public records appear on the site (Kevin, December 24, 2026). Unproved family leads and survivors who may be living stay in the private workbook.
 
 ## Credits
 
@@ -546,3 +546,10 @@ form `Alexandria Gazette, 1889-05-18, p. 2 https://www.loc.gov/resource/...` bec
 The count of cases with a mob or threat is every filled "Mob or lynching threat" cell except the IDs in `NO_THREAT`
 in `tools/build_data.py`, where the source reports no specific threat. The counts for speed and deliberation in the
 pardon section are typed in `index.html`: recount them when those columns change.
+
+## Running the page tests
+
+`CHROMIUM_PATH=/usr/bin/google-chrome python3 tools/check_exhibit.py` checks the home page, case files, sources page, methods
+page and press network at 390, 1280, 320 and 768 pixels. Add widths to limit the run. It opens the folded exhibits
+first, as a reader would. Fixed totals in the file are snapshots: when a rebuild changes one, check the new number
+against the data before updating it. Do not remove a check to make the run pass.

@@ -136,9 +136,9 @@
 #records .res-side{display:grid;grid-auto-flow:column;gap:.65rem;justify-content:start}
 #records .res{min-width:0}
 @media(min-width:56rem){
-  #records .res{grid-template-columns:7rem minmax(9rem,1fr) minmax(0,1.45fr) minmax(0,1fr);align-items:center}
-  #records .res-side{display:grid;grid-auto-flow:row;justify-items:end;justify-content:end;row-gap:.35rem}
-  #records .res-side .st{white-space:normal;text-align:right}
+  #records .res{grid-template-columns:7rem minmax(9rem,1fr) minmax(0,1.2fr) 18rem;align-items:center;padding-block:.8rem}
+  #records .res-side{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:.6rem}
+  #records .res-side .st{white-space:nowrap}
   #records .res-n{font-size:.74rem}
   #records #filters{grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem 1rem}
   #records #filters .f-search{grid-column:1/-1}
@@ -165,3 +165,11 @@
   #records .filter-extra select{width:100%;min-width:0}
   #records #filters .f-check input{flex:none}
 }
+
+/* Trial findings in the pardon review list. */
+.res-trial{display:block;color:var(--red);font-weight:600;font-size:.95rem;line-height:1.4;margin-top:.15rem}
+#results .empty .btn{margin:.6rem 0 0;display:block}
+#find-person{scroll-margin-top:5rem}
+.phone-fold{grid-column:1/-1;min-width:0}
+.phone-fold>.chart-card+.chart-card{margin-top:1.4rem}
+.pn-browse .pn-head{font:400 1.9rem/1.3 var(--display);margin:0 0 .55rem}

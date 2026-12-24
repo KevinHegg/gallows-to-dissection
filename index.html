@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="css/reading.css?v=2">
 <link rel="stylesheet" href="css/life-map.css?v=steps3">
 <link rel="stylesheet" href="css/case-file.css?v=lives1">
-<link rel="stylesheet" href="css/revision.css?v=3">
+<link rel="stylesheet" href="css/revision.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -29,7 +29,7 @@
        section being read, which opens two rows: the parts (data-group), then the sections of the part chosen.
        data-label is the longer name used in the two-row menu. data-menu-only links appear only there. -->
   <nav class="nav" aria-label="Sections">
-    <a href="#pardon" data-group="Life" data-menu-only>Case for pardon</a>
+    <a href="#pardon" data-group="Life">Case for pardon</a>
     <a href="#evidence" data-group="Life">Evidence</a>
     <a href="#files" data-group="Life" data-menu-only>Six Lives</a>
     <a href="#pattern" data-group="Life">The life</a>
@@ -66,7 +66,7 @@
       <p class="deck">Who had a lawyer? Who faced a mob? What happened to the bodies of the people Virginia executed?</p>
       <nav class="entry-actions" aria-label="Start here">
         <a href="#pardon">Case for pardon</a>
-        <a href="#records">Find a person</a>
+        <a href="#find-person">Find a person</a>
       </nav>
     </div>
     <figure class="hero-photo" id="photo-1899">
@@ -137,9 +137,9 @@
     <summary>What death registers and court records leave unresolved</summary>
     <p>The collection includes 249 digitized death records. They cover 199 of the 200 people executed from 1912 through 1962. The exception is Joe Lee, executed April 21, 1916. The Library of Virginia’s <a href="https://arvasarchive.org/catalog/vi_vi00990_c02_c05_c80">prison file description</a> confirms that date and identifies his folder in accession 41558, box 373, folder 40. The absence of a clear match in the death index leaves open whether anyone filed a return.</p>
 
-    <p>Two other registers record deaths by hanging, of Andrew Croxton in 1873 and Henry Jinkins in 1881, without saying whether a court ordered them. The execution count leaves both men out. <a href="sources.html#two-hangings">See the register entries and court records</a>.</p>
+    <p>The execution count leaves out two men whose county registers say “Hanged.” Andrew Croxton, 16, was <button type="button" class="inline-btn" data-newspaper="A0768">under sentence of death for rape</button> at Tappahannock in 1873. A newspaper reported that he died in jail before the hanging. The Wythe County entry for Henry Jinkins appears to match the date when <button type="button" class="inline-btn" data-newspaper="A0770">Henry Jenkins was hanged for murder</button> in West Virginia. <a href="sources.html#two-hangings">See the register entries and court records</a>.</p>
     <h3 id="rape-murder-evidence-review">Rape-related allegations and the capital verdict</h3>
-    <p>A rape allegation alone cannot establish which offense carried the death sentence. This distinction matters in the cases of eight Black men accused of both murder and a rape-related offense and three white men accused of rape or attempted rape. The <a href="https://transcription.si.edu/projects/nmaahc/58141/NMAAHC-007677191_01148/view">Freedmen’s Bureau report of October 31, 1868</a> documents murder indictments for Alexander Gardiner and Lewis Kennedy. The rape-related coding for Gardiner and Horace Terrell requires corroboration. <i>Spencer v. Commonwealth</i>, 143 Va. 531 (1925), establishes a murder conviction with alleged intent to rape. An Associated Press report in <i>The Bee</i>, March 11, 1935, p. 1 identifies Philip Jones’s capital conviction as murder and reports an alleged attempted sexual assault. It states that he did not go to trial for the other alleged murder. The newspaper page requires a subscription.</p>
+    <p>A rape allegation alone cannot establish which offense carried the death sentence. This distinction matters in the cases of eight Black men accused of both murder and a rape-related offense and three white men accused of rape or attempted rape. The <a href="https://transcription.si.edu/projects/nmaahc/58141/NMAAHC-007677191_01148/view">Freedmen’s Bureau report of October 31, 1868</a> documents murder indictments for Alexander Gardiner and Lewis Kennedy. The rape-related coding for Gardiner and Horace Terrell requires corroboration. <i>Spencer v. Commonwealth</i>, 143 Va. 531 (1925), establishes a murder conviction with alleged intent to rape. An Associated Press report in <i>The Bee</i>, March 11, 1935, p. 1 (Newspapers.com image 962380902), identifies Philip Jones’s capital conviction as murder and reports an alleged attempted sexual assault. It states that he did not go to trial for the other alleged murder. The newspaper page requires a subscription.</p>
     <p>Death certificates name the Anatomical Board for William Spencer, Shirley Winningham and Luther Canter. They identify no receiving school and leave open whether dissection followed.</p>
     <h3>Samuel Pannell’s letter</h3>
     <p>The <a href="https://archives.albany.edu/static/pdf/apap330.pdf#page=67">Victor L. Streib Papers</a> (University at Albany, M. E. Grenander Department, APAP-330, series 1, box 4, folder 43) list a file on Sam Pannell. The entry for <a href="https://archives.albany.edu/static/pdf/apap330.pdf#page=37">box 4, folder 149</a> identifies Mary Snodgrass. The finding aid does not establish what the folders contain. Pannell’s original letter to Governor Pollard remains unlocated. The Library of Virginia’s <a href="https://lva-virginia.libguides.com/clemency">clemency research guide</a> also points to the Secretary of the Commonwealth’s Executive Papers and Executive Journals. The 1934 <i>Senate Journal</i> may document the reported reprieve. See the <a href="research/pannell.md">archival references</a> and the <a href="https://archives.albany.edu/description/catalog/apap301">M. Watt Espy Papers</a>.</p>
@@ -342,9 +342,9 @@
   <p class="eyebrow">The register · 1865–1962</p>
   <h2>Case files and primary sources</h2>
   <nav class="chapter-nav" aria-label="Explore case files"><a href="#filters">Search</a><a href="#overview">Compare periods</a><a href="#files">Six Lives</a><a href="sources.html">Archive</a><a href="data/research-register.csv" download>Research register (CSV)</a></nav>
-  <p>Search <span data-stat="n_all">477</span> case files by name, locality, offense or year. Each file brings together the sources for one person. Use the book button in any file to turn the pages. Choose “Illustrated stories” under Evidence to find the longer accounts.</p>
+  <p>Search <span data-stat="n_all">477</span> case files by name, relative, locality, offense or year. Each file brings together the sources for one person. Use the book button in any file to turn the pages. Choose “Illustrated stories” under Evidence to find the longer accounts.</p>
   <form class="filters" id="filters" role="search">
-    <label class="f-search"><span>Name, place, offense or year</span>
+    <label class="f-search" id="find-person"><span>Name, relative, place, offense or year</span>
       <input type="search" id="q" autocomplete="off" placeholder="e.g. Harry Hart, Norfolk, 1904"></label>
     <label><span>Evidence</span><select id="f-source"><option value="">All case files</option></select></label>
     <label><span>Disposition</span>
@@ -441,11 +441,11 @@
       <h3>When families asked for the body</h3>
       <p class="chart-sub">Five cases illustrate how officials exercised their authority. Select a name to read the case file or a statement to examine the newspaper account. The last column gives the outcome each paper reported.</p>
       <div class="claim-grid" aria-hidden="true"><span>Case file</span><span>Family claim</span><span>Official action</span><span>Reported outcome</span></div>
-      <div class="claim-grid claim-row"><button type="button" data-record="anat-18950424-unknown-01"><small>1895</small>Morris Hopkins</button><button type="button" data-newspaper="A0037"><small>Family claim</small>Morris Hopkins’s father came with a wagon to bury his son beside his other children.</button><button type="button" data-newspaper="A0037"><small>Official action</small>A medical college representative demanded the body.</button><button type="button" data-newspaper="A0033"><small>Refusal</small>The Board’s secretary refused the request.</button></div>
+      <div class="claim-grid claim-row"><button type="button" data-record="anat-18950424-unknown-01"><small>1895</small>Morris Hopkins</button><button type="button" data-newspaper="A0037"><small>Family claim</small>John Hopkins came with a wagon to bury his son beside his other children.</button><button type="button" data-newspaper="A0037"><small>Official action</small>A medical college representative demanded the body.</button><button type="button" data-newspaper="A0033"><small>Refusal</small>The Board’s secretary refused the request.</button></div>
       <div class="claim-grid claim-row"><button type="button" data-record="anat-18960703-51147-01"><small>1896</small>Solomon Marable</button><button type="button" data-newspaper="A0051"><small>Family claim</small>Friends intervened on behalf of Marable’s widow.</button><button type="button" data-newspaper="A0050"><small>Official action</small>Officials sent the body to Richmond.</button><button type="button" data-newspaper="A0052"><small>Burial</small>The Dispatch reported burial in North Carolina.</button></div>
       <div class="claim-grid claim-row"><button type="button" data-record="anat-18970106-51710-02"><small>1897</small>Charles Williams</button><button type="button" data-newspaper="A0057"><small>Family claim</small>Williams’s mother wrote to the Norfolk city sergeant.</button><button type="button" data-newspaper="A0058"><small>Official action</small>The Board’s chairman authorized release.</button><button type="button" data-newspaper="A0061"><small>Family custody</small>His mother took his body to Mount Bethel Baptist Church.</button></div>
       <div class="claim-grid claim-row"><button type="button" data-record="anat-18970826-51760-01"><small>1897</small>Joseph Fife</button><button type="button" data-newspaper="A0618"><small>Family claim</small>Fife’s family sought his body before the execution.</button><button type="button" data-newspaper="A0067"><small>Official action</small>The Board’s secretary assigned it to the University of Virginia.</button><button type="button" data-newspaper="A0068"><small>Assignment</small>The Planet reported that his mother never received his body.</button></div>
-      <div class="claim-grid claim-row"><button type="button" data-record="anat-19040318-51161-01"><small>1904</small>Henry Williams</button><button type="button" data-newspaper="A0131"><small>Family claim</small>A petition sought to have the body delivered to his mother.</button><button type="button" data-newspaper="A0126"><small>Official action</small>Virginia’s highest court upheld the refusal to intervene.</button><button type="button" data-newspaper="A0130"><small>Receipt</small>The Rockingham Register reported receipt at the University of Virginia.</button></div>
+      <div class="claim-grid claim-row"><button type="button" data-record="anat-19040318-51161-01"><small>1904</small>Henry Williams</button><button type="button" data-newspaper="A0131"><small>Family claim</small>A petition sought to have the body delivered to his mother, Laura Williams.</button><button type="button" data-newspaper="A0126"><small>Official action</small>Virginia’s highest court upheld the refusal to intervene.</button><button type="button" data-newspaper="A0130"><small>Receipt</small>The Rockingham Register reported receipt at the University of Virginia.</button></div>
     </figure>
   </div>
   <details class="fold">
@@ -859,7 +859,7 @@
       <details>
         <summary><time>April 24, 1895</time><span class="tag">Case</span><h3>Morris Hopkins: a bunch of flowers and an empty wagon</h3></summary>
         <div class="tl-body">
-  <p>Before his execution in Henrico County, Hopkins asked to be buried beside his sister. His father drove twelve miles to Richmond. Dr. William P. Mathews claimed the body for the Board. Morris Hopkins’s father returned home with the flowers from the coffin.</p>
+  <p>Before his execution in Henrico County, Hopkins asked to be buried beside his sister Julia. His father, John Hopkins, drove twelve miles to Richmond. Dr. William P. Mathews claimed the body for the Board. John Hopkins returned home with the flowers from the coffin.</p>
           <blockquote>&ldquo;I think it hard that they would not let us have his body, but God knows what to do with them.&rdquo;<cite>Hopkins&rsquo;s mother to the Richmond Planet, May 4, 1895</cite></blockquote>
           <p>The Planet calls the law &ldquo;cruel beyond earthly conception.&rdquo; White-owned papers agree. The Richmond Dispatch, the State, the Staunton Vindicator and the Norfolk Public Ledger all call for it to be amended.</p>
           <button type="button" class="link-btn" data-record="anat-18950424-unknown-01">Open the case file for Morris Hopkins</button>
@@ -1161,7 +1161,7 @@
       </li>
     </ol>
 
-    <p class="feature-close">Mitchell used the resources of the <i>Planet</i> to secure legal assistance, pay for transport and arrange burial. A year earlier, Morris Hopkins’s father had made a similar request at the gallows in Henrico County. The Board refused him.</p>
+    <p class="feature-close">Mitchell used the resources of the <i>Planet</i> to secure legal assistance, pay for transport and arrange burial. A year earlier, John Hopkins had made a similar request at the gallows in Henrico County. The Board refused him.</p>
   </details>
 </template>
 
@@ -1188,7 +1188,7 @@
     <table id="source-matrix" aria-label="People by source and period of execution"></table>
     <figcaption>The <a href="#evidence">Evidence chart</a> counts sources. This table counts people. Select a count to list the people. Bars show the share of each period. A person may appear in several rows. The last row includes conflicting and uncertain dispositions.</figcaption>
     <details><summary>What the counts include</summary>
-      <p>Newspapers include images and passages tied directly to each person, including joint reports. Unverified leads and contextual matches are excluded. Court entries include provisional matches. Prison file descriptions link to the Library of Virginia catalog and identify the box and folder for each person. Death records include county and city registers. Each person counts once, even when an entry spans two pages.</p>
+      <p>Newspapers include images and passages tied directly to each person, including joint reports. Unverified leads and contextual matches are excluded. Court entries include provisional matches. Prison file descriptions link to the Library of Virginia catalog and identify the box and folder for each person. Death records include county and city registers. Each person counts once, even when an entry spans two pages. Family ties count relationships identified in sources, including unnamed relatives. Possible household matches appear separately.</p>
       <p>Gaps may reflect lost or inaccessible records or incomplete indexes. A report of a claim does not establish a transfer or dissection.</p>
     </details>
   </figure>
@@ -1332,7 +1332,7 @@
     <button type="button" id="rec-prev" aria-label="Previous case file">←</button>
     <span id="rec-pos" class="rec-pos" aria-live="polite"></span>
     <button type="button" id="rec-next" aria-label="Next case file">→</button>
-    <button type="button" id="rec-mode" aria-label="Page-by-page reading" aria-pressed="false" title="Read page by page">
+    <button type="button" id="rec-mode" aria-pressed="false" title="Read page by page">
       <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>
       <span>Pages</span>
     </button>
@@ -1354,17 +1354,17 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js?v=pardons6"></script>
-<script src="data/certificates.js"></script>
+<script src="data/site-data.js?v=kin1"></script>
+<script src="data/certificates.js?v=kin1"></script>
 <script src="data/appeals.js?v=court66-20261222"></script>
 <script src="js/chronicle-views.js?v=vc1"></script>
 <script src="js/press.js?v=pardons3"></script>
-<script src="js/cases.js?v=pardons1"></script>
+<script src="js/cases.js?v=kin1"></script>
 <script src="js/evidence.js?v=pardons1"></script>
-<script src="js/records.js?v=pardons1"></script>
-<script src="js/app.js?v=pardons3"></script>
+<script src="js/records.js?v=kin1"></script>
+<script src="js/app.js?v=kin1"></script>
 <script src="js/map.js?v=lives1"></script>
-<script src="js/exhibit.js?v=pardons1"></script>
+<script src="js/exhibit.js?v=kin1"></script>
 <script src="js/life-map.js?v=filters1"></script>
 </body>
 </html>

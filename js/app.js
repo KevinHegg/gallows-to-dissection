@@ -1107,7 +1107,7 @@
     if(!parts)return title;
     const date=el('span',{class:'source-date'},[parts[2]]);
     if(parts[3])date.append(el('span',{text:parts[3]}));
-    return el('span',{},[parts[1],date]);
+    return el('span',{},[parts[1].slice(0,-2),el('span',{class:'vh',text:', '}),date]);
   }
   function trialSection(e) {
     if (!e.trial && !e.pardoned) return null;
@@ -1366,6 +1366,13 @@
     page = 0;
     renderResults();
   }
+  // In the pardon review, say what the sources report about the trial.
+  function trialNote(e) {
+    if(!e.trial)return '';
+    const days=e.trial.days;
+    return [e.trial.threat?'Mob or threat reported':'',
+      days&&days<=4?'Tried '+(days===1?'the day after':days+' days after')+' arrest':''].filter(Boolean).join(' \u00b7 ');
+  }
   function turnResults(direction) {
     page+=direction;
     renderResults();
@@ -1381,14 +1388,28 @@
     $('result-count').textContent = filtered.length === ALL.length
       ? 'All ' + ALL.length + ' case files, oldest first.'
       : plural(filtered.length, 'case file') + ' match' + (filtered.length === 1 ? 'es' : '') + '. ' + count(filtered, isY) + (filtered.length && filtered.every(function (e) { return era(e) === 0; }) ? ' linked to a medical school.' : ' linked to the Board or a school.');
-    if (!filtered.length) { list.appendChild(el('li', { class: 'empty', text: 'No case files match. Clear a filter or try a shorter search.' })); }
+    if(fPardon.checked && filtered.length){
+      const mobs=filtered.filter(e=>e.trial?.threat).length;
+      $('result-count').textContent=plural(filtered.length,'case file')+' in the pardon review.'+(mobs?' Sources report a mob or threat in '+mobs+'.':'');
+    }
+    if (!filtered.length) {
+      const empty=el('li',{class:'empty',text:'No case files match. '});
+      // A filter left on should not make a person look absent from the register.
+      if([fPardon,fArt,fApp].some(n=>n.checked) || [fSource,fStatus,fRace,fEra,fCharge].some(n=>n.value)){
+        const all=el('button',{type:'button',class:'btn btn-quiet',text:'Search all '+ALL.length+' case files'});
+        all.onclick=()=>{const text=q.value;$('filters').reset();q.value=text;applyFilters();q.focus({preventScroll:true});};
+        empty.append('A filter is on. ',all);
+      } else empty.append('Try a shorter search.');
+      list.appendChild(empty);
+    }
     filtered.slice(page * PAGE, page * PAGE + PAGE).forEach(function (e) {
       var b = el('a', { href:'#r-'+e.id, class: 'res', 'data-record': e.id, 'data-list': 'filtered' }, [
         el('span', { class: 'res-date', text: fmtDate(e.date, true) }),
         el('span', { class: 'res-name' },[e.name,records.hasStory(e)?el('small',{class:'has-story',text:'Illustrated story'}):null]),
-        el('span', { class: 'res-meta', text: [e.county, e.race && e.race !== 'unknown' ? e.race : '', e.crime].filter(Boolean).join(' \u00b7 ') }),
+        el('span', { class: 'res-meta' }, [[e.county, e.race && e.race !== 'unknown' ? e.race : '', e.crime].filter(Boolean).join(' \u00b7 '),
+          fPardon.checked && trialNote(e) ? el('span',{class:'res-trial',text:trialNote(e)}) : null]),
         el('span', { class: 'res-side' }, [
-          el('span', { class: 'st st-' + cat(e), text: statusWord(e) }),
+          el('span', { class: 'st st-' + cat(e), text: (fPardon.checked ? 'Body: ' : '') + statusWord(e) }),
           e.n ? el('span', { class: 'res-n', text: plural(e.n, 'press item') }) : null
         ])
       ]);
@@ -1581,31 +1602,37 @@
       b.textContent = open ? 'Close all' : first;
     });
   });
-  // Fold exhibits on phones after their charts have been measured. Keep the
+  // Fold exhibits on phones and tablets after their charts have been measured. Keep the
   // original nodes and listeners, including the targets of deep links.
-  const phoneSections=[
+  const narrow=window.matchMedia('(max-width:60rem)');
+  const foldSections=[
     ['#files .files-grid','Explore the six illustrated stories'],
     ['#executions-by-year','Execution map and yearly totals'],
     ['[aria-labelledby="comparison-heading"] .charts','Charts by race and offense'],
-    ['#numbers .charts','Custody, racial disparities and family claims'],
+    ['#card-flow,#card-race','Custody by recorded offense and race'],
+    ['#card-era','Racial disparities before and after 1908'],
+    ['#family-claims','When families asked for the body'],
     ['#dignity .gallery','Three dissecting club photographs'],
     ['#card-session','Compare photographs with school years'],
     ['#overview .source-figure','Decade chart and evidence by period']
   ];
+  const openFolds=new Set();
   function arrangeExhibits() {
-    if(!compact.matches){
+    if(!narrow.matches){
       each('details.phone-fold',function(d){ d.firstElementChild.remove(); d.replaceWith(...d.children); });
       return;
     }
-    for(const [selector,label] of phoneSections){
+    for(const [selector,label] of foldSections){
       const nodes=Array.from(document.querySelectorAll(selector));
       if(!nodes.length || nodes[0].closest('.phone-fold'))continue;
-      const keepOpen=nodes.some(node=>node.contains(document.activeElement));
       const d=el('details',{class:'phone-fold'},[el('summary',{text:label})]);
+      const keepOpen=openFolds.has(selector) || nodes.some(node=>node.contains(document.activeElement));
       nodes[0].before(d);
       d.append(...nodes);
       if(keepOpen)d.open=true;
       d.addEventListener('toggle',()=>{
+        if(!d.isConnected)return;
+        openFolds[d.open?'add':'delete'](selector);
         if(d.open)window.dispatchEvent(new Event('resize'));
         window.dispatchEvent(new Event('scroll'));
       });
@@ -1613,7 +1640,7 @@
     reveal(location.hash.slice(1));
   }
   arrangeExhibits();
-  compact.addListener(arrangeExhibits);
+  narrow.addListener(arrangeExhibits);
   function reveal(id) {
     var n = id && $(id);
     if(id==='files'||id==='overview'){
@@ -1626,7 +1653,7 @@
     var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
     if (!a) return;
     reveal(a.hash.slice(1));
-    if(a.hash==='#pardon-review' && location.hash===a.hash && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey){
+    if(['#pardon-review','#find-person'].includes(a.hash) && location.hash===a.hash && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey){
       ev.preventDefault();
       fromHash();
     }
@@ -1689,21 +1716,28 @@
     openRecord(b.getAttribute('data-record'), which === 'sent' ? sentList : which === 'filtered' ? filtered : ALL);
   });
   each('[data-record]', function (b) { if (!byId[b.getAttribute('data-record')]) { b.hidden = true; } });
-  function fromHash() {
+  function fromHash(ev) {
     var h = location.hash || '';
+    const listLink=['#pardon-review','#find-person','#records'].includes(h);
+    // Going back from a case file returns to the same page of the same list.
+    if(listLink && dlg.open && /#r-/.test(ev?.oldURL||'')){dlg.close();return;}
     if (/^#(circulation$|press-title$|pn-|wire)/.test(h)) return location.replace('press-network.html'+h);
     if (h==='#ev-rates') return location.replace('ai.html'+h);
-    if (h==='#pardon-review') {
+    if (h==='#records' && fPardon.checked && /#pardon-review$/.test(ev?.oldURL||'')) {
+      fPardon.checked=false;
+      applyFilters();
+    }
+    if (h==='#pardon-review' || h==='#find-person') {
       if(dlg.open) dlg.close();
       $('filters').reset();
-      fPardon.checked=true;
+      fPardon.checked=h==='#pardon-review';
       applyFilters();
       if(extra)showFilters(false);
       // An initial fragment jump can run after the scripts and steal focus.
       const align=()=>requestAnimationFrame(()=>{
-        if(location.hash!=='#pardon-review')return;
-        fPardon.focus({preventScroll:true});
-        const target=innerHeight<640 ? $('pardon-review') : $('filters');
+        if(location.hash!==h)return;
+        (fPardon.checked?fPardon:q).focus({preventScroll:true});
+        const target=innerHeight<640 && fPardon.checked ? $('pardon-review') : $('filters');
         target.scrollIntoView({block:'start'});
       });
       if(document.readyState==='complete')align();
@@ -1851,7 +1885,8 @@
       el('span',{class:'key'},[el('i',{class:'sw c-unknown'}),' Unknown or disputed'])]));
     bins.forEach(function(b){
       var track=el('div',{class:'full-register-track','aria-hidden':'true'},CATS.map(function(k){return el('span',{class:'c-'+k,style:'width:'+100*b.counts[k]/maximum+'%'});}));
-      const row=el('button',{type:'button',class:'full-register-row','aria-label':'View case files for '+b.label+': '+b.total+' records; '+b.counts.sent+' Board or school; '+b.counts.buried+' other disposition; '+b.counts.unknown+' unknown'},[el('span',{text:b.label}),track,el('span',{class:'full-register-total',text:String(b.total)})]);
+      const row=el('button',{type:'button',class:'full-register-row'},[el('span',{text:b.label}),track,el('span',{class:'full-register-total',text:String(b.total)}),
+        el('span',{class:'vh',text:' case files. '+b.counts.sent+' Board or school, '+b.counts.buried+' other disposition, '+b.counts.unknown+' unknown. View them.'})]);
       row.onclick=()=>{
         $('filters').reset();
         fEra.value=b.label.replace('–','-');

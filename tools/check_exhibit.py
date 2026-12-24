@@ -1,14 +1,28 @@
 """Check the static exhibit with Python Playwright and Chromium.
-Use CHROMIUM_PATH for a system browser. Run from any directory.
+Use CHROMIUM_PATH for a system browser. Run from any directory. Pass widths to limit the run, e.g. 390 1280.
+Fixed totals are snapshots of the data. When a rebuild changes one, check the new number, then update it here.
 """
 from pathlib import Path
 import os
+import sys
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / 'index.html').as_uri()
 READER = (ROOT / 'casefiles.html').as_uri()
+NETWORK = (ROOT / 'press-network.html').as_uri()
+METHODS = (ROOT / 'ai.html').as_uri()
 FILES = ['parker', 'green', 'hart', 'pannell', 'jackson', 'marable']
+
+
+def open_folds(page):
+    """Phones and tablets fold the exhibits. Open them all, and the extra search filters, as a reader would."""
+    closed = page.locator('.phone-fold:not([open]) > summary')
+    while closed.count():
+        closed.first.click()
+    more = page.locator('.filter-toggle[aria-expanded=false]')
+    if more.count():
+        more.click()
 
 
 def check(browser, width):
@@ -18,6 +32,28 @@ def check(browser, width):
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     page.goto(HOME)
     assert not errors, errors
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    assert page.locator('.phone-fold').count()==(9 if width<=960 else 0)
+    # "Review the 93 cases" and "Find a person" must not leave each other's filter on.
+    page.click('#pardon .review-intro a[href="#pardon-review"]')
+    page.wait_for_function("document.activeElement.id==='f-pardon'")
+    assert page.inner_text('#result-count').startswith('93 case files in the pardon review')
+    page.locator('#pager button').last.click()
+    second = page.locator('.res-name').first.inner_text()
+    page.locator('.res').nth(1).click()
+    page.locator('#record[open]').wait_for()
+    page.go_back()
+    page.locator('#record').wait_for(state='hidden')
+    assert page.locator('.res-name').first.inner_text()==second
+    page.click('.entry-actions a[href="#find-person"]')
+    page.wait_for_function("document.activeElement.id==='q'")
+    page.keyboard.type('Morris Hopkins')
+    assert page.locator('.res').count()==1
+    page.check('#f-pardon')
+    page.click('#results .empty button')
+    assert page.locator('.res').count()==1 and not page.is_checked('#f-pardon')
+    page.click('#f-reset')
+    open_folds(page)
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert page.evaluate(r"""() => {
       const ids = new Set(GTD.ALL.map(e=>e.id));
@@ -77,7 +113,7 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.click('#ev-close')
     page.click('#evidence-audit summary')
-    assert page.locator('#recovery-list button').count()==34
+    assert page.locator('#recovery-list button').count()==41
     page.click('#press-recoveries summary')
     page.click('#recovery-list [data-newspaper="H0265"]')
     reading=page.locator('.press-reader[open]')
@@ -108,7 +144,7 @@ def check(browser, width):
     page.click('#newspaper-review summary')
     early = page.locator('#chart-era .hb').first
     assert early.locator('.hb-val').all_text_contents() == [
-        '17% to a medical school · 2 of 12', '0% to a medical school · 0 of 2']
+        '17% linked to a medical school · 2 of 12', '0% linked to a medical school · 0 of 2']
     assert all('a medical school' in a for a in early.locator('.hb-track').evaluate_all("els=>els.map(el=>el.getAttribute('aria-label'))"))
     assert page.evaluate("""() => {
       const early = GTD.ALL.filter(e=>e.status==='Yes' && e.date<'1884-01-28');
@@ -132,12 +168,12 @@ def check(browser, width):
     }""")
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
-        GTD.A.filter(a=>a.reading==='passage').length===44 &&
-        GTD.A.filter(a=>a.reading==='checked').length===351 &&
+        GTD.A.filter(a=>a.reading==='passage').length===43 &&
+        GTD.A.filter(a=>a.reading==='checked').length===425 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
-    assert '73 records match' in page.inner_text('#result-count')
+    assert '75 case files match' in page.inner_text('#result-count')
     page.select_option('#f-source','')
     page.evaluate("GTD.openRecord('anat-19020923-51127-01')")
     page.click('#record .source-jumps button:has-text("Newspapers")')
@@ -173,20 +209,10 @@ def check(browser, width):
     assert 'ROBBED OF HER ALL' in page.inner_text('.press-reader .art-text')
     page.keyboard.press('Escape')
     assert page.locator('[data-stat^="ai_"]:not(#ai *)').count()==0
-    assert page.locator('#ai #ev-rates tr').count()==2
-    assert '341 newspaper entries' in page.inner_text('#ai')
-    assert '207 distinct Newspapers.com clippings' in page.inner_text('#ai')
-    assert 'Newspaper' not in page.inner_text('#ai table.ba')
     assert page.evaluate("""() => ['A0784','A0785','A0612','A0613'].every(id=>{
       const a=GTD.A.find(a=>a.id===id);
       return a.by.includes('Kevin Hegg') && a.by.includes('ChatGPT');
     })""")
-    page.click('#ai details:first-of-type summary')
-    assert page.evaluate("document.documentElement.scrollWidth") <= width
-    page.click('#ai button:has-text("Morris Hopkins")')
-    assert 'Clipping saved by Kevin Hegg' in page.inner_text('#record [data-aid=A0612]')
-    page.keyboard.press('Escape')
-    page.click('#ai details:first-of-type summary')
     assert page.locator('.chapters small').all_text_contents() == ['Part 1', 'Part 2', 'Part 3']
     assert page.locator('#pattern #life-svg path[data-area]').count() == 133
     assert page.locator('.nav a[href="#map"]').get_attribute('data-group') == 'Body'
@@ -250,7 +276,7 @@ def check(browser, width):
     page.locator(".res").scroll_into_view_if_needed()
     page.wait_for_function("document.fonts.status === 'loaded'")
     page.click('.res')
-    page.locator('#record a[href="casefiles.html#pannell"]').wait_for(state="visible")
+    assert page.locator('#record .source-jumps button:has-text("The story")').count()==1
     page.click('#record .source-jumps button:has-text("Newspapers")')
     assert 'does not name Sam Pannell' in page.inner_text('#record [data-aid=A0784]')
     for aid in ('A0784','A0792','A0793','A0794','A0787'):
@@ -265,7 +291,7 @@ def check(browser, width):
     page.keyboard.press('Escape')
     page.click('#court-bars button:first-child')
     assert page.input_value('#f-source')=='state' and page.input_value('#f-race')=='Black'
-    assert '44 records match' in page.inner_text('#result-count')
+    assert '44 case files match' in page.inner_text('#result-count')
     page.click('#f-reset')
     page.fill('#q','Lizzie Miller')
     assert page.locator('.res').count()==1
@@ -278,15 +304,16 @@ def check(browser, width):
     page.click('#source-matrix tbody tr:nth-child(5) td:last-child button')
     assert page.input_value('#f-source')=='kin'
     assert page.input_value('#q')==''
-    assert '59 records match' in page.inner_text('#result-count')
+    assert '64 case files match' in page.inner_text('#result-count')
     page.click('#source-matrix tbody tr:nth-child(2) td:first-of-type button')
     assert page.input_value('#f-era')=='1865-1907'
-    assert '25 records match' in page.inner_text('#result-count')
+    assert '25 case files match' in page.inner_text('#result-count')
     page.click('#f-reset')
     page.click('.files-grid [data-record="anat-18950419-51069-01"]')
     assert page.locator('#rec-kin .kin-person').count()==0
     assert page.locator('#rec-kin details').count()==1
     page.keyboard.press('Escape')
+    page.click('summary:has-text("Browse certificates and death registers")')
     page.click('[data-certs="all"]')
     assert page.locator('#certs .cert').count() == page.evaluate('GTD_CERTS.length')
     assert page.locator('#certs .cert-line').count() == page.evaluate('GTD_CERTS.filter(c=>c.detail).length')
@@ -336,8 +363,11 @@ def check(browser, width):
       });
     }""")
     # Test all records by stable execution ID. Each full page must appear inline with a local image and download.
-    assert page.evaluate("""() => {
+    assert page.evaluate(r"""() => {
       const dlg=document.querySelector('#record'),body=document.querySelector('#rec-body');
+      // A large scan may be shown as a lighter copy in reading/. Archive links go only to free, public archives.
+      const shown=a=>[a.clip,'reading/'+a.clip.split('/').pop().replace(/\.\w+$/,'.webp')];
+      const archives=/^https:\/\/www\.(loc\.gov|virginiachronicle\.com)\//;
       for(const e of GTD.ALL){
         GTD.openRecord(e.id);
         if(body.querySelectorAll('.art[data-aid]').length!==(GTD.artsBy[e.id]||[]).length ||
@@ -356,8 +386,8 @@ def check(browser, width):
         }
         for (const a of (GTD.artsBy[e.id]||[])){
           const card=body.querySelector('[data-aid="'+a.id+'"]');
-          if(!card || (a.clip && card.querySelector('img')?.getAttribute('src')!==a.clip))return false;
-          if(card.querySelector('a[href^="http"]') || card.querySelectorAll('[role=tab]').length!==(a.clip?2:0))return false;
+          if(!card || (a.clip && !shown(a).includes(card.querySelector('img')?.getAttribute('src'))))return false;
+          if([...card.querySelectorAll('a[href^="http"]')].some(l=>!archives.test(l.href)) || card.querySelectorAll('[role=tab]').length!==(a.clip?2:0))return false;
         }
         if(body.querySelectorAll('a[href*="courtlistener.com"]').length <
             GTD_APPEALS.filter(a=>a.eid===e.id).length)return false;
@@ -373,49 +403,6 @@ def check(browser, width):
         page.click('#here')
         assert page.locator('.menu-groups button').all_text_contents()[:4]==['Life','Body','Dignity','Law']
         page.keyboard.press('Escape')
-    # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['569','entries','41','towns','·','262','paths']
-    assert page.locator('#pn-case option').count()==286
-    assert page.locator('#pn-map g[role=button]').count()==41
-    assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==569
-    assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
-    page.click('#pn-play')
-    page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
-    page.click('#pn-pace .faster')
-    assert page.locator('.playback-speed b').all_text_contents()==['2×']*4
-    page.wait_for_function("parseInt(document.querySelector('#pn-totals').innerText)>1")
-    page.click('#pn-play')
-    assert 'Resume' in page.inner_text('#pn-play')
-    page.locator('#pn-time').press('End')
-    assert '1961' in page.inner_text('#pn-date')
-    if width<500:
-        page.click('#pn-zoom')
-        assert page.evaluate("document.querySelector('#pn-scroll').scrollWidth>innerWidth")
-        page.click('#pn-zoom')
-    page.click('#pn-size')
-    assert page.locator('#pn-big[open] #pn-map').is_visible()
-    page.keyboard.press('Escape')
-    page.locator('#pn-holder #pn-map').wait_for()
-    page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '297 entries' in page.inner_text('#pn-totals')
-    page.click('#pn-clear')
-    for section,n in [('law',42),('cases',527),('board',280),('before',53)]:
-        page.select_option('#pn-subject',section)
-        assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
-        if section=='law':
-            assert '0 paths' in page.inner_text('#pn-totals')
-            assert not page.locator('#pn-map path[stroke]').count()
-    page.click('#pn-clear')
-    page.select_option('#pn-case','anat-19440526-51840-01')
-    assert '4 entries' in page.inner_text('#pn-totals')
-    assert page.locator('#pn-items details').count()==4
-    page.locator('#pn-items summary').first.click()
-    page.locator('#pn-items .art').first.wait_for()
-    page.locator('#pn-items button').filter(has_text="See this report").first.click()
-    assert page.locator('#pn-evidence').is_visible()
-    page.click('#pn-open')
-    page.click('#pn-clear')
     def person(d):
         page.evaluate("d=>GTD.openRecord(GTD.ALL.find(e=>e.id.includes(d)).id)",d)
     person('19070607')
@@ -441,7 +428,9 @@ def check(browser, width):
     card.locator('[role=tab]').nth(1).press('ArrowLeft')
     assert card.locator('.clip').is_visible()
     page.click('#record .to-story')
-    page.wait_for_function("document.querySelector('#wire-story').value==='hopkins'")
+    page.wait_for_url('**/press-network.html*')
+    page.locator('#wire-story').wait_for()
+    page.wait_for_function("document.querySelector('#wire-story')?.value==='hopkins'")
     assert page.locator('.dispatches button').count()==8
     page.locator('.dispatches button').filter(has_text='Credited reprint').click()
     assert page.locator('.wire-detail a[href^="http"]').count()==0
@@ -476,17 +465,21 @@ def check(browser, width):
     page.click('.wire-stats button')
     assert page.locator('.dispatches button').count()==68
     assert page.evaluate("document.documentElement.scrollWidth") <= width
-    assert page.evaluate("""() => GTD.A.every(a=>{
+    assert page.evaluate(r"""() => {
+      // A large scan may be shown as a lighter copy in reading/. Archive links go only to free, public archives.
+      const shown=a=>[a.clip,'reading/'+a.clip.split('/').pop().replace(/\.\w+$/,'.webp')];
+      const archives=/^https:\/\/www\.(loc\.gov|virginiachronicle\.com)\//;
+      return GTD.A.every(a=>{
       const card = GTD.articleCard(a), tabs=card.querySelectorAll('[role=tab]');
       if (a.url!=='index.html#news-'+a.id || tabs.length!==(a.clip?2:0)) return false;
       if(a.clip){
         tabs[1].click();
         if(!card.querySelector('.tabpanel:not([hidden])')?.textContent.trim()) return false;
         tabs[0].click();
-        if(card.querySelector('.tabpanel:not([hidden]) img')?.getAttribute('src')!==a.clip) return false;
+        if(!shown(a).includes(card.querySelector('.tabpanel:not([hidden]) img')?.getAttribute('src'))) return false;
       }
-      return !card.querySelector('a[href^="http"]');
-    })""")
+      return [...card.querySelectorAll('a[href^="http"]')].every(l=>archives.test(l.href));
+    });}""")
     page.goto(HOME+'#news-A0128')
     page.locator('.press-reader[open] [role=tab]').last.click()
     assert 'Laura Williams' in page.inner_text('.press-reader .art-text')
@@ -494,27 +487,104 @@ def check(browser, width):
     page.locator('[data-newspaper="A0036 A0037"]').first.click()
     assert page.locator('.press-reader[open] .art').count()==2
     page.click('.press-reader header button')
+    # Old essay links open the matching case file.
+    for file in FILES:
+        page.goto('about:blank')
+        page.goto(READER+'#'+file)
+        page.wait_for_function("name=>document.querySelector('#record[open] #rec-name')?.textContent.toLowerCase().includes(name)",arg=file)
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+    page.goto('about:blank')
     page.goto(READER+'#parker/2')
+    page.locator('#record[open]').wait_for()
     assert page.evaluate("""() => [...document.querySelectorAll('[data-newspaper]')].every(el=>
       el.dataset.newspaper.split(' ').every(id=>GTD_DATA.articles.some(a=>a.id===id)))""")
-    page.locator('[data-newspaper=A0031]').first.click()
+    page.locator('#record [data-newspaper=A0031]:visible').first.click()
     page.locator('.press-reader[open] [role=tab]').last.click()
     assert page.locator('.press-reader .tabpanel:not([hidden])').inner_text().strip()
     page.keyboard.press('Escape')
     page.locator('.press-reader').wait_for(state='hidden')
-    assert page.url.endswith('#parker/2')
-    for file in FILES:
-        page.goto(READER+'#'+file)
-        page.wait_for_function("name=>document.querySelector('#bar-title').textContent.toLowerCase().includes(name)",arg=file)
-        assert page.evaluate("document.documentElement.scrollWidth") <= width
+    assert page.locator('#record[open]').count()==1
+    check_sources(page, width)
+    check_methods(page, width)
+    check_network(page, width)
     assert not errors, errors
     page.close()
     print(width, 'passed')
 
 
+def check_sources(page, width):
+    page.goto((ROOT / 'sources.html').as_uri()+'#two-hangings')
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    # The register captions must agree with the newspaper reports held on this site.
+    text = page.inner_text('.library-hangings')
+    assert 'Smith and Anna Croxton' in text and 'Anthony and Amanda Jinkins' in text
+    assert 'November 4' not in text and 'died in jail' in text
+    for aid in ('A0768', 'A0770'):
+        assert page.locator(f'.library-hangings a[href="index.html#news-{aid}"]').count()==1
+    assert page.evaluate("""async () => { const imgs=[...document.querySelectorAll('.register-strip img')];
+      for(const i of imgs){i.loading='eager';await i.decode();} return imgs.length===2; }""")
+
+
+def check_methods(page, width):
+    page.goto(METHODS)
+    assert page.locator('#ai #ev-rates tr').count()==2
+    assert '341 newspaper entries' in page.locator('#ai').text_content()
+    assert '207 distinct Newspapers.com clippings' in page.locator('#ai').text_content()
+    assert 'Newspaper' not in page.inner_text('#ai table.ba')
+    page.click('#ai details:first-of-type summary')
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+
+
+def check_network(page, width):
+    page.goto(NETWORK)
+    # Distinguish entries, town counts and distinct case-locality/town pairs.
+    assert page.inner_text('#pn-totals').split()==['582','entries','41','towns','·','268','paths']
+    assert page.locator('#pn-case option').count()==296
+    assert page.locator('#pn-map g[role=button]').count()==41
+    assert page.locator('#pn-map path[d*="NaN"]').count()==0
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==582
+    assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
+    page.click('#pn-play')
+    page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
+    page.click('#pn-pace .faster')
+    assert page.locator('.playback-speed b').all_text_contents()==['2×']*2
+    page.wait_for_function("parseInt(document.querySelector('#pn-totals').innerText)>1")
+    page.click('#pn-play')
+    assert 'Resume' in page.inner_text('#pn-play')
+    page.locator('#pn-time').press('End')
+    assert '1961' in page.inner_text('#pn-date')
+    if width<500:
+        page.click('#pn-zoom')
+        assert page.evaluate("document.querySelector('#pn-scroll').scrollWidth>innerWidth")
+        page.click('#pn-zoom')
+    page.click('#pn-size')
+    assert page.locator('#pn-big[open] #pn-map').is_visible()
+    page.keyboard.press('Escape')
+    page.locator('#pn-holder #pn-map').wait_for()
+    page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
+    assert '301 entries' in page.inner_text('#pn-totals')
+    page.click('#pn-clear')
+    for section,n in [('law',42),('cases',540),('board',275),('before',64)]:
+        page.select_option('#pn-subject',section)
+        assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
+        if section=='law':
+            assert '0 paths' in page.inner_text('#pn-totals')
+            assert not page.locator('#pn-map path[stroke]').count()
+    page.click('#pn-clear')
+    page.select_option('#pn-case','anat-19440526-51840-01')
+    assert '4 entries' in page.inner_text('#pn-totals')
+    assert page.locator('#pn-items details').count()==4
+    page.locator('#pn-items summary').first.click()
+    page.locator('#pn-items .art').first.wait_for()
+    page.locator('#pn-items button').filter(has_text="See this report").first.click()
+    assert page.locator('#pn-evidence').is_visible()
+    page.click('#pn-open')
+    page.click('#pn-clear')
+
+
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
-        for width in (390, 1280, 320, 768):
+        for width in [int(w) for w in sys.argv[1:]] or (390, 1280, 320, 768):
             check(browser, width)
         browser.close()

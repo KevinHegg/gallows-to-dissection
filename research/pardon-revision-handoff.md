@@ -144,4 +144,4 @@ The new summaries contain no direct quotations. Key evidence was compared with s
 
 ## Decisions for Kevin
 
-Retain the existing newspaper transcriptions through 1962, permit accusers’ names and keep noindex pending explicit approval. Family leads were excluded and identified relatives removed from editorial prose. Historical facsimiles and verbatim sources can still name relatives. Decide whether to mask those passages or restrict access before publication. Decide whether to add Flood and Johnson after reconciliation. No changes to main.
+Retain the existing newspaper transcriptions through 1962, permit accusers’ names and keep noindex pending explicit approval. Family leads were excluded and identified relatives removed from editorial prose. (Reversed December 24, 2026: kin named in public records are back.) Historical facsimiles and verbatim sources can still name relatives. Decide whether to mask those passages or restrict access before publication. Decide whether to add Flood and Johnson after reconciliation. No changes to main.
