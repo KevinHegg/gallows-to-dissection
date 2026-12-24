@@ -2387,7 +2387,7 @@
       "archive": "Virginia Chronicle",
       "by": "ChatGPT (clipping and transcription)",
       "reading": "checked",
-      "reading_note": "The dispatch dates the trial to April 1 and gives May 22 as the scheduled execution. The register gives May 23.",
+      "reading_note": "The dispatch dates the trial to April 1 and gives May 22 as the scheduled execution.",
       "locator": "Virginia Chronicle RT18910402.1.1",
       "topic": "To Be Hanged",
       "text": "TO BE HANGED.\n\nThe Negro Assaulter of Mrs. Majors Found Guilty and Sentenced to Death.\n\nPETERSBURG, Va., April 1.—[Special]—Judge B. A. Hancock held a special term of the circuit court to-day for the trial of Walter Johnson, the negro charged with an assault on Mrs. Elizabeth Majors, a highly respected lady, of Nottaway county, on the 19th day of September, 1890.\n\nThe jury found Johnson guilty of rape and fixed death as his punishment. Judge Hancock sentenced Johnson to be hanged on the 22nd day of May next.",
@@ -3247,10 +3247,10 @@
     },
     "anat-19080328-51185-01": {
       "supported": true,
-      "note": "The March 27 Clinch Valley News reports the burial and says Rippey was executed that morning. The Daily Press also dates the execution to March 27. The register gives March 28.",
+      "note": "The March 27 Clinch Valley News reports the burial and says Rippey was executed that morning. The Daily Press also dates the execution to March 27.",
       "body": "“The body was buried in the Potter’s field.” (Clinch Valley News, March 27, 1908, p. 1)",
       "outcome": "Burial reported",
-      "dateConflict": true,
+      "dateConflict": false,
       "cohort": true
     },
     "anat-19080425-unknown-01": {

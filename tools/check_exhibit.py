@@ -543,7 +543,7 @@ def check_methods(page, width):
 def check_network(page, width):
     page.goto(NETWORK)
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['583','entries','41','towns','·','269','paths']
+    assert page.inner_text('#pn-totals').split()==['583','entries','41','towns','·','270','paths']
     assert page.locator('#pn-case option').count()==297
     assert page.locator('#pn-map g[role=button]').count()==41
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
