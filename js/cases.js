@@ -209,8 +209,9 @@
           src: 'Richmond Planet, September 4, 1897. Date of the photograph from ' + HEGG + '.' },
         { t: 'text', h: 'The charge', p: [
           'Fife was about nineteen. In July 1897 he was indicted in Richmond for attempted criminal assault, the newspapers\u2019 phrase for attempted rape. The jury took half an hour.',
+          'On the day of his arrest, the Norfolk Virginian reported, there were \u201cthreats of lynching\u201d in the city. Fife was sent to jail for safekeeping. Several men went to tell Judge Witt, sick in bed, of their fears, and he called a special grand jury for the morning of July 16.',
           'Virginia had made the attempt a hanging crime only three years before. He was sentenced to hang.' ],
-          src: HEGG + ', from the Norfolk Virginian, July 17 and 21, 1897.' },
+          src: 'Norfolk Virginian, July 16, 1897, page 1; ' + HEGG + ', from the Norfolk Virginian, July 17 and 21, 1897.' },
         { t: 'quote', h: 'Before the hanging',
           before: 'Nearly three weeks before the day, the Planet wrote that a request would be made to the Anatomical Board for his body. Of the law that gave the Board its claim, it said:',
           q: ['\u201ca hideous enactment, and every feeling of nature is against it.\u201d'],

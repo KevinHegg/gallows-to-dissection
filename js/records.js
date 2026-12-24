@@ -56,8 +56,8 @@
   }
   const pannell='anat-19320520-51083-01', jackson='anat-19520825-51540-01', hart='anat-19220123-51015-01';
   family.set(pannell,{members:['Father|Younger Pannell','Mother|Lizzie Miller','Sister|Lillian Pannell Moore','Niece|#','Nephew|#','Nephew|#','Nephew|#'],
-    cert:'Virginia death certificate 10584',note:'The certificate names both parents. Lillian’s 1997 obituary identifies Sam as her brother and names a daughter and three sons who survived her. The Halifax marriage register spells the surname Pannill.',
-    links:[[10,'Marriage · Halifax, 1913'],[6,'Census · Halifax, 1930'],[11,'Lillian’s marriage · Campbell, 1964'],[12,'Obituary · The News & Advance, Dec. 19, 1997, B2']]});
+    cert:'Virginia death certificate 10584',note:'The certificate names both parents. Lillian’s obituary identifies Sam as her brother and names a daughter and three sons who survived her. The citation is withheld with the names. The Halifax marriage register spells the surname Pannill.',
+    links:[[10,'Marriage · Halifax, 1913'],[6,'Census · Halifax, 1930'],[11,'Lillian’s marriage · Campbell, 1964']]});
   family.set(jackson,{members:['Father|Albert Jackson','Mother|Edna G. Brown','Brother|William Earl Jackson'],
     cert:'Virginia death certificate 18771',note:'The 1940 census lists Albert and William E. as sons of Edna G. Jackson. William’s death index entry names the same parents as Albert’s certificate.',
     links:[[8,'Census · Charlottesville, 1930'],[9,'Census · Charlottesville, 1940'],[19,'William Earl Jackson · Virginia death index, 1980']]});
@@ -71,7 +71,7 @@
     ['anat-19371231-51107-01','Spouse'],['anat-19481029-51710-01','Spouse'],
     ['anat-19610217-51700-01','Wife|Myrtle Bunch'],['anat-19610310-51770-01','Late spouse']
   ]) family.set(id,{members:[role],cert:'Virginia death certificate'});
-  candidates.set(hart,['The 1910 census lists Harry A. Hart, age eleven, in David and Mary R. Hart’s household in Beverly Manor, Augusta County. The certificate leaves his mother unnamed. The identification remains uncertain. Rachel E. Brooks, who died in 1997, may have been his sister. Her obituary names their parents as Dave and Mary (Wormsley) Hart but does not mention Harry.',4,'Census · Augusta, 1910',['Possible sister’s three children','Possible sister’s surviving sister']]);
+  candidates.set(hart,['The 1910 census lists Harry A. Hart, age eleven, in David and Mary R. Hart’s household in Beverly Manor, Augusta County. The certificate leaves his mother unnamed. The identification remains uncertain. Rachel E. Brooks may have been his sister. Her obituary names their parents as Dave and Mary (Wormsley) Hart but does not mention Harry.',4,'Census · Augusta, 1910',['Possible sister’s three children','Possible sister’s surviving sister']]);
   candidates.set('anat-18950419-51069-01',['An eight-year-old Thornton Parker appears with Thornton and Susan Parker in Culpeper County, Salem district, in 1880 (ED 36, p. 394D, dwelling 467). No later document yet connects this household to the man executed in Frederick County.']);
   candidates.set('anat-19081030-51041-01',['Dale Brumfield describes Green’s father receiving the body. The Richmond register lists Charlottesville. Neither identifies the father by name or provides a receipt.',21,'Dale M. Brumfield · Virginia State Penitentiary']);
   const indexes={
@@ -81,7 +81,6 @@
     "9": "Ancestry collection 2442, record 17880939",
     "10": "Ancestry collection 62154, record 216363",
     "11": "Ancestry collection 9279, record 28524207",
-    "12": "Newspapers.com image 985789434",
     "19": "Ancestry collection 9278, record 1387120",
     "21": "Book excerpt in Style Weekly"
 };
