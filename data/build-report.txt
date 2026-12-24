@@ -6,10 +6,10 @@ THE NUMBERS ON THE SITE
   other disposition                 151
   unknown                            71
   all records, every year           477
-  newspaper catalog rows           1192   (was 1158)
+  newspaper catalog rows           1192
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new articles: 34 (ChatGPT (clipping and transcription): 34)
+  Nothing that changes a number.
 
 TO LOOK AT
   excluded by master:
@@ -64,4 +64,4 @@ FULL REGISTER AND EVIDENCE
   Death records 249, pages 251
   Court entries 66, people 62
   Prison catalog descriptions 236
-  Pardon review 93, 2021 pardons 7, trial summaries 91
+  Pardon review 93, 2021 pardons 7, trial summaries 92

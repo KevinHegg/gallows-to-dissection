@@ -813,6 +813,19 @@ def apply_disposition_review(executions, case_review):
 
 
 
+# Rows whose "Mob or lynching threat" cell says that no specific threat was reported.
+NO_THREAT = {'anat-19131031-51131-01','anat-19150820-51033-01','anat-19150820-51033-02',
+             'anat-19310626-51009-01','anat-19320520-51083-01','anat-19410926-51093-01'}
+
+
+def words_date(text):
+    """A cell holding only an ISO date reads as words on the page."""
+    if not re.fullmatch(r'\d{4}-\d\d-\d\d', text):
+        return text
+    d = datetime.date.fromisoformat(text)
+    return '%s %d, %d' % (d.strftime('%B'), d.day, d.year)
+
+
 def public_trials(wb, executions, articles):
     """Allowlist evidence only. Never export a full private review row."""
     rows = read_tab(wb['Pardon review'])
@@ -848,7 +861,7 @@ def public_trials(wb, executions, articles):
             continue
         e['pardon_review']=True
         r=review[e['id']]
-        facts=[[label,str(r[k])] for k,label in labels.items() if r[k] and r[k]!='Not found']
+        facts=[[label,words_date(str(r[k]))] for k,label in labels.items() if r[k] and r[k]!='Not found']
         if not facts:
             continue
         if any(re.search(r'https?://|Family research|rating',v,re.I) for k,v in facts):
@@ -860,13 +873,18 @@ def public_trials(wb, executions, articles):
         links = []
         for url in re.findall(r'https://[^\s]+',str(r['Sources'])):
             domain=url.split('/')[2]
-            if url == 'https://arvasarchive.org/catalog/viu_repositories_4_resources_1628_c01':
+            page = re.search(r'^([^\n,]+), (\d{4}-\d\d-\d\d), p\. (\d+) '+re.escape(url)+r'$', str(r['Sources']), re.M)
+            if domain == 'www.loc.gov' and page:
+                links.append(['%s, %s, p. %s' % (page[1], words_date(page[2]), page[3]), url])
+            elif url == 'https://arvasarchive.org/catalog/viu_repositories_4_resources_1628_c01':
                 links.append(['Swanson case file finding aid', url])
             elif domain in sources:
                 links.append([sources[domain],url])
         if not ids and not links:
             raise ValueError('Missing trial source for '+e['id'])
         e['trial']={'facts':facts,'ids':ids,'links':links}
+        if r['Mob or lynching threat'] not in (None,'','Not found') and e['id'] not in NO_THREAT:
+            e['trial']['threat']=True
 
 
 def main(path):

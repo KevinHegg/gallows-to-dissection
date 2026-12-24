@@ -536,3 +536,13 @@ are separate printings of substantially the same account. Their shared wording
 does not establish independent corroboration. The matched table preserves
 earlier lead identifiers for five identified printings without assigning a
 second copy to the same execution.
+
+## Trial sections: wording
+
+The "Trial and review" text comes from the "Pardon review" tab, columns F to Z. Write it for a reader, not a researcher:
+name the newspaper and give its date instead of an article ID, and put checks still to be made in the Gaps column.
+A cell that holds only a date such as `1894-09-10` appears on the page as "September 10, 1894". A line in Sources in the
+form `Alexandria Gazette, 1889-05-18, p. 2 https://www.loc.gov/resource/...` becomes a labelled link to that page.
+The count of cases with a mob or threat is every filled "Mob or lynching threat" cell except the IDs in `NO_THREAT`
+in `tools/build_data.py`, where the source reports no specific threat. The counts for speed and deliberation in the
+pardon section are typed in `index.html`: recount them when those columns change.

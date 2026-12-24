@@ -19,3 +19,6 @@
  .review-intro,#rec-trial .trial-facts>div{grid-template-columns:minmax(0,1fr)}
  .review-intro>div+div{border-top:none;padding:0}
 }
+
+.pardon-findings{margin:1.5rem 0;padding:0;list-style:none;display:grid;gap:.9rem}
+.pardon-findings li{border-top:1px solid var(--rule,#ccc);padding-top:.9rem;max-width:44rem}

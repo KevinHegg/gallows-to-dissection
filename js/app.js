@@ -169,6 +169,7 @@
   S.white_known = count(V, function (e) { return isW(e) && known(e); });
   S.black_pct = pct(S.black_sent, S.black_known);
   S.white_pct = pct(S.white_sent, S.white_known);
+  S.trial_threat = ALL.filter(function (e) { return e.trial && e.trial.threat; }).length;
   S.rape_total = count(V, function (e) { return e.rape; });
   S.rape_black = count(V, function (e) { return e.rape && isB(e); });
   S.att_total = count(V, function (e) { return /attempt/i.test(e.crime); });
@@ -1112,8 +1113,11 @@
       const facts=el('dl',{class:'trial-facts'});
       for(const [label,value] of e.trial.facts) dlRow(facts,label,value);
       const sources=el('div',{class:'trial-links'},[el('strong',{text:'Sources'})]);
-      for(const id of e.trial.ids) sources.append(el('button',{
-        type:'button',class:'link-btn','data-newspaper':id,text:id}));
+      for(const id of e.trial.ids) {
+        const a=A.find(row=>row.id===id);
+        sources.append(el('button',{type:'button',class:'link-btn','data-newspaper':id,
+          text:a?a.paper.replace(/^The /,'').replace(/ \(.*$/,'')+', '+fmtDate(a.date)+(a.page?', p. '+a.page:''):id}));
+      }
       for(const [title,href] of e.trial.links) sources.append(el('a',{
         href,rel:'noopener',target:'_blank',text:title}));
       node.append(facts,sources);

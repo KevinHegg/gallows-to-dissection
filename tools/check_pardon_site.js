@@ -51,7 +51,7 @@
     }
   } finally { history.replaceState=previous; }
   by('record').close();
-  check(totals.files===477 && totals.trial===91 && totals.pardons===7,'unexpected totals');
+  check(totals.files===477 && totals.trial===92 && totals.pardons===7,'unexpected totals');
   if(issues.length) throw Error(JSON.stringify([issues.length,...issues.slice(0,5)]));
   const reports=['H0227','H0340',...Array.from({length:55},(_,i)=>'A0'+(861+i))];
   const covered=new Set();
