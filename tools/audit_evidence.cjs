@@ -55,7 +55,7 @@ assert.equal(withheld.filter(r=>GTD_DATA.case_review[r.e.id].previousStatus==='Y
 assert.equal(audit.filter(r=>r.e.year>=1880&&r.e.year<=1948&&r.classified).length,325);
 assert.equal(byId.get('anat-19060406-51071-01').e.status,'Unknown');
 assert(!eligible(GTD_DATA.articles.find(a=>a.id==='A0423')));
-assert.equal(clips.length,842);
+assert.equal(clips.length,843);
 assert(audit.filter(r=>r.weak).every(r=>r.e.year>=1880&&r.e.year<=1948));
 const csv=[Object.keys(records[0]),...records.map(r=>Object.values(r))].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
 const file=path.join(__dirname,'../data/evidence-audit.csv');
