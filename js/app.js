@@ -1101,6 +1101,14 @@
     recBody.append(n);
     return n;
   }
+  // Split only the presentation of dated citations. Keep their text intact.
+  function trialCitation(title) {
+    const parts=/^(.+, )(\w+ \d{1,2}, \d{4})(, p\. .+)?$/.exec(title);
+    if(!parts)return title;
+    const date=el('span',{class:'source-date'},[parts[2]]);
+    if(parts[3])date.append(el('span',{text:parts[3]}));
+    return el('span',{},[parts[1],date]);
+  }
   function trialSection(e) {
     if (!e.trial && !e.pardoned) return null;
     const node=el('section',{class:'case-info',id:'rec-trial'},[
@@ -1115,11 +1123,11 @@
       const sources=el('div',{class:'trial-links'},[el('strong',{text:'Sources'})]);
       for(const id of e.trial.ids) {
         const a=A.find(row=>row.id===id);
-        sources.append(el('button',{type:'button',class:'link-btn','data-newspaper':id,
-          text:a?a.paper.replace(/^The /,'').replace(/ \(.*$/,'')+', '+fmtDate(a.date)+(a.page?', p. '+a.page:''):id}));
+        const title=a?a.paper.replace(/^The /,'').replace(/ \(.*$/,'')+', '+fmtDate(a.date)+(a.page?', p. '+a.page:''):id;
+        sources.append(el('button',{type:'button',class:'link-btn','data-newspaper':id},[trialCitation(title)]));
       }
       for(const [title,href] of e.trial.links) sources.append(el('a',{
-        href,rel:'noopener',target:'_blank',text:title}));
+        href,rel:'noopener',target:'_blank'},[trialCitation(title)]));
       node.append(facts,sources);
     }
     return node;
@@ -1215,9 +1223,11 @@
     if(sheets[current+dir])displaySheet(current+dir,true);
     else moveFile(dir,dir<0);
   }
+  let caseOrigin;
   function openRecord(id,list,opts={}) {
     const e=byId[id];if(!e || !dlg)return;
     const alreadyOpen=dlg.open;
+    if(!alreadyOpen)caseOrigin=document.activeElement;
     if(!alreadyOpen) returnHash=/^#(?:r-|marable$|steps$|news-)/.test(location.hash)?'':location.hash;
     curList=list?.includes?.(e)?list:ALL;
     curIdx=curList.indexOf(e);
@@ -1278,6 +1288,8 @@
       history.replaceState(null,'',location.pathname+location.search+returnHash);
     }
     recBody.replaceChildren();sheets=[];activeCase=null;
+    if(caseOrigin?.isConnected && (document.activeElement===document.body || dlg.contains(document.activeElement)))caseOrigin.focus({preventScroll:true});
+    caseOrigin=null;
   });
   dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close();});
   dlg.addEventListener('keydown',ev=>{
@@ -1301,7 +1313,38 @@
   var fPardon = $('f-pardon');
   var fSource = $('f-source'), q = $('q'), fStatus = $('f-status'), fRace = $('f-race'), fEra = $('f-era'), fCharge = $('f-charge'), fArt = $('f-articles'), fApp = $('f-appeal');
   function hay(e) { return ((e.id === 'anat-19320520-51083-01' ? 'Samuel Pannell ' : '') + e.name + ' ' + e.sort + ' ' + e.county + ' ' + e.crime + ' ' + e.year + ' ' + e.school + ' ' + records.searchable(e)).toLowerCase(); }
+  // On small screens keep the name search, review checkbox and Clear in reach.
+  const compact = window.matchMedia('(max-width:46rem)');
+  let extra, toggle;
+  function showFilters(open) {
+    extra.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+  }
+  function arrangeFilters(){
+    const form=$('filters');
+    if(!form)return;
+    if(compact.matches && !extra){
+      extra=el('div',{id:'more-filters',class:'filter-extra'});
+      toggle=el('button',{type:'button',class:'filter-toggle','aria-controls':extra.id,text:'More filters'});
+      toggle.onclick=()=>showFilters(extra.hidden);
+      form.append(toggle,extra);
+      for(const field of [fSource,fStatus,fRace,fEra,fCharge,fArt,fApp])extra.append(field.closest('label'));
+      showFilters(false);
+    }else if(!compact.matches && extra){
+      for(const field of [fSource,fStatus,fRace,fEra,fCharge])form.insertBefore(field.closest('label'),$('pardon-review'));
+      for(const field of [fArt,fApp])form.insertBefore(field.closest('label'),$('f-reset'));
+      extra.remove();toggle.remove();extra=toggle=null;
+    }
+    updateExtra();
+  }
+  function updateExtra() {
+    if(!extra)return;
+    const count=[fStatus.value,fRace.value,fEra.value,fCharge.value,fSource.value,fArt.checked,fApp.checked].filter(Boolean).length;
+    toggle.textContent=count?'More filters ('+count+' active)':'More filters';
+    if(count && extra.hidden)showFilters(true);
+  }
   function applyFilters() {
+    updateExtra();
     var terms = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
     var st = fStatus.value, race = fRace.value, er = fEra.value.split('-'), ch = fCharge.value, art = fArt.checked;
     if(!fPardon.checked && location.hash==='#pardon-review') history.replaceState(null,'','#records');
@@ -1322,6 +1365,14 @@
     });
     page = 0;
     renderResults();
+  }
+  function turnResults(direction) {
+    page+=direction;
+    renderResults();
+    const count=$('result-count');
+    count.tabIndex=-1;
+    count.focus({preventScroll:true});
+    count.scrollIntoView({block:'start'});
   }
   function renderResults() {
     var list = $('results'), pager = $('pager');
@@ -1348,8 +1399,8 @@
     if (pages > 1) {
       var prev = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Earlier', disabled: page === 0 });
       var next = el('button', { type: 'button', class: 'btn btn-quiet', text: 'Later', disabled: page >= pages - 1 });
-      prev.addEventListener('click', function () { page--; renderResults(); $('records').scrollIntoView(); });
-      next.addEventListener('click', function () { page++; renderResults(); $('records').scrollIntoView(); });
+      prev.addEventListener('click', function () { turnResults(-1); });
+      next.addEventListener('click', function () { turnResults(1); });
       pager.appendChild(prev);
       pager.appendChild(el('span', { text: 'Page ' + (page + 1) + ' of ' + pages }));
       pager.appendChild(next);
@@ -1382,6 +1433,8 @@
     [q, fPardon, fSource, fStatus, fRace, fEra, fCharge, fArt, fApp].forEach(function (n) { if (!n) { return; } n.addEventListener('input', applyFilters); if(n !== q) n.addEventListener('change', applyFilters); });
     $('filters').addEventListener('submit', function (ev) { ev.preventDefault(); });
     $('filters').addEventListener('reset', function () { setTimeout(applyFilters, 0); });
+    arrangeFilters();
+    compact.addListener(arrangeFilters);
     renderResults();
   }
 
@@ -1528,13 +1581,55 @@
       b.textContent = open ? 'Close all' : first;
     });
   });
+  // Fold exhibits on phones after their charts have been measured. Keep the
+  // original nodes and listeners, including the targets of deep links.
+  const phoneSections=[
+    ['#files .files-grid','Explore the six illustrated stories'],
+    ['#executions-by-year','Execution map and yearly totals'],
+    ['[aria-labelledby="comparison-heading"] .charts','Charts by race and offense'],
+    ['#numbers .charts','Custody, racial disparities and family claims'],
+    ['#dignity .gallery','Three dissecting club photographs'],
+    ['#card-session','Compare photographs with school years'],
+    ['#overview .source-figure','Decade chart and evidence by period']
+  ];
+  function arrangeExhibits() {
+    if(!compact.matches){
+      each('details.phone-fold',function(d){ d.firstElementChild.remove(); d.replaceWith(...d.children); });
+      return;
+    }
+    for(const [selector,label] of phoneSections){
+      const nodes=Array.from(document.querySelectorAll(selector));
+      if(!nodes.length || nodes[0].closest('.phone-fold'))continue;
+      const keepOpen=nodes.some(node=>node.contains(document.activeElement));
+      const d=el('details',{class:'phone-fold'},[el('summary',{text:label})]);
+      nodes[0].before(d);
+      d.append(...nodes);
+      if(keepOpen)d.open=true;
+      d.addEventListener('toggle',()=>{
+        if(d.open)window.dispatchEvent(new Event('resize'));
+        window.dispatchEvent(new Event('scroll'));
+      });
+    }
+    reveal(location.hash.slice(1));
+  }
+  arrangeExhibits();
+  compact.addListener(arrangeExhibits);
   function reveal(id) {
     var n = id && $(id);
+    if(id==='files'||id==='overview'){
+      const panel=n?.querySelector('.phone-fold');
+      if(panel)panel.open=true;
+    }
     while (n) { if (n.tagName === 'DETAILS') { n.open = true; } n = n.parentElement; }
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
-    if (a) { reveal(a.getAttribute('href').slice(1)); }
+    if (!a) return;
+    reveal(a.hash.slice(1));
+    if(a.hash==='#pardon-review' && location.hash===a.hash && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey){
+      ev.preventDefault();
+      fromHash();
+    }
   });
 
   /* ---------- timeline: an entry for every editorial and letter ---------- */
@@ -1603,8 +1698,16 @@
       $('filters').reset();
       fPardon.checked=true;
       applyFilters();
-      $('filters').scrollIntoView({block:'start'});
-      fPardon.focus({preventScroll:true});
+      if(extra)showFilters(false);
+      // An initial fragment jump can run after the scripts and steal focus.
+      const align=()=>requestAnimationFrame(()=>{
+        if(location.hash!=='#pardon-review')return;
+        fPardon.focus({preventScroll:true});
+        const target=innerHeight<640 ? $('pardon-review') : $('filters');
+        target.scrollIntoView({block:'start'});
+      });
+      if(document.readyState==='complete')align();
+      else window.addEventListener('load',align,{once:true});
       return;
     }
     if(h==='#pardons-2021'){
@@ -1698,7 +1801,7 @@
       if (bar) { bar.style.setProperty('--p', room > 0 ? Math.min(1, top / room).toFixed(4) : 0); }
       if (menu && !menu.hidden && Math.abs(top - openedAt) > 60) { close(); }
       var mid = window.innerHeight * 0.4, here = null;
-      links.forEach(function (l) { if (l[1].getBoundingClientRect().top <= mid) { here = l[0]; } });
+      links.forEach(function (l) { if (l[1].getClientRects().length && l[1].getBoundingClientRect().top <= mid) { here = l[0]; } });
       if (here === current) { return; }
       current = here;
       /* the wide row has no link for a menu-only section, so it marks the one before it */

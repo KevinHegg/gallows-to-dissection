@@ -5,7 +5,8 @@
 .pardon-source,.seven,.trial-links{font-size:.93rem;line-height:1.55;overflow-wrap:anywhere}
 .pardon-source summary,.names summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
 .pardon-source samp{font:.8rem/1.5 var(--mono)}
-#filters,#pardons-2021,#pardon-review{scroll-margin-top:5rem}
+#pardons-2021{scroll-margin-top:5rem}
+#records #filters,#pardon-review{scroll-margin-top:1.1rem}
 #rec-trial{border-top:1px solid var(--rule);margin-block:1.5rem;padding-top:1.2rem;overflow-wrap:anywhere}
 #rec-trial .trial-facts{display:block;margin:0;font:400 1rem/1.55 var(--serif)}
 #rec-trial .trial-facts>div{display:grid;grid-template-columns:minmax(7em,28%) minmax(0,1fr);gap:.25rem .85rem;border-bottom:1px solid var(--rule);padding:.65rem 0}
@@ -22,3 +23,145 @@
 
 .pardon-findings{margin:1.5rem 0;padding:0;list-style:none;display:grid;gap:.9rem}
 .pardon-findings li{border-top:1px solid var(--rule,#ccc);padding-top:.9rem;max-width:44rem}
+
+/* The two primary routes precede the image in reading and tab order. */
+.entry-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1.4rem}
+.entry-actions a{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;
+  padding:.65rem .35rem;border:1px solid var(--red-dark);color:var(--on-slate);
+  font:600 clamp(1rem,1.5vw,1.16rem)/1.25 var(--serif);text-decoration:none
+}
+.entry-actions a:first-child{color:var(--slate);background:var(--red-dark)}
+.hero .entry-actions a:hover,.hero .entry-actions a:focus{background:var(--card);color:var(--slate);border-color:var(--card)}
+.hero-more .byline:first-child{margin:0}
+.hero-more .shortcuts a:first-child{color:var(--on-slate-muted)}
+.hero-more .shortcuts a:hover{color:white}
+@media(min-width:60rem){
+  .hero{grid-template-rows:auto auto;row-gap:1.55rem}
+  .hero-text{align-self:end}
+  .hero-more{grid-column:1;grid-row:2;align-self:start}
+  .hero-photo{grid-column:2;grid-row:1/3}
+}
+@media(max-width:22rem){
+  .entry-actions{gap:.5rem}
+  .entry-actions a{font-size:.94rem}
+}
+
+/* Use the same two tracks as the introduction. */
+#pardon .pardon-findings{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 3rem;margin:1rem 0 1.7rem}
+#pardon .pardon-findings li{max-width:none;line-height:1.53}
+.pardon-findings strong{color:var(--red);font-size:1.12em}
+.pardon-findings li:last-child:nth-child(odd){grid-column:1/-1}
+#pardon .pardon-source summary,#pardon .review-intro a[href^="#"]{min-height:44px;padding-block:.55rem}
+#pardon .review-intro a[href^="#"]{display:inline-block;color:var(--red)}
+#pardon .review-intro a[href="#pardon-review"]{
+  background:var(--red);color:var(--card);text-decoration:none;
+  padding:.66rem 1rem;font:600 1.06rem/1.4 var(--serif)
+}
+#pardon .review-intro a[href="#pardon-review"]:hover{background:var(--slate)}
+@media(max-width:46rem){
+  #pardon .pardon-findings{grid-template-columns:1fr;gap:1rem}
+  .review-intro>div>p:last-child{margin-bottom:.2rem}
+}
+
+/* Case search and review navigation. */
+#filters #pardon-review{min-height:44px;cursor:pointer;font-weight:600}
+#filters #f-pardon:checked+span{color:var(--red)}
+#filters #f-pardon{width:1.25rem;height:1.25rem;margin:0 .5rem 0 0}
+#filters #q,#filters select,#filters #f-reset{min-height:44px;font-size:1rem}
+#filters .filter-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;grid-column:1/-1}
+#filters .filter-extra[hidden]{display:none}
+#filters .filter-toggle{
+  grid-column:1/-1;text-align:left;border:none;border-top:1px solid var(--rule);
+  font:500 .87rem/1.4 var(--mono);color:var(--red);background:transparent;min-height:44px;cursor:pointer;padding:0
+}
+#filters .filter-toggle::after{content:'+';float:right;font-size:1.25rem;line-height:1}
+#filters .filter-toggle[aria-expanded=true]::after{content:'−'}
+@media(max-width:46rem){
+  #records #filters{grid-template-columns:1fr auto;align-items:center;padding:.85rem .8rem 0;gap:.4rem .6rem}
+  #filters #pardon-review{grid-column:1}
+  #filters .filter-extra{padding-bottom:1rem}
+  #filters .f-check{min-height:44px}
+  #records .result-count{font-size:.83rem;line-height:1.55}
+}
+
+/* Trial labels and sources stay legible in both case reader modes. */
+#rec-trial h3{font:400 2rem/1.12 var(--display);margin-bottom:1rem}
+#rec-trial .trial-facts>div{align-items:baseline;padding:.85rem 0;row-gap:.4rem}
+#rec-trial dt,#rec-trial .trial-links strong{
+  font:500 .8rem/1.45 var(--mono);letter-spacing:.055em;color:var(--red);text-transform:uppercase
+}
+#rec-trial dd{font-size:1.04rem;color:var(--ink);line-height:1.55}
+#rec-trial .trial-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.55rem;margin-top:1.4rem}
+#rec-trial .trial-links strong{grid-column:1/-1}
+#rec-trial .trial-links a,#rec-trial .trial-links button{
+  position:relative;display:flex;align-items:center;min-height:48px;width:100%;box-sizing:border-box;
+  border:1px solid #928c7f;padding:.66rem 2rem .66rem .8rem;background:var(--card);color:var(--ink);
+  white-space:normal;overflow-wrap:anywhere;letter-spacing:normal;font:600 1rem/1.4 var(--serif);
+  text-align:left;text-decoration:none;cursor:pointer
+}
+#rec-trial .trial-links a::after,#rec-trial .trial-links button::after{
+  content:'→';position:absolute;right:.65rem;color:var(--red);font:500 1.1rem/1 var(--mono)
+}
+#rec-trial .trial-links a::after{content:'↗'}
+#rec-trial .trial-links a:hover,#rec-trial .trial-links button:hover{border-color:var(--red);color:var(--red);text-decoration:underline}
+@supports not (height:100dvh){
+  dialog#record{position:fixed;top:0;bottom:0;height:100vh;max-height:100vh}
+  @media(min-width:48rem){dialog#record{height:92vh}}
+}
+
+.phone-fold{margin:.9rem 0;border-block:1px solid var(--rule)}
+.phone-fold>summary{
+  padding:.9rem 2rem .9rem 0;min-height:48px;position:relative;list-style:none;
+  color:var(--red);font:600 1.08rem/1.4 var(--serif);cursor:pointer
+}
+.phone-fold>summary::-webkit-details-marker{display:none}
+.phone-fold>summary::after{content:'+';position:absolute;right:.2rem;top:.65rem;font-size:1.4rem}
+.phone-fold[open]>summary::after{content:'−'}
+.phone-fold[open]{padding-bottom:1rem}
+.phone-fold>summary:hover{text-decoration:underline}
+@media(max-width:46rem){
+  main>section.prose{padding-block:2.15rem}
+}
+
+/* Keep the complete date and page together when the citation spans lines. */
+#rec-trial .trial-links .source-date{display:block;color:var(--ink-2);font:400 .95rem/1.4 var(--serif)}
+#rec-trial .trial-links .source-date span{white-space:nowrap}
+#rec-trial .trial-links a:focus,#rec-trial .trial-links button:focus,
+#filters :focus,.phone-fold>summary:focus,#pardon :focus,#results a:focus{
+  outline:3px solid var(--blue);outline-offset:2px
+}
+.hero a:focus,.hero summary:focus,.topbar a:focus,.topbar button:focus{outline:3px solid #ffc6a3;outline-offset:3px}
+#filters #f-reset{font-size:.82rem}
+#records .res-side{display:grid;grid-auto-flow:column;gap:.65rem;justify-content:start}
+#records .res{min-width:0}
+@media(min-width:56rem){
+  #records .res{grid-template-columns:7rem minmax(9rem,1fr) minmax(0,1.45fr) minmax(0,1fr);align-items:center}
+  #records .res-side{display:grid;grid-auto-flow:row;justify-items:end;justify-content:end;row-gap:.35rem}
+  #records .res-side .st{white-space:normal;text-align:right}
+  #records .res-n{font-size:.74rem}
+  #records #filters{grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem 1rem}
+  #records #filters .f-search{grid-column:1/-1}
+  #records #filters .f-search+label{grid-column:span 2}
+  #records #filters .f-check{grid-column:span 2}
+  #records #filters .f-check input{flex:none;margin-right:.5rem}
+  #records #filters #pardon-review{grid-column:span 1}
+  #records #filters select{width:100%;min-width:0;padding-inline:.3rem}
+}
+@media(min-width:75rem){
+  .topbar .nav{gap:0}
+  .topbar .nav a{padding:0 .55rem}
+}
+@media(min-width:36rem){
+  .hero .shortcuts{column-gap:0}
+  .hero .shortcuts a{margin-right:1.25rem}
+}
+@media(max-width:46rem){
+  #records .res-side{display:flex;justify-content:flex-start;gap:0}
+  #records .res-n{margin-left:.65rem;font-size:.74rem}
+  #records .res{padding-block:.85rem}
+  #rec-body .rec-status p{margin-top:.55rem}
+  .hero .shortcuts{column-gap:.75rem}
+  #records .filter-extra select{width:100%;min-width:0}
+  #records #filters .f-check input{flex:none}
+}

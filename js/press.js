@@ -343,16 +343,23 @@ window.GTDPress = (function () {
   const body = el('div', {class:'press-scroll',tabindex:0});
   viewer.append(el('header',{},[el('span',{text:'Newspaper sources'}),close]),body);
   document.body.append(viewer);
+  let origin;
   close.onclick = () => viewer.close();
   viewer.addEventListener('close', () => {
+    if(viewer.open)return;
     body.replaceChildren();
+    if(origin?.isConnected && (document.activeElement===document.body || viewer.contains(document.activeElement)))origin.focus({preventScroll:true});
+    origin=null;
     if (location.hash.startsWith('#news-')) history.replaceState(null,'',location.pathname + location.search);
   });
   function show(ids) {
     const items = ids.split(' ').map(id => works.get(id)).filter(Boolean);
     if (!items.length) return;
     body.replaceChildren(...items.map(a => articleCard(a, {record: !!window.GTD && !document.getElementById('record')?.open})));
-    if (!viewer.open) viewer.showModal();
+    if (!viewer.open) {
+      origin=document.activeElement;
+      viewer.showModal();
+    }
     body.scrollTop = 0;
   }
   document.addEventListener('click', ev => {
