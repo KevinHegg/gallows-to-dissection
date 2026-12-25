@@ -59,6 +59,7 @@ original research sheet. The build combines workbook entries with the editorial 
 | Articles | One row per newspaper article, with transcription and who found it | yes |
 | Certificates | One row per death certificate image, with the reading of the burial lines | yes |
 | Family relationships | One row per relative: the executed person, the relationship, the relative’s name, whether the site may show it, and the sources. Only `Yes` under "Show name on the site" publishes a name. Any other value publishes the relationship with the name blacked out | yes |
+| Next steps | Records that someone still has to request from an archive, a clerk or another office. Drives `next-steps.html` | yes |
 | Commuted cases | Men whose death sentences for rape or attempted rape were commuted, with the source for each. Used for comparison with the men who were executed | no |
 | Certificate family lines | Marital status, birth, parents and spouse as each death record gives them, for tracing families in the census | no |
 | Family research | Unproved leads and people who may be living | no |
@@ -319,6 +320,18 @@ The copy labeled December 22 shows the December 23 page, so A0117 remains unreso
   Its date remains provisional. The card records both dates.
 * A row marked index has a citation and may have an editorial description. Keep it out of
   transcription, newspaper coverage and press network totals until someone examines the text.
+
+## Next steps
+
+`next-steps.html` lists the records that nobody has read yet, by institution. It is the third item under About.
+The build writes its three data files (`data/next-steps.js`, `data/next-steps.csv` and `data/execution-files.csv`)
+from the **Next steps** tab and from the Library of Virginia lines in **Research notes** on the Executions tab.
+
+* **Kind** is `Institution` for the introduction to a section and `Record` for a request.
+* **Status** is `Not yet asked`, `Asked` or `Received`. Give **Date asked** for the last two. The build stops if it is missing.
+* **Group** may start with a number, such as `1.`, for reading in the sheet. The page leaves the number out.
+* **Private note** never goes on the site. Do not put a clerk's name or email address in any other column.
+* When a record arrives, change its status, then add what it says to the tabs where it belongs.
 
 ## Court decisions
 

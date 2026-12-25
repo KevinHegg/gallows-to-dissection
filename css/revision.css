@@ -152,6 +152,11 @@
   .topbar .nav{gap:0}
   .topbar .nav a{padding:0 .55rem}
 }
+/* eleven links have to fit beside the site name */
+@media(min-width:75rem) and (max-width:87.99rem){
+  .topbar{gap:1rem}
+  .topbar .nav a{padding:0 .38rem;font-size:.69rem;letter-spacing:.035em}
+}
 @media(min-width:36rem){
   .hero .shortcuts{column-gap:0}
   .hero .shortcuts a{margin-right:1.25rem}

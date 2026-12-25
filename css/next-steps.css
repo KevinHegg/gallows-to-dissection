@@ -1,0 +1,33 @@
+/* next-steps.html */
+.next-jump{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:0 0 1.4rem}
+.next-jump a{padding:.4rem 0;font-size:1rem}
+.next-filter{display:flex;flex-wrap:wrap;gap:.5rem}
+.next-filter button{font:500 .85rem var(--mono);color:var(--ink);background:transparent;border:1px solid #8e8375;padding:.55rem .8rem;min-height:44px;cursor:pointer}
+.next-filter button[aria-pressed="true"]{background:var(--slate);color:var(--on-slate);border-color:var(--slate)}
+.next-count{margin:.9rem 0 0;font-size:1rem}
+.next-place{margin-top:3rem;padding-top:1.6rem;border-top:2px solid var(--ink);scroll-margin-top:1rem}
+.next-page .next-place h2{font:400 clamp(1.9rem,4.4vw,2.7rem)/1.12 var(--display);margin:0 0 .8rem}
+.next-place>p{max-width:72ch;line-height:1.55;margin:.5rem 0}
+.next-group h3,.next-boxes h3{font:400 1.65rem/1.2 var(--display);margin:2.2rem 0 .4rem}
+.next-card{border-top:1px solid var(--rule);padding:1.1rem 0 1.2rem;scroll-margin-top:1rem;overflow-wrap:anywhere}
+.next-head{display:flex;flex-wrap:wrap;gap:.35rem 1rem;align-items:baseline;justify-content:space-between}
+.next-head h4{font:600 1.13rem/1.35 var(--serif);margin:0;flex:1 1 20rem}
+.next-status{font:500 .76rem/1.4 var(--mono);color:var(--red)}
+.next-status.is-asked{color:var(--ink-2)}
+.next-card dl{margin:.7rem 0 0}
+.next-card dl>div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.2rem 1rem;margin:.35rem 0}
+.next-card dt{font:500 .76rem/1.75 var(--mono);color:var(--ink-2)}
+.next-card dd{margin:0;line-height:1.5;max-width:70ch}
+.next-card dd.next-where{font-weight:600}
+.next-links{display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;margin:.6rem 0 0;font-size:.95rem}
+.next-links a{padding:.3rem 0}
+.next-boxes details{border-top:1px solid var(--rule)}
+.next-boxes summary{cursor:pointer;padding:.8rem 0;font-weight:600}
+.next-boxes table{width:100%;border-collapse:collapse;margin:0 0 1.2rem;font-size:.96rem}
+.next-boxes th,.next-boxes td{text-align:left;vertical-align:top;padding:.45rem .7rem .45rem 0;border-bottom:1px solid var(--rule)}
+.next-boxes th{white-space:nowrap;font:500 .76rem/1.4 var(--mono);color:var(--ink-2)}
+.next-downloads{margin-top:3rem}
+.next-page [hidden]{display:none!important}
+.next-page button:focus-visible,.next-page summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:34rem){.next-card dl>div{grid-template-columns:minmax(0,1fr);gap:0;margin:.55rem 0}}
+@media print{.next-jump,.next-filter,.library-nav,.next-downloads{display:none}.next-card{break-inside:avoid}}

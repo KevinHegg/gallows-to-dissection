@@ -1774,7 +1774,10 @@
   /* ---------- top bar: the section being read, and the two-row menu on narrow screens ---------- */
   (function () {
     var links = [], ticking = false, current = null;
-    each('.nav a', function (a) { var s = $(a.getAttribute('href').slice(1)); if (s) { links.push([a, s]); } });
+    each('.nav a', function (a) {
+      var h = a.getAttribute('href'), s = h.charAt(0) === '#' ? $(h.slice(1)) : null;
+      if (s || h.charAt(0) !== '#') { links.push([a, s]); }   /* a link to another page has no section to follow */
+    });
     var bar = $('topbar'), btn = $('here'), menu = $('menu');
     var label = btn && btn.querySelector('.here-label');
     var groups = [], gBtn = {}, picked = null, mark = null, secs = null, openedAt = 0, scrim = null;
@@ -1838,7 +1841,7 @@
       if (bar) { bar.style.setProperty('--p', room > 0 ? Math.min(1, top / room).toFixed(4) : 0); }
       if (menu && !menu.hidden && Math.abs(top - openedAt) > 60) { close(); }
       var mid = window.innerHeight * 0.4, here = null;
-      links.forEach(function (l) { if (l[1].getClientRects().length && l[1].getBoundingClientRect().top <= mid) { here = l[0]; } });
+      links.forEach(function (l) { if (l[1] && l[1].getClientRects().length && l[1].getBoundingClientRect().top <= mid) { here = l[0]; } });
       if (here === current) { return; }
       current = here;
       /* the wide row has no link for a menu-only section, so it marks the one before it */

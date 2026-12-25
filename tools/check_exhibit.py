@@ -520,6 +520,7 @@ def check(browser, width):
     check_sources(page, width)
     check_methods(page, width)
     check_network(page, width)
+    check_next_steps(page, width)
     assert not errors, errors
     page.close()
     print(width, 'passed')
@@ -536,6 +537,22 @@ def check_sources(page, width):
         assert page.locator(f'.library-hangings a[href="index.html#news-{aid}"]').count()==1
     assert page.evaluate("""async () => { const imgs=[...document.querySelectorAll('.register-strip img')];
       for(const i of imgs){i.loading='eager';await i.decode();} return imgs.length===2; }""")
+
+
+def check_next_steps(page, width):
+    page.goto((ROOT / 'next-steps.html').as_uri())
+    assert page.evaluate("document.documentElement.scrollWidth") <= width
+    total = page.evaluate("GTD_NEXT.steps.filter(s=>s.kind==='Record').length")
+    assert total and page.locator('.next-card').count()==total
+    assert page.locator('.next-boxes tbody tr').count()==236
+    assert page.locator('.next-place h2').first.inner_text()=='Library of Virginia'
+    asked = page.evaluate("GTD_NEXT.steps.filter(s=>s.status==='Asked').length")
+    page.click('[data-show="Asked"]')
+    assert page.locator('.next-card:not([hidden])').count()==asked
+    page.click('[data-show=""]')
+    text = page.content()
+    assert '@' not in page.inner_text('main') and 'google.com' not in text and 'undefined' not in page.inner_text('main')
+    assert 'form submission' not in open(ROOT / 'data' / 'next-steps.js', encoding='utf-8').read()
 
 
 def check_methods(page, width):

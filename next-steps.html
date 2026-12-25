@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Next steps · From the Gallows to the Dissection Table</title>
+  <link rel="stylesheet" href="css/site.css?v=next1">
+  <link rel="stylesheet" href="css/source-library.css?v=2">
+  <link rel="stylesheet" href="css/reading.css?v=2">
+  <link rel="stylesheet" href="css/next-steps.css?v=1">
+  <link rel="icon" href="favicon.svg">
+</head>
+<body>
+  <main class="library-page next-page">
+    <nav aria-label="Site navigation" class="library-nav"><a href="index.html#sources">← Sources</a><a href="index.html#pardon">Case for pardon</a><a href="index.html#records">Case files</a><a href="sources.html">Source files</a></nav>
+    <header class="library-header">
+      <p class="eyebrow">From the Gallows to the Dissection Table</p>
+      <h1>Next steps</h1>
+      <p>Catalogs show where these records should be. We have not found scans of them online, and nobody on this project has read them. Someone has to ask an archivist or a clerk for each one.</p>
+      <p>A catalog entry tells us where to look. It does not promise that a letter or a name will be there.</p>
+    </header>
+    <nav class="next-jump" id="next-jump" aria-label="Institutions"></nav>
+    <div class="next-filter" role="group" aria-label="Show records by status">
+      <button type="button" data-show="" aria-pressed="true">All</button>
+      <button type="button" data-show="Not yet asked" aria-pressed="false">Not yet asked</button>
+      <button type="button" data-show="Asked" aria-pressed="false">Waiting for a reply</button>
+      <button type="button" data-show="Received" aria-pressed="false" hidden>Received</button>
+    </div>
+    <p id="next-count" role="status" class="next-count"></p>
+    <div id="next-list"></div>
+    <noscript><p>This list needs JavaScript. You can also download it as a <a href="data/next-steps.csv">spreadsheet (CSV)</a>.</p></noscript>
+    <section class="library-downloads next-downloads" aria-labelledby="next-dl">
+      <h2 id="next-dl">Download these lists</h2>
+      <p class="library-links"><a href="data/next-steps.csv" download>All records to request (CSV)</a> · <a href="data/execution-files.csv" download>Execution files by box and folder (CSV)</a></p>
+    </section>
+  </main>
+  <script src="data/next-steps.js?v=1"></script>
+  <script src="js/next-steps.js?v=1"></script>
+</body>
+</html>
