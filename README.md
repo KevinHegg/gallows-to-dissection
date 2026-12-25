@@ -8,7 +8,7 @@ are still being checked.
 
 ## December 23 review
 
-The [counts and checks](research/review.md) cover 477 execution records, 176 Board or school classifications, 182 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 174, 151 and 71. There are 1,192 newspaper entries, 842 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+The [counts and checks](research/review.md) cover 477 execution records, 176 Board or school classifications, 184 other outcomes and 117 unresolved. For 1880–1948 the corresponding counts are 396, 174, 153 and 69. There are 1,221 newspaper entries, 871 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
 Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on pardon-revision only. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
@@ -59,6 +59,7 @@ original research sheet. The build combines workbook entries with the editorial 
 | Articles | One row per newspaper article, with transcription and who found it | yes |
 | Certificates | One row per death certificate image, with the reading of the burial lines | yes |
 | Family relationships | One row per relative: the executed person, the relationship, the relative’s name, whether the site may show it, and the sources. Only `Yes` under "Show name on the site" publishes a name. Any other value publishes the relationship with the name blacked out | yes |
+| Commuted cases | Men whose death sentences for rape or attempted rape were commuted, with the source for each. Used for comparison with the men who were executed | no |
 | Certificate family lines | Marital status, birth, parents and spouse as each death record gives them, for tracing families in the census | no |
 | Family research | Unproved leads and people who may be living | no |
 | Appeals | Appellate decisions matched to people, with the basis for each match | yes |

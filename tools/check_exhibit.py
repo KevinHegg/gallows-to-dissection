@@ -144,7 +144,7 @@ def check(browser, width):
     page.click('#newspaper-review summary')
     early = page.locator('#chart-era .hb').first
     assert early.locator('.hb-val').all_text_contents() == [
-        '17% linked to a medical school · 2 of 12', '0% linked to a medical school · 0 of 2']
+        '15% linked to a medical school · 2 of 13', '0% linked to a medical school · 0 of 2']
     assert all('a medical school' in a for a in early.locator('.hb-track').evaluate_all("els=>els.map(el=>el.getAttribute('aria-label'))"))
     assert page.evaluate("""() => {
       const early = GTD.ALL.filter(e=>e.status==='Yes' && e.date<'1884-01-28');
@@ -309,7 +309,7 @@ def check(browser, width):
     page.click('#source-matrix tbody tr:nth-child(5) td:last-child button')
     assert page.input_value('#f-source')=='kin'
     assert page.input_value('#q')==''
-    assert '305 case files match' in page.inner_text('#result-count')
+    assert '308 case files match' in page.inner_text('#result-count')
     page.click('#source-matrix tbody tr:nth-child(2) td:first-of-type button')
     assert page.input_value('#f-era')=='1865-1907'
     assert '25 case files match' in page.inner_text('#result-count')
@@ -551,11 +551,11 @@ def check_methods(page, width):
 def check_network(page, width):
     page.goto(NETWORK)
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['583','entries','41','towns','·','270','paths']
-    assert page.locator('#pn-case option').count()==297
+    assert page.inner_text('#pn-totals').split()==['592','entries','41','towns','·','274','paths']
+    assert page.locator('#pn-case option').count()==298
     assert page.locator('#pn-map g[role=button]').count()==41
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==583
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==592
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -575,9 +575,9 @@ def check_network(page, width):
     page.keyboard.press('Escape')
     page.locator('#pn-holder #pn-map').wait_for()
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '301 entries' in page.inner_text('#pn-totals')
+    assert '302 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',541),('board',275),('before',64)]:
+    for section,n in [('law',42),('cases',550),('board',275),('before',70)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':

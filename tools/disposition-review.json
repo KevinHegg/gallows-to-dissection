@@ -42,13 +42,5 @@
     "outcome": "Medical-school transfer planned; delivery unverified",
     "basis": "Newspaper",
     "note": "The dispatches describe a prospective UVA transfer, not completed custody. They also disagree on the execution date, so November 22 remains provisional. The former Yes classification is excluded from the transfer totals."
-  },
-  "anat-19070322-51139-01": {
-    "previousStatus": "No",
-    "status": "Maybe",
-    "body": "A0843 describes Good’s funeral arrangements. An inherited burial reference names the Seventh-Day Adventist Church Cemetery, Stanley, Virginia; an independent interment record has not been obtained.",
-    "outcome": "Burial arranged; cemetery identification unverified",
-    "basis": "Burial reference",
-    "note": "The Evening Star (A0843) prints Good’s statement about arranging his funeral. It does not establish completed burial or name the cemetery. Retain the cemetery lead but exclude the former No classification from confirmed-disposition counts."
   }
 }

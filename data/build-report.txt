@@ -1,12 +1,12 @@
-Build of 2026-12-24
+Build of 2026-12-25
 
 THE NUMBERS ON THE SITE
   executions 1880 through 1948      396
   Board or medical school           174
-  other disposition                 151
-  unknown                            71
+  other disposition                 153
+  unknown                            69
   all records, every year           477
-  newspaper catalog rows           1193
+  newspaper catalog rows           1221
 
 WHAT CHANGED SINCE THE LAST BUILD
   Nothing that changes a number.
@@ -56,13 +56,13 @@ TO LOOK AT
   newspaper index:
     - 60 citation-only entries remain in Kevin Hegg’s index after attaching readings.
   not yet read:
-    - 226 of 1193 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
+    - 226 of 1221 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
 
 FULL REGISTER AND EVIDENCE
-  Board or school 176, other 182, unresolved 119
-  Distinct clippings 843, catalog rows without a reading 286
+  Board or school 176, other 184, unresolved 117
+  Distinct clippings 871, catalog rows without a reading 286
   Death records 249, pages 251
   Court entries 66, people 62
-  Family relationships 305 people, 681 relatives, 30 names withheld
+  Family relationships 308 people, 687 relatives, 30 names withheld
   Prison catalog descriptions 236
   Pardon review 100, of whom 7 pardoned in 2021, trial summaries 100

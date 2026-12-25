@@ -37,7 +37,6 @@
     'anat-19050324-51191-01':'Three reports (A0747, A0829 and A0851) describe the execution. None confirms shipment to Richmond or identifies a recipient.',
     'anat-19051122-51036-01':'A0418 and A0850 describe plans to send the body to the University of Virginia. Neither confirms shipment or receipt. The reports disagree on the execution date, so November 22 remains provisional.',
     'anat-18960414-51580-01':'The Richmond Dispatch dates the alleged assault to April 14, 1896. Its June 19 dispatch reports the execution that morning and burial that afternoon.',
-    'anat-19070322-51139-01':'The Evening Star (A0843) quotes Good on his funeral arrangements. A burial reference names the Seventh-Day Adventist Church Cemetery in Stanley, Virginia. No independent interment record confirms the burial.',
     'anat-19000621-unknown-01':'The June 21 newspapers (H0229 and H0232) date the execution to June 20. H0072 describes the sheriff’s plan for burial. Whether he carried it out remains unknown.',
     'anat-19001228-51590-01':'A0837 describes the casket Griffin’s mother supplied and the family’s plans for burial in Brucetown. A0852 reports a request for intervention. Neither establishes family custody or burial.'
   };

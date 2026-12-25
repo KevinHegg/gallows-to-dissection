@@ -1016,7 +1016,7 @@
       "date": "1903-09-03",
       "page": "6",
       "eid": "anat-19030902-51117-01",
-      "related_eids": "",
+      "related_eids": "anat-19031003-51117-01",
       "archive": "Library of Congress",
       "by": "AI transcription compared with the scan.",
       "reading": "checked",
@@ -3111,10 +3111,10 @@
       "cohort": true
     },
     "anat-19070322-51139-01": {
-      "supported": false,
-      "note": "The Evening Star prints Good’s statement that he arranged his funeral and burial. The Stanley cemetery identification still rests on a separate listing.",
-      "body": "",
-      "outcome": "",
+      "supported": true,
+      "note": "The Alexandria Gazette reports the burial on March 24, 1907. An earlier listing also names the Stanley cemetery.",
+      "body": "“The burial of Peter Good, alias Charles Schaffer, who was hanged in Luray on Friday, took place in the Adventist burial ground, near Stanley, Page county, yesterday.” (Alexandria Gazette, March 25, 1907, p. 2)",
+      "outcome": "Burial or cemetery recorded",
       "dateConflict": false,
       "cohort": true
     },

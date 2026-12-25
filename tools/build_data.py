@@ -641,6 +641,9 @@ def locator(url):
         return 'Library of Congress ' + re.sub(r'^.+?/(resource|lccn)/', '', url).split('#')[0].strip('/')
     if 'newspaperarchive.com/' in url:
         return 'NewspaperArchive ' + url.split('.com/')[-1].split('?')[0]
+    if 'archive.org/details/' in url:
+        page = re.search(r'details/([^/]+)/page/n(\d+)', url)
+        return 'Internet Archive ' + (page[1] + ', image ' + str(int(page[2]) + 1) if page else url.split('details/')[1])
     if 'styleweekly.com/' in url:
         return 'Dale Brumfield, Virginia State Penitentiary, excerpt in Style Weekly'
     if 'blackvirginia.richmond.edu/' in url:
@@ -931,7 +934,7 @@ def public_trials(wb, executions, articles):
         ids = re.findall(r'\b[AH]\d{4}\b', str(r['Sources']).split('\n')[0])
         if not all(a in index and not index[a]['chk'] and e['id'] in
                    [index[a]['eid']]+index[a]['related_eids'].split() for a in ids):
-            raise ValueError('Unverified article in trial section for '+e['id'])
+            raise ValueError('Unverified article in trial section for '+e['id']+': '+' '.join(a for a in ids if a not in index or index[a]['chk'] or e['id'] not in [index[a]['eid']]+index[a]['related_eids'].split()))
         links = []
         for url in re.findall(r'https://[^\s]+',str(r['Sources'])):
             domain=url.split('/')[2]
@@ -943,6 +946,8 @@ def public_trials(wb, executions, articles):
             elif domain == 'www.mhchistoricalsociety.org':
                 day = re.search(r'Historical Society, (\w+ \d+, \d{4}) '+re.escape(url)+r'$', str(r['Sources']), re.M)
                 links.append(['Martinsville-Henry County Historical Society, '+day[1], url])
+            elif 'article=3812&' in url:
+                links.append(['Washington and Lee Law Review, 1965, pp. 44–46', url])
             elif domain in sources:
                 links.append([sources[domain],url])
         if not ids and not links:
@@ -1240,6 +1245,12 @@ def main(path):
     for a in articles:
         if a['id'] in ('A0249','A0556') and a['eid']=='anat-19381125-51069-01':
             a['related_eids']=' '.join(dict.fromkeys(a['related_eids'].split()+['anat-19381125-51181-01']))
+    # Reports of one case that name both Anderson Finch and Doc Bacon, listed under one of them.
+    finch, bacon = 'anat-19030902-51117-01', 'anat-19031003-51117-01'
+    for a in articles:
+        if a['id'] in ('A0761', 'A0931', 'A0932', 'A0933') and a['eid'] in (finch, bacon):
+            other = bacon if a['eid'] == finch else finch
+            a['related_eids'] = ' '.join(dict.fromkeys(a['related_eids'].split() + [other]))
     counts = {}
     for a in articles:
         for linked in (a['eid'] + ' ' + a['related_eids']).split():
