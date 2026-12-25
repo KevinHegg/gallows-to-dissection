@@ -1609,7 +1609,6 @@
   // original nodes and listeners, including the targets of deep links.
   const narrow=window.matchMedia('(max-width:60rem)');
   const foldSections=[
-    ['#files .files-grid','Explore the six illustrated stories'],
     ['#executions-by-year','Execution map and yearly totals'],
     ['[aria-labelledby="comparison-heading"] .charts','Charts by race and offense'],
     ['#card-flow,#card-race','Custody by recorded offense and race'],
@@ -1646,7 +1645,7 @@
   narrow.addListener(arrangeExhibits);
   function reveal(id) {
     var n = id && $(id);
-    if(id==='files'||id==='overview'){
+    if(id==='overview'){
       const panel=n?.querySelector('.phone-fold');
       if(panel)panel.open=true;
     }

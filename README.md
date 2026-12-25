@@ -364,6 +364,15 @@ Not done:
 * Searches for "Anatomical Board", dissection and rights in a dead body found no Virginia case.
 * The free CourtListener account allows 125 requests a day and 50 an hour; about 90 were used.
 
+## Rows that open, and phones
+
+`css/rows.css` loads last on `index.html`. It gives every row that opens one style: a serif title, a red plus sign and
+one line above. Use `<details class="fold">` for a new one. At phone width (35rem and below) the file also hides the
+small link rows under section headings, because the menu lists the same places, and shows Seven Lives as a short list.
+
+A newspaper link inside a sentence is an ordinary link, `<a class="inline-btn" href="#news-A0951" data-newspaper="A0951">`,
+so that it wraps with the words around it.
+
 ## The menu
 
 One list of links in the top bar (`<nav class="nav">` in `index.html`) drives both menus.

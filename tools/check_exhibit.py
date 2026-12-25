@@ -33,7 +33,17 @@ def check(browser, width):
     page.goto(HOME)
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") <= width
-    assert page.locator('.phone-fold').count()==(9 if width<=960 else 0)
+    assert page.locator('.phone-fold').count()==(8 if width<=960 else 0)
+    # Seven stories, shown as a list on phones, and never the old count.
+    assert page.locator('#files .files-grid a:visible').count()==7
+    assert 'six illustrated' not in page.content().lower()
+    # A newspaper link in a sentence opens the clipping without changing the address.
+    link = page.locator('#pardon a.inline-btn[data-newspaper="A0951"]').first
+    link.click()
+    page.locator('.press-reader[open] .art').first.wait_for()
+    assert '#news' not in page.url
+    page.click('.press-reader header button')
+    page.locator('.press-reader').wait_for(state='hidden')
     # "Review the 100 cases" and "Find a person" must not leave each other's filter on.
     page.click('#pardon .review-intro a[href="#pardon-review"]')
     page.wait_for_function("document.activeElement.id==='f-pardon'")
@@ -72,7 +82,7 @@ def check(browser, width):
         [...document.querySelectorAll('[data-record]')].every(b=>ids.has(b.dataset.record)) &&
         [...document.querySelectorAll('[data-stat]')].every(b=>b.dataset.stat in GTD.S) &&
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
-          (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : document.getElementById(a.hash.slice(1))));
+          (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : a.hash.startsWith('#news-') ? GTD_DATA.articles.some(x=>x.id===a.hash.slice(6)) : document.getElementById(a.hash.slice(1))));
     }""")
     assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,4,2].map(String)")
     assert page.locator('#ev-text').count()==0

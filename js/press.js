@@ -364,7 +364,12 @@ window.GTDPress = (function () {
   }
   document.addEventListener('click', ev => {
     const control = ev.target.closest('[data-newspaper]');
-    if (control) show(control.dataset.newspaper);
+    if (!control) return;
+    if (control.tagName === 'A') {   /* a link in a sentence: open it here, unless the reader asked for a new tab */
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+    }
+    show(control.dataset.newspaper);
   });
   function passage(image, reading, title) {
     return tabset([
