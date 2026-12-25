@@ -309,7 +309,7 @@ def check(browser, width):
     page.click('#source-matrix tbody tr:nth-child(5) td:last-child button')
     assert page.input_value('#f-source')=='kin'
     assert page.input_value('#q')==''
-    assert '71 case files match' in page.inner_text('#result-count')
+    assert '305 case files match' in page.inner_text('#result-count')
     page.click('#source-matrix tbody tr:nth-child(2) td:first-of-type button')
     assert page.input_value('#f-era')=='1865-1907'
     assert '25 case files match' in page.inner_text('#result-count')
@@ -318,6 +318,13 @@ def check(browser, width):
     assert page.locator('#rec-kin .kin-person').count()==0
     assert page.locator('#rec-kin details').count()==1
     page.keyboard.press('Escape')
+    # Relatives who were both executed link to each other's file.
+    page.evaluate("GTD.openRecord('anat-19130328-51197-02')")
+    page.click('#rec-kin .kin-person button:has-text("Floyd Allen")')
+    assert page.locator('#rec-kin .kin-person button').inner_text()=='Claude A. Allen'
+    page.keyboard.press('Escape')
+    assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name.includes('#')).every(m=>m.name==='#')")
+    assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==30
     page.click('summary:has-text("Browse certificates and death registers")')
     page.click('[data-certs="all"]')
     assert page.locator('#certs .cert').count() == page.evaluate('GTD_CERTS.length')

@@ -45,8 +45,9 @@ Sheet, the **comprehensive master**:
   Accusers may be named throughout. Keep private links and review ratings off the site.
 * Kevin decided on December 24, 2026 that parents and other kin named in public records belong on the site. Name
   them, and cite the record. Survivors who may still be living appear with the relationship shown, the name
-  blacked out and a note to email Kevin. Their names, and the citation of any obituary that lists them, stay in the private `Family research` tab and must never
+  blacked out and a note to email Kevin. Their names, and the citation of any obituary that lists them, stay in the private master (`Family research`, and `Family relationships` with "Show name on the site" set to Withhold) and must never
   enter this public repository, including code, data, tests and commit messages. Never present a possible match as a relationship.
+  `data/kin.js` is built from `Family relationships`. The build stops if a withheld name appears in a visible name or note.
 * Do not remove the `noindex` and `no-referrer` tags from `index.html` unless Kevin asks.
 
 ## Where things are

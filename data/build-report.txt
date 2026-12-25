@@ -63,5 +63,6 @@ FULL REGISTER AND EVIDENCE
   Distinct clippings 843, catalog rows without a reading 286
   Death records 249, pages 251
   Court entries 66, people 62
+  Family relationships 305 people, 681 relatives, 30 names withheld
   Prison catalog descriptions 236
   Pardon review 100, of whom 7 pardoned in 2021, trial summaries 100

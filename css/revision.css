@@ -180,3 +180,4 @@
 #rec-kin .kin-withheld .redacted{display:inline-block;margin:0 0 0 .3rem;vertical-align:-.15em}
 #rec-kin .kin-contact{font-size:.95rem;color:var(--ink-2)}
 @media print{#rec-kin .redacted{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#rec-kin .kin-person small{display:block;margin-top:.2rem;font-size:.8rem;line-height:1.3;color:var(--ink-2)}

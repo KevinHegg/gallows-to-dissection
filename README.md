@@ -58,6 +58,9 @@ original research sheet. The build combines workbook entries with the editorial 
 | Executions | One row per execution, 1880-1962, with Kevin's original finding beside the current one | yes |
 | Articles | One row per newspaper article, with transcription and who found it | yes |
 | Certificates | One row per death certificate image, with the reading of the burial lines | yes |
+| Family relationships | One row per relative: the executed person, the relationship, the relative’s name, whether the site may show it, and the sources. Only `Yes` under "Show name on the site" publishes a name. Any other value publishes the relationship with the name blacked out | yes |
+| Certificate family lines | Marital status, birth, parents and spouse as each death record gives them, for tracing families in the census | no |
+| Family research | Unproved leads and people who may be living | no |
 | Appeals | Appellate decisions matched to people, with the basis for each match | yes |
 | Appeal leads | Opinions not confirmed, or checked and rejected | no |
 | Photograph holdings | Where dissection photographs are held and how far each lead was checked | no |
