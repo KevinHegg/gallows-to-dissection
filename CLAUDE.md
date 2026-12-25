@@ -28,7 +28,7 @@ Sheet, the **comprehensive master**:
    no "NaN" or "undefined" in the text.
 6. Reread the sentences around numbers that moved (they are `<span data-stat="...">` in `index.html`). The
    numbers update themselves; the sentences do not.
-7. Commit `data/`, `clips/` and any page changes, on `pardon-revision` only. Do not merge or push to `main`. GitHub Pages serves the `main` branch at
+7. Commit `data/`, `clips/` and any page changes, on `pardon-revision` only. Push to `main` only when Kevin approves that version. GitHub Pages serves the `main` branch at
    https://kevinhegg.github.io/gallows-to-dissection/
 
 ## Do not
@@ -47,7 +47,8 @@ Sheet, the **comprehensive master**:
   them, and cite the record. Survivors who may still be living appear with the relationship shown, the name
   blacked out and a note to email Kevin. Their names, and the citation of any obituary that lists them, stay in the private master (`Family research`, and `Family relationships` with "Show name on the site" set to Withhold) and must never
   enter this public repository, including code, data, tests and commit messages. Never present a possible match as a relationship.
-  `data/kin.js` is built from `Family relationships`. The build stops if a withheld name appears in a visible name or note.
+  `data/kin.js` is built from `Family relationships`. The build stops if a withheld name appears in a visible name or note. It also stops if an article about that
+  person prints the name. Black the name out in the clipping and write [name withheld] in the transcription (A0779 is the example).
 * Do not remove the `noindex` and `no-referrer` tags from `index.html` unless Kevin asks.
 
 ## Where things are

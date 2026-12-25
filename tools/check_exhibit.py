@@ -325,6 +325,7 @@ def check(browser, width):
     page.keyboard.press('Escape')
     assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name.includes('#')).every(m=>m.name==='#')")
     assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==30
+    assert page.evaluate("GTD.A.find(a=>a.id==='A0779').text.split('[name withheld]').length")==8
     page.click('summary:has-text("Browse certificates and death registers")')
     page.click('[data-certs="all"]')
     assert page.locator('#certs .cert').count() == page.evaluate('GTD_CERTS.length')
