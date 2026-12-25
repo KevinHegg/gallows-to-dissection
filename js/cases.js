@@ -501,6 +501,141 @@
       ]
     },
     {
+      "id": "bacon",
+      "title": "Doc Bacon",
+      "when": "1903",
+      "eid": "anat-19031003-51117-01",
+      "pages": [
+        {
+          "t": "cover",
+          "eid": "anat-19031003-51117-01",
+          "title": "Doc Bacon",
+          "charge": "Attempted Rape",
+          "stamp": false,
+          "lines": [
+            "1903-10-03 · Mecklenburg",
+            "His body went to the University of Virginia for dissection."
+          ],
+          "fate": "His body went to the University of Virginia for dissection.",
+          "lead": "The prosecutor who convicted him came to believe that he was innocent. Bacon was hanged a month later."
+        },
+        {
+          "t": "text",
+          "h": "Meal in her eyes",
+          "p": [
+            "On the night of Wednesday, July 22, 1903, Mrs. C. E. Geoghegan was sitting alone on her porch in Chase City. A man threw meal in her face and seized her by the throat. Her screams woke her children, and he ran.",
+            "The meal had blinded her. The Times-Dispatch reported that she could not see the man. She remembered only what he said to her."
+          ],
+          "src": "Richmond Times-Dispatch, July 24, 1903, p. 1, and July 25, 1903, p. 1",
+          "art": "A0946"
+        },
+        {
+          "t": "text",
+          "h": "The jail broken open",
+          "p": [
+            "A posse arrested four Black men the next morning. That night Anderson Finch, who was about eighteen, said that Bacon had attacked her while he kept watch. Bacon denied it.",
+            "The guards said that 75 to 100 men broke open the jail and took both prisoners out. The crowd was talked into giving them back. By morning they were on the road to Boydton, guarded by twelve men with rifles."
+          ],
+          "src": "Richmond Times-Dispatch, July 25, 1903, p. 1, and July 30, 1903, p. 6",
+          "art": "A0946"
+        },
+        {
+          "t": "quote",
+          "h": "One day in court",
+          "before": "The trial opened on July 28, with 45 soldiers guarding the courthouse. The judge asked Bacon if he had a lawyer. He did not. William Powell, the prosecutor of another county, agreed after some urging to question the witnesses.",
+          "q": [
+            "The jury were out only about twenty minutes."
+          ],
+          "after": "Finch was tried next. The next morning the judge refused both men new trials and told them that they would hang on September 2.",
+          "src": "Richmond Times-Dispatch, July 29, 1903, p. 5",
+          "art": "A0948"
+        },
+        {
+          "t": "quote",
+          "h": "A rope around his neck",
+          "before": "Finch was the main witness against Bacon. After the trial, a reporter spoke with him through the door of his cell in Petersburg.",
+          "q": [
+            "The reason I swore to a lie about Dock was because when they arrested me at Chase City they put a rope around my neck and threatened to hang me."
+          ],
+          "after": "Finch did not hold to one story. The night after the trial he told Bacon that he had lied. The next day, in court, he stood by his testimony. In Petersburg he said that he alone was guilty. Minutes before he was hanged on September 2, he said that he was innocent and had sworn to a lie. He also said that he did not know whether Bacon had done it.",
+          "src": "The Norfolk Landmark, August 4, 1903, p. 10 · Richmond Times-Dispatch, September 3 and 4, 1903",
+          "art": "H0103"
+        },
+        {
+          "t": "text",
+          "h": "The case against him",
+          "p": [
+            "Governor Andrew Jackson Montague gave his reasons for letting Bacon die. Meal had been found on Bacon’s clothes, on his knife and in his hair. Bacon said that a man named Dudley had thrown it on him in play. Dudley denied it.",
+            "The governor also said that Bacon had contradicted himself and had failed to prove that he was somewhere else. Bacon’s supporters answered that three men would swear he had been unloading meal at the depot the evening before."
+          ],
+          "src": "Richmond Times-Dispatch, September 4, 1903, pp. 1 and 3 · The Norfolk Landmark, September 2, 1903, p. 6",
+          "art": "A0950"
+        },
+        {
+          "t": "quote",
+          "h": "The prosecutor’s telegram",
+          "before": "A first delay had moved Bacon’s hanging to Friday, September 4. That day the prosecutor, E. C. Goode, telegraphed the governor and asked for thirty days. The Times-Dispatch reported that",
+          "q": [
+            "he was clearly of opinion that the negro was innocent."
+          ],
+          "after": "The governor said that Goode had found “some additional facts.” No report says what they were. The delay reached Boydton as the last prayers were being said.",
+          "src": "Richmond Times-Dispatch, September 5, 1903, p. 1",
+          "art": "A0951"
+        },
+        {
+          "t": "text",
+          "h": "The crowd at Boydton",
+          "p": [
+            "Men from Chase City gathered at the jail to stop officers from taking Bacon away. The sheriff armed a posse. The judge spoke from the jail steps for fifteen or twenty minutes. He told the crowd that Bacon would hang.",
+            "The next day about 200 people met at Chase City to condemn the governor for the delay."
+          ],
+          "src": "Richmond Times-Dispatch, September 5, 1903, p. 1 · The Morning Star, Wilmington, N.C., September 6, 1903, p. 4",
+          "art": "A0935"
+        },
+        {
+          "t": "text",
+          "h": "Was the trial fair?",
+          "p": [
+            "A Petersburg reporter wrote that jurors had left the courtroom during the trial and that the crowd cheered when the prosecutor asked for death. T. H. Boyd of Boydton, who was there, denied it. He said that the jury had stayed together.",
+            "Boyd did confirm that the judge had spoken of a family tie. The accuser’s husband was a cousin of the judge’s wife. Boyd also wrote that Goode’s “efforts in Bacon’s behalf are at an end.”"
+          ],
+          "src": "The Norfolk Landmark, October 3, 1903, p. 8",
+          "art": "H0108"
+        },
+        {
+          "t": "quote",
+          "h": "October 3",
+          "before": "The governor refused a third delay. He said that the judge and the prosecutor agreed with him that there was no new evidence. Bacon spoke to the crowd from the gallows.",
+          "q": [
+            "I am innocent. God is my judge, and I thank God He is just. I don’t know anything about the crime."
+          ],
+          "after": "The trap fell at 12:34 p.m.",
+          "src": "The Norfolk Landmark, October 4, 1903, p. 1 · Richmond Planet, October 10, 1903, p. 1",
+          "art": "H0107"
+        },
+        {
+          "t": "quote",
+          "h": "The express office",
+          "before": "The Richmond Planet called the hanging a judicial murder. It reported that his body was sent to the University of Virginia for dissection.",
+          "q": [
+            "BACON is to get no rest even beyond the grave."
+          ],
+          "after": "The university had received Finch’s body a month earlier, the Times-Dispatch reported.",
+          "src": "Richmond Planet, October 10, 1903, p. 4 · Richmond Times-Dispatch, September 3, 1903, p. 6",
+          "art": "A0124"
+        },
+        {
+          "t": "end",
+          "eid": "anat-19031003-51117-01",
+          "h": "What remains open",
+          "p": [
+            "What did Goode learn on September 4, and why did he stop helping Bacon a month later? His telegram and Finch’s sworn statement may survive in the state’s papers at the Library of Virginia.",
+            "Who sat on the jury? The county’s order book for July 25 to 29, 1903 should name the jurors and record how Bacon got his lawyer."
+          ]
+        }
+      ]
+    },
+    {
       "id": "green",
       "title": "Winston Green",
       "when": "1908",
@@ -1139,7 +1274,7 @@
       el('h1', { text: 'Background essays' }),
       el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'These essays examine the law and the limits of the execution register.' }),
       list,
-      el('div',{class:'links'},[el('a',{href:'index.html#files',text:'Six Lives · Illustrated case files →'}),el('a',{href:'index.html#records',text:'Search all case files →'})]),
+      el('div',{class:'links'},[el('a',{href:'index.html#files',text:'Seven Lives · Illustrated case files →'}),el('a',{href:'index.html#records',text:'Search all case files →'})]),
       PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
       el('p', { class: 'src', text: 'Research by Kevin Hegg.' })
     ]);

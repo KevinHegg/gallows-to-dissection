@@ -551,11 +551,11 @@ def check_methods(page, width):
 def check_network(page, width):
     page.goto(NETWORK)
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['592','entries','41','towns','·','274','paths']
+    assert page.inner_text('#pn-totals').split()==['599','entries','41','towns','·','274','paths']
     assert page.locator('#pn-case option').count()==298
     assert page.locator('#pn-map g[role=button]').count()==41
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==592
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==599
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -575,9 +575,9 @@ def check_network(page, width):
     page.keyboard.press('Escape')
     page.locator('#pn-holder #pn-map').wait_for()
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '302 entries' in page.inner_text('#pn-totals')
+    assert '309 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',550),('board',275),('before',70)]:
+    for section,n in [('law',42),('cases',557),('board',275),('before',77)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':

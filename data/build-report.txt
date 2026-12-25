@@ -6,7 +6,7 @@ THE NUMBERS ON THE SITE
   other disposition                 153
   unknown                            69
   all records, every year           477
-  newspaper catalog rows           1221
+  newspaper catalog rows           1228
 
 WHAT CHANGED SINCE THE LAST BUILD
   Nothing that changes a number.
@@ -56,11 +56,11 @@ TO LOOK AT
   newspaper index:
     - 60 citation-only entries remain in Kevin Hegg’s index after attaching readings.
   not yet read:
-    - 226 of 1221 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
+    - 226 of 1228 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
 
 FULL REGISTER AND EVIDENCE
   Board or school 176, other 184, unresolved 117
-  Distinct clippings 871, catalog rows without a reading 286
+  Distinct clippings 878, catalog rows without a reading 286
   Death records 249, pages 251
   Court entries 66, people 62
   Family relationships 308 people, 687 relatives, 30 names withheld

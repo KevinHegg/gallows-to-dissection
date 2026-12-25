@@ -8,7 +8,7 @@ are still being checked.
 
 ## December 23 review
 
-The [counts and checks](research/review.md) cover 477 execution records, 176 Board or school classifications, 184 other outcomes and 117 unresolved. For 1880–1948 the corresponding counts are 396, 174, 153 and 69. There are 1,221 newspaper entries, 871 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+The [counts and checks](research/review.md) cover 477 execution records, 176 Board or school classifications, 184 other outcomes and 117 unresolved. For 1880–1948 the corresponding counts are 396, 174, 153 and 69. There are 1,228 newspaper entries, 878 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
 Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on pardon-revision only. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
@@ -430,11 +430,11 @@ that was wrong and is corrected.
 
 ## Case files
 
-Each execution has one case file at `index.html#r-<eid>`. The search, maps, evidence lists and Six Lives
+Each execution has one case file at `index.html#r-<eid>`. The search, maps, evidence lists and Seven Lives
 cards all open the same reader. In `js/app.js`, the scrolling and page views share the same sections
 so an open transcript or certificate stays in place when switching views. See `css/case-file.css`.
 
-Ten files include illustrated narratives. To feature one on the landing page, link its card in
+Eleven files include illustrated narratives. To feature one on the landing page, link its card in
 `#files` to the corresponding case file and set `data-record` to its execution ID.
 `casefiles.html` holds the two background essays. It forwards old story links like
 `casefiles.html#fife/5` to the corresponding page of the individual case file.

@@ -1248,7 +1248,7 @@ def main(path):
     # Reports of one case that name both Anderson Finch and Doc Bacon, listed under one of them.
     finch, bacon = 'anat-19030902-51117-01', 'anat-19031003-51117-01'
     for a in articles:
-        if a['id'] in ('A0761', 'A0931', 'A0932', 'A0933') and a['eid'] in (finch, bacon):
+        if a['id'] in ('A0761', 'A0931', 'A0932', 'A0933', 'A0945', 'A0946', 'A0947', 'A0948', 'A0949', 'A0950', 'A0951') and a['eid'] in (finch, bacon):
             other = bacon if a['eid'] == finch else finch
             a['related_eids'] = ' '.join(dict.fromkeys(a['related_eids'].split() + [other]))
     counts = {}

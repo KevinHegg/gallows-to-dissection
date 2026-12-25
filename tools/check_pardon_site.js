@@ -9,7 +9,7 @@
     if(/\b(NaN|undefined)\b/.test(node.innerText)) issues.push([label,'text']);
   };
   measure('main',document.documentElement);
-  check(document.querySelectorAll('.files-grid a').length===6,'featured stories');
+  check(document.querySelectorAll('.files-grid a').length===7,'featured stories');
   const f=by('f-pardon');
   f.checked=true;
   f.dispatchEvent(new Event('change',{bubbles:true}));
