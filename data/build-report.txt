@@ -6,11 +6,11 @@ THE NUMBERS ON THE SITE
   other disposition                 153
   unknown                            69
   all records, every year           481
-  newspaper catalog rows           1241   (was 1238)
+  newspaper catalog rows           1242   (was 1241)
 
 WHAT CHANGED SINCE THE LAST BUILD
   new executions: 0
-  new articles: 3 (ChatGPT: 3)
+  new articles: 1 (ChatGPT: 1)
 
 TO LOOK AT
   excluded by master:
@@ -61,12 +61,13 @@ TO LOOK AT
     - Article A0954 (Richmond Dispatch, 1891-05-20) documents Watson's admission to the penitentiary, not a completed execution. Shown as a general article.
     - Article A0958 (Delaware Tribune, and the Delaware State Journal, 1868-07-02) reports an unnamed man under sentence of death in Eastville; possible Abel Anthony case only. No execution ID assigned.
     - Articles A0962–A0964 (Richmond Dispatch and The Day Book, August 1866) document conflicting clemency reports for Solomon Stamper; no execution ID assigned.
+    - A0965 (New York Herald, June 17, 1873, p. 4) confirms Archie Johnson’s execution and burial by friends, changing disposition from Unknown to No.
   not yet read:
-    - 226 of 1241 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
+    - 226 of 1242 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
 
 FULL REGISTER AND EVIDENCE
-  Board or school 176, other 185, unresolved 120
-  Distinct clippings 891, catalog rows without a reading 286
+  Board or school 176, other 186, unresolved 119
+  Distinct clippings 892, catalog rows without a reading 286
   Death records 249, pages 251
   Court entries 66, people 62
   Family relationships 308 people, 702 relatives, 30 names withheld
