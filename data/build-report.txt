@@ -6,10 +6,10 @@ THE NUMBERS ON THE SITE
   other disposition                 153
   unknown                            69
   all records, every year           479
-  newspaper catalog rows           1229
+  newspaper catalog rows           1230   (was 1229)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  Nothing that changes a number.
+  new articles: 1 (ChatGPT: 1)
 
 TO LOOK AT
   excluded by master:
@@ -55,12 +55,14 @@ TO LOOK AT
     - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
   newspaper index:
     - 60 citation-only entries remain in Kevin Hegg’s index after attaching readings.
+  execution excluded by source:
+    - Article A0953 (The Baltimore Sun (Baltimore, Md.), 1891-05-16) documents the commutation of Watson, Randall, not a completed execution. Shown as a general article.
   not yet read:
-    - 226 of 1229 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
+    - 226 of 1230 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
 
 FULL REGISTER AND EVIDENCE
   Board or school 176, other 184, unresolved 119
-  Distinct clippings 879, catalog rows without a reading 286
+  Distinct clippings 880, catalog rows without a reading 286
   Death records 249, pages 251
   Court entries 66, people 62
   Family relationships 308 people, 702 relatives, 30 names withheld

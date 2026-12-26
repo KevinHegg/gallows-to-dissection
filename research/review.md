@@ -17,7 +17,7 @@ The comparison covers 1880–1948. There are 52 dated entries earlier and 29 lat
 
 For all years the [register](../data/research-register.csv) records 176 transfers to the Board or a school, 182 other dispositions and 119 unresolved. The denominator above includes classified cases only. A pre-1884 transfer to a school predates the Board. A transfer does not prove dissection. A0031, A0661–62, H0072, H0232, A0837, A0747, A0829, A0851, A0418, A0850 and A0843 leave seven dispositions uncertain. The capture for Morris Cremeans (A0423) does not establish custody either. His category is now Unknown.
 
-Of 1,193 newspaper catalog rows, 907 have readings representing 843 distinct clippings. There are 286 leads, index entries or other rows without readings. The [audit](../data/evidence-audit.csv) links 249 death records (251 pages), 66 CourtListener entries (nine provisional) for 62 people and 236 prison file descriptions. Several names in a finding aid may share a folder. The 1880–1948 chart includes 93 rape-related entries across all races, 92 Black, including murder combinations. See the [separate 1908–1951 comparison](rape-1908-1951.md).
+Of 1,230 newspaper catalog rows, 944 have readings representing 880 distinct clippings. There are 286 leads, index entries or other rows without readings. The [audit](../data/evidence-audit.csv) links 249 death records (251 pages), 66 CourtListener entries (nine provisional) for 62 people and 236 prison file descriptions. Several names in a finding aid may share a folder. The 1880–1948 chart includes 93 rape-related entries across all races, 92 Black, including murder combinations. See the [separate 1908–1951 comparison](rape-1908-1951.md).
 
 ## Sources and reproducibility
 

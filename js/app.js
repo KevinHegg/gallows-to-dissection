@@ -1494,7 +1494,7 @@
     var groups = {
       leads: function (a) { return isLead(a) && !a.eid; },
       editorial: isEd,
-      law: function (a) { return read(a) && !isEd(a) && (a.type === 'Editorial / law and policy' || a.type === 'Editorial or comment on this case'); },
+      law: function (a) { return read(a) && !isEd(a) && (a.type === 'Editorial / law and policy' || a.type === 'Editorial or comment on this case' || a.type === 'Report of commutation (not an execution)'); },
       other: function (a) { return read(a) && !isEd(a) && (a.type === 'Other body (not an execution)' ||
         (!a.eid && DATA.press_review?.[a.id] && /execution/i.test(a.type) && !/Lynching/.test(a.type))); },
       lynching: function (a) { return read(a) && !isEd(a) && a.type === 'Lynching victim (not a legal execution)'; }

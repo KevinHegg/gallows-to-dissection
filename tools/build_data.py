@@ -354,7 +354,7 @@ REQUIRED = {
 ARTICLE_TYPES = [
     'Report of the execution', 'Report before the execution', 'Editorial or comment on this case',
     'Editorial / law and policy', 'Other body (not an execution)', 'Lynching victim (not a legal execution)',
-    'Unresolved (passage not captured by Muse)',
+    'Unresolved (passage not captured by Muse)', 'Report of commutation (not an execution)',
 ]
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
@@ -1226,8 +1226,12 @@ def main(path):
                 note('link broken', '%s points to the execution ID "%s", which is not in the Executions tab. Shown as a general article.' % (who, eid))
                 eid = ''
             elif str(r.get('Name of Offender') or '').strip():
-                note('link broken', '%s names "%s" but no row in the Executions tab matches that name and execution date. '
-                     'Shown as a general article.' % (who, r.get('Name of Offender')))
+                if str(r.get('Article type') or '').strip() == 'Report of commutation (not an execution)':
+                    note('execution excluded by source', '%s documents the commutation of %s, not a completed execution. '
+                         'Shown as a general article.' % (who, r.get('Name of Offender')))
+                else:
+                    note('link broken', '%s names "%s" but no row in the Executions tab matches that name and execution date. '
+                         'Shown as a general article.' % (who, r.get('Name of Offender')))
         atype = str(r.get('Article type') or '').strip()
         if atype.lower() in type_key:
             atype = type_key[atype.lower()]
