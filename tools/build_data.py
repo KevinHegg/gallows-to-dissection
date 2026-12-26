@@ -347,7 +347,7 @@ def build_kin(rows, executions, articles):
             if uid not in ids:
                 raise ValueError('Review certificate note ' + uid)
             row = out.setdefault(uid, dict(eid=uid, members=[], refs=[], cert=1))
-            if uid in ('anat-19420702-51143-01', 'anat-19611117-51710-01'):
+            if uid in ('anat-19420702-51143-01', 'anat-19611117-51710-01', 'anat-19580606-51760-01'):
                 spouse = next((m for m in row['members'] if m['role']=='Wife' and m['name']!='#' and m.get('historical')), None)
                 if spouse:
                     row['note'] = next(r['Note shown on the site'] for r in rows if r.get('Execution ID')==uid and r.get('Relative')==spouse['name'])
