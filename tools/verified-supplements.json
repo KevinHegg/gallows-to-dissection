@@ -1,0 +1,49 @@
+{
+  "notes": {
+    "anat-18950825-51097-01": "Original King and Queen County Register of Deaths, 1895, line 81, visually checked: “Harris Jas.”, death August 23, cause “Hung”, age 21; parents and birthplace not known. Marital status not entered. The original register confirms the date already used in the master (the stable execution ID retains 18950825). No named relatives supplied.",
+    "anat-19081013-51740-01": "Original Richmond death certificate visually checked: Henry Smith was single; birth date, birthplace, both parents’ names and birthplaces unknown. An annotation estimates his age at about 21. The certificate identifies Portsmouth as former/usual residence and dates his death October 13, 1908. No named relatives supplied.",
+    "anat-19420702-51143-01": "Public certificate derivative replaces withheld spouse name with KIN-0005; original retained in restricted record. No current living status inferred.",
+    "anat-19470523-51123-01": "Public certificate derivative replaces withheld spouse name with KIN-0008; original retained in restricted record. No current living status inferred.",
+    "anat-19471024-51700-01": "Public certificate derivative replaces withheld spouse name with KIN-0010; original retained in restricted record. No current living status inferred.",
+    "anat-19510713-51123-01": "Public certificate derivative replaces withheld spouse name with KIN-0018; original retained in restricted record. No current living status inferred.",
+    "anat-19580606-51760-01": "Ruby Williams Sherod married Calvin Bolling in 1970. Virginia death certificate 85-032707 records her death on September 25, 1985.",
+    "anat-19600630-51510-01": "Public certificate derivative replaces withheld spouse name with KIN-0021; original retained in restricted record. No current living status inferred.",
+    "anat-19611117-51710-01": "Public certificate derivative replaces withheld spouse name with KIN-0029; original retained in restricted record. No current living status inferred.",
+    "anat-19620302-51680-01": "Public certificate derivative replaces withheld spouse name with KIN-0030; original retained in restricted record. No current living status inferred.",
+    "anat-19450202-51710-01": "Original certificate: married, named spouse matches restricted ID KIN-0006; father Willis Thomas Jones; mother Lelia Allen; both birthplaces unknown. Deceased born Lawrenceville; certificate prints April 3, 1916 with a question mark and age 29 years 10 months 3 days. Existing draft-index entry gives 1918; date/age discrepancy unresolved. Spouse birth date and living status unknown. Public certificate derivative replaces withheld spouse name with KIN-0006; original retained in restricted record. No current living status inferred.",
+    "anat-19460111-51550-01": "Original certificate: married, spouse named; father Edward Holloman, birthplace North Carolina with town unknown; mother Rebecca Williams, born Scotland Neck, North Carolina. Deceased born May 14, 1914, Woodard, NC, age 31 years 7 months. No securely matching independent indexed family yet; spouse date of birth and current living status unknown. Public certificate derivative replaces withheld spouse name with KIN-0036; original retained in restricted record. No current living status inferred.",
+    "anat-19460621-51810-02": "The certificate says that his father was dead. Public certificate derivative replaces withheld spouse name with KIN-0007; original retained in restricted record. No current living status inferred.",
+    "anat-19471017-51590-01": "Original certificate: married, named spouse matches restricted ID KIN-0009; father John Morton and mother Daisy Emerson, both born Pittsylvania County. Deceased born August 30, 1917, Pittsylvania, age 30 years 2 months. Indexed 1920/1930 and 1944 marriage leads align on parents; draft index gives August 30, 1915. Verify original images and retain discrepancy; spouse birth date and current living status unverified. Public certificate derivative replaces withheld spouse name with KIN-0009; original retained in restricted record. No current living status inferred.",
+    "anat-19480423-51083-01": "Original death certificate visually checked: father John Major Brooks Sr. and mother Julia Tuck; parents’ birthplaces unknown. Married; spouse’s identity withheld. Born June 30, 1927, South Boston, Virginia. Certificate reports age 20 years 10 months. The certificate shown here is a public derivative; the withheld name is replaced by the kinship reference ID, and the original is preserved privately.",
+    "anat-19481029-51710-01": "Original death certificate visually checked: father Johnnie James (birthplace unknown) and mother Pearl Baxter (born Snowden, North Carolina). Married; spouse’s identity withheld. Born November 11, 1917, Norfolk, Virginia; the age in years is corrected to 30 on the certificate. The certificate shown here is a public derivative; the withheld name is replaced by the kinship reference ID, and the original is preserved privately.",
+    "anat-19590424-51075-01": "The certificate says that both parents were dead. It does not name his mother. Public certificate derivative replaces withheld spouse name with KIN-0020; original retained in restricted record. No current living status inferred."
+  },
+  "articles": {
+    "A0959": {
+      "clip": "clips/A0959-harden-abingdon-1867-06-07.jpg"
+    },
+    "A0960": {
+      "clip": "clips/A0960-harden-abingdon-1867-07-12.jpg",
+      "other": ""
+    },
+    "A0961": {
+      "clip": "clips/A0961-harden-nyt-1867-07-07.jpg",
+      "other": ""
+    },
+    "A0962": {
+      "clip": "clips/A0962-stamper-richmond-dispatch-1866-08-11.jpg"
+    },
+    "A0963": {
+      "clip": "clips/A0963-stamper-day-book-1866-08-16.jpg"
+    },
+    "A0964": {
+      "clip": "clips/A0964-stamper-day-book-1866-08-20.jpg"
+    },
+    "A0965": {
+      "clip": "clips/A0965-johnson-ny-herald-1873-06-17.jpg",
+      "reading": "checked",
+      "reading_note": "Transcribed from both columns of the original page scan; one obscured phrase bracketed.",
+      "notes": "Complete article, first column and continuation at head of second column, June 13 Lebanon dateline. Contemporary report confirms the execution, gives age approximately 28, names two wives and former enslaver, and describes burial following delivery of the body to friends. Its victim surname is Hunt; A0952 has Hart and secondary lists have Hurt. The racialized characterizations and biographical claims are those of the correspondent, not independent findings. One ink-obscured phrase marked in brackets."
+    }
+  }
+}

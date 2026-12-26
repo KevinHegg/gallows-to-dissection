@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/case-file.css?v=lives1">
 <link rel="stylesheet" href="css/revision.css?v=kinrefs2">
 <link rel="stylesheet" href="css/rows.css?v=1">
+<link rel="stylesheet" href="css/mob.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -32,10 +33,11 @@
   <nav class="nav" aria-label="Sections">
     <a href="#pardon" data-group="Life">Case for pardon</a>
     <a href="#evidence" data-group="Life">Evidence</a>
-    <a href="#files" data-group="Life" data-menu-only>Seven Lives</a>
+    <a href="#files" data-group="Life" data-menu-only>Nine People</a>
     <a href="#pattern" data-group="Life">The life</a>
     <a href="#executions-by-year" data-group="Life" data-menu-only>Execution map</a>
     <a href="#card-units" data-group="Life" data-menu-only>Race and offense</a>
+    <a href="#mob" data-group="Life" data-menu-only>The mob and the state</a>
     <a href="#records" data-group="Life">Case files</a>
     <a href="#numbers" data-group="Body">The body</a>
     <a href="#family-claims" data-group="Body" data-menu-only>Family claims</a>
@@ -78,7 +80,7 @@
     <div class="hero-more">
       <p class="byline"><a href="#r-anat-18950424-unknown-01" data-record="anat-18950424-unknown-01">Morris Hopkins’s request for burial and the Board’s claim →</a></p>
       <nav class="chapters" aria-label="The three parts"><a href="#pattern"><small>Part 1</small> The life</a><a href="#numbers"><small>Part 2</small> The body</a><a href="#dignity"><small>Part 3</small> The dignity</a></nav>
-      <div class="shortcuts"><a href="#files">Seven Lives</a><a href="#evidence">Evidence</a><a href="#executions-by-year">Execution map</a><a href="press-network.html#circulation">Press network</a></div>
+      <div class="shortcuts"><a href="#files">Nine People</a><a href="#evidence">Evidence</a><a href="#executions-by-year">Execution map</a><a href="press-network.html#circulation">Press network</a></div>
       <details class="more">
         <summary>Capital punishment and medical education in Virginia</summary>
   <p>In 1884 Virginia gave a board of anatomy professors authority to claim the bodies of people executed in the state. A 1908 law allowed families to claim their dead at their own expense. The prison, the courts and the medical schools left different accounts of how that authority operated.</p>
@@ -102,7 +104,7 @@
     <div><p>On August 31, 2021, Governor Ralph Northam pardoned the Martinsville Seven, seven Black men executed in 1951. He cited the lack of due process and racial disparities in capital punishment. The pardons did not decide whether the men were guilty.</p>
     <details class="pardon-source"><summary>Source for the pardons</summary><p>Office of Governor Ralph Northam, August 31, 2021. See the <a href="https://www.wakeforestlawreview.com/wp-content/uploads/2022/05/12WakeForestLRevOnline66.pdf#page=1">archival citation in the Wake Forest Law Review</a>, note 1. The <a href="https://deathpenaltyinfo.org/martinsville-7-granted-posthumous-pardons-70-years-after-their-executions">Death Penalty Information Center</a> reproduces Northam’s explanation.</p><p>Original address for archival lookup<br><samp>https://www.governor.virginia.gov/newsroom/all-releases/2021/august/headline-908808-en.html</samp></p></details>
     <p><a href="#pardons-2021">Read the seven case files in the timeline</a></p></div>
-    <div><p>Virginia executed 100 Black men whose records list rape or attempted rape and no murder. The Martinsville Seven are among them. The other 93 are listed for review. Newspapers and court opinions report on their trials.</p>
+    <div><p>The established review covers 100 Black men whose records list rape or attempted rape and no murder, including the Martinsville Seven. The other 93 are listed for review. Original court records have newly confirmed <a href="#r-anat-18680724-51131-01" data-record="anat-18680724-51131-01">Abel Anthony</a> (1868); his case is recorded separately pending assessment for an expanded review.</p>
     <p><strong><a href="#pardon-review">Review the 100 cases →</a></strong></p></div>
   </div>
   <ul class="pardon-findings">
@@ -121,7 +123,7 @@
 <section class="prose wide" id="evidence" aria-labelledby="ev-heading">
   <p class="eyebrow">The sources · 1865–1962</p>
   <h2 id="ev-heading">Evidence</h2>
-  <p>The <a href="#records">case files</a> document <span data-stat="n_all">479</span> executions in Virginia. Select a bar to browse the sources. A clipping that names several people counts once, as does a death record that spans two pages.</p>
+  <p>The <a href="#records">case files</a> document <span data-stat="n_all">484</span> executions in Virginia. Select a bar to browse the sources. A clipping that names several people counts once, as does a death record that spans two pages.</p>
   <p><a class="link-btn" href="sources.html">Browse all archival files</a> <a class="link-btn" href="data/research-register.csv" download>Download the research register (CSV)</a></p>
 
   <div class="ev-grid">
@@ -165,11 +167,11 @@
     <ol id="scan-list"></ol>
   </details>
   <details class="ev-method" id="evidence-audit">
-    <summary>Check the evidence for all 479 executions</summary>
+    <summary>Check the evidence for all 484 executions</summary>
     <p>Each case file includes a death record, a newspaper image or passage tied to the person, or a court record matched by more than name and date. A source can establish a trial date and say nothing about burial.</p>
     <p>Use the filters to find conflicting dates, disputed accounts and gaps in the evidence. A report written before an execution may describe a family’s plans without establishing who took custody.</p>
     <div id="ev-filters"></div>
-    <p><a href="data/evidence-audit.csv" download>Download the 479-record audit (CSV)</a> · <a href="#ev-comparison">How incomplete evidence affects the comparison</a></p>
+    <p><a href="data/evidence-audit.csv" download>Download the 484-record audit (CSV)</a> · <a href="#ev-comparison">How incomplete evidence affects the comparison</a></p>
   </details>
   <div id="ev-panel" role="region" aria-labelledby="ev-title" hidden>
     <div class="ev-tools"><h3 id="ev-title" tabindex="-1"></h3><button type="button" id="ev-close">Close</button></div>
@@ -184,11 +186,13 @@
 
 <section class="prose wide" id="files">
   <p class="eyebrow">Illustrated case files</p>
-  <h2>Seven Lives</h2>
-  <p>Who spoke for the condemned? Who claimed their bodies? Follow seven people through courtrooms, newspaper columns and burial registers. Each story opens in the case file alongside its sources.</p>
+  <h2>Nine People</h2>
+  <p>Who spoke for the condemned? Who claimed their bodies? Follow nine people through courtrooms, newspaper columns and burial registers. Eight were executed. One, Henry Robinson, was pardoned after most of his jurors said that his trial had not been fair.</p>
   <div class="files-grid">
     <a href="#r-anat-18950419-51069-01" data-record="anat-18950419-51069-01"><span class="life-detail"><img loading="lazy" decoding="async" alt="" src="clips/1895-04-26-parker-sn85026941-p2.png" style="object-position:50% 0%"></span><small>1895 · Frederick</small><h3>Thornton Parker</h3><p>A newspaper predicted a transfer to Charlottesville. Receipt by the university remains unconfirmed.</p><span class="life-credit">Detail · Shenandoah Herald · April 26, 1895</span></a>
+    <a href="casefiles.html#robinson"><span class="life-detail"><img loading="lazy" decoding="async" alt="" src="clips/1900-03-25-robertson-sn85034438-p4.png" style="object-position:50% 100%"></span><small>1895 · Clarke</small><h3>Henry Robinson</h3><p>A mob came with dynamite. The jury held back its verdict. The governor later pardoned him.</p><span class="life-credit">Detail · The Times · March 25, 1900</span></a>
     <a href="#r-anat-18960703-51147-01" data-record="anat-18960703-51147-01"><span class="life-detail"><img loading="lazy" decoding="async" alt="" src="img/planet-1896-08-08-depot.jpg" style="object-position:50% 47%"></span><small>1896 · Prince Edward</small><h3>Solomon Marable</h3><p>John Mitchell Jr., editor of the <i>Richmond Planet</i>, intervened on behalf of Marable’s widow.</p><span class="life-credit">Detail · Richmond Planet · August 8, 1896</span></a>
+    <a href="#r-anat-18990915-51155-01" data-record="anat-18990915-51155-01"><span class="life-detail"><img loading="lazy" decoding="async" alt="" src="clips/1899-09-15-finley-sn85025007-p2.png" style="object-position:50% 45%"></span><small>1899 · Pulaski</small><h3>Noah Finley</h3><p>He robbed a man. The jury could not agree, and people talked of lynching him. He was hanged.</p><span class="life-credit">Detail · Alexandria Gazette · September 15, 1899</span></a>
     <a href="#r-anat-19031003-51117-01" data-record="anat-19031003-51117-01"><span class="life-detail"><img loading="lazy" decoding="async" alt="" src="clips/1903-10-03-h0105-61078917.jpg" style="object-position:50% 0%"></span><small>1903 · Mecklenburg</small><h3>Doc Bacon</h3><p>The prosecutor told the governor that he believed Bacon was innocent. The jury had taken twenty minutes.</p><span class="life-credit">Detail · Richmond Planet · October 3, 1903</span></a>
     <a href="#r-anat-19081030-51041-01" data-record="anat-19081030-51041-01"><span class="life-detail"><img loading="lazy" decoding="async" alt="" src="img/certs/1908-10-30-green.jpg" style="object-position:50% 25%"></span><small>1908 · Chesterfield</small><h3>Winston Green</h3><p>A newspaper said his father would take him home. The Richmond register says Charlottesville.</p><span class="life-credit">Detail · Richmond death record · 1908</span></a>
     <a href="#r-anat-19220123-51015-01" data-record="anat-19220123-51015-01"><span class="life-detail"><img loading="lazy" decoding="async" alt="" src="clips/1921-09-16-h0170-61358584.jpg" style="object-position:50% 0%"></span><small>1922 · Augusta</small><h3>Harry Hart</h3><p>When one jury failed to agree, the judge called for another. Troops stood guard outside.</p><span class="life-credit">Detail · The News Leader · September 16, 1921</span></a>
@@ -197,7 +201,7 @@
   </div>
   <ul class="story-links">
     <li><button type="button" id="story-filter">See every illustrated case</button></li>
-    <li><a href="#records"><span>Search all <span data-stat="n_all">479</span> case files</span></a></li>
+    <li><a href="#records"><span>Search all <span data-stat="n_all">484</span> case files</span></a></li>
     <li><a href="casefiles.html">Read the background essays</a></li>
   </ul>
 </section>
@@ -284,7 +288,7 @@
     <details class="more"><summary>How to read the map</summary>
       <p>The rape and attempted rape filter includes records that also list another offense. The separate rape filter excludes attempted rape. A case can appear under several offenses but counts once in any view. The register records <a href="#r-anat-18701007-51147-01">Archer Hines</a> as “Mixed.” The chart preserves this description separately from unknown race.</p>
       <p>Each person counts once. Cumulative counts begin in 1865 and include the selected year. Single year shows that year alone. The map uses present-day boundaries. Circles mark independent cities with recorded executions. Nansemond appears in Suffolk. The case files preserve the locality names in the register.</p>
-      <p>The register lists <span data-stat="n_all">479</span> people. Two entries lack a locality. <a class="inline-btn" href="#r-anat-18801126-unknown-01" data-record="anat-18801126-unknown-01">Marcus Hawley</a> and <a class="inline-btn" href="#r-anat-18820804-unknown-01" data-record="anat-18820804-unknown-01">Walter Yates</a> count in statewide totals only. The earliest documented execution in this register dates to 1866. An empty year or locality may reflect gaps in the sources.</p>
+      <p>The register lists <span data-stat="n_all">484</span> people. Two entries lack a locality. <a class="inline-btn" href="#r-anat-18801126-unknown-01" data-record="anat-18801126-unknown-01">Marcus Hawley</a> and <a class="inline-btn" href="#r-anat-18820804-unknown-01" data-record="anat-18820804-unknown-01">Walter Yates</a> count in statewide totals only. The earliest entries are Marcellus and Sam, whose executions in April 1865 are strongly corroborated by court orders and a burial ledger. An empty year or locality may reflect gaps in the sources.</p>
       <p>For evidence of custody after execution, see the <a href="#map">disposition map</a>.</p>
     </details>
   </div>
@@ -344,11 +348,24 @@
 
 </section>
 
+<section class="prose wide" id="mob" aria-labelledby="mob-heading">
+  <p class="eyebrow">The life · 1880–1962</p>
+  <h2 id="mob-heading">The mob and the state</h2>
+  <p>In 1894 the governor’s answer to the lynch mob was that the courts would do the work, and quickly. Lynchings were most frequent in the early 1890s, threats of lynching in the early 1900s, and executions in the five years after that. The order alone does not prove that one replaced another.</p>
+  <figure class="source-figure">
+    <h3>Lynchings, threats and executions in Virginia</h3>
+    <div id="mob-chart"></div>
+    <figcaption>Counts for each five years, all on one scale.</figcaption>
+  </figure>
+  <p>The people connect them. Of <span data-mob="rapeall">80</span> Black men executed for rape or attempted rape from 1880 through 1932, <span data-mob="rapeyes">58</span> had been threatened with lynching first. In 1921 Virginia’s highest court defended the death penalty for attempted rape. It said lynch law was likely “unless there is a prompt conviction and a severe penalty imposed.” The man in that case, <a href="#r-anat-19220123-51015-01">Harry Hart</a>, was executed.</p>
+  <p><a href="mob.html">See each person, year by year, and what the judges said →</a></p>
+</section>
+
 <section class="prose wide" id="records">
   <p class="eyebrow">The register · 1865–1962</p>
   <h2>Case files and primary sources</h2>
-  <nav class="chapter-nav" aria-label="Explore case files"><a href="#filters">Search</a><a href="#overview">Compare periods</a><a href="#files">Seven Lives</a><a href="sources.html">Archive</a><a href="data/research-register.csv" download>Research register (CSV)</a></nav>
-  <p>Search <span data-stat="n_all">479</span> case files by name, relative, locality, offense or year. Each file brings together the sources for one person. Use the book button in any file to turn the pages. Choose “Illustrated stories” under Evidence to find the longer accounts.</p>
+  <nav class="chapter-nav" aria-label="Explore case files"><a href="#filters">Search</a><a href="#overview">Compare periods</a><a href="#files">Nine People</a><a href="sources.html">Archive</a><a href="execution-checks.html">Unresolved execution claims</a><a href="data/research-register.csv" download>Research register (CSV)</a></nav>
+  <p>Search <span data-stat="n_all">484</span> case files by name, relative, locality, offense or year. Each file brings together the sources for one person. Use the book button in any file to turn the pages. Choose “Illustrated stories” under Evidence to find the longer accounts.</p>
   <form class="filters" id="filters" role="search">
     <label class="f-search" id="find-person"><span>Name, relative, place, offense or year</span>
       <input type="search" id="q" autocomplete="off" placeholder="e.g. Harry Hart, Norfolk, 1904"></label>
@@ -858,6 +875,7 @@
         <summary><time>January 15, 1894</time><span class="tag">Law</span><h3>Attempted rape becomes a capital crime</h3></summary>
         <div class="tl-body">
           <p>Two weeks into Governor O&rsquo;Ferrall&rsquo;s term the Assembly amends Code section 3888. A jury may now send a man to the gallows for an attempt. The new governor has an answer for the lynch mob: the courts will do the work, and quickly. Every person executed for attempted rape in this record is Black.</p>
+          <p><a href="mob.html#hart">In 1921 the state’s highest court used the threat of lynching to defend this law.</a></p>
         </div>
       </details>
     </li>
@@ -1247,15 +1265,15 @@
 <section class="prose wide" id="ai">
   <p class="eyebrow">Methods</p>
   <h2>How AI was used</h2>
-  <p><strong>Where the 479 executions come from.</strong> The register covers 1866 to 1962. Hegg’s study of the State Anatomical Board began in 1889 and supplied 361 of these executions. Another 61 were already in his other files, mostly the Espy file. The remaining 57 appear on a <a href="https://en.wikipedia.org/wiki/List_of_people_executed_in_Virginia_(pre-1972)">public list of Virginia executions</a>. The assistants helped find the newspaper reports, and one Freedmen’s Bureau letter, that confirm them. Nine more names on that list have not been confirmed, so they are not counted here. <a href="next-steps.html">Next steps</a> lists the court books that could settle seven of them.</p>
-  <p><strong>What the research added.</strong> Hegg used Claude, Muse and ChatGPT to help assemble an estimated 539 newspaper clippings, 177 death certificates and related forms, 51 death register entries, 66 CourtListener entries and 236 descriptions of prison files. Nine court matches remain provisional. The descriptions tell researchers where to request the files.</p>
-  <p class="chart-note">Of 879 distinct clippings, 304 can be traced to Hegg’s collections. The balance includes items without a conclusive earlier credit. Hegg supplied 21 of the 249 death records. See the <a href="ai.html#counts">counting method</a>.</p>
+  <p><strong>Where the 484 executions come from.</strong> The register covers 1865 to 1962. Of the first 481 records, 361 came from Hegg’s study of the State Anatomical Board, which began in 1889. Another 62 were already in his other files, mostly the Espy file. The other 58 appear on a <a href="https://en.wikipedia.org/wiki/List_of_people_executed_in_Virginia_(pre-1972)">public list of Virginia executions</a>. The assistants helped find the newspaper reports, and one Freedmen’s Bureau letter, that confirm them. County court records confirm Abel Anthony’s execution. Lynchburg court orders and an unnamed burial entry strongly corroborate the executions of Marcellus and Sam. Three other names on that list <a href="execution-checks.html">remain unconfirmed</a> and are not counted here. Randall Watson, previously listed as an execution, was instead granted a commutation to six years in prison by Governor McKinney on May 15, 1891. The contemporary <a class="inline-btn" href="#news-A0953" data-newspaper="A0953">Baltimore Sun report of May 16</a> identifies him as Randolph Watson and names Joseph Robinson and Greensville County. The <a class="inline-btn" href="#news-A0954" data-newspaper="A0954">Richmond Dispatch, May 20</a>, confirms that Randall Watson entered the penitentiary the previous day. The <a class="inline-btn" href="#news-A0957" data-newspaper="A0957">Alexandria Gazette of October 2, 1876</a>, confirms <a href="#r-anat-18760929-51031-01" data-record="anat-18760929-51031-01">Cornelius Coggins's</a> execution on September 29. <a class="inline-btn" href="#news-A0960" data-newspaper="A0960">The Abingdon Virginian of July 12, 1867</a> confirms <a href="#r-anat-18670628-51185-01" data-record="anat-18670628-51185-01">Benjamin F. Harden's</a> execution on June 28 and burial near the gallows. <a class="inline-btn" href="#news-A0958" data-newspaper="A0958">The Delaware Tribune, July 2, 1868</a>, reports an unnamed Black man under a death sentence at Eastville; the identification of that man as Abel Anthony remains uncertain. Independently, the <a href="https://www.familysearch.org/ark:/61903/3:1:3QS7-L9PH-3S3G">Northampton County Court order of September 14, 1869</a> expressly confirms <a href="#r-anat-18680724-51131-01" data-record="anat-18680724-51131-01">Abel Anthony’s execution</a> in 1868 and authorizes payment for his coffin. The actual day is still provisional: July 24 was the scheduled date. Conflicting August 1866 press reports on Solomon Stamper (<a class="inline-btn" href="#news-A0962" data-newspaper="A0962">A0962</a>, <a class="inline-btn" href="#news-A0963" data-newspaper="A0963">A0963</a>, <a class="inline-btn" href="#news-A0964" data-newspaper="A0964">A0964</a>) establish a death sentence and reprieve, but not a completed execution or definitive pardon. <a href="next-steps.html">Next steps</a> identifies court records for the remaining early cases and Watson’s commutation.</p>
+  <p><strong>What the research added.</strong> Hegg used Claude, Muse and ChatGPT to help assemble an estimated 540 newspaper clippings, 177 death certificates and related forms, 51 death register entries, 66 CourtListener entries and 236 descriptions of prison files. Nine court matches remain provisional. The descriptions tell researchers where to request the files.</p>
+  <p class="chart-note">Of 880 distinct clippings, 304 can be traced to Hegg’s collections. The balance includes items without a conclusive earlier credit. Hegg supplied 21 of the 249 death records. See the <a href="ai.html#counts">counting method</a>.</p>
   <p><a href="ai.html">How the assistants worked and how the counts were calculated →</a></p>
 </section>
 <section class="prose" id="sources">
   <p class="eyebrow">Sources and method</p>
   <h2>Sources, classification and limits</h2>
-  <p>The register combines the Espy file with newspapers, court proceedings, prison file descriptions, municipal registers and state death certificates. Evidence of conviction, custody and burial often survives in different collections. <a href="sources.html">Browse archival files and download research data</a>. Many records still have to be requested. <a href="next-steps.html">See the next steps</a>.</p>
+  <p>The register combines the Espy file with newspapers, court proceedings, prison file descriptions, municipal registers and state death certificates. Evidence of conviction, custody and burial often survives in different collections. <a href="sources.html">Browse archival files and download research data</a>. Many records still have to be requested. <a href="next-steps.html">See the next steps</a>. <a href="execution-checks.html">Unresolved execution claims</a> records cases in which a sentence or retrospective account has not yet been corroborated by evidence of a completed execution.</p>
   <details class="fold">
     <summary><span class="fold-title">Reading a case file</span><span class="fold-hint">Transcripts and legal sources</span></summary>
     <div class="fold-body">
@@ -1267,7 +1285,7 @@
   <details class="fold">
     <summary><span class="fold-title">The list of executions</span><span class="fold-hint">The Espy file, newspapers and death records</span></summary>
     <div class="fold-body">
-      <p>The Espy file catalogs executions in the United States. The <a href="#records">Virginia register</a> covers <span data-stat="n_all">479</span> state and federal executions from 1865 through 1962. The principal comparisons cover 1880–1948.</p>
+      <p>The Espy file catalogs executions in the United States. The <a href="#records">Virginia register</a> covers <span data-stat="n_all">484</span> state and federal executions from 1865 through 1962. The principal comparisons cover 1880–1948.</p>
     </div>
   </details>
 
@@ -1372,16 +1390,18 @@
 </dialog>
 
 <script src="data/va-map.js"></script>
-<script src="data/site-data.js?v=merge1"></script>
-<script src="data/certificates.js?v=kin1"></script>
-<script src="data/kin.js?v=merge1"></script>
+<script src="data/site-data.js?v=earlycourt2"></script>
+<script src="data/certificates.js?v=kinreview5"></script>
+<script src="data/kin.js?v=kinreview7"></script>
 <script src="data/appeals.js?v=court66-20261222"></script>
 <script src="js/chronicle-views.js?v=vc1"></script>
 <script src="js/press.js?v=rows1"></script>
 <script src="js/cases.js?v=bacon1"></script>
-<script src="js/evidence.js?v=add1"></script>
+<script src="js/evidence.js?v=earlycourt2"></script>
 <script src="js/records.js?v=merge1"></script>
-<script src="js/app.js?v=rows1"></script>
+<script src="data/mob.js?v=1"></script>
+<script src="js/mob.js?v=1"></script>
+<script src="js/app.js?v=watson1"></script>
 <script src="js/map.js?v=lives1"></script>
 <script src="js/exhibit.js?v=kin1"></script>
 <script src="js/life-map.js?v=filters1"></script>

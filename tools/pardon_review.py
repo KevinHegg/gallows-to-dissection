@@ -18,7 +18,7 @@ def check(path):
     mixed = {r['ID'] for r in eligible if 'murder' in r['Crime'].lower()}
     seven = {r['ID'] for r in eligible if r['County / city'] == 'Martinsville City'
              and str(r['Execution date'])[:10] in ('1951-02-02', '1951-02-05')}
-    expected = {r['ID'] for r in eligible} - mixed - seven
+    expected = {r['ID'] for r in eligible} - mixed - seven - {'anat-18680724-51131-01'}
     if (len(expected), len(mixed), len(seven)) != (93, 8, 7):
         raise ValueError('Stop and reconcile the cohort before adding rows.')
     review = rows('Pardon review')

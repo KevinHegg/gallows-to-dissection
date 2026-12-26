@@ -1,12 +1,12 @@
-Build of 2026-12-25
+Build of 2026-12-26
 
 THE NUMBERS ON THE SITE
   executions 1880 through 1948      396
   Board or medical school           174
   other disposition                 153
   unknown                            69
-  all records, every year           479
-  newspaper catalog rows           1229
+  all records, every year           484
+  newspaper catalog rows           1268
 
 WHAT CHANGED SINCE THE LAST BUILD
   Nothing that changes a number.
@@ -31,6 +31,10 @@ TO LOOK AT
     - Article A0770 (Pittsburgh Commercial Gazette (Pittsburgh, Pa.), 1881-11-12): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
     - Article A0779 (Daily Press (Newport News, Va.), 1961-02-19): the article type "Related execution report" is new. It appears under "All" in the press section but under none of the filters.
     - Article A0784 (The News Leader (Staunton, Va.), 1932-01-31): the article type "Related report • connection unverified" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0958 (Delaware Tribune, and the Delaware State Journal, 1868-07-02): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0962 (Richmond Dispatch, 1866-08-11): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0963 (The Day Book (Norfolk, Va.), 1866-08-16): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
+    - Article A0964 (The Day Book (Norfolk, Va.), 1866-08-20): the article type "Death sentence (execution unverified)" is new. It appears under "All" in the press section but under none of the filters.
     - 10 articles have no Genre (Reporting or Editorial), so they appear under neither: A0689, A0695, A0696, A0697, A0698, A0716, A0718, A0768, A0770, A0779
   link broken:
     - Article A0125 (Staunton Daily News, 1904-02-11) points to the execution ID "anat-19040212-unknown-01", which is not in the Executions tab. Shown as a general article.
@@ -47,23 +51,28 @@ TO LOOK AT
     - Article A0698 (Staunton Spectator and Vindicator (Staunton, Va.), 1904-03-18) points to the execution ID "anat-19040212-unknown-01", which is not in the Executions tab. Shown as a general article.
     - Article A0768 (The Norfolk Virginian (Norfolk, Va.), 1873-12-16) names "Croxton, Andrew" but no row in the Executions tab matches that name and execution date. Shown as a general article.
     - Article A0770 (Pittsburgh Commercial Gazette (Pittsburgh, Pa.), 1881-11-12) names "Jenkins, Henry" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0958 (Delaware Tribune, and the Delaware State Journal, 1868-07-02) names "Unidentified man (possible Abel Anthony)" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0962 (Richmond Dispatch, 1866-08-11) names "Stamper, Solomon" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0963 (The Day Book (Norfolk, Va.), 1866-08-16) names "Stamper, Solomon" but no row in the Executions tab matches that name and execution date. Shown as a general article.
+    - Article A0964 (The Day Book (Norfolk, Va.), 1866-08-20) names "Stamper, Solomon" but no row in the Executions tab matches that name and execution date. Shown as a general article.
   outside study period:
     - Article A0608 (News Leader (Richmond, Va.), 1965-03-25)
-  clipping not in the repository:
-    - 2 articles name a clip file that is not in clips/, so they show the transcription only: A0779: 1961-02-19-bunch-newspapers232718504-p35.png; A0784: 1932-01-31-pannell-newspapersclip60765507-p1.png
+  execution excluded by source:
+    - Article A0953 (The Baltimore Sun (Baltimore, Md.), 1891-05-16) documents the commutation of Watson, Randall, not a completed execution. Shown as a general article.
+    - Article A0954 (Richmond Dispatch, 1891-05-20) documents the commutation of Watson, Randall, not a completed execution. Shown as a general article.
   row held back:
     - 2 article rows have no issue date and are left off the site: A0609 (Unknown (capture suffix0)); A0610 (Unknown (capture suffix206))
   newspaper index:
     - 60 citation-only entries remain in Kevin Hegg’s index after attaching readings.
   not yet read:
-    - 226 of 1229 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
+    - 248 of 1268 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
 
 FULL REGISTER AND EVIDENCE
-  Board or school 176, other 184, unresolved 119
-  Distinct clippings 879, catalog rows without a reading 286
+  Board or school 176, other 188, unresolved 120
+  Distinct clippings 896, catalog rows without a reading 308
   Death records 249, pages 251
   Court entries 66, people 62
-  Family relationships 308 people, 694 relatives, 30 names withheld
+  Family relationships 310 people, 702 relatives, 25 names withheld
   Prison catalog descriptions 236
-  Next steps 80 records to request, 236 execution files with a box and folder
+  Next steps 81 records to request, 236 execution files with a box and folder
   Pardon review 100, of whom 7 pardoned in 2021, trial summaries 100

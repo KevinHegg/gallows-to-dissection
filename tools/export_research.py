@@ -92,6 +92,11 @@ def main():
             x=extra[path]; kind='Newspaper file';status=x['Reconciliation result'];metadata=['Saved label (unverified): '+x['Saved capture label'], x['Verification note']]
         elif path.startswith('clips/'):
             kind='Newspaper file';status='Supplementary capture – no active article link'
+        elif path == 'img/research/swanson-1910-clemency-excerpt.pdf':
+            kind='Government document'; status='Original government report excerpt'
+            eids=['anat-19080911-51113-01']; dates=['1910-01-31']
+            metadata=['Virginia Senate Document No. 5, January 31, 1910, pp. 56–63. Clemency report of Governor Claude A. Swanson.']
+            sources=['https://books.google.com/books?id=9Jd9KqVxweMC&printsec=frontcover']
         elif path.startswith('img/research/'):
             kind='Research image';status='Research lead or supporting image'
         elif path.startswith('img/cases/'):

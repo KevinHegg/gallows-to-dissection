@@ -203,6 +203,10 @@ def build_certificates(rows, ids):
             assets = {r['File'] for r in csv.DictReader(source)}
     for c in out:
         key = c['file']
+        if key == '1961-02-17-bunch':
+            for line in c['lines']:
+                if line[0].startswith('15.'):
+                    line[1] = 'KIN-0035 [withheld]'
         if previous:
             layout = layouts[key]
             suffixes = ['', '-p2'][:layout['images']] + (['-line'] if layout['detail'] else [])
@@ -264,6 +268,28 @@ def write_js(path, var, recs, comment):
         f.write('window.' + var + ' = [\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in recs) + '\n];\n')
 
 
+def reviewed_family(rows):
+    # Match the previously withheld ID, case, relationship and original spelling.
+    # Preserve the private transcription and retain every unmatched withholding.
+    with open(os.path.join(ROOT, 'tools', 'bunch-review.json')) as src:
+        review = json.load(src)
+    for r in rows:
+        if r.get('Execution ID') != 'anat-19610217-51700-01':
+            continue
+        key = r.get('Withheld reference ID')
+        if key in review:
+            item = review.pop(key)
+            if (item['name'],item['role']) != (r['Relative'],r['Relationship to him or her']):
+                raise ValueError('Reconcile Bunch review ' + key)
+            if r.get('Show name on the site') != 'Yes':
+                continue
+            r['Historical record citations'] = r['Historical record URLs'] = ''
+            r['reviewed_sources'] = item['sources']
+    if review:
+        raise ValueError('Missing Bunch review identifiers')
+    return rows
+
+
 def build_kin(rows, executions, articles):
     """One entry per person with a recorded relative. Only a row marked Yes publishes the relative's name.
     Any other value publishes the relationship, an opaque reference ID and # in place of the name.
@@ -302,9 +328,11 @@ def build_kin(rows, executions, articles):
             urls = [s.strip() for s in str(r.get('Historical record URLs') or '').splitlines() if s.strip()]
             if cites or urls:
                 if len(cites) != len(urls) or not all(re.fullmatch(
-                    r'https://www\.familysearch\.org/ark:/61903/3:1:[A-Za-z0-9-]+', u) for u in urls):
+                    r'https://www\.familysearch\.org/ark:/61903/(?:3|1):1:[A-Za-z0-9-]+', u) for u in urls):
                     sys.exit(f'Family relationships: check historical record citations for {eid} {role}')
                 m['historical'] = [{'citation': c, 'url': u} for c, u in zip(cites, urls)]
+        if show and r.get('reviewed_sources'):
+            m['historical'] = r['reviewed_sources']
         k['members'].append(m)
         for s in str(r.get('Sources') or '').split(';'):
             s = s.strip()
@@ -313,7 +341,24 @@ def build_kin(rows, executions, articles):
             elif s in known and s not in k['refs']:
                 k['refs'].append(s)
         k['note'] = k['note'] or str(r.get('Note shown on the site') or '').strip()
+    out['anat-19610217-51700-01']['note'] = ('The 1961 funeral notice names the siblings. William’s birth date and Philadelphia residence match the Social Security Death Index. George’s obituary identifies the family. Emma’s birth date matches her death index entry under Cutchin. Eddie’s funeral notice names both parents and gives Ahoskie as his birthplace. Four other deaths remain unverified.')
+    with open(os.path.join(ROOT, 'tools', 'verified-supplements.json')) as src:
+        for uid, note in json.load(src)['notes'].items():
+            if uid not in ids:
+                raise ValueError('Review certificate note ' + uid)
+            row = out.setdefault(uid, dict(eid=uid, members=[], refs=[], cert=1))
+            if uid in ('anat-19420702-51143-01', 'anat-19611117-51710-01', 'anat-19580606-51760-01'):
+                spouse = next((m for m in row['members'] if m['role']=='Wife' and m['name']!='#' and m.get('historical')), None)
+                if spouse:
+                    row['note'] = next(r['Note shown on the site'] for r in rows if r.get('Execution ID')==uid and r.get('Relative')==spouse['name'])
+                    continue
+            if 'Public certificate derivative' not in row.get('note', ''):
+                row['note'] = note
     recs = [out[e] for e in sorted(out)]
+    # An obituary usually prints the survivors' names. Where a relative is withheld, keep the reference off the site.
+    for k in recs:
+        if any('ref' in m for m in k['members']):
+            k['note'] = ' '.join(x for x in re.split(r'(?<=[.;]) ', k['note']) if not re.search(r'obituar|surviving|living status', x, re.I))
     text = json.dumps(recs, ensure_ascii=False).lower()
     if any(n.lower() in text for n in hidden):
         sys.exit('Family relationships: a withheld name also appears in a visible name or note. Nothing was written.')
@@ -354,7 +399,8 @@ REQUIRED = {
 ARTICLE_TYPES = [
     'Report of the execution', 'Report before the execution', 'Editorial or comment on this case',
     'Editorial / law and policy', 'Other body (not an execution)', 'Lynching victim (not a legal execution)',
-    'Unresolved (passage not captured by Muse)',
+    'Unresolved (passage not captured by Muse)', 'Report of commutation (not an execution)',
+    'Report of a case that ended in a pardon (not an execution)',
 ]
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
@@ -959,6 +1005,10 @@ def public_trials(wb, executions, articles):
              and e['date'] in ('1951-02-02','1951-02-05')}
     eligible = {e['id'] for e in executions if e['race']=='Black' and e['sex']=='Male'
                 and 'rape' in e['crime'].lower() and 'murder' not in e['crime'].lower()} - seven
+    # Anthony is newly confirmed; the established 93-person review is a fixed cohort
+    # until the project explicitly expands it. Keep the new case visible in the register.
+    new_candidates = {'anat-18680724-51131-01'}
+    eligible -= new_candidates
     if len(seven)!=7 or len(rows)!=100 or len(eligible)!=93 or set(review)!=eligible|seven:
         raise ValueError('Reconcile pardon review against master before publishing.')
     if any(str(r['Pardon status']).startswith('Already pardoned') != (r['Execution ID'] in seven) for r in rows):
@@ -1011,6 +1061,8 @@ def public_trials(wb, executions, articles):
             page = re.search(r'^([^\n,]+), (\d{4}-\d\d-\d\d), p\. (\d+) '+re.escape(url)+r'$', str(r['Sources']), re.M)
             if domain == 'www.loc.gov' and page:
                 links.append(['%s, %s, p. %s' % (page[1], words_date(page[2]), page[3]), url])
+            elif url == 'https://books.google.com/books?id=9Jd9KqVxweMC&printsec=frontcover' and e['id']=='anat-19080911-51113-01':
+                links.append(['Virginia Senate Document No. 5 (1910), p. 61', 'img/research/swanson-1910-clemency-excerpt.pdf#page=7'])
             elif url == 'https://arvasarchive.org/catalog/viu_repositories_4_resources_1628_c01':
                 links.append(['Swanson case file finding aid', url])
             elif domain == 'www.mhchistoricalsociety.org':
@@ -1184,6 +1236,9 @@ def main(path):
     seen_aids = set()
     next_aid = 1 + max([int(m.group(1)) for m in (re.fullmatch(r'A(\d+)', str(r.get('Article ID') or '')) for r in ar_rows) if m] or [0])
     missing_clips, missing_leads, no_finder, no_genre, undated = [], [], 0, [], []
+    # people whose case ended in a pardon have no row in Executions
+    pardoned = {str(r.get('Name of Offender') or '').strip() for r in ar_rows
+                if str(r.get('Article type') or '').strip() == 'Report of a case that ended in a pardon (not an execution)'}
     for n, r in enumerate(ar_rows, start=2):
         paper = str(r.get('Newspaper') or '').strip()
         date = norm_date(r.get('Issue date'))
@@ -1208,7 +1263,7 @@ def main(path):
             note('outside study period', who)
             continue
         clipname = str(r.get('Clip file') or '')
-        clip = slug(clipname) if clipname else ''
+        clip = clipname if clipname in have_clips else (slug(clipname) if clipname else '')
         if clip and clip not in have_clips:
             (missing_leads if reading_code(r.get('Reading'), who) not in ('', 'excerpt') else missing_clips).append('%s: %s' % (aid, clip))
         clip = ('clips/' + clip) if clip in have_clips else ''
@@ -1226,8 +1281,14 @@ def main(path):
                 note('link broken', '%s points to the execution ID "%s", which is not in the Executions tab. Shown as a general article.' % (who, eid))
                 eid = ''
             elif str(r.get('Name of Offender') or '').strip():
-                note('link broken', '%s names "%s" but no row in the Executions tab matches that name and execution date. '
-                     'Shown as a general article.' % (who, r.get('Name of Offender')))
+                if str(r.get('Name of Offender') or '').strip() in pardoned:
+                    pass
+                elif str(r.get('Article type') or '').strip() == 'Report of commutation (not an execution)':
+                    note('execution excluded by source', '%s documents the commutation of %s, not a completed execution. '
+                         'Shown as a general article.' % (who, r.get('Name of Offender')))
+                else:
+                    note('link broken', '%s names "%s" but no row in the Executions tab matches that name and execution date. '
+                         'Shown as a general article.' % (who, r.get('Name of Offender')))
         atype = str(r.get('Article type') or '').strip()
         if atype.lower() in type_key:
             atype = type_key[atype.lower()]
@@ -1294,12 +1355,28 @@ def main(path):
                 a['clip'] = 'clips/' + file
                 # The scan gives Richmond as the dateline. It does not establish a place of publication.
                 a['paper'] = 'Evening News'
+    # Some verified JPEG filenames retain uppercase article IDs.
+    with open(os.path.join(ROOT, 'tools', 'verified-supplements.json')) as src:
+        supplements = json.load(src)['articles']
+    for article in articles:
+        if article['id'] == 'A0779':
+            article['notes'] = article['notes'].split(' Public derivative:')[0]
+        if article['id'] in supplements:
+            extra = supplements[article['id']]
+            if extra['clip'][6:] not in have_clips:
+                raise ValueError('Missing verified scan ' + article['id'])
+            article.update(extra)
     add_readings(articles)
     include_hegg_index(articles, executions)
     attach_index_readings(articles)
+    for a in articles:
+        if a['id'] in supplements:
+            a.update(supplements[a['id']])
     if no_genre:
         note('value to check', '%d articles have no Genre (Reporting or Editorial), so they appear under neither: %s%s'
              % (len(no_genre), ', '.join(no_genre[:12]), ' ...' if len(no_genre) > 12 else ''))
+    linked_clips = {a['id'] for a in articles if a['clip']}
+    missing_clips = [x for x in missing_clips if x.split(':')[0] not in linked_clips]
     if missing_clips:
         note('clipping not in the repository', '%d articles name a clip file that is not in clips/, so they show the transcription only: %s%s'
              % (len(missing_clips), '; '.join(missing_clips[:8]), ' ...' if len(missing_clips) > 8 else ''))
@@ -1354,7 +1431,15 @@ def main(path):
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '
              '%d more are excerpts an assistant recorded and nobody has checked.' % (unread, len(articles), sum(1 for a in articles if a['chk'] == 'excerpt')))
     public_trials(wb, executions, articles)
-    check_withheld(read_tab(wb['Family relationships']), articles)
+    with open(os.path.join(ROOT, 'tools', 'early-court-records.json'), encoding='utf-8') as source:
+        early_records = json.load(source)
+    for e in executions:
+        if e['id'] in early_records:
+            if e.get('pardon_review'):
+                raise ValueError('Reconcile new early case with established pardon cohort: '+e['id'])
+            e['trial'] = early_records[e['id']]
+    family_rows = reviewed_family(read_tab(wb['Family relationships']))
+    check_withheld(family_rows, articles)
     old = read_previous(os.path.join(data, 'site-data.js'))
     with open(os.path.join(data, 'site-data.js'), 'w') as f:
         f.write('/* Generated by tools/build_data.py. Do not edit by hand. */\n')
@@ -1382,7 +1467,7 @@ def main(path):
                         scan='img/certs/' + c['file'] + '.jpg' if c['images'] else '',
                         page2='img/certs/' + c['file'] + '-p2.jpg' if c['images'] == 2 else '') for c in certs])
         print('certificates', len(certs))
-    kin = build_kin(read_tab(wb['Family relationships']), executions, articles)
+    kin = build_kin(family_rows, executions, articles)
     steps, files = build_next_steps(wb, executions)
     write_js(os.path.join(data, 'kin.js'), 'GTD_KIN', kin,
              'Relatives named in death certificates, newspapers and other public records. Generated by tools/build_data.py '
@@ -1422,7 +1507,7 @@ def main(path):
     report += f"  Family relationships {len(kin)} people, {len(members)} relatives, {sum(m['name'] == '#' for m in members)} names withheld\n"
     report += f"  Prison catalog descriptions {sum('arvasarchive.org/catalog/vi_vi00990_' in e['notes'] for e in executions)}\n"
     report += f"  Next steps {sum(x['kind'] == 'Record' for x in steps)} records to request, {len(files)} execution files with a box and folder\n"
-    report += f"  Pardon review 100, of whom 7 pardoned in 2021, trial summaries {sum('trial' in e for e in executions)}\n"
+    report += f"  Pardon review 100, of whom 7 pardoned in 2021, trial summaries {sum(bool(e.get('trial') and e.get('pardon_review')) for e in executions)}\n"
     with open(os.path.join(data, 'build-report.txt'), 'w') as f:
         f.write(report)
     print()

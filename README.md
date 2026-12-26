@@ -8,13 +8,13 @@ are still being checked.
 
 ## December 23 review
 
-The [counts and checks](research/review.md) cover 479 execution records, 176 Board or school classifications, 184 other outcomes and 119 unresolved. For 1880–1948 the corresponding counts are 396, 174, 153 and 69. There are 1,229 newspaper entries, 879 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
+The [counts and checks](research/review.md) cover 484 execution records, 176 Board or school classifications, 188 other outcomes and 120 unresolved. For 1880–1948 the corresponding counts are 396, 174, 153 and 69. There are 1,242 newspaper entries, 892 distinct readable clippings, 249 death records, 66 CourtListener entries and 236 prison catalog descriptions. See [the 53 names and the governor’s figure of 45](research/rape-1908-1951.md).
 
 Run `python tools/build_data.py export.xlsx`, then `node tools/audit_evidence.cjs` and `node tools/audit_evidence.cjs --check`. Work on pardon-revision only. Use a full checkout for new scans. For unchanged scans in a sparse checkout, GTD_CERT_MANIFEST may point to the prior certificates.js from the same revision. This reuses only scan layout metadata and checks paths against source-assets.csv. Superseded newspaper captures are inventoried from that CSV. Check new scans directly.
 
 ## Reviewing the trial evidence
 
-Run `python tools/pardon_review.py export.xlsx` before rebuilding. The review holds 100 rows. The case selector checks 93 register entries and the Martinsville Seven, whose Pardon status begins "Already pardoned". Three columns describe the 36 attempted rape cases (what he was accused of doing, who made the accusation, other witnesses). There the page prints "Not found" as a statement. In every other column it leaves "Not found" out. The build exports only designated trial fields and source references. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
+Run `python tools/pardon_review.py export.xlsx` before rebuilding. The established review holds 100 rows. Abel Anthony (1868) was newly confirmed in original county court sources and is listed in the execution register separately pending assessment for an expanded cohort. The case selector checks 93 register entries and the Martinsville Seven, whose Pardon status begins "Already pardoned". Three columns describe the 36 attempted rape cases (what he was accused of doing, who made the accusation, other witnesses). There the page prints "Not found" as a statement. In every other column it leaves "Not found" out. The build exports only designated trial fields and source references. Ratings, family leads, archive priorities and the compensation note stay in the private workbook. Check the method page snapshot against each later build. Recheck the dates and source links in [the search report](research/record-search.md).
 
 Use `index.html#pardon-review` to open the filtered list and `index.html#pardons-2021` for the seven cases. At 390px and desktop width, run [the reader test](tools/check_pardon_site.js) in a fresh page's console. Check the press map separately. Keep noindex until Kevin explicitly approves removal.
 
@@ -60,7 +60,7 @@ original research sheet. The build combines workbook entries with the editorial 
 | Certificates | One row per death certificate image, with the reading of the burial lines | yes |
 | Family relationships | One row per relative: the executed person, the relationship, the relative’s name, whether the site may show it, and the sources. Only `Yes` under "Show name on the site" publishes a name. Any other value publishes the relationship with an opaque identifier from `Withheld reference ID` instead of the name. Keep that ID permanent and unique. Optional `Historical record citations` and `Historical record URLs` contain paired, newline-separated citations and direct links to original historical record images; these are emitted only for rows marked `Yes` | yes |
 | Next steps | Records that someone still has to request from an archive, a clerk or another office. Drives `next-steps.html` | yes |
-| Commuted cases | Men whose death sentences for rape or attempted rape were commuted, with the source for each. Used for comparison with the men who were executed | no |
+| Commuted cases | Men whose death sentences were commuted, with source citations and a distinction between rape comparators and cases excluded from the execution register | no |
 | Certificate family lines | Marital status, birth, parents and spouse as each death record gives them, for tracing families in the census | no |
 | Family research | Unproved leads and people who may be living | no |
 | Appeals | Appellate decisions matched to people, with the basis for each match | yes |
@@ -241,7 +241,7 @@ Keep source URLs in the research master. Check each scan against the name and da
 The before-and-after table on `ai.html` records the December 23 snapshot calculated from the `Original sheet status` and `Change vs. original`
 columns of the master workbook (exported as `was` and `change`). Keep those columns when the sheet is updated.
 
-The register retains 361 records from Hegg's Anatomical Board sheet, which runs from March 1889 to March 1962, and adds 118. Do not describe the 118 as discoveries. On December 25, 2026 they were matched by name, date and place against his other workbooks: 60 are in his 2019 copy of the Espy file (400 Virginia executions, 1866-1962) and Charles Bolling (1880) is in his rape-crimes workbook. The other 57 are all on Wikipedia's list of people executed in Virginia before 1972. Each of the 57 has a report of the execution that was read. For Harrison Flood it is a Freedmen's Bureau letter; for the rest it is a newspaper. That list has 488 entries for 1865-1962. It lacks Mark Banks (1902). Of its 12 entries that were not here, two were confirmed and added on December 25, 2026 (Flood, with a corrected date, and Archie Johnson), one is an Alabama case (Sherman Stevens) and nine have no report of the execution (Execution checks tab). The clipping estimate uses the same grouping as js/evidence.js. Credit a group to Hegg if any contributor or archive credit names Kevin Hegg or if it includes A0070, A0088, A0091 or A0209 from his earlier clipping list. This gives 303 credited and 539 additional clippings. Certificates.Source credits Hegg with 21 of 198 forms. Another 45 local records in Certificates and six in tools/death-registers.json bring the total to 249. The AI-assisted additions include 177 forms, 51 register entries, 66 distinct court clusters and 236 catalog descriptions. These counts describe collection growth. They cannot establish who first discovered a report. Newspaper collection and transcription are separate activities.
+The current 484-record register retains 361 records from Hegg's Anatomical Board sheet, which runs from March 1889 to March 1962. Of the 120 additional records in the preceding 481-record comparison, 61 are in his 2019 copy of the Espy file (400 Virginia executions, 1866–1962), Charles Bolling (1880) is in his rape-crimes workbook, and 58 are on Wikipedia's list of people executed in Virginia before 1972. Do not describe these 120 records as discoveries. Abel Anthony, newly confirmed from original court records, brought the register to 482. The Lynchburg court orders and burial ledger support including Marcellus and Sam, bringing the total to 484. Each of the 58 has a report of the execution that was read. For Harrison Flood it is a Freedmen's Bureau letter; for the rest it is a newspaper. That list has 488 entries for 1865-1962. It lacks Mark Banks (1902). Of its 12 entries that were not here, five were confirmed and added on December 25, 2026 (Flood, with a corrected date; Archie Johnson; Cornelius Coggins, A0957; Benjamin F. Harden, A0960–A0961; and Abel Anthony, with an actual-day date still provisional), one is an Alabama case (Sherman Stevens), Randall Watson's death sentence was commuted on May 15, 1891 (The Baltimore Sun, May 16, p. 4, A0953; corroborated by Richmond Dispatch, May 20, p. 1, A0954), two are strongly corroborated by the Lynchburg records, and three remain unconfirmed (Execution checks tab and [Execution verification](execution-checks.html)). A0958 supplies an unnamed Eastville death-sentence report that may concern Abel Anthony; its identification remains unverified. The Northampton County Court order of September 14, 1869 (Order Book 46, pp. 312–313) independently confirms Anthony's execution in 1868 and authorizes payment for his coffin; July 24 is the scheduled execution date, not independently verified as the actual day. A0962–A0964 record conflicting contemporary clemency reports for Solomon Stamper (Grayson, 1866); the November execution remains unverified. The clipping estimate uses the same grouping as js/evidence.js. Credit a group to Hegg if any contributor or archive credit names Kevin Hegg or if it includes A0070, A0088, A0091 or A0209 from his earlier clipping list. This gives 304 credited and 587 other clippings. Certificates.Source credits Hegg with 21 of 198 forms. Another 45 local records in Certificates and six in tools/death-registers.json bring the total to 249. The AI-assisted additions include 177 forms, 51 register entries, 66 distinct court clusters and 236 catalog descriptions. These counts describe collection growth. They cannot establish who first discovered a report. Newspaper collection and transcription are separate activities.
 On December 21, 2026, the Articles tab of Kevin Hegg’s *Virginia Executions for Rape Crimes* contained 341
 distinct article IDs, including 207 distinct Newspapers.com clipping IDs. The Related Newspaper Clippings tab
 of his Anatomical Board sheet contained 33 rows. These counts overlap. They cannot be added together or
@@ -368,7 +368,7 @@ Not done:
 
 `css/rows.css` loads last on `index.html`. It gives every row that opens one style: a serif title, a red plus sign and
 one line above. Use `<details class="fold">` for a new one. At phone width (35rem and below) the file also hides the
-small link rows under section headings, because the menu lists the same places, and shows Seven Lives as a short list.
+small link rows under section headings, because the menu lists the same places, and shows Nine People as a short list.
 
 A newspaper link inside a sentence is an ordinary link, `<a class="inline-btn" href="#news-A0951" data-newspaper="A0951">`,
 so that it wraps with the words around it.
@@ -452,13 +452,13 @@ that was wrong and is corrected.
 
 ## Case files
 
-Each execution has one case file at `index.html#r-<eid>`. The search, maps, evidence lists and Seven Lives
+Each execution has one case file at `index.html#r-<eid>`. The search, maps, evidence lists and Nine People
 cards all open the same reader. In `js/app.js`, the scrolling and page views share the same sections
 so an open transcript or certificate stays in place when switching views. See `css/case-file.css`.
 
-Eleven files include illustrated narratives. To feature one on the landing page, link its card in
+Twelve files include illustrated narratives. To feature one on the landing page, link its card in
 `#files` to the corresponding case file and set `data-record` to its execution ID.
-`casefiles.html` holds the two background essays. It forwards old story links like
+`casefiles.html` holds the three background essays, including Henry Robinson, who was pardoned and so has no execution record. It forwards old story links like
 `casefiles.html#fife/5` to the corresponding page of the individual case file.
 
 The narratives and essays are written by hand in `FILES` in `js/cases.js`. Each uses these page types.
@@ -482,6 +482,19 @@ and nothing is said about a person that the sources do not say. Pictures cut for
 ## Open questions in the data
 
 Three records have no recorded race and two lack map coordinates. A0423 still needs a legible page. A0661 and A0662 support July 16 provisionally. A0418 and A0850 disagree on an execution date. See [review notes](research/review.md) for the denominators and [the build report](data/build-report.txt) for source rows requiring investigation.
+
+## The mob and the state (`mob.html`)
+
+`mob.html`, `css/mob.css` and `js/mob.js` compare lynchings, threatened lynchings and executions. The short section `#mob` on
+`index.html` uses the same script. The data file is `data/mob.js`:
+
+    python3 tools/build_mob.py INVENTORY.xlsx LYNCHINGS.xlsx
+
+Run it after `tools/build_data.py`. INVENTORY is the private Google Sheet "Combined threatened lynchings inventory (Virginia,
+1866-1955)", exported as .xlsx. LYNCHINGS is "Lynching in VA Master Dataset FEB 3 2025". Commit neither. Only yearly counts, and
+the threat record of people who are already in the register, may leave the inventory. The threat datasets and the
+`virginia-threats-dashboard` repository are read-only sources. One of the lists in the inventory is unpublished research by another scholar, so `build_mob.py`
+leaves out everything that comes only from it. Do not start newspaper searches from it. The court passages in `mob.html` are written by hand and quote the opinions on CourtListener.
 
 ## Publishing with GitHub Pages
 

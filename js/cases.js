@@ -34,6 +34,147 @@
       ]
     },
     {
+      "id": "robinson",
+      "title": "Henry Robinson",
+      "when": "1895",
+      "pages": [
+        {
+          "t": "cover",
+          "kicker": "Case file",
+          "title": "Henry Robinson",
+          "lines": [
+            "Convicted in Clarke County, July 1895",
+            "Pardoned January 1898",
+            "Not executed"
+          ],
+          "lead": "A mob came for him with dynamite. The jury held back its verdict, and his lawyers gave up his appeal. Two and a half years later the governor pardoned him."
+        },
+        {
+          "t": "text",
+          "h": "The accusation",
+          "p": [
+            "Henry Robinson was a Black farm worker near Berryville. On June 22, 1895, a man attacked a farmer’s daughter. She was badly hurt. Robinson was arrested, and people threatened to lynch him.",
+            "She identified him at the first hearing. He said that he had been somewhere else. The Richmond Dispatch called the evidence almost entirely circumstantial.",
+            "Virginia had made attempted rape a capital crime the year before."
+          ],
+          "src": "Alexandria Gazette, June 25, 1895, p. 2 · Staunton Spectator, July 3, p. 3 · Richmond Dispatch, July 7, p. 8 (computer-read text, not yet compared with the page)",
+          "art": "A0982"
+        },
+        {
+          "t": "text",
+          "h": "The night of July 7",
+          "p": [
+            "The trial had begun when about a hundred men came for him. They were armed and disguised. They carried dynamite and threatened to blow up the jail.",
+            "The mayor met them outside town and read them the riot act. They left, but said openly that they would come back and lynch Robinson if the jury failed to convict him.",
+            "Guards and members of the mob exchanged shots in the streets."
+          ],
+          "src": "Richmond Dispatch, July 9, 1895, p. 3 (computer-read text, not yet compared with the page)",
+          "art": "A0983"
+        },
+        {
+          "t": "text",
+          "h": "The trial goes on",
+          "p": [
+            "Court met the next day. Defense witnesses supported his alibi, and Robinson denied the charge.",
+            "The jurors lived in the county that the mob had come from. By then the mob had said openly what it would do if they did not convict him.",
+            "Thirty-six soldiers from Charlottesville arrived that evening to guard the jail."
+          ],
+          "src": "Richmond Dispatch, July 9, 1895, p. 3 (computer-read text, not yet compared with the page)",
+          "art": "A0983"
+        },
+        {
+          "t": "text",
+          "h": "The verdict is held back",
+          "p": [
+            "The case went to the jury late on July 9. The jurors had agreed by the next morning, but no verdict was announced.",
+            "Two Richmond papers gave the same reason. The jurors feared trouble from a mob. They waited until late in the afternoon, just before the sheriff could put Robinson on a train.",
+            "The verdict was guilty, with fourteen years in prison. The judge refused a new trial. People in Berryville were unhappy that he would not hang."
+          ],
+          "src": "Richmond Dispatch, July 11, 1895, p. 2 · The Times, July 11, p. 3 (computer-read text, not yet compared with the page)",
+          "art": "A0985"
+        },
+        {
+          "t": "text",
+          "h": "The appeal is given up",
+          "p": [
+            "The judge had given Robinson’s lawyers thirty days to prepare an appeal. On July 13 they told the court that they would not go on.",
+            "The Richmond Planet explained why. A new trial would take place in the same county, and their client might be lynched."
+          ],
+          "src": "Richmond Dispatch, July 16, 1895, p. 3 · Richmond Planet, July 20, p. 2 (computer-read text, not yet compared with the page)",
+          "art": "A0987"
+        },
+        {
+          "t": "text",
+          "h": "A visit from John Mitchell Jr.",
+          "p": [
+            "John Mitchell Jr., the editor of the Planet, took a train to Charlottesville with his camera. He photographed Robinson against the stone wall of the jail.",
+            "Robinson told him that he had been harvesting and knew nothing about the crime. His parents were Scott and Diana Robinson. He had two brothers and three sisters.",
+            "Mitchell wrote that the jury had seemed afraid to give a verdict. The lawyers believed that Robinson would be safer in prison than out of it."
+          ],
+          "src": "Richmond Planet, July 27, 1895, p. 1 (computer-read text, not yet compared with the page)",
+          "art": "A0988"
+        },
+        {
+          "t": "doc",
+          "h": "The pardon",
+          "before": "James Hoge Tyler became governor on January 1, 1898. He pardoned Robinson a week later.",
+          "img": "clips/1898-01-10-robinson-sn85025007-p2.png",
+          "iw": 737,
+          "ih": 166,
+          "alt": "Newspaper item on the pardon of Henry Robinson. The transcription follows.",
+          "lines": [
+            "Governor Tyler has pardoned Henry Robinson, of Clarke county, sent to the penitentiary in 1895, to serve a term of fourteen years for criminal assault."
+          ],
+          "src": "Alexandria Gazette, January 10, 1898, page 2.",
+          "art": "A0980"
+        },
+        {
+          "t": "text",
+          "h": "What the jurors said",
+          "p": [
+            "The prosecutor and most of the jurors said that Robinson had not had a fair trial, because of the excitement in the county. The Times reported this on the morning after the pardon.",
+            "The Dispatch said that the judge and both prosecutors supported the pardon. The petition said that public feeling had been so strong that he was not given justice."
+          ],
+          "src": "The Times, January 9, 1898, p. 2 · Richmond Dispatch, January 9, 1898, p. 1 (computer-read text, not yet compared with the page)",
+          "art": "A0991"
+        },
+        {
+          "t": "doc",
+          "h": "An innocent man",
+          "before": "In March 1900 a mob at Emporia lynched two men. One of them had asked for time to prove his innocence. The Times answered with the story of Henry Robinson. It spells his name Robertson.",
+          "img": "clips/1900-03-25-robertson-sn85034438-p4.png",
+          "iw": 743,
+          "ih": 573,
+          "alt": "Newspaper editorial about Henry Robertson. The transcription follows.",
+          "lines": [
+            "Robertson was protected from the mob, which, by the way, had already formed, was regularly tried and convicted, and sentenced to fourteen years in the penitentiary. A little more than three years after that time some citizens of Berryville discovered that the convict was innocent, and a petition for his pardon was numerously signed and sent to Richmond, and one of the first acts of Governor Tyler after he was inaugurated was to pardon Henry Robertson, an innocent man, who had been saved from the mob."
+          ],
+          "src": "The Times (Richmond), March 25, 1900, page 4.",
+          "art": "A0981"
+        },
+        {
+          "t": "text",
+          "h": "What the mob changed",
+          "p": [
+            "The soldiers saved his life. They could not give him a fair trial.",
+            "The jury: it held back its verdict out of fear. The appeal: his lawyers gave it up because a new trial could get him killed. His freedom: he spent about two and a half years in prison.",
+            "He was cleared because the people who had convicted him said so. Twenty months later the same governor refused to delay the hanging of Noah Finley, whose jury had also worked under the threat of a mob."
+          ],
+          "src": "Compare the case file of Noah Finley, Pulaski County, 1899."
+        },
+        {
+          "t": "end",
+          "h": "What is not known",
+          "p": [
+            "The petition and the letters behind the pardon have not been read. They may be at the Library of Virginia.",
+            "Nothing read so far says who attacked the farmer’s daughter, or what became of Robinson after his release.",
+            "Mitchell’s photograph should be on page 1 of the Planet for July 27, 1895. The page image was not available when this was written."
+          ],
+          "credit": "This essay is built from the Alexandria Gazette, the Richmond Dispatch, the Richmond Planet, the Staunton Spectator and The Times, 1895 to 1900. Where the source line says so, the report was read as computer text and is described, not quoted."
+        }
+      ]
+    },
+    {
       id: 'hopkins', title: 'Morris Hopkins', when: '1895', eid: 'anat-18950424-unknown-01',
       pages: [
         { t: 'cover', eid: 'anat-18950424-unknown-01',
@@ -277,6 +418,151 @@
         { t: 'end', h: 'What is not known', eid: 'anat-18970826-51760-01',
           p: ['The Planet\u2019s last word is that his remains were in Charlottesville. No source found so far says what became of them there, or where they lie.'],
           credit: 'This essay follows the Richmond Planet\u2019s account and ' + HEGG + '.' }
+      ]
+    },
+    {
+      "id": "finley",
+      "title": "Noah Finley",
+      "when": "1899",
+      "eid": "anat-18990915-51155-01",
+      "pages": [
+        {
+          "t": "cover",
+          "eid": "anat-18990915-51155-01",
+          "lead": "He robbed a man at gunpoint. He was indicted and tried in one day and condemned the next, while people talked of lynching him."
+        },
+        {
+          "t": "text",
+          "h": "The robbery",
+          "p": [
+            "At the start of August 1899, Noah Finley stopped James H. Darst, a merchant, near his home in Dublin, Pulaski County. He took Darst’s watch at gunpoint and shot at him. Darst was not hit.",
+            "Finley was caught at Radford a few hours later and jailed at Christiansburg. The Richmond Dispatch said that he confessed.",
+            "Darst thought that Finley would have been in danger if he had been caught in Dublin that night."
+          ],
+          "src": "Richmond Dispatch, August 4, 1899, p. 2 (computer-read text, not yet compared with the page)",
+          "art": "A0968"
+        },
+        {
+          "t": "text",
+          "h": "Before the trial",
+          "p": [
+            "A special grand jury was called for the next Monday. The Dispatch wrote that people in the county expected the death penalty and wanted it soon.",
+            "The law gave the jury a choice. Robbery with a gun meant death, or eight to eighteen years in prison."
+          ],
+          "src": "Richmond Dispatch, August 6, 1899, p. 11 · The Times, September 2, 1899, p. 4 (computer-read text, not yet compared with the page)",
+          "art": "A0969"
+        },
+        {
+          "t": "text",
+          "h": "One day in court",
+          "p": [
+            "On Monday, August 7, Finley was indicted, brought to trial and pleaded guilty. His two lawyers asked only for mercy. The prosecutors asked for death.",
+            "He had to be guarded closely against a lynching. The case went to the jury in the afternoon, but the jurors could not agree. The judge sent them away for the night.",
+            "The Dispatch reported strong talk of lynching if they chose prison. The Times thought that if the jury did not hang Finley, the people probably would."
+          ],
+          "src": "Richmond Dispatch, August 8, 1899, p. 7 · The Times, August 8, p. 5 (computer-read text, not yet compared with the page)",
+          "art": "A0970"
+        },
+        {
+          "t": "doc",
+          "h": "A warning to the jury",
+          "before": "The next morning the jury gave its verdict. This report, or one like it, ran in at least five papers.",
+          "img": "clips/1899-08-10-finley-sn95079154-p4.png",
+          "iw": 721,
+          "ih": 621,
+          "alt": "Newspaper report from Pulaski dated August 8, 1899. The transcription follows.",
+          "lines": [
+            "Pulaski, Va., August 8.—Noah Finley, the negro who robbed and attempted to kill Major Darst at Dublin, a few days ago, was sentenced today to be hanged September 14.",
+            "The jury was out fifteen hours. It was reported that they could not reach an agreement. A party of citizens notified them that if a verdict was not rendered by 10 o’clock this morning the negro would be lynched. The verdict was brought in promptly at the specified time."
+          ],
+          "src": "Tazewell Republican, August 10, 1899, page 4.",
+          "art": "A0966"
+        },
+        {
+          "t": "text",
+          "h": "The prosecutor denies it",
+          "p": [
+            "Commonwealth’s Attorney John S. Draper said that the story was untrue. The jury had been guarded the whole time, he said, and gave its verdict at about eleven. Five jurors were angry at the claim. The sheriff also denied it.",
+            "The same page of the Dispatch carried a second report. It said people believed that Finley would have been lynched without a death verdict. Eleven jurors had wanted to hang him from the start. One held out for eighteen years in prison until the second day.",
+            "So the warning is disputed. The threat around the courthouse is not."
+          ],
+          "src": "Richmond Dispatch, August 10, 1899, p. 5, and August 13, p. 4 (computer-read text, not yet compared with the page)",
+          "art": "A0973"
+        },
+        {
+          "t": "doc",
+          "h": "What the jury was told",
+          "before": "Five weeks after the denial, a report on the hanging still said that the jury had been under pressure.",
+          "img": "clips/1899-09-15-finley-sn85025007-p2.png",
+          "iw": 750,
+          "ih": 569,
+          "alt": "Part of a newspaper report on the hanging of Noah Finley. The transcription follows.",
+          "lines": [
+            "He was tried at Pulaski. Only the assurance that the law would act promptly restrained the citizens when Finley was brought to Pulaski. The jury was slow in reaching a verdict, and they were given to understand that if they did not hang Finley the mob would. Since then considerable pressure has been brought to bear on the governor to respite the negro. He refused yesterday to interfere on the ground that the trial was fair, the verdict according to law, and that not one mitigating circumstance had been made known to [him]."
+          ],
+          "src": "Alexandria Gazette, September 15, 1899, page 2.",
+          "art": "A0967"
+        },
+        {
+          "t": "text",
+          "h": "Others had more time",
+          "p": [
+            "The Pulaski News-Review compared Finley with other men accused in the county. They had been given delays and appeals, and lighter sentences. Two accused murderers, out on bail, came to watch his trial.",
+            "The paper said that a man tried right after a crime will be punished more harshly than one tried later. It said that Finley should not be made a scapegoat.",
+            "The Times of Richmond reprinted this and asked Governor Tyler to consider mercy."
+          ],
+          "src": "The Times, September 2, 1899, p. 4 (computer-read text, not yet compared with the page)",
+          "art": "A0976"
+        },
+        {
+          "t": "text",
+          "h": "The governor refuses",
+          "p": [
+            "White citizens of Pulaski wrote to the governor and asked for a delay of thirty or sixty days. One thought that every juror, the judge and the prosecutor would sign a request for life in prison.",
+            "Governor Tyler refused. He said that the jurors had sworn that they were unbiased, and that he saw no reason for mercy.",
+            "Twenty months earlier Tyler had pardoned Henry Robinson of Clarke County. In that case most of the jurors had said that the county’s excitement made the trial unfair."
+          ],
+          "src": "Richmond Dispatch, September 14, 1899, p. 8, and September 15, p. 5 (computer-read text, not yet compared with the page)",
+          "art": "A0978"
+        },
+        {
+          "t": "clip",
+          "h": "The hanging",
+          "art": "A0690",
+          "read": true,
+          "before": "Finley was hanged at Pulaski on September 15, 1899. The Dispatch described his death and what was done with his body."
+        },
+        {
+          "t": "text",
+          "h": "The Planet asks a question",
+          "p": [
+            "The Richmond Planet called the hanging judicial murder. It said that the jury had been coerced, and that people had openly said a mob would hang him if the law did not.",
+            "It asked whether a white man would have been hanged for the same crime."
+          ],
+          "src": "Richmond Planet, September 23, 1899, p. 4 (computer-read text, not yet compared with the page)",
+          "art": "A0979"
+        },
+        {
+          "t": "text",
+          "h": "What the mob changed",
+          "p": [
+            "Time: he was tried within a week of the robbery, on the day that he was indicted. The trial: he was guarded against a lynching while his lawyers asked for mercy. The jury: one man held out for prison while people outside talked of a lynching.",
+            "Clemency: the governor said that the trial had been fair, and did not mention the mob in the reasons that the papers printed.",
+            "Finley said that he was guilty. What the mob put in doubt is whether he had a fair hearing on his sentence."
+          ],
+          "src": "Drawn from the reports in this file."
+        },
+        {
+          "t": "end",
+          "h": "What is not known",
+          "eid": "anat-18990915-51155-01",
+          "p": [
+            "The court’s own record of the trial has not been read. Nothing read so far explains why the twelfth juror changed his vote.",
+            "The Clinch Valley News printed a statement, signed with Finley’s name, that describes other robberies and violence. It is in the full record.",
+            "The letters to Governor Tyler have not been read. They may be at the Library of Virginia. No source found so far confirms that the college received his body, or says where his remains are."
+          ],
+          "credit": "This story is built from six newspapers, August and September 1899. Where the source line says so, the report was read as computer text and is described, not quoted."
+        }
       ]
     },
     {
@@ -1165,7 +1451,7 @@
   /* ---------- one sheet for each kind of page ---------- */
   var KIND = {
     cover: function (pg, file, fi) {
-      var e = pg.eid && exById[pg.eid], kids = [el('p', { class: 'kicker', text: file.eid ? 'Illustrated story' : 'Background essay' })];
+      var e = pg.eid && exById[pg.eid], kids = [el('p', { class: 'kicker', text: file.eid ? 'Illustrated story' : (pg.kicker || 'Background essay') })];
       kids.push(el('h1', { text: e ? (file.preferTitle ? file.title : e.name) : pg.title }));
       if (e) {
         kids.push(el('p', { class: 'meta', text: 'Executed ' + fmtDate(e.date) + ' \u00b7 ' + e.method }));
@@ -1274,7 +1560,7 @@
       el('h1', { text: 'Background essays' }),
       el('p', { class: 'lead', style: 'margin-top:.7rem', text: 'These essays examine the law and the limits of the execution register.' }),
       list,
-      el('div',{class:'links'},[el('a',{href:'index.html#files',text:'Seven Lives · Illustrated case files →'}),el('a',{href:'index.html#records',text:'Search all case files →'})]),
+      el('div',{class:'links'},[el('a',{href:'index.html#files',text:'Nine People · Illustrated case files →'}),el('a',{href:'index.html#records',text:'Search all case files →'})]),
       PLANNED.length ? el('p', { class: 'soon', text: 'In preparation: ' + PLANNED.join('; ') + '.' }) : null,
       el('p', { class: 'src', text: 'Research by Kevin Hegg.' })
     ]);

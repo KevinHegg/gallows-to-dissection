@@ -35,8 +35,8 @@ def check(browser, width):
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert page.locator('.phone-fold').count()==(8 if width<=960 else 0)
-    # Seven stories, shown as a list on phones, and never the old count.
-    assert page.locator('#files .files-grid a:visible').count()==7
+    # Nine people, shown as a list on phones, and never the old count.
+    assert page.locator('#files .files-grid a:visible').count()==9
     assert 'six illustrated' not in page.content().lower()
     # A newspaper link in a sentence opens the clipping without changing the address.
     link = page.locator('#pardon a.inline-btn[data-newspaper="A0951"]').first
@@ -85,7 +85,7 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : a.hash.startsWith('#news-') ? GTD_DATA.articles.some(x=>x.id===a.hash.slice(6)) : document.getElementById(a.hash.slice(1))));
     }""")
-    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,4,2].map(String)")
+    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,12,1,4,2].map(String)")
     assert page.locator('#ev-text').count()==0
     assert page.locator('#disposition-list button').count()==75
     page.click('#disposition-review summary')
@@ -180,7 +180,7 @@ def check(browser, width):
     assert page.evaluate('''() => GTD.S.n_ocr===0 &&
         GTD.A.filter(a=>a.reading==='private').length===0 &&
         GTD.A.filter(a=>a.reading==='passage').length===43 &&
-        GTD.A.filter(a=>a.reading==='checked').length===425 &&
+        GTD.A.filter(a=>a.reading==='checked').length===426 &&
         GTD.A.some(a=>a.id==='H0257' && a.clip_more.split(' ').length===4 &&
           a.text.includes('FRANK S. WOODSON.') && a.text.includes('Williams Denies His Guilt.'))''')
     page.select_option('#f-source','hegg')
@@ -236,11 +236,11 @@ def check(browser, width):
         bounds = control.bounding_box()
         assert bounds['width'] >= 44 and bounds['height'] >= 44
     assert slider.input_value() == '1962'
-    assert page.inner_text('#life-total') == '479 executions'
-    assert '477 mapped' in page.inner_text('#life-summary')
+    assert page.inner_text('#life-total') == '484 executions'
+    assert '482 mapped' in page.inner_text('#life-summary')
     page.select_option('#life-offense','rape-related')
-    assert page.locator('#years i').count()==111
-    assert page.locator('#years i[data-race="Black"]').count()==108
+    assert page.locator('#years i').count()==112
+    assert page.locator('#years i[data-race="Black"]').count()==109
     assert page.locator('#years button[value="1951"] i').evaluate_all("nodes=>nodes.map(n=>n.dataset.race)")==['White']+['Black']*7
     page.select_option('#life-race','White')
     assert page.inner_text('#life-total')=='3 executions'
@@ -249,7 +249,7 @@ def check(browser, width):
     page.select_option('#life-race','Black')
     assert page.inner_text('#life-total')=='29 executions'
     page.click('#life-reset')
-    assert page.locator('#years i').count()==479
+    assert page.locator('#years i').count()==484
     page.click('#life-single')
     slider.fill('1951')
     assert page.locator('#life-svg path[data-area="51690"]').get_attribute('data-count') == '7'
@@ -261,7 +261,7 @@ def check(browser, width):
     page.click('#life-full')
     slider.press('Home')
     assert previous_year.is_disabled() and next_year.is_enabled()
-    assert '1865 · No recorded executions' in page.inner_text('#annual')
+    assert page.inner_text('#annual').startswith('1865') and 'Marcellus' in page.inner_text('#annual')
     slider.press('End')
     assert next_year.is_disabled() and previous_year.is_enabled()
     assert page.inner_text('#year-label') == '1962'
@@ -320,7 +320,7 @@ def check(browser, width):
     page.click('#source-matrix tbody tr:nth-child(5) td:last-child button')
     assert page.input_value('#f-source')=='kin'
     assert page.input_value('#q')==''
-    assert '308 case files match' in page.inner_text('#result-count')
+    assert '310 case files match' in page.inner_text('#result-count')
     page.click('#source-matrix tbody tr:nth-child(2) td:first-of-type button')
     assert page.input_value('#f-era')=='1865-1907'
     assert '25 case files match' in page.inner_text('#result-count')
@@ -335,9 +335,9 @@ def check(browser, width):
     assert page.locator('#rec-kin .kin-person button').inner_text()=='Claude A. Allen'
     page.keyboard.press('Escape')
     assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name.includes('#')).every(m=>m.name==='#')")
-    assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==30
-    assert page.evaluate("new Set(GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').map(m=>m.ref)).size")==30
-    assert page.evaluate("GTD.A.find(a=>a.id==='A0779').text.match(/\\[KIN-\\d{4,}\\]/g).length")==7
+    assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==25
+    assert page.evaluate("new Set(GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').map(m=>m.ref)).size")==25
+    assert page.evaluate("GTD.A.find(a=>a.id==='A0779').text.match(/\\[KIN-\\d{4,}\\]/g).length")==4
     page.click('summary:has-text("Browse certificates and death registers")')
     page.click('[data-certs="all"]')
     assert page.locator('#certs .cert').count() == page.evaluate('GTD_CERTS.length')
@@ -580,11 +580,11 @@ def check_methods(page, width):
 def check_network(page, width):
     page.goto(NETWORK)
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['600','entries','41','towns','·','275','paths']
-    assert page.locator('#pn-case option').count()==299
+    assert page.inner_text('#pn-totals').split()==['602','entries','41','towns','·','276','paths']
+    assert page.locator('#pn-case option').count()==300
     assert page.locator('#pn-map g[role=button]').count()==41
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==600
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==602
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -604,9 +604,9 @@ def check_network(page, width):
     page.keyboard.press('Escape')
     page.locator('#pn-holder #pn-map').wait_for()
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
-    assert '309 entries' in page.inner_text('#pn-totals')
+    assert '311 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',558),('board',275),('before',77)]:
+    for section,n in [('law',42),('cases',560),('board',275),('before',79)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':
