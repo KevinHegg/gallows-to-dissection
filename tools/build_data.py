@@ -390,6 +390,7 @@ ARTICLE_TYPES = [
     'Report of the execution', 'Report before the execution', 'Editorial or comment on this case',
     'Editorial / law and policy', 'Other body (not an execution)', 'Lynching victim (not a legal execution)',
     'Unresolved (passage not captured by Muse)', 'Report of commutation (not an execution)',
+    'Report of a case that ended in a pardon (not an execution)',
 ]
 MONTHS = {m: i + 1 for i, m in enumerate(
     ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
@@ -1225,6 +1226,9 @@ def main(path):
     seen_aids = set()
     next_aid = 1 + max([int(m.group(1)) for m in (re.fullmatch(r'A(\d+)', str(r.get('Article ID') or '')) for r in ar_rows) if m] or [0])
     missing_clips, missing_leads, no_finder, no_genre, undated = [], [], 0, [], []
+    # people whose case ended in a pardon have no row in Executions
+    pardoned = {str(r.get('Name of Offender') or '').strip() for r in ar_rows
+                if str(r.get('Article type') or '').strip() == 'Report of a case that ended in a pardon (not an execution)'}
     for n, r in enumerate(ar_rows, start=2):
         paper = str(r.get('Newspaper') or '').strip()
         date = norm_date(r.get('Issue date'))
@@ -1267,7 +1271,9 @@ def main(path):
                 note('link broken', '%s points to the execution ID "%s", which is not in the Executions tab. Shown as a general article.' % (who, eid))
                 eid = ''
             elif str(r.get('Name of Offender') or '').strip():
-                if str(r.get('Article type') or '').strip() == 'Report of commutation (not an execution)':
+                if str(r.get('Name of Offender') or '').strip() in pardoned:
+                    pass
+                elif str(r.get('Article type') or '').strip() == 'Report of commutation (not an execution)':
                     note('execution excluded by source', '%s documents the commutation of %s, not a completed execution. '
                          'Shown as a general article.' % (who, r.get('Name of Offender')))
                 else:

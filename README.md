@@ -368,7 +368,7 @@ Not done:
 
 `css/rows.css` loads last on `index.html`. It gives every row that opens one style: a serif title, a red plus sign and
 one line above. Use `<details class="fold">` for a new one. At phone width (35rem and below) the file also hides the
-small link rows under section headings, because the menu lists the same places, and shows Seven Lives as a short list.
+small link rows under section headings, because the menu lists the same places, and shows Nine People as a short list.
 
 A newspaper link inside a sentence is an ordinary link, `<a class="inline-btn" href="#news-A0951" data-newspaper="A0951">`,
 so that it wraps with the words around it.
@@ -452,13 +452,13 @@ that was wrong and is corrected.
 
 ## Case files
 
-Each execution has one case file at `index.html#r-<eid>`. The search, maps, evidence lists and Seven Lives
+Each execution has one case file at `index.html#r-<eid>`. The search, maps, evidence lists and Nine People
 cards all open the same reader. In `js/app.js`, the scrolling and page views share the same sections
 so an open transcript or certificate stays in place when switching views. See `css/case-file.css`.
 
-Eleven files include illustrated narratives. To feature one on the landing page, link its card in
+Twelve files include illustrated narratives. To feature one on the landing page, link its card in
 `#files` to the corresponding case file and set `data-record` to its execution ID.
-`casefiles.html` holds the two background essays. It forwards old story links like
+`casefiles.html` holds the three background essays, including Henry Robinson, who was pardoned and so has no execution record. It forwards old story links like
 `casefiles.html#fife/5` to the corresponding page of the individual case file.
 
 The narratives and essays are written by hand in `FILES` in `js/cases.js`. Each uses these page types.

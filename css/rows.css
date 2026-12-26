@@ -29,7 +29,7 @@
 /* Links inside a sentence run on with the text and break across lines like the words around them. */
 a.inline-btn{display:inline;border:0;padding:0;line-height:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1px;text-underline-offset:.22em}
 
-/* The links under the seven stories. */
+/* The links under the Nine stories. */
 #files .story-links{list-style:none;padding:0;margin:1.6rem 0 0;max-width:50rem;display:flex;flex-wrap:wrap;gap:0 1.8rem}
 #files .story-links :is(a,button){
   display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;cursor:pointer;
@@ -47,7 +47,7 @@ a.inline-btn{display:inline;border:0;padding:0;line-height:inherit;text-decorati
   main .prose details.more>summary{font:600 1rem/1.4 var(--serif);letter-spacing:0;text-transform:none;border:0;padding:.4rem 0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1px;text-underline-offset:.25em}
   .back a{font:600 1rem/1.5 var(--serif);letter-spacing:0;text-transform:none}
 
-  /* Seven Lives: a short list, with a picture beside each name. */
+  /* Nine People: a short list, with a picture beside each name. */
   #files .files-grid{grid-template-columns:minmax(0,1fr);gap:0;margin-top:1.4rem}
   #files .files-grid a{
     display:grid;grid-template-columns:5.6rem minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:1rem;

@@ -1236,7 +1236,7 @@
     paged=opts.paged??(alreadyOpen&&paged);
     renderRecord(e);
     $('rec-copy').textContent='Copy link';
-    $('rec-pos').textContent=(curList===featured?'Seven Lives':curList===ALL?'File':'Result')+' '+(curIdx+1)+' / '+curList.length;
+    $('rec-pos').textContent=(curList===featured?'Nine People':curList===ALL?'File':'Result')+' '+(curIdx+1)+' / '+curList.length;
     for(const [dir,key] of [[-1,'prev'],[1,'next']]){
       const target=curList[curIdx+dir],b=$('rec-'+key);
       b.disabled=!target;

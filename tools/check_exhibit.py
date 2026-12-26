@@ -35,8 +35,8 @@ def check(browser, width):
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert page.locator('.phone-fold').count()==(8 if width<=960 else 0)
-    # Seven stories, shown as a list on phones, and never the old count.
-    assert page.locator('#files .files-grid a:visible').count()==7
+    # Nine people, shown as a list on phones, and never the old count.
+    assert page.locator('#files .files-grid a:visible').count()==9
     assert 'six illustrated' not in page.content().lower()
     # A newspaper link in a sentence opens the clipping without changing the address.
     link = page.locator('#pardon a.inline-btn[data-newspaper="A0951"]').first
@@ -85,7 +85,7 @@ def check(browser, width):
         [...document.querySelectorAll('a[href^="#"]')].every(a=>!a.hash ||
           (a.hash.startsWith('#r-') ? ids.has(a.hash.slice(3)) : a.hash.startsWith('#news-') ? GTD_DATA.articles.some(x=>x.id===a.hash.slice(6)) : document.getElementById(a.hash.slice(1))));
     }""")
-    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,4,2].map(String)")
+    assert page.locator('#ev-bars b').all_text_contents()==page.evaluate("[GTD_EVIDENCE.clips.length,GTD_CERTS.length,GTD_EVIDENCE.catalog.length,GTD_EVIDENCE.courts.length,12,1,4,2].map(String)")
     assert page.locator('#ev-text').count()==0
     assert page.locator('#disposition-list button').count()==75
     page.click('#disposition-review summary')
@@ -236,11 +236,11 @@ def check(browser, width):
         bounds = control.bounding_box()
         assert bounds['width'] >= 44 and bounds['height'] >= 44
     assert slider.input_value() == '1962'
-    assert page.inner_text('#life-total') == '481 executions'
-    assert '479 mapped' in page.inner_text('#life-summary')
+    assert page.inner_text('#life-total') == '484 executions'
+    assert '482 mapped' in page.inner_text('#life-summary')
     page.select_option('#life-offense','rape-related')
-    assert page.locator('#years i').count()==111
-    assert page.locator('#years i[data-race="Black"]').count()==108
+    assert page.locator('#years i').count()==112
+    assert page.locator('#years i[data-race="Black"]').count()==109
     assert page.locator('#years button[value="1951"] i').evaluate_all("nodes=>nodes.map(n=>n.dataset.race)")==['White']+['Black']*7
     page.select_option('#life-race','White')
     assert page.inner_text('#life-total')=='3 executions'
@@ -249,7 +249,7 @@ def check(browser, width):
     page.select_option('#life-race','Black')
     assert page.inner_text('#life-total')=='29 executions'
     page.click('#life-reset')
-    assert page.locator('#years i').count()==481
+    assert page.locator('#years i').count()==484
     page.click('#life-single')
     slider.fill('1951')
     assert page.locator('#life-svg path[data-area="51690"]').get_attribute('data-count') == '7'
@@ -261,7 +261,7 @@ def check(browser, width):
     page.click('#life-full')
     slider.press('Home')
     assert previous_year.is_disabled() and next_year.is_enabled()
-    assert '1865 · No recorded executions' in page.inner_text('#annual')
+    assert page.inner_text('#annual').startswith('1865') and 'Marcellus' in page.inner_text('#annual')
     slider.press('End')
     assert next_year.is_disabled() and previous_year.is_enabled()
     assert page.inner_text('#year-label') == '1962'
