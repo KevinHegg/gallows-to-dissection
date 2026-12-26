@@ -19,6 +19,8 @@ For all years the [register](../data/research-register.csv) records 176 transfer
 
 Of 1,235 newspaper catalog rows, 949 have readings representing 885 distinct clippings. There are 286 leads, index entries or other rows without readings. The [audit](../data/evidence-audit.csv) links 249 death records (251 pages), 66 CourtListener entries (nine provisional) for 62 people and 236 prison file descriptions. Several names in a finding aid may share a folder. The 1880–1948 chart includes 93 rape-related entries across all races, 92 Black, including murder combinations. See the [separate 1908–1951 comparison](rape-1908-1951.md).
 
+Nationwide June 1867–March 1868 Newspapers.com searches for Thomas H. Laurence, Lawrence and Prewitt/Pruitt supplied no identified execution report; the county court order and death registers remain the priority. Broad OCR results are not exhaustive.
+
 ## Sources and reproducibility
 
 See [build instructions](../README.md) and [build report](../data/build-report.txt). The site groups a repeated image once and combines A0187 and A0695. Related printings do not count as independent testimony. Press map links describe a possible route for a report. A similar story in two newspapers alone cannot establish which editor copied the other.
