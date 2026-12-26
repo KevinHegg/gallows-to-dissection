@@ -5,13 +5,11 @@ THE NUMBERS ON THE SITE
   Board or medical school           174
   other disposition                 153
   unknown                            69
-  all records, every year           479   (was 477)
-  newspaper catalog rows           1229   (was 1228)
+  all records, every year           479
+  newspaper catalog rows           1229
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new person: Harrison Flood, 1868-10-23, Buckingham: Unknown
-  new person: Archie Johnson, 1873-06-13, Russell: Unknown
-  new articles: 1 (Claude: 1)
+  Nothing that changes a number.
 
 TO LOOK AT
   excluded by master:

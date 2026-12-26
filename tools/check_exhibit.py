@@ -4,6 +4,7 @@ Fixed totals are snapshots of the data. When a rebuild changes one, check the ne
 """
 from pathlib import Path
 import os
+import re
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -307,10 +308,10 @@ def check(browser, width):
     assert page.locator('.res').count()==1
     page.click('.res')
     assert 'Lillian Pannell Moore' in page.inner_text('#rec-kin')
-    # Survivors who may be living: relationship shown, name blacked out, contact given.
+    # Survivors who may be living: relationship shown, opaque reference ID shown, contact given.
     assert page.locator('#rec-kin .redacted').count()==4
     assert 'The News & Advance' not in page.inner_text('#rec-kin') and '1997' not in page.inner_text('#rec-kin')
-    assert page.locator('#rec-kin .redacted').all_text_contents()==['Name withheld']*4
+    assert all(re.fullmatch(r'KIN-\d{4,}', t) for t in page.locator('#rec-kin .redacted').all_text_contents())
     assert page.locator('#rec-kin a[href="mailto:kevinhegg@gmail.com"]').count()==1
     assert 'original letter has not been located' in page.inner_text('#rec-filing')
     page.click('#rec-kin button')
@@ -335,7 +336,8 @@ def check(browser, width):
     page.keyboard.press('Escape')
     assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name.includes('#')).every(m=>m.name==='#')")
     assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==30
-    assert page.evaluate("GTD.A.find(a=>a.id==='A0779').text.split('[name withheld]').length")==8
+    assert page.evaluate("new Set(GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').map(m=>m.ref)).size")==30
+    assert page.evaluate("GTD.A.find(a=>a.id==='A0779').text.match(/\\[KIN-\\d{4,}\\]/g).length")==7
     page.click('summary:has-text("Browse certificates and death registers")')
     page.click('[data-certs="all"]')
     assert page.locator('#certs .cert').count() == page.evaluate('GTD_CERTS.length')

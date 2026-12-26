@@ -58,7 +58,7 @@ original research sheet. The build combines workbook entries with the editorial 
 | Executions | One row per execution, 1880-1962, with Kevin's original finding beside the current one | yes |
 | Articles | One row per newspaper article, with transcription and who found it | yes |
 | Certificates | One row per death certificate image, with the reading of the burial lines | yes |
-| Family relationships | One row per relative: the executed person, the relationship, the relative’s name, whether the site may show it, and the sources. Only `Yes` under "Show name on the site" publishes a name. Any other value publishes the relationship with the name blacked out | yes |
+| Family relationships | One row per relative: the executed person, the relationship, the relative’s name, whether the site may show it, and the sources. Only `Yes` under "Show name on the site" publishes a name. Any other value publishes the relationship with an opaque identifier from `Withheld reference ID` instead of the name. Keep that ID permanent and unique. Optional `Historical record citations` and `Historical record URLs` contain paired, newline-separated citations and direct links to original historical record images; these are emitted only for rows marked `Yes` | yes |
 | Next steps | Records that someone still has to request from an archive, a clerk or another office. Drives `next-steps.html` | yes |
 | Commuted cases | Men whose death sentences for rape or attempted rape were commuted, with the source for each. Used for comparison with the men who were executed | no |
 | Certificate family lines | Marital status, birth, parents and spouse as each death record gives them, for tracing families in the census | no |
@@ -485,7 +485,7 @@ Three records have no recorded race and two lack map coordinates. A0423 still ne
 
 ## Publishing with GitHub Pages
 
-Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads. Parents and other kin named in public records appear on the site (Kevin, December 24, 2026). Survivors who may be living appear with their names blacked out and a note to email Kevin; their names stay in the private workbook.
+Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads. Parents and other kin named in public records appear on the site (Kevin, December 24, 2026). Survivors who may be living appear with a permanent `KIN-####` reference ID and a note to email Kevin with the ID; the restricted lookup stays private. Transcripts use the same IDs in place of withheld names. Original clippings stay redacted. For the July 1, 2027 reference date, classify a descendant born after July 1, 1927 with no documented death as potentially living. Withhold names and identifying citations when dates are unknown or ambiguous. Reaching 100 is not proof of death; retain withholding when there is other reason to believe the person may be living.
 
 ## Credits
 

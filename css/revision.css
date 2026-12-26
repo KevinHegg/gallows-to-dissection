@@ -180,9 +180,9 @@
 .pn-browse .pn-head{font:400 1.9rem/1.3 var(--display);margin:0 0 .55rem}
 
 /* Survivors who may still be living: the relationship shows, the name does not. */
-#rec-kin .redacted{display:block;height:1.05em;width:min(8.5em,100%);margin:.3rem auto .1rem;background:var(--ink)}
+#rec-kin .redacted{display:table;max-width:100%;margin:.3rem auto .1rem;padding:.15rem .4rem;background:var(--ink);color:var(--paper,#fff);font:600 .8rem/1.3 ui-monospace,monospace;border-radius:2px;overflow-wrap:anywhere}
 #rec-kin .kin-withheld{margin:.6rem 0;padding-left:1.2rem}
-#rec-kin .kin-withheld .redacted{display:inline-block;margin:0 0 0 .3rem;vertical-align:-.15em}
+#rec-kin .kin-withheld .redacted{display:inline-block;margin:0 0 0 .3rem;vertical-align:baseline}
 #rec-kin .kin-contact{font-size:.95rem;color:var(--ink-2)}
 @media print{#rec-kin .redacted{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 #rec-kin .kin-person small{display:block;margin-top:.2rem;font-size:.8rem;line-height:1.3;color:var(--ink-2)}

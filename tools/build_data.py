@@ -266,10 +266,11 @@ def write_js(path, var, recs, comment):
 
 def build_kin(rows, executions, articles):
     """One entry per person with a recorded relative. Only a row marked Yes publishes the relative's name.
-    Any other value publishes the relationship with # in place of the name, and the real name stops here."""
+    Any other value publishes the relationship, an opaque reference ID and # in place of the name.
+    The lookup stays in the private master; the real name stops here."""
     ids = {e['id'] for e in executions}
     known = {a['id'] for a in articles}
-    out, hidden = {}, set()
+    out, hidden, reference_ids = {}, set(), set()
     for r in rows:
         eid = str(r.get('Execution ID') or '').strip()
         if not eid:
@@ -284,10 +285,26 @@ def build_kin(rows, executions, articles):
             hidden.add(name)
         k = out.setdefault(eid, {'eid': eid, 'members': [], 'refs': [], 'note': ''})
         m = {'role': role, 'name': name if show else '#'}
+        if not show:
+            ref = str(r.get('Withheld reference ID') or '').strip()
+            if not re.fullmatch(r'KIN-[0-9]{4,}', ref) or ref in reference_ids:
+                sys.exit(f'Family relationships: missing or duplicate withheld reference ID for {eid} {role}')
+            reference_ids.add(ref)
+            m['ref'] = ref
         if show and other:
             m['eid'] = other
         if show and str(r.get('Reading') or '').strip() == 'Uncertain':
             m['unsure'] = 1
+        # Original historical-record citations are published only for named, approved relatives.
+        # Never copy evidence links for a withheld relative: a linked record may identify them.
+        if show and name:
+            cites = [s.strip() for s in str(r.get('Historical record citations') or '').splitlines() if s.strip()]
+            urls = [s.strip() for s in str(r.get('Historical record URLs') or '').splitlines() if s.strip()]
+            if cites or urls:
+                if len(cites) != len(urls) or not all(re.fullmatch(
+                    r'https://www\.familysearch\.org/ark:/61903/3:1:[A-Za-z0-9-]+', u) for u in urls):
+                    sys.exit(f'Family relationships: check historical record citations for {eid} {role}')
+                m['historical'] = [{'citation': c, 'url': u} for c, u in zip(cites, urls)]
         k['members'].append(m)
         for s in str(r.get('Sources') or '').split(';'):
             s = s.strip()
@@ -305,7 +322,7 @@ def build_kin(rows, executions, articles):
 
 def check_withheld(rows, articles):
     """Stop if an article about a person prints the name of a relative marked Withhold. Black the name out in the
-    clipping image and write [name withheld] in tools/index-readings.json or in the Articles tab."""
+    clipping image and use the person's opaque [KIN-0000] reference ID in tools/index-readings.json or in the Articles tab."""
     hidden = {}
     for r in rows:
         name = str(r.get('Relative') or '').strip()
