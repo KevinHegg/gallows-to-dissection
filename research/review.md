@@ -4,7 +4,7 @@ December 23, 2026 · pardon-revision. The [starting edition](https://github.com/
 
 ## What the counts mean
 
-The working register spans 1865–1962. Of 481 rows, 477 have execution dates. The earliest documented year is 1866. Four rows retain old identifiers for cross-reference. John Kennedy escaped after a postponement, Arizona Wilson was shot by a policeman, Albert Neale duplicates Arthur Neal, and the row labeled Andrew Chabrol duplicated the March 1915 Halifax execution under a wrong name. The working sheet retains the evidence for each exclusion.
+The working register spans 1865–1962. Of 483 rows, 479 have execution dates. The earliest documented year is 1866. Four rows retain old identifiers for cross-reference. John Kennedy escaped after a postponement, Arizona Wilson was shot by a policeman, Albert Neale duplicates Arthur Neal, and the row labeled Andrew Chabrol duplicated the March 1915 Halifax execution under a wrong name. The working sheet retains the evidence for each exclusion.
 
 The comparison covers 1880–1948. There are 52 dated entries earlier and 29 later. Compare the number of electrocuted people across the full register (236) with the [penitentiary series description](https://arvasarchive.org/catalog/vi_vi00990_c02_c05). Matching totals do not verify individual identities. Two later hangings, Joel Payne in 1909 and William Turner in 1921, make a date-only rule unreliable.
 

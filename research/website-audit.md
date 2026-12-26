@@ -2,7 +2,7 @@
 
 ## Coverage and provenance
 
-The published register contains 477 execution records (1865–1962), including 361 retained original rows and 116 additions (corrected December 25, 2026: 59 were already in Hegg's copy of the Espy file, one in his rape-crimes workbook, and 56 on a public list). The 1880–1948 comparison contains 396 executions. Classified disposition rows across the full register rose from 302 to 359: 75 newly classified, offset by 18 now unresolved. These are classification counts, not proof of dissection. The register's 111 rape-related flags are working offense classifications rather than verified rape convictions.
+The published register contains 479 execution records (1866–1962), including 361 retained original rows and 118 additions (corrected December 25, 2026: 60 were already in Hegg's copy of the Espy file, one in his rape-crimes workbook, and 57 on a public list). The 1880–1948 comparison contains 396 executions. Classified disposition rows across the full register rose from 302 to 359: 75 newly classified, offset by 18 now unresolved. These are classification counts, not proof of dissection. The register's 111 rape-related flags are working offense classifications rather than verified rape convictions.
 
 Hegg's original research, including the original newspaper index, death records and anatomical board register, is preserved. Claude, Muse and ChatGPT contributed source discovery, clipping, transcription, reconciliation, site construction and visualizations. Some newspaper items credit multiple contributors; their counts are not additive. The original datasets remain preserved; the public research register is a derived snapshot, not a replacement for the master.
 

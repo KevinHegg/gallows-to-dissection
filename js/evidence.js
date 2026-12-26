@@ -45,7 +45,9 @@
     const death=deaths.find(c=>c.eid===e.id), court=appeals.filter(a=>a.eid===e.id), urls=files(e);
     const classified=['Yes','No'].includes(e.status);
     const before=items.length>0&&items.every(a=>a.type==='Report before the execution'||(a.date&&a.date<e.date));
-    const missing=!death&&!items.length&&!court.some(a=>!provisional(a));
+    // A government letter that reports the execution counts as a source in its own right.
+    const letter=/transcription\.si\.edu\/view\//.test(e.notes||'');
+    const missing=!death&&!items.length&&!letter&&!court.some(a=>!provisional(a));
     const review=w.GTD_DATA.case_review?.[e.id];
     const weak=classified&&(review?!review.supported:['None','Original sheet note only','Burial reference'].includes(e.basis)||
       (/Newspaper/i.test(e.basis)&&!death&&(!items.length||before||!items.some(readable)))||

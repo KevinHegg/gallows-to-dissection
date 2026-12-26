@@ -60,7 +60,12 @@
     'apps.charlottesville.gov':'Charlottesville · burial register',
     'law.justia.com':'Smyth v. Bunch, 202 Va. 126 (1960)','law.counselstack.com':'James Canter’s appeal · Canter v. Commonwealth (1918)',
     'www.deathpenaltyusa.org':'Death Penalty USA · reference',
+    'sites.rootsweb.com':'Roy L. Sturgill · “Hanging in Russell County”',
     'apple-horse-29j8.squarespace.com':'Local historical society'
+  };
+  const scans={
+    'https://transcription.si.edu/view/53707/NMAAHC-007677164_01073':'Freedmen’s Bureau letter · October 31, 1868, first page',
+    'https://transcription.si.edu/view/53707/NMAAHC-007677164_01074':'Freedmen’s Bureau letter · second page'
   };
   for (const e of executions){
     const links=new Map();
@@ -70,7 +75,8 @@
       if (host==='arvasarchive.org'){
         const citation=e.notes.slice(0,match.index).match(/Library of Virginia, 41558[^\n]*$/);
         links.set(href,citation?'Prison file description · '+citation[0].trim():'Library of Virginia · catalog entry');
-      } else if (labels[host] && href!==e.dc) links.set(href,labels[host]);
+      } else if (scans[href]) links.set(href,scans[href]);
+      else if (labels[host] && href!==e.dc) links.set(href,labels[host]);
     }
     if (links.size) archive.set(e.id,links);
   }

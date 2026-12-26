@@ -103,12 +103,12 @@ The 21 reports below come from 23 pages. Use the report ID to find the transcrip
 
 I checked existing opinion texts for Wright, Hart, McCann, Jackson, Dobie and Bunch. For the other names I searched indexed decisions. CourtListener’s direct search timed out or failed, so these were web searches, with no new verified court match for the 93. H0161 (Lee Archer) and H0178 (William Nelson) report appellate action. A0657 reports a challenge before Judge Harrison (Howard Walker). Obtain the orders before adding them as court documents. [Virginia records and briefs](https://www.lva.virginia.gov/collections/supreme-court-virginia) and the [clemency guide](https://lva-virginia.libguides.com/clemency) are separate routes. The private visit plan distinguishes an order book covering a date from a verified entry in that book.
 
-## Execution leads outside the 477
+## Execution leads checked against the public list
 
-* **Harrison Flood.** An [October 31 report](https://transcription.si.edu/projects/nmaahc/53707/NMAAHC-007677164_01073/view) and [continuation](https://transcription.si.edu/projects/nmaahc/53707/NMAAHC-007677164_01074/view) place execution on October 23, 1868. The Freedmen’s Bureau account describes an escape before sentence in 1866 and retrial in 1868. Do not use the earlier date as an execution.
-* **Archie Johnson.** The [Staunton Spectator, June 17, 1873](https://tile.loc.gov/storage-services/service/ndnp/vi/batch_vi_lure_ver01/data/sn84024718/00280762490/1873061701/0495.pdf#page=1) reports a June 13 hanging at Lebanon, Russell County.
+* **Harrison Flood.** An [October 31 report](https://transcription.si.edu/projects/nmaahc/53707/NMAAHC-007677164_01073/view) and [continuation](https://transcription.si.edu/projects/nmaahc/53707/NMAAHC-007677164_01074/view) place execution on October 23, 1868. The Freedmen’s Bureau account describes an escape before sentence in 1866 and retrial in 1868. Do not use the earlier date as an execution. Added to the register December 25, 2026.
+* **Archie Johnson.** The [Staunton Spectator, June 17, 1873](https://tile.loc.gov/storage-services/service/ndnp/vi/batch_vi_lure_ver01/data/sn84024718/00280762490/1873061701/0495.pdf#page=1) reports a June 13 hanging at Lebanon, Russell County. Added to the register December 25, 2026 (A0952).
 * **Randall Watson.** [Watson v. Commonwealth, 85 Va. 867](https://openjurist.org/85/va/867/watson-v-commonwealth-6912944) records reversal and a new trial in 1889. A0824 and A0825 reproduce one printing. No subsequent execution verified.
 * **Grant Goode.** A0689 establishes a sentence. Execution not found.
 * **Solomon Stamper, Abel Anthony, Benjamin Harden, Thomas H. Laurence and Cornelius Coggins.** No confirming execution record found. The private Execution checks tab lists queries, jurisdictions and dates. Keep these outside calculations.
 
-The two execution reports remain in Follow-up pending reconciliation with the active register. Their dispositions are unknown.
+The dispositions of Flood and Johnson are unknown.

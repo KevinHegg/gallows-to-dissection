@@ -235,8 +235,8 @@ def check(browser, width):
         bounds = control.bounding_box()
         assert bounds['width'] >= 44 and bounds['height'] >= 44
     assert slider.input_value() == '1962'
-    assert page.inner_text('#life-total') == '477 executions'
-    assert '475 mapped' in page.inner_text('#life-summary')
+    assert page.inner_text('#life-total') == '479 executions'
+    assert '477 mapped' in page.inner_text('#life-summary')
     page.select_option('#life-offense','rape-related')
     assert page.locator('#years i').count()==111
     assert page.locator('#years i[data-race="Black"]').count()==108
@@ -248,7 +248,7 @@ def check(browser, width):
     page.select_option('#life-race','Black')
     assert page.inner_text('#life-total')=='29 executions'
     page.click('#life-reset')
-    assert page.locator('#years i').count()==477
+    assert page.locator('#years i').count()==479
     page.click('#life-single')
     slider.fill('1951')
     assert page.locator('#life-svg path[data-area="51690"]').get_attribute('data-count') == '7'
@@ -578,11 +578,11 @@ def check_methods(page, width):
 def check_network(page, width):
     page.goto(NETWORK)
     # Distinguish entries, town counts and distinct case-locality/town pairs.
-    assert page.inner_text('#pn-totals').split()==['599','entries','41','towns','·','274','paths']
-    assert page.locator('#pn-case option').count()==298
+    assert page.inner_text('#pn-totals').split()==['600','entries','41','towns','·','275','paths']
+    assert page.locator('#pn-case option').count()==299
     assert page.locator('#pn-map g[role=button]').count()==41
     assert page.locator('#pn-map path[d*="NaN"]').count()==0
-    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==599
+    assert sum(map(int,page.locator('#pn-ranking b').all_text_contents()))==600
     assert page.evaluate('document.querySelector("#pn-player").scrollWidth<=document.querySelector("#pn-player").clientWidth+1')
     page.click('#pn-play')
     page.wait_for_function("document.querySelector('#pn-date').textContent.startsWith('1866')")
@@ -604,7 +604,7 @@ def check_network(page, width):
     page.locator('#pn-map g[aria-label^="Richmond,"]').press('Enter')
     assert '309 entries' in page.inner_text('#pn-totals')
     page.click('#pn-clear')
-    for section,n in [('law',42),('cases',557),('board',275),('before',77)]:
+    for section,n in [('law',42),('cases',558),('board',275),('before',77)]:
         page.select_option('#pn-subject',section)
         assert page.inner_text('#pn-totals').startswith(str(n)+' entries')
         if section=='law':
