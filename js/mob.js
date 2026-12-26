@@ -13,7 +13,7 @@
   document.querySelectorAll('[data-mob]').forEach(n => {
     const t = D.totals, all = P.length;
     n.textContent = { n: P.filter(p => p.threat).length, all, threatened: t.threatened, lynched: t.lynched,
-      beckonly: P.concat().filter(p => p.threat && p.threat.src.length === 1 && /Beck/.test(p.threat.src[0])).length,
+      hegg: P.filter(p => p.threat && p.threat.art).length,
       lynpct: pct(t.lynched_black, t.lynched), thrpct: pct(t.threatened_black, t.threatened_race_known),
       exepct: pct(P.filter(p => p.race === 'Black').length, all),
       rapeyes: P.filter(p => p.rape && p.race === 'Black' && p.year <= 1932 && p.threat).length,
@@ -59,8 +59,10 @@
       li.append(a, node('small', `Executed ${day(p.date)} · ${p.crime}`));
       if (p.threat) {
         const t = p.threat;
-        li.append(node('small', t.first ? `Threat reported ${day(t.first)}${t.place ? ', ' + t.place : ''}` : 'A mob was reported at the arrest or trial'));
-        li.append(node('small', 'Source: ' + (t.cite.length ? t.cite.join('; ') : t.src.join('; '))));
+        li.append(node('small', t.first ? `Threat reported ${day(t.first)}${t.place ? ', ' + t.place : ''}` : 'A mob or a threat was reported during the case'));
+        const s = node('small', 'Source: ' + (t.cite.length ? t.cite.join('; ') : t.art ? '' : t.src.join('; ')));
+        if (t.art) { const n = node('a', 'newspaper report'); n.href = 'index.html#news-' + t.art; s.append(n); }
+        li.append(s);
       }
       ul.append(li);
     });

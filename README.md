@@ -493,8 +493,8 @@ Three records have no recorded race and two lack map coordinates. A0423 still ne
 Run it after `tools/build_data.py`. INVENTORY is the private Google Sheet "Combined threatened lynchings inventory (Virginia,
 1866-1955)", exported as .xlsx. LYNCHINGS is "Lynching in VA Master Dataset FEB 3 2025". Commit neither. Only yearly counts, and
 the threat record of people who are already in the register, may leave the inventory. The threat datasets and the
-`virginia-threats-dashboard` repository are read-only sources. E. M. Beck's list is unpublished: ask before publishing more
-from it than counts and matches. The court passages in `mob.html` are written by hand and quote the opinions on CourtListener.
+`virginia-threats-dashboard` repository are read-only sources. E. M. Beck's list is unpublished and there is no
+permission to publish it, so `build_mob.py` leaves out everything that comes only from it. Do not start newspaper searches from it. The court passages in `mob.html` are written by hand and quote the opinions on CourtListener.
 
 ## Publishing with GitHub Pages
 
