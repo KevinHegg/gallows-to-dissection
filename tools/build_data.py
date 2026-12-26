@@ -355,6 +355,10 @@ def build_kin(rows, executions, articles):
             if 'Public certificate derivative' not in row.get('note', ''):
                 row['note'] = note
     recs = [out[e] for e in sorted(out)]
+    # An obituary usually prints the survivors' names. Where a relative is withheld, keep the reference off the site.
+    for k in recs:
+        if any('ref' in m for m in k['members']):
+            k['note'] = ' '.join(x for x in re.split(r'(?<=[.;]) ', k['note']) if not re.search(r'obituar|surviving|living status', x, re.I))
     text = json.dumps(recs, ensure_ascii=False).lower()
     if any(n.lower() in text for n in hidden):
         sys.exit('Family relationships: a withheld name also appears in a visible name or note. Nothing was written.')

@@ -14,7 +14,7 @@ import openpyxl
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = [('In working master', 'Threat research file'), ('On threats website', 'Virginia Threats Over Time'),
            ('In Hegg legal lynchings', 'Hegg’s legal lynching research')]
-# E. M. Beck's list is in the private inventory but is unpublished and used without a release. Nothing that comes
+# One list in the private inventory is another scholar's unpublished research. Nothing that comes
 # from it may be written here: a person known only from his list is skipped, and dates, places, race and citations
 # are read from the other lists' own source records.
 WITHHELD = 'Beck list'
