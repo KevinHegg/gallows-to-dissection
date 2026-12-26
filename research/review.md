@@ -4,9 +4,9 @@ December 23, 2026 · pardon-revision. The [starting edition](https://github.com/
 
 ## What the counts mean
 
-The working register spans 1865–1962. Of 483 rows, 479 have execution dates. The earliest documented year is 1866. Four rows retain old identifiers for cross-reference. John Kennedy escaped after a postponement, Arizona Wilson was shot by a policeman, Albert Neale duplicates Arthur Neal, and the row labeled Andrew Chabrol duplicated the March 1915 Halifax execution under a wrong name. The working sheet retains the evidence for each exclusion.
+The working register spans 1865–1962. Of 484 rows, 480 have execution dates. The earliest documented year is 1866. Four rows retain old identifiers for cross-reference. John Kennedy escaped after a postponement, Arizona Wilson was shot by a policeman, Albert Neale duplicates Arthur Neal, and the row labeled Andrew Chabrol duplicated the March 1915 Halifax execution under a wrong name. The working sheet retains the evidence for each exclusion.
 
-The comparison covers 1880–1948. There are 52 dated entries earlier and 29 later. Compare the number of electrocuted people across the full register (236) with the [penitentiary series description](https://arvasarchive.org/catalog/vi_vi00990_c02_c05). Matching totals do not verify individual identities. Two later hangings, Joel Payne in 1909 and William Turner in 1921, make a date-only rule unreliable.
+The comparison covers 1880–1948. There are 53 dated entries earlier and 29 later. Compare the number of electrocuted people across the full register (236) with the [penitentiary series description](https://arvasarchive.org/catalog/vi_vi00990_c02_c05). Matching totals do not verify individual identities. Two later hangings, Joel Payne in 1909 and William Turner in 1921, make a date-only rule unreliable.
 
 | Recorded race | Executions | Board or school | Other disposition | Uncertain or missing | Board or school among classified cases |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -15,9 +15,9 @@ The comparison covers 1880–1948. There are 52 dated entries earlier and 29 lat
 | unknown | 3 | 0 | 3 | 0 | 0/3 (0.0%) |
 | Total | 396 | 174 | 151 | 71 | 174/325 (53.5%) |
 
-For all years the [register](../data/research-register.csv) records 176 transfers to the Board or a school, 182 other dispositions and 119 unresolved. The denominator above includes classified cases only. A pre-1884 transfer to a school predates the Board. A transfer does not prove dissection. A0031, A0661–62, H0072, H0232, A0837, A0747, A0829, A0851, A0418, A0850 and A0843 leave seven dispositions uncertain. The capture for Morris Cremeans (A0423) does not establish custody either. His category is now Unknown.
+For all years the [register](../data/research-register.csv) records 176 transfers to the Board or a school, 184 other dispositions and 120 unresolved. The denominator above includes classified cases only. A pre-1884 transfer to a school predates the Board. A transfer does not prove dissection. A0031, A0661–62, H0072, H0232, A0837, A0747, A0829, A0851, A0418, A0850 and A0843 leave seven dispositions uncertain. The capture for Morris Cremeans (A0423) does not establish custody either. His category is now Unknown.
 
-Of 1,231 newspaper catalog rows, 945 have readings representing 881 distinct clippings. There are 286 leads, index entries or other rows without readings. The [audit](../data/evidence-audit.csv) links 249 death records (251 pages), 66 CourtListener entries (nine provisional) for 62 people and 236 prison file descriptions. Several names in a finding aid may share a folder. The 1880–1948 chart includes 93 rape-related entries across all races, 92 Black, including murder combinations. See the [separate 1908–1951 comparison](rape-1908-1951.md).
+Of 1,234 newspaper catalog rows, 948 have readings representing 884 distinct clippings. There are 286 leads, index entries or other rows without readings. The [audit](../data/evidence-audit.csv) links 249 death records (251 pages), 66 CourtListener entries (nine provisional) for 62 people and 236 prison file descriptions. Several names in a finding aid may share a folder. The 1880–1948 chart includes 93 rape-related entries across all races, 92 Black, including murder combinations. See the [separate 1908–1951 comparison](rape-1908-1951.md).
 
 ## Sources and reproducibility
 
