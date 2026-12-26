@@ -6,11 +6,11 @@ THE NUMBERS ON THE SITE
   other disposition                 153
   unknown                            69
   all records, every year           480
-  newspaper catalog rows           1234   (was 1231)
+  newspaper catalog rows           1235   (was 1234)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new executions: 1 (Cornelius Coggins)
-  new articles: 3 (ChatGPT: 3)
+  new executions: 0
+  new articles: 1 (ChatGPT: 1)
 
 TO LOOK AT
   excluded by master:
@@ -59,12 +59,13 @@ TO LOOK AT
   execution excluded by source:
     - Article A0953 (The Baltimore Sun (Baltimore, Md.), 1891-05-16) documents the commutation of Watson, Randall, not a completed execution. Shown as a general article.
     - Article A0954 (Richmond Dispatch, 1891-05-20) documents Watson's admission to the penitentiary, not a completed execution. Shown as a general article.
+    - Article A0958 (Delaware Tribune, and the Delaware State Journal, 1868-07-02) reports an unnamed man under sentence of death in Eastville; possible Abel Anthony case only. No execution ID assigned.
   not yet read:
-    - 226 of 1234 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
+    - 226 of 1235 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
 
 FULL REGISTER AND EVIDENCE
   Board or school 176, other 184, unresolved 120
-  Distinct clippings 884, catalog rows without a reading 286
+  Distinct clippings 885, catalog rows without a reading 286
   Death records 249, pages 251
   Court entries 66, people 62
   Family relationships 308 people, 702 relatives, 30 names withheld
