@@ -21,6 +21,19 @@ WITHHELD = 'Beck list'
 # Found by searching the text of the articles on this site for "lynch" and "mob", then reading each one.
 ARTICLES = {'anat-18960710-51195-01': 'A0662', 'anat-19021003-51109-01': 'A0849', 'anat-19060803-51163-01': 'A0799',
             'anat-19210624-51087-01': 'A0646', 'anat-19051124-51067-01': 'A0419'}
+# Found in December 2026 by searching the text of Library of Congress newspapers, 1880-1932, and then the court opinions.
+# Execution ID: (first report, county or city, source, ID in the inventory when the person is already there under another name).
+FOUND = {
+    'anat-18910421-51540-01': ('1888-12', 'Charlottesville', 'Staunton Spectator, 1889-01-16', 'THR-0160'),
+    'anat-18980520-51117-01': ('1898-05', 'Mecklenburg', 'The Times (Richmond), 1898-05-12', ''),
+    'anat-19020829-51195-01': ('1901-12', 'Wise', 'The Times (Richmond), 1902-08-24', ''),
+    'anat-19050106-51760-01': ('1904-07', 'Richmond City', 'Alexandria Gazette, 1904-07-07', ''),
+    'anat-19100603-51510-01': ('1910-01', 'Alexandria', 'Times-Dispatch (Richmond), 1910-01-15', ''),
+    'anat-19141218-51147-01': ('1914-10', 'Prince Edward', 'Richmond Virginian, 1914-10-24', 'THR-0751'),
+    'anat-19170831-51037-01': ('1917-07', 'Charlotte', 'Richmond Virginian, 1917-07-20', ''),
+    'anat-19220207-51023-01': ('1920-12', 'Botetourt', 'Thompson v. Commonwealth, 131 Va. 847', 'THR-0807')}
+# tools/mob-effects.csv is written by hand: one row for each kind of effect a source reports in a case.
+KINDS = ['moved', 'guard', 'rush', 'lawyer', 'refused', 'jury', 'mercy', 'confession']
 
 
 def rows(path, sheet=None):
@@ -68,16 +81,36 @@ def main():
             sys.exit(f'{x} is not in the register')
         if x not in threat:
             threat[x] = {'first': '', 'place': '', 'src': ['Newspaper report on this site'], 'cite': [], 'art': a}
+    added = [x for x in ARTICLES if 'art' in threat[x]]
+    for x, (first, place, cite, inv) in FOUND.items():
+        if x not in ids or x in threat:
+            sys.exit(f'{x} is not in the register or is already in the inventory')
+        threat[x] = {'first': first, 'place': place, 'src': ['Newspaper and court search, 2026'], 'cite': [cite], 'new': 1}
+        if inv and not any(p['ID'] == inv for p in people):
+            sys.exit(f'{inv} is not in the inventory')
+        if not inv:
+            added.append(x)
+    effects = collections.defaultdict(dict)
+    for r in csv.DictReader(open(ROOT / 'tools/mob-effects.csv', encoding='utf-8')):
+        x, k = r['execution_id'], r['kind']
+        if x not in threat or k not in KINDS or k in effects[x] or not r['source'] or next(e['name'] for e in ex if e['id'] == x) != r['name']:
+            sys.exit(f'mob-effects.csv: check {r}')
+        effects[x][k] = r['source']
+    by = {e['id']: e for e in ex}
     year = lambda s: int(re.search(r'1[89]\d\d', s)[0])
     count = lambda ys: [[y, n] for y, n in sorted(collections.Counter(ys).items())]
     out = {
         'people': [[e['id'], e['name'], e['date'], e['race'], e['crime']] for e in sorted(ex, key=lambda e: e['date']) if int(e['year']) >= 1880],
         'threat': threat,
         'lynched': count(int(l['Victim Id'][2:6]) for l in lynched),
-        'threatened': count(year(p['First threat'] or p['Executed'] or p['when']) for p in people),
+        'threatened': count([year(p['First threat'] or p['Executed'] or p['when']) for p in people]
+                            + [year(threat[x]['first'] or by[x]['date']) for x in added]),
+        'effects': effects,
         'totals': {'lynched': len(lynched), 'lynched_black': sum(l['Race'].lower() == 'black' for l in lynched),
-                   'threatened': len(people), 'threatened_black': sum(p['Race'] == 'Black' for p in people),
-                   'threatened_race_known': sum(bool(p['Race']) for p in people),
+                   'threatened': len(people) + len(added),
+                   'threatened_black': sum(p['Race'] == 'Black' for p in people) + sum(by[x]['race'] == 'Black' for x in added),
+                   'threatened_race_known': sum(bool(p['Race']) for p in people) + sum(by[x]['race'] in ('Black', 'White') for x in added),
+                   'later_lynched': sum(p['Outcome'] == 'Lynched' for p in people),
                    'executed_threatened': len(threat)},
     }
     (ROOT / 'data/mob.js').write_text('/* Threatened lynchings, lynchings and executions by year, and the executed people who had been threatened first. '
@@ -89,6 +122,12 @@ def main():
             t = threat.get(e['id'])
             if t:
                 w.writerow([e['id'], e['name'], e['date'], e['race'], e['crime'], t['first'], t['place'], '; '.join(t['src']), '; '.join(t['cite'] or ([t['art']] if 'art' in t else []))])
+    with open(ROOT / 'data/mob-effects.csv', 'w', newline='', encoding='utf-8-sig') as f:
+        w = csv.writer(f)
+        w.writerow(['execution_id', 'name', 'executed', 'race', 'offense', *KINDS])
+        for e in sorted(ex, key=lambda e: e['date']):
+            if e['id'] in threat and int(e['year']) >= 1880:
+                w.writerow([e['id'], e['name'], e['date'], e['race'], e['crime'], *[effects.get(e['id'], {}).get(k, '') for k in KINDS]])
     print(f"mob: {len(threat)} executed people threatened first, {len(people)} threatened, {len(lynched)} lynched")
 
 

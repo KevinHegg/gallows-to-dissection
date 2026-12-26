@@ -7,18 +7,59 @@
   function node(tag, text, cls) { const n = document.createElement(tag); if (text) { n.textContent = text; } if (cls) { n.className = cls; } return n; }
   function svg(tag, a, text) { const n = document.createElementNS(NS, tag); Object.entries(a || {}).forEach(([k, v]) => n.setAttribute(k, v)); if (text) { n.textContent = text; } return n; }
   function day(s) { const p = s.split('-').map(Number); return p[2] ? MONTHS[p[1] - 1] + ' ' + p[2] + ', ' + p[0] : p[1] ? MONTHS[p[1] - 1] + ' ' + p[0] : String(p[0]); }
-  const P = D.people.map(([id, name, date, race, crime]) => ({ id, name, date, race, crime, year: +date.slice(0, 4), rape: /Rape/.test(crime), threat: D.threat[id] }));
+  const P = D.people.map(([id, name, date, race, crime]) => ({ id, name, date, race, crime, year: +date.slice(0, 4), rape: /Rape/.test(crime), threat: D.threat[id], fx: D.effects[id] || {} }));
+  const T = P.filter(p => p.threat), TRIAL = ['rush', 'lawyer', 'refused', 'jury', 'mercy', 'confession'];
+  const KINDS = [['moved', 'Taken to another jail or hidden'], ['guard', 'Soldiers or a special guard at the jail or court'], ['rush', 'Trial rushed'],
+    ['lawyer', 'No lawyer, or one found at the last minute'], ['jury', 'Jury decided under a threat about its verdict'], ['refused', 'Judge refused to move or delay the trial'],
+    ['mercy', 'Appeal or plea for mercy met with the mob'], ['confession', 'Statement made after a rope or a threat']];
+  const has = k => T.filter(p => p.fx[k]);
   const pct = (a, b) => Math.round(100 * a / b);
 
   document.querySelectorAll('[data-mob]').forEach(n => {
     const t = D.totals, all = P.length;
     n.textContent = { n: P.filter(p => p.threat).length, all, threatened: t.threatened, lynched: t.lynched,
-      hegg: P.filter(p => p.threat && p.threat.art).length,
+      added: P.filter(p => p.threat && (p.threat.art || p.threat.new)).length,
+      any: T.filter(p => Object.keys(p.fx).length).length, none: T.filter(p => !Object.keys(p.fx).length).length,
+      trial: T.filter(p => TRIAL.some(k => p.fx[k])).length, trialblack: T.filter(p => p.race === 'Black' && TRIAL.some(k => p.fx[k])).length,
+      tblack: T.filter(p => p.race === 'Black').length, exthr: t.executed_threatened, later: t.later_lynched, rest: t.threatened - t.executed_threatened - t.later_lynched,
+      ...Object.fromEntries(KINDS.map(([k]) => ['k-' + k, has(k).length])),
       lynpct: pct(t.lynched_black, t.lynched), thrpct: pct(t.threatened_black, t.threatened_race_known),
       exepct: pct(P.filter(p => p.race === 'Black').length, all),
       rapeyes: P.filter(p => p.rape && p.race === 'Black' && p.year <= 1932 && p.threat).length,
       rapeall: P.filter(p => p.rape && p.race === 'Black' && p.year <= 1932).length }[n.dataset.mob];
   });
+
+  /* ---------- kinds of effect ---------- */
+  function bar(label, n, all, href, cls) {
+    const el = node('div', null, 'mob-bar' + (cls ? ' ' + cls : '')), t = node('p'), name = node(href ? 'a' : 'span', label); if (href) { name.href = href; }
+    t.append(name, node('b', `${n} of ${all}, ${pct(n, all)}%`)); const track = node('div'), fill = node('i'); fill.style.width = 100 * n / all + '%'; track.append(fill); el.append(t, track); return el;
+  }
+  if ($('mob-kinds')) {
+    const page = document.querySelector('.mob-page') ? '' : 'mob.html';
+    [['What officials did to hold off the mob', KINDS.slice(0, 2), 'is-hold'], ['What happened to the trial, the appeal or the plea for mercy', KINDS.slice(2), '']].forEach(([h, L, cls]) => {
+      const g = node('div', null, 'mob-group'); g.append(node('h4', h));
+      L.forEach(([k, label]) => g.append(bar(label, has(k).length, T.length, page + '#k-' + k, cls))); $('mob-kinds').append(g);
+    });
+  }
+  function source(s) {
+    /* A site article is linked, "case file" points at the name above, and anything else is a citation. */
+    const out = document.createDocumentFragment();
+    s.split('; ').forEach((x, i) => {
+      if (i) { out.append('; '); }
+      if (/^[AH]\d{4}$/.test(x)) { const a = node('a', 'newspaper report'); a.href = 'index.html#news-' + x; out.append(a); }
+      else { out.append(x === 'case file' ? 'sources in the case file' : x); }
+    });
+    return out;
+  }
+  document.querySelectorAll('[data-kind-list]').forEach(box => {
+    const L = has(box.dataset.kindList), d = node('details', null, 'tableview'), ul = node('ul', null, 'mob-names'); d.append(node('summary', L.length > 2 ? `See all ${L.length} people and the sources` : 'See the people and the sources'), ul);
+    L.forEach(p => { const li = node('li'), a = node('a', p.name), s = node('small', `Executed ${day(p.date)} · `); a.href = 'index.html#r-' + p.id; s.append(source(p.fx[box.dataset.kindList])); li.append(a, s); ul.append(li); });
+    box.append(d);
+  });
+  if ($('mob-outcome')) {
+    const t = D.totals; [['Executed by Virginia', t.executed_threatened], ['Lynched after the threat', t.later_lynched], ['Another outcome, or not traced yet', t.threatened - t.executed_threatened - t.later_lynched, 'is-hold']]
+      .forEach(([l, n, c]) => $('mob-outcome').append(bar(l, n, t.threatened, '', c)));
+  }
 
   /* ---------- one dot per person ---------- */
   const box = $('mob-dots'); let kind = '', chosen = 0;
@@ -80,9 +121,7 @@
   if ($('mob-bars')) {
     [['Black men executed for rape or attempted rape', p => p.race === 'Black' && p.rape], ['Black people executed for other crimes', p => p.race === 'Black' && !p.rape],
       ['White people executed for other crimes', p => p.race === 'White' && !p.rape]].forEach(([label, f]) => {
-      const L = P.filter(p => p.year <= 1932 && f(p)), y = L.filter(p => p.threat).length, el = node('div', null, 'mob-bar'), t = node('p');
-      t.append(node('span', label), node('b', `${y} of ${L.length}, ${pct(y, L.length)}%`));
-      const track = node('div'), fill = node('i'); fill.style.width = 100 * y / L.length + '%'; track.append(fill); el.append(t, track); $('mob-bars').append(el);
+      const L = P.filter(p => p.year <= 1932 && f(p)); $('mob-bars').append(bar(label, L.filter(p => p.threat).length, L.length));
     });
   }
 

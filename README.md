@@ -483,7 +483,7 @@ and nothing is said about a person that the sources do not say. Pictures cut for
 
 Three records have no recorded race and two lack map coordinates. A0423 still needs a legible page. A0661 and A0662 support July 16 provisionally. A0418 and A0850 disagree on an execution date. See [review notes](research/review.md) for the denominators and [the build report](data/build-report.txt) for source rows requiring investigation.
 
-## The mob and the state (`mob.html`)
+## Mob threats and due process (`mob.html`)
 
 `mob.html`, `css/mob.css` and `js/mob.js` compare lynchings, threatened lynchings and executions. The short section `#mob` on
 `index.html` uses the same script. The data file is `data/mob.js`:
@@ -494,7 +494,15 @@ Run it after `tools/build_data.py`. INVENTORY is the private Google Sheet "Combi
 1866-1955)", exported as .xlsx. LYNCHINGS is "Lynching in VA Master Dataset FEB 3 2025". Commit neither. Only yearly counts, and
 the threat record of people who are already in the register, may leave the inventory. The threat datasets and the
 `virginia-threats-dashboard` repository are read-only sources. One of the lists in the inventory is unpublished research by another scholar, so `build_mob.py`
-leaves out everything that comes only from it. Do not start newspaper searches from it. The court passages in `mob.html` are written by hand and quote the opinions on CourtListener.
+leaves out everything that comes only from it. Do not start newspaper searches from it. 
+
+`tools/mob-effects.csv` is written by hand. It has one row for each effect of a mob that a source reports in a case: `moved`, `guard`,
+`rush`, `lawyer`, `refused`, `jury`, `mercy` or `confession`. The definitions are on the page. Every row needs a source: an article ID, a
+citation, or `case file` when the sources are in the person's case file. `build_mob.py` checks each row, draws the counts from it and writes
+`data/mob-effects.csv`. Rows that cite a newspaper without an article ID rest on computer-read text and still need a check against the
+page image. `FOUND` in `build_mob.py` lists executed people whose threats were found by newspaper search in December 2026.
+
+The court passages in `mob.html` are written by hand and quote the opinions on CourtListener.
 
 ## Publishing with GitHub Pages
 
