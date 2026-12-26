@@ -288,6 +288,16 @@ def build_kin(rows, executions, articles):
             m['eid'] = other
         if show and str(r.get('Reading') or '').strip() == 'Uncertain':
             m['unsure'] = 1
+        # Original historical-record citations are published only for named, approved relatives.
+        # Never copy evidence links for a withheld relative: a linked record may identify them.
+        if show and name:
+            cites = [s.strip() for s in str(r.get('Historical record citations') or '').splitlines() if s.strip()]
+            urls = [s.strip() for s in str(r.get('Historical record URLs') or '').splitlines() if s.strip()]
+            if cites or urls:
+                if len(cites) != len(urls) or not all(re.fullmatch(
+                    r'https://www\.familysearch\.org/ark:/61903/3:1:[A-Za-z0-9-]+', u) for u in urls):
+                    sys.exit(f'Family relationships: check historical record citations for {eid} {role}')
+                m['historical'] = [{'citation': c, 'url': u} for c, u in zip(cites, urls)]
         k['members'].append(m)
         for s in str(r.get('Sources') or '').split(';'):
             s = s.strip()

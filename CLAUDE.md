@@ -46,7 +46,8 @@ Sheet, the **comprehensive master**:
 * Kevin decided on December 24, 2026 that parents and other kin named in public records belong on the site. Name
   them, and cite the record. Survivors who may still be living appear with the relationship shown, the name
   blacked out and a note to email Kevin. Their names, and the citation of any obituary that lists them, stay in the private master (`Family research`, and `Family relationships` with "Show name on the site" set to Withhold) and must never
-  enter this public repository, including code, data, tests and commit messages. Never present a possible match as a relationship.
+  enter this public repository, including code, data, tests and commit messages.
+  For the July 1, 2027 reference date, classify a descendant born after July 1, 1927 with no documented death as potentially living. Withhold names and identifying citations when dates are unknown or ambiguous. Reaching 100 is not proof of death; retain withholding when there is other reason to believe the person may be living. Never present a possible match as a relationship.
   `data/kin.js` is built from `Family relationships`. The build stops if a withheld name appears in a visible name or note. It also stops if an article about that
   person prints the name. Black the name out in the clipping and write [name withheld] in the transcription (A0779 is the example).
 * Do not remove the `noindex` and `no-referrer` tags from `index.html` unless Kevin asks.

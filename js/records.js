@@ -84,12 +84,20 @@
     if(k){
       const tree=el('div',{class:'kin-tree',role:'group','aria-label':'Relationships to '+e.name});
       const groups=[[],[]];
-      for(const {role,name,eid,unsure} of k.members){
+      for(const {role,name,eid,unsure,historical} of k.members){
         const node=el('div',{class:'kin-person'},[el('span',{text:role})]);
         if(eid) node.append(button(name,()=>GTD.openRecord(eid)),el('small',{text:'Also executed'}));
         else if(name==='#') node.append(redacted());
         else if(name) node.append(el('b',{text:name}));
         if(unsure) node.append(el('small',{text:'Handwriting unclear'}));
+        if(name!=='#' && historical?.length){
+          const refs=historical.map(({citation,url},j)=>el('a',{
+            href:url,target:'_blank',rel:'noopener noreferrer',class:'link-btn',
+            title:citation,'aria-label':role+' '+name+': '+citation,
+            text:'Record '+(j+1)
+          }));
+          node.append(el('small',{class:'kin-original-sources'},refs.flatMap((ref,j)=>j?[' · ',ref]:[ref])));
+        }
         groups[/^(father|mother|parents|grandfather)$/i.test(role)?0:1].push(node);
       }
       if(groups[0].length) tree.append(el('div',{class:'kin-line'},groups[0]));
@@ -98,13 +106,22 @@
       section.append(tree);
       if(k.note) section.append(el('p',{text:k.note}));
       const unread=k.refs.map(id=>news.get(id)).filter(a=>a&&a.chk);
-      if(unread.length && unread.length===k.refs.length && !k.cert) section.append(el('p',{text:'The relationship appears in '+(unread[0].chk==='excerpt'?'an unchecked excerpt.':'a summary of an article we have not read.')}));
+      if(unread.length && unread.length===k.refs.length && !k.cert && !k.members.some(m=>m.historical?.length)) section.append(el('p',{text:'The relationship appears in '+(unread[0].chk==='excerpt'?'an unchecked excerpt.':'a summary of an article we have not read.')}));
       if(k.members.some(m=>m.name==='#')) section.append(withheld());
       const links=el('div',{class:'source-list'});
       if(k.cert) links.append(button('Death record',()=>go(root.querySelector('#rec-death'))));
       if(k.court) links.append(button('Appeal of James Canter',()=>go(root.querySelector('#rec-documents'))));
       for(const id of k.refs) links.append(reference(root,id,e.id));
       for(const [i,title] of k.links||[]) links.append(indexCitation(i,title));
+      const seen=new Set();
+      for(const m of k.members){
+        if(m.name==='#') continue;
+        for(const {citation,url} of m.historical||[]){
+          if(seen.has(url)) continue;
+          seen.add(url);
+          links.append(external(url,citation));
+        }
+      }
       section.append(links);
     }
     if(hint) section.append(el('details',{},[el('summary',{text:'Unconfirmed identification or account'}),el('p',{text:hint[0]}),
