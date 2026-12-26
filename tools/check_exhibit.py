@@ -320,7 +320,7 @@ def check(browser, width):
     page.click('#source-matrix tbody tr:nth-child(5) td:last-child button')
     assert page.input_value('#f-source')=='kin'
     assert page.input_value('#q')==''
-    assert '308 case files match' in page.inner_text('#result-count')
+    assert '310 case files match' in page.inner_text('#result-count')
     page.click('#source-matrix tbody tr:nth-child(2) td:first-of-type button')
     assert page.input_value('#f-era')=='1865-1907'
     assert '25 case files match' in page.inner_text('#result-count')
@@ -335,9 +335,9 @@ def check(browser, width):
     assert page.locator('#rec-kin .kin-person button').inner_text()=='Claude A. Allen'
     page.keyboard.press('Escape')
     assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name.includes('#')).every(m=>m.name==='#')")
-    assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==30
-    assert page.evaluate("new Set(GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').map(m=>m.ref)).size")==30
-    assert page.evaluate("GTD.A.find(a=>a.id==='A0779').text.match(/\\[KIN-\\d{4,}\\]/g).length")==7
+    assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==31
+    assert page.evaluate("new Set(GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').map(m=>m.ref)).size")==31
+    assert page.evaluate("GTD.A.find(a=>a.id==='A0779').text.match(/\\[KIN-\\d{4,}\\]/g).length")==8
     page.click('summary:has-text("Browse certificates and death registers")')
     page.click('[data-certs="all"]')
     assert page.locator('#certs .cert').count() == page.evaluate('GTD_CERTS.length')
