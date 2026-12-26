@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/case-file.css?v=lives1">
 <link rel="stylesheet" href="css/revision.css?v=kinrefs2">
 <link rel="stylesheet" href="css/rows.css?v=1">
+<link rel="stylesheet" href="css/mob.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the story</a>
@@ -36,6 +37,7 @@
     <a href="#pattern" data-group="Life">The life</a>
     <a href="#executions-by-year" data-group="Life" data-menu-only>Execution map</a>
     <a href="#card-units" data-group="Life" data-menu-only>Race and offense</a>
+    <a href="#mob" data-group="Life" data-menu-only>The mob and the state</a>
     <a href="#records" data-group="Life">Case files</a>
     <a href="#numbers" data-group="Body">The body</a>
     <a href="#family-claims" data-group="Body" data-menu-only>Family claims</a>
@@ -342,6 +344,19 @@
     </div>
   </details>
 
+</section>
+
+<section class="prose wide" id="mob" aria-labelledby="mob-heading">
+  <p class="eyebrow">The life · 1880–1962</p>
+  <h2 id="mob-heading">The mob and the state</h2>
+  <p>In 1894 the governor’s answer to the lynch mob was that the courts would do the work, and quickly. Lynchings were most frequent in the early 1890s, threats of lynching in the early 1900s, and executions in the five years after that. The order alone does not prove that one replaced another.</p>
+  <figure class="source-figure">
+    <h3>Lynchings, threats and executions in Virginia</h3>
+    <div id="mob-chart"></div>
+    <figcaption>Counts for each five years, all on one scale.</figcaption>
+  </figure>
+  <p>The people connect them. Of <span data-mob="rapeall">80</span> Black men executed for rape or attempted rape from 1880 through 1932, <span data-mob="rapeyes">58</span> had been threatened with lynching first. In 1921 Virginia’s highest court defended the death penalty for attempted rape. It said lynch law was likely “unless there is a prompt conviction and a severe penalty imposed.” The man in that case, <a href="#r-anat-19220123-51015-01">Harry Hart</a>, was executed.</p>
+  <p><a href="mob.html">See each person, year by year, and what the judges said →</a></p>
 </section>
 
 <section class="prose wide" id="records">
@@ -858,6 +873,7 @@
         <summary><time>January 15, 1894</time><span class="tag">Law</span><h3>Attempted rape becomes a capital crime</h3></summary>
         <div class="tl-body">
           <p>Two weeks into Governor O&rsquo;Ferrall&rsquo;s term the Assembly amends Code section 3888. A jury may now send a man to the gallows for an attempt. The new governor has an answer for the lynch mob: the courts will do the work, and quickly. Every person executed for attempted rape in this record is Black.</p>
+          <p><a href="mob.html#hart">In 1921 the state’s highest court used the threat of lynching to defend this law.</a></p>
         </div>
       </details>
     </li>
@@ -1381,6 +1397,8 @@
 <script src="js/cases.js?v=bacon1"></script>
 <script src="js/evidence.js?v=add1"></script>
 <script src="js/records.js?v=merge1"></script>
+<script src="data/mob.js?v=1"></script>
+<script src="js/mob.js?v=1"></script>
 <script src="js/app.js?v=watson1"></script>
 <script src="js/map.js?v=lives1"></script>
 <script src="js/exhibit.js?v=kin1"></script>

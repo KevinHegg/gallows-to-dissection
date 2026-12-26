@@ -483,6 +483,19 @@ and nothing is said about a person that the sources do not say. Pictures cut for
 
 Three records have no recorded race and two lack map coordinates. A0423 still needs a legible page. A0661 and A0662 support July 16 provisionally. A0418 and A0850 disagree on an execution date. See [review notes](research/review.md) for the denominators and [the build report](data/build-report.txt) for source rows requiring investigation.
 
+## The mob and the state (`mob.html`)
+
+`mob.html`, `css/mob.css` and `js/mob.js` compare lynchings, threatened lynchings and executions. The short section `#mob` on
+`index.html` uses the same script. The data file is `data/mob.js`:
+
+    python3 tools/build_mob.py INVENTORY.xlsx LYNCHINGS.xlsx
+
+Run it after `tools/build_data.py`. INVENTORY is the private Google Sheet "Combined threatened lynchings inventory (Virginia,
+1866-1955)", exported as .xlsx. LYNCHINGS is "Lynching in VA Master Dataset FEB 3 2025". Commit neither. Only yearly counts, and
+the threat record of people who are already in the register, may leave the inventory. The threat datasets and the
+`virginia-threats-dashboard` repository are read-only sources. E. M. Beck's list is unpublished: ask before publishing more
+from it than counts and matches. The court passages in `mob.html` are written by hand and quote the opinions on CourtListener.
+
 ## Publishing with GitHub Pages
 
 Keep noindex and no-referrer. Only Kevin can authorize removing noindex. The revision branch must remain separate from main. Preserve the existing transcriptions through 1962, distinguish them from leads. Parents and other kin named in public records appear on the site (Kevin, December 24, 2026). Survivors who may be living appear with a permanent `KIN-####` reference ID and a note to email Kevin with the ID; the restricted lookup stays private. Transcripts use the same IDs in place of withheld names. Original clippings stay redacted. For the July 1, 2027 reference date, classify a descendant born after July 1, 1927 with no documented death as potentially living. Withhold names and identifying citations when dates are unknown or ambiguous. Reaching 100 is not proof of death; retain withholding when there is other reason to believe the person may be living.

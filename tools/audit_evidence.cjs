@@ -37,7 +37,7 @@ for(const a of GTD_DATA.articles.filter(a=>a.clip.startsWith('clips/audit-'))){
   for(const file of [a.clip,...a.clip_more.split(' ').filter(Boolean)]) assert(fs.existsSync(path.join(__dirname,'..',file)),file);
 }
 assert.equal(byId.size,audit.length);
-assert.equal(audit.length,479);
+assert.equal(audit.length,481);
 assert.equal(new Set(GTD_CERTS.map(c=>c.eid)).size,GTD_CERTS.length);
 for(const r of GTD_CERTS.concat(GTD_APPEALS)) assert(byId.has(r.eid),r.eid);
 for(const a of GTD_DATA.articles) for(const id of (a.eid+' '+a.related_eids).split(/\s+/).filter(Boolean)) assert(byId.has(id),id);
@@ -55,7 +55,7 @@ assert.equal(withheld.filter(r=>GTD_DATA.case_review[r.e.id].previousStatus==='Y
 assert.equal(audit.filter(r=>r.e.year>=1880&&r.e.year<=1948&&r.classified).length,327);
 assert.equal(byId.get('anat-19060406-51071-01').e.status,'Unknown');
 assert(!eligible(GTD_DATA.articles.find(a=>a.id==='A0423')));
-assert.equal(clips.length,879);
+assert.equal(clips.length,892);
 assert(audit.filter(r=>r.weak).every(r=>r.e.year>=1880&&r.e.year<=1948));
 const csv=[Object.keys(records[0]),...records.map(r=>Object.values(r))].map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
 const file=path.join(__dirname,'../data/evidence-audit.csv');
