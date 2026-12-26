@@ -335,8 +335,8 @@ def check(browser, width):
     assert page.locator('#rec-kin .kin-person button').inner_text()=='Claude A. Allen'
     page.keyboard.press('Escape')
     assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name.includes('#')).every(m=>m.name==='#')")
-    assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==28
-    assert page.evaluate("new Set(GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').map(m=>m.ref)).size")==28
+    assert page.evaluate("GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').length")==25
+    assert page.evaluate("new Set(GTD_KIN.flatMap(k=>k.members).filter(m=>m.name==='#').map(m=>m.ref)).size")==25
     assert page.evaluate("GTD.A.find(a=>a.id==='A0779').text.match(/\\[KIN-\\d{4,}\\]/g).length")==4
     page.click('summary:has-text("Browse certificates and death registers")')
     page.click('[data-certs="all"]')

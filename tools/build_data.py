@@ -281,7 +281,8 @@ def reviewed_family(rows):
             item = review.pop(key)
             if (item['name'],item['role']) != (r['Relative'],r['Relationship to him or her']):
                 raise ValueError('Reconcile Bunch review ' + key)
-            r['Show name on the site'] = 'Yes'
+            if r.get('Show name on the site') != 'Yes':
+                continue
             r['Historical record citations'] = r['Historical record URLs'] = ''
             r['reviewed_sources'] = item['sources']
     if review:
@@ -327,7 +328,7 @@ def build_kin(rows, executions, articles):
             urls = [s.strip() for s in str(r.get('Historical record URLs') or '').splitlines() if s.strip()]
             if cites or urls:
                 if len(cites) != len(urls) or not all(re.fullmatch(
-                    r'https://www\.familysearch\.org/ark:/61903/3:1:[A-Za-z0-9-]+', u) for u in urls):
+                    r'https://www\.familysearch\.org/ark:/61903/(?:3|1):1:[A-Za-z0-9-]+', u) for u in urls):
                     sys.exit(f'Family relationships: check historical record citations for {eid} {role}')
                 m['historical'] = [{'citation': c, 'url': u} for c, u in zip(cites, urls)]
         if show and r.get('reviewed_sources'):
@@ -346,6 +347,11 @@ def build_kin(rows, executions, articles):
             if uid not in ids:
                 raise ValueError('Review certificate note ' + uid)
             row = out.setdefault(uid, dict(eid=uid, members=[], refs=[], cert=1))
+            if uid in ('anat-19420702-51143-01', 'anat-19611117-51710-01', 'anat-19580606-51760-01'):
+                spouse = next((m for m in row['members'] if m['role']=='Wife' and m['name']!='#' and m.get('historical')), None)
+                if spouse:
+                    row['note'] = next(r['Note shown on the site'] for r in rows if r.get('Execution ID')==uid and r.get('Relative')==spouse['name'])
+                    continue
             if 'Public certificate derivative' not in row.get('note', ''):
                 row['note'] = note
     recs = [out[e] for e in sorted(out)]
