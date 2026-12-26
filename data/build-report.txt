@@ -5,11 +5,11 @@ THE NUMBERS ON THE SITE
   Board or medical school           174
   other disposition                 153
   unknown                            69
-  all records, every year           481
+  all records, every year           482
   newspaper catalog rows           1242   (was 1241)
 
 WHAT CHANGED SINCE THE LAST BUILD
-  new executions: 0
+  new executions: 1 (Abel Anthony, court-confirmed; actual day provisional)
   new articles: 1 (ChatGPT: 1)
 
 TO LOOK AT
@@ -59,18 +59,21 @@ TO LOOK AT
   execution excluded by source:
     - Article A0953 (The Baltimore Sun (Baltimore, Md.), 1891-05-16) documents the commutation of Watson, Randall, not a completed execution. Shown as a general article.
     - Article A0954 (Richmond Dispatch, 1891-05-20) documents Watson's admission to the penitentiary, not a completed execution. Shown as a general article.
-    - Article A0958 (Delaware Tribune, and the Delaware State Journal, 1868-07-02) reports an unnamed man under sentence of death in Eastville; possible Abel Anthony case only. No execution ID assigned.
+    - Article A0958 (Delaware Tribune, and the Delaware State Journal, 1868-07-02) reports an unnamed man under sentence of death in Eastville; possible Abel Anthony case only. Original court records now confirm Anthony independently; the newspaper identity is not verified and no execution ID is assigned.
     - Articles A0962–A0964 (Richmond Dispatch and The Day Book, August 1866) document conflicting clemency reports for Solomon Stamper; no execution ID assigned.
     - A0965 (New York Herald, June 17, 1873, p. 4) confirms Archie Johnson’s execution and burial by friends, changing disposition from Unknown to No.
   not yet read:
     - 226 of 1242 articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. 0 more are excerpts an assistant recorded and nobody has checked.
 
 FULL REGISTER AND EVIDENCE
-  Board or school 176, other 186, unresolved 119
+  Board or school 176, other 186, unresolved 120
   Distinct clippings 892, catalog rows without a reading 286
   Death records 249, pages 251
   Court entries 66, people 62
   Family relationships 308 people, 702 relatives, 30 names withheld
   Prison catalog descriptions 236
-  Next steps 80 records to request, 236 execution files with a box and folder
+  Next steps 81 records to request, 236 execution files with a box and folder
   Pardon review 100, of whom 7 pardoned in 2021, trial summaries 100
+
+  Additional original court record: Abel Anthony (1868); the prior 93-case review cohort is maintained.
+  Government document excerpt: Swanson clemency report (1910), pp. 56–63.

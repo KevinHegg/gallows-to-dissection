@@ -959,6 +959,10 @@ def public_trials(wb, executions, articles):
              and e['date'] in ('1951-02-02','1951-02-05')}
     eligible = {e['id'] for e in executions if e['race']=='Black' and e['sex']=='Male'
                 and 'rape' in e['crime'].lower() and 'murder' not in e['crime'].lower()} - seven
+    # Anthony is newly confirmed; the established 93-person review is a fixed cohort
+    # until the project explicitly expands it. Keep the new case visible in the register.
+    new_candidates = {'anat-18680724-51131-01'}
+    eligible -= new_candidates
     if len(seven)!=7 or len(rows)!=100 or len(eligible)!=93 or set(review)!=eligible|seven:
         raise ValueError('Reconcile pardon review against master before publishing.')
     if any(str(r['Pardon status']).startswith('Already pardoned') != (r['Execution ID'] in seven) for r in rows):
@@ -1011,6 +1015,8 @@ def public_trials(wb, executions, articles):
             page = re.search(r'^([^\n,]+), (\d{4}-\d\d-\d\d), p\. (\d+) '+re.escape(url)+r'$', str(r['Sources']), re.M)
             if domain == 'www.loc.gov' and page:
                 links.append(['%s, %s, p. %s' % (page[1], words_date(page[2]), page[3]), url])
+            elif url == 'https://books.google.com/books?id=9Jd9KqVxweMC&printsec=frontcover' and e['id']=='anat-19080911-51113-01':
+                links.append(['Virginia Senate Document No. 5 (1910), p. 61', 'img/research/swanson-1910-clemency-excerpt.pdf#page=7'])
             elif url == 'https://arvasarchive.org/catalog/viu_repositories_4_resources_1628_c01':
                 links.append(['Swanson case file finding aid', url])
             elif domain == 'www.mhchistoricalsociety.org':
@@ -1358,6 +1364,13 @@ def main(path):
         note('not yet read', '%d of %d articles are leads (summaries, search results, clipping notes). The site lists them apart and shows no transcription for them. '
              '%d more are excerpts an assistant recorded and nobody has checked.' % (unread, len(articles), sum(1 for a in articles if a['chk'] == 'excerpt')))
     public_trials(wb, executions, articles)
+    with open(os.path.join(ROOT, 'tools', 'early-court-records.json'), encoding='utf-8') as source:
+        early_records = json.load(source)
+    for e in executions:
+        if e['id'] in early_records:
+            if e.get('pardon_review'):
+                raise ValueError('Reconcile new early case with established pardon cohort: '+e['id'])
+            e['trial'] = early_records[e['id']]
     check_withheld(read_tab(wb['Family relationships']), articles)
     old = read_previous(os.path.join(data, 'site-data.js'))
     with open(os.path.join(data, 'site-data.js'), 'w') as f:
@@ -1426,7 +1439,7 @@ def main(path):
     report += f"  Family relationships {len(kin)} people, {len(members)} relatives, {sum(m['name'] == '#' for m in members)} names withheld\n"
     report += f"  Prison catalog descriptions {sum('arvasarchive.org/catalog/vi_vi00990_' in e['notes'] for e in executions)}\n"
     report += f"  Next steps {sum(x['kind'] == 'Record' for x in steps)} records to request, {len(files)} execution files with a box and folder\n"
-    report += f"  Pardon review 100, of whom 7 pardoned in 2021, trial summaries {sum('trial' in e for e in executions)}\n"
+    report += f"  Pardon review 100, of whom 7 pardoned in 2021, trial summaries {sum('trial' in e and e.get('pardon_review') for e in executions)}\n"
     with open(os.path.join(data, 'build-report.txt'), 'w') as f:
         f.write(report)
     print()

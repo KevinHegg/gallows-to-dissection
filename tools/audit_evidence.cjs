@@ -20,7 +20,7 @@ const records=audit.map(r=>{
     distinct_press_items:unique(items.map(key)).length,distinct_press_clips:unique(scans.map(key)).length,
     direct_press_ids:join(items.map(a=>a.id)),newspapers:join(items.map(a=>base+'index.html#news-'+a.id)),
     other_press_ids:join(r.all.filter(a=>!items.includes(a)).map(a=>a.id)),
-    court_entries:join(court.map(a=>a.url||'https://www.courtlistener.com/opinion/'+a.cluster+'/opinion/')),
+    court_entries:join([...court.map(a=>a.url||'https://www.courtlistener.com/opinion/'+a.cluster+'/opinion/'),...r.originalCourtLinks]),
     provisional_court_ids:join(court.filter(provisional).map(a=>a.cluster)),
     prison_catalog:join(urls),checks:join(r.flags),comment:r.note
   };
@@ -33,11 +33,14 @@ assert(!GTD_DATA.articles.some(a=>a.date.slice(0,4)>'1962'));
 const planet=GTD_DATA.articles.find(a=>a.id==='A0412');
 assert.equal(planet.clip_more.split(' ').length,13);
 for(const id of [planet.eid,planet.related_eids]) assert(byId.get(id).items.includes(planet));
+const manifest=process.env.GTD_TREE_MANIFEST?JSON.parse(fs.readFileSync(process.env.GTD_TREE_MANIFEST,'utf8')):null;
 for(const a of GTD_DATA.articles.filter(a=>a.clip.startsWith('clips/audit-'))){
-  for(const file of [a.clip,...a.clip_more.split(' ').filter(Boolean)]) assert(fs.existsSync(path.join(__dirname,'..',file)),file);
+  for(const file of [a.clip,...a.clip_more.split(' ').filter(Boolean)]) assert(manifest?manifest[file]>0:fs.existsSync(path.join(__dirname,'..',file)),file);
 }
 assert.equal(byId.size,audit.length);
-assert.equal(audit.length,481);
+assert.equal(audit.length,482);
+assert(byId.get('anat-18680724-51131-01').confirmedCourt);
+assert(!byId.get('anat-18680724-51131-01').e.pardon_review);
 assert.equal(new Set(GTD_CERTS.map(c=>c.eid)).size,GTD_CERTS.length);
 for(const r of GTD_CERTS.concat(GTD_APPEALS)) assert(byId.has(r.eid),r.eid);
 for(const a of GTD_DATA.articles) for(const id of (a.eid+' '+a.related_eids).split(/\s+/).filter(Boolean)) assert(byId.has(id),id);

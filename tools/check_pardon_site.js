@@ -3,7 +3,7 @@
 (() => {
   const by=id=>document.getElementById(id);
   const check=(ok,detail)=>{ if(!ok) throw Error(detail); };
-  const issues=[], totals={width:innerWidth,files:0,pages:0,trial:0,pardons:0,sources:0};
+  const issues=[], totals={width:innerWidth,files:0,pages:0,trial:0,supplemental:0,pardons:0,sources:0};
   const measure=(label,node)=>{
     if(node.scrollWidth>node.clientWidth+1) issues.push([label,node.scrollWidth,node.clientWidth]);
     if(/\b(NaN|undefined)\b/.test(node.innerText)) issues.push([label,'text']);
@@ -33,8 +33,8 @@
           check(e.pardon_review && e.trial && trial.querySelectorAll('.trial-links a').length>=5,e.id+' trial facts');
           totals.pardons++;
         } else {
-          totals.trial++;
-          check(e.pardon_review && trial.querySelector('.trial-links button,.trial-links a'),e.id+' source');
+          if(e.pardon_review) totals.trial++; else {check(e.id==="anat-18680724-51131-01" && e.trial.execution_source,"unexpected supplemental case");totals.supplemental++;}
+          check(trial.querySelector('.trial-links button,.trial-links a'),e.id+' source');
           for(const button of trial.querySelectorAll('[data-newspaper]')){
             check(articles.has(button.dataset.newspaper),e.id+' article');
             totals.sources++;
@@ -52,7 +52,7 @@
     }
   } finally { history.replaceState=previous; }
   by('record').close();
-  check(totals.files===481 && totals.trial===93 && totals.pardons===7,'unexpected totals');
+  check(totals.files===482 && totals.trial===93 && totals.supplemental===1 && totals.pardons===7,'unexpected totals');
   if(issues.length) throw Error(JSON.stringify([issues.length,...issues.slice(0,5)]));
   const reports=['H0227','H0340',...Array.from({length:55},(_,i)=>'A0'+(861+i))];
   const covered=new Set();
