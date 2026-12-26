@@ -38,7 +38,7 @@
   extra('anat-19150611-51191-01',{court:true});
   const hopkins=family.get(news.get('A0037').eid);
   if(!hopkins.refs.includes('A0036')) hopkins.refs.push('A0036');
-  candidates.set(hart,['The 1910 census lists Harry A. Hart, age eleven, in David and Mary R. Hart’s household in Beverly Manor, Augusta County. The certificate leaves his mother unnamed. The identification remains uncertain. Rachel E. Brooks may have been his sister. Her obituary names their parents as Dave and Mary (Wormsley) Hart but does not mention Harry.',4,'Census · Augusta, 1910',['Possible sister’s three children','Possible sister’s surviving sister']]);
+  candidates.set(hart,['The 1910 census lists Harry A. Hart, age eleven, in David and Mary R. Hart’s household in Beverly Manor, Augusta County. The certificate leaves his mother unnamed. The identification remains uncertain. Rachel E. Brooks may have been his sister. Her obituary names their parents as Dave and Mary (Wormsley) Hart but does not mention Harry.',4,'Census · Augusta, 1910',[['Possible sister’s child','KIN-0031'],['Possible sister’s child','KIN-0032'],['Possible sister’s child','KIN-0033'],['Possible sister’s surviving sister','KIN-0034']]]);
   candidates.set('anat-18950419-51069-01',['An eight-year-old Thornton Parker appears with Thornton and Susan Parker in Culpeper County, Salem district, in 1880 (ED 36, p. 394D, dwelling 467). No later document yet connects this household to the man executed in Frederick County.']);
   candidates.set('anat-19081030-51041-01',['Dale Brumfield describes Green’s father receiving the body. The Richmond register lists Charlottesville. Neither identifies the father by name or provides a receipt.',21,'Dale M. Brumfield · Virginia State Penitentiary']);
   const indexes={
@@ -74,8 +74,8 @@
     }
     if (links.size) archive.set(e.id,links);
   }
-  const redacted=()=>GTD.el('span',{class:'redacted'},[GTD.el('span',{class:'vh',text:'Name withheld'})]);
-  const withheld=()=>GTD.el('p',{class:'kin-contact'},['The blacked-out names belong to relatives who may still be living. For more information, email ',
+  const redacted=ref=>GTD.el('span',{class:'redacted',text:ref||'Name withheld','aria-label':ref?'Name withheld; reference '+ref:'Name withheld'});
+  const withheld=()=>GTD.el('p',{class:'kin-contact'},['Reference IDs replace the names of people who may still be living. For more information, include the reference ID when you email ',
     GTD.el('a',{href:'mailto:kevinhegg@gmail.com',text:'kevinhegg@gmail.com'}),'.']);
   function relatives(root,e) {
     const el=GTD.el,k=family.get(e.id),hint=candidates.get(e.id);
@@ -84,10 +84,10 @@
     if(k){
       const tree=el('div',{class:'kin-tree',role:'group','aria-label':'Relationships to '+e.name});
       const groups=[[],[]];
-      for(const {role,name,eid,unsure,historical} of k.members){
+      for(const {role,name,eid,unsure,historical,ref} of k.members){
         const node=el('div',{class:'kin-person'},[el('span',{text:role})]);
         if(eid) node.append(button(name,()=>GTD.openRecord(eid)),el('small',{text:'Also executed'}));
-        else if(name==='#') node.append(redacted());
+        else if(name==='#') node.append(redacted(ref));
         else if(name) node.append(el('b',{text:name}));
         if(unsure) node.append(el('small',{text:'Handwriting unclear'}));
         if(name!=='#' && historical?.length){
@@ -125,7 +125,7 @@
       section.append(links);
     }
     if(hint) section.append(el('details',{},[el('summary',{text:'Unconfirmed identification or account'}),el('p',{text:hint[0]}),
-      ...(hint[3]?[el('ul',{class:'kin-withheld'},hint[3].map(t=>el('li',{},[t+' ',redacted()]))),withheld()]:[]),
+      ...(hint[3]?[el('ul',{class:'kin-withheld'},hint[3].map(([t,ref])=>el('li',{},[t+' ',redacted(ref)]))),withheld()]:[]),
       hint[1]?indexCitation(hint[1],hint[2]):null]));
     root.append(section);
   }
@@ -268,6 +268,6 @@
   window.GTD_RECORDS={coverage,documents,narrative,relatives,filing,story:e=>stories.get(e.id),hasStory:e=>stories.has(e.id),
     hasKin:e=>family.has(e.id)||candidates.has(e.id),hasFiling:e=>!!reported[e.id],
     hasDocs:e=>archive.has(e.id),
-    searchable:e=>family.has(e.id)?family.get(e.id).members.map(m=>m.role+' '+m.name.replace('#','')).join(' '):'',
+    searchable:e=>family.has(e.id)?family.get(e.id).members.map(m=>m.role+' '+m.name.replace('#','')+' '+(m.ref||'')).join(' '):'',
     match:(key,e)=>key==='story'?stories.has(e.id):!key||evidence[key][1](e)};
 })();
