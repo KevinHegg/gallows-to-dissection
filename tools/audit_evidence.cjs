@@ -38,7 +38,11 @@ for(const a of GTD_DATA.articles.filter(a=>a.clip.startsWith('clips/audit-'))){
   for(const file of [a.clip,...a.clip_more.split(' ').filter(Boolean)]) assert(manifest?manifest[file]>0:fs.existsSync(path.join(__dirname,'..',file)),file);
 }
 assert.equal(byId.size,audit.length);
-assert.equal(audit.length,482);
+assert.equal(audit.length,484);
+for(const id of ['anat-18650421-51680-01','anat-18650421-51680-02']){
+  const r=byId.get(id);
+  assert(r.originalCourtLinks.length===3 && !r.confirmedCourt && !r.missing && r.e.trial.burial_ledger);
+}
 assert(byId.get('anat-18680724-51131-01').confirmedCourt);
 assert(!byId.get('anat-18680724-51131-01').e.pardon_review);
 assert.equal(new Set(GTD_CERTS.map(c=>c.eid)).size,GTD_CERTS.length);

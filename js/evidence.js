@@ -50,7 +50,8 @@
     const letter=/transcription\.si\.edu\/view\//.test(e.notes||'');
     const originalCourtLinks=e.trial?.court_record_links||[];
     const confirmedCourt=!!e.trial?.execution_source&&originalCourtLinks.includes(e.trial.execution_source);
-    const missing=!death&&!items.length&&!letter&&!confirmedCourt&&!court.some(a=>!provisional(a));
+    const pairedBurial=originalCourtLinks.length>=2 && !!e.trial?.burial_ledger && e.trial.links.some(x=>x[1]===e.trial.burial_ledger);
+    const missing=!pairedBurial&&!death&&!items.length&&!letter&&!confirmedCourt&&!court.some(a=>!provisional(a));
     const review=w.GTD_DATA.case_review?.[e.id];
     const weak=classified&&(review?!review.supported:['None','Original sheet note only','Burial reference'].includes(e.basis)||
       (/Newspaper/i.test(e.basis)&&!death&&(!items.length||before||!items.some(readable)))||
@@ -59,8 +60,9 @@
     const storage=death?.kind==='stored';
     const flags=[];
     if(missing) flags.push('No linked death record, direct newspaper item or nonprovisional court entry');
-    if(!death&&!scans.length) flags.push(confirmedCourt?'Original court record linked; no local scan':'No death or direct newspaper image');
+    if(!death&&!scans.length) flags.push((confirmedCourt||pairedBurial)?'Original court record linked; no local scan':'No death or direct newspaper image');
     if(confirmedCourt&&e.id==='anat-18680724-51131-01') flags.push('Execution in 1868 confirmed; exact day provisional');
+    if(pairedBurial) flags.push('Court sentences and unnamed burial entry agree. Identity and date strongly corroborated, no named execution return.');
     if(before) flags.push('Direct newspaper coverage precedes execution');
     if(e.basis==='None') flags.push('No disposition source listed');
     if(weak) flags.push('Check basis for classified disposition');
@@ -135,7 +137,7 @@
       button('Case file and transcription','record',c.eid)],c.name+' '+c.lines.flat().join(' '))),'Certificates and register entries occupy '+deaths.reduce((n,c)=>n+c.images,0)+' pages. Dates here follow the documents.'],
     ['files','Prison file descriptions','Library of Virginia',catalog.map(g=>row(g.map(x=>x.e.name).join(', '),g[0].e.date+' · '+g[0].url.split('/').pop(),()=>[link('Catalog entry',g[0].url),...g.map(x=>record(x.e))])),'Finding aids describe the folders. A catalog entry does not establish what a particular document says.'],
     ['court','Court entries','CourtListener',courts.map(g=>row(g[0].case+' · '+g[0].cite,[g[0].court,g[0].date.slice(0,4),g.some(provisional)?'Provisional identification':g[0].kind].join(' · '),()=>[link('CourtListener',g[0].url||'https://www.courtlistener.com/opinion/'+g[0].cluster+'/opinion/'),...people(g.map(a=>a.eid)).map(record)],g.map(a=>byId.get(a.eid).e.name).join(' '))),'Each opinion or order counts once, even when several people appear. Provisional matches rely on names and dates.'],
-    ['early-court','Original court records','FamilySearch',audit.flatMap(r=>(r.originalCourtLinks||[]).map(url=>row(r.e.name+' · '+(r.e.trial.links.find(x=>x[1]===url)?.[0]||'Court record'),r.e.county,()=>[link('Original record',url),record(r.e)]))),'Original county and circuit court records. An execution-specific expense order confirms Anthony’s execution in 1868; the scheduled day is provisional.'],
+    ['early-court','Original court records','FamilySearch',audit.flatMap(r=>(r.originalCourtLinks||[]).map(url=>row(r.e.name+' · '+(r.e.trial.links.find(x=>x[1]===url)?.[0]||'Court record'),r.e.county,()=>[link('Original record',url),record(r.e)]))),'Original city, county and circuit court records. The Lynchburg sentences are corroborated by a shared burial entry. An execution-specific expense order confirms Anthony’s execution in 1868; the scheduled day is provisional.'],
     ['executive','Government report','On site',[row('Governor Swanson · 1910 clemency report','Virginia Senate Document No. 5, pp. 56–63',()=>[link('Original scan excerpt','img/research/swanson-1910-clemency-excerpt.pdf'),record(byId.get('anat-19080911-51113-01').e)])],'Original legislative report records clemency decisions and respites.'],
     ['text','Newspaper text only','On site',newspaper(texts),'Transcribed passages without an accompanying scan. Search the text or an article ID.'],
     ['photos','Dissection photographs','On site',photos.map(([year,name,id])=>row(year+' · '+name,'Group photograph with remains obscured',()=>[link('View with caption','#photo-'+id)])),'These photographs document teaching practices. The people on the tables remain unidentified.'],

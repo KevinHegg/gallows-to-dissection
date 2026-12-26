@@ -70,5 +70,79 @@
       "https://www.familysearch.org/ark:/61903/3:1:3QHV-J3D4-9KVN",
       "https://www.familysearch.org/ark:/61903/3:1:3QHV-V3D4-9KPV"
     ]
+  },
+  "anat-18650421-51680-01": {
+    "facts": [
+      [
+        "Trial",
+        "Marcellus pleaded not guilty. On March 6, 1865, the Lynchburg Hustings Court convicted him of burglary and sentenced him to hang on April 21."
+      ],
+      [
+        "Evidence of execution",
+        "The Diuguid ledger records burial services for two hanged Black people on the scheduled date. The names and exact day are strongly corroborated. The ledger does not identify either man, and no named execution return has been found."
+      ]
+    ],
+    "ids": [],
+    "links": [
+      [
+        "Lynchburg Hustings Court, March 6, 1865, pp. 152–153",
+        "https://www.familysearch.org/ark:/61903/3:1:3QHV-J36K-69S1-V"
+      ],
+      [
+        "Lynchburg Hustings Court, pp. 154–155",
+        "https://www.familysearch.org/ark:/61903/3:1:3QHV-J36K-693F-G"
+      ],
+      [
+        "City sergeant’s qualification, April 8, 1865, p. 162",
+        "https://www.familysearch.org/ark:/61903/3:1:3QHV-V36K-69WS-B"
+      ],
+      [
+        "Diuguid burial ledger, volume 7, page 222",
+        "https://www.gravegarden.org/wp-content/uploads/wpallimport/files/07/D07_222.jpg"
+      ]
+    ],
+    "court_record_links": [
+      "https://www.familysearch.org/ark:/61903/3:1:3QHV-J36K-69S1-V",
+      "https://www.familysearch.org/ark:/61903/3:1:3QHV-J36K-693F-G",
+      "https://www.familysearch.org/ark:/61903/3:1:3QHV-V36K-69WS-B"
+    ],
+    "burial_ledger": "https://www.gravegarden.org/wp-content/uploads/wpallimport/files/07/D07_222.jpg"
+  },
+  "anat-18650421-51680-02": {
+    "facts": [
+      [
+        "Trial",
+        "Sam pleaded not guilty. On March 6, 1865, the Lynchburg Hustings Court convicted him of burglary and sentenced him to hang on April 21."
+      ],
+      [
+        "Evidence of execution",
+        "The Diuguid ledger records burial services for two hanged Black people on the scheduled date. The names and exact day are strongly corroborated. The ledger does not identify either man, and no named execution return has been found."
+      ]
+    ],
+    "ids": [],
+    "links": [
+      [
+        "Lynchburg Hustings Court, March 6, 1865, pp. 152–153",
+        "https://www.familysearch.org/ark:/61903/3:1:3QHV-J36K-69S1-V"
+      ],
+      [
+        "Lynchburg Hustings Court, pp. 154–155",
+        "https://www.familysearch.org/ark:/61903/3:1:3QHV-J36K-693F-G"
+      ],
+      [
+        "City sergeant’s qualification, April 8, 1865, p. 162",
+        "https://www.familysearch.org/ark:/61903/3:1:3QHV-V36K-69WS-B"
+      ],
+      [
+        "Diuguid burial ledger, volume 7, page 222",
+        "https://www.gravegarden.org/wp-content/uploads/wpallimport/files/07/D07_222.jpg"
+      ]
+    ],
+    "court_record_links": [
+      "https://www.familysearch.org/ark:/61903/3:1:3QHV-J36K-69S1-V",
+      "https://www.familysearch.org/ark:/61903/3:1:3QHV-J36K-693F-G",
+      "https://www.familysearch.org/ark:/61903/3:1:3QHV-V36K-69WS-B"
+    ],
+    "burial_ledger": "https://www.gravegarden.org/wp-content/uploads/wpallimport/files/07/D07_222.jpg"
   }
 }
